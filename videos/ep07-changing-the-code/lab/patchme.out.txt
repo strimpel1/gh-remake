@@ -1,0 +1,43 @@
+  PATCH ME           pointer to your player: patchme.exe+25B50
+
+  you    ammo 20   shots fired 0   
+  bot 1  ammo 30   shots fired 0   
+  bot 2  ammo 25   shots fired 0   
+
+  F fire   R reload   Q quit
+
+> f
+  PATCH ME           pointer to your player: patchme.exe+25B50
+
+  you    ammo 19   shots fired 1   
+  bot 1  ammo 29   shots fired 1   
+  bot 2  ammo 24   shots fired 1   
+
+  F fire   R reload   Q quit
+
+> f
+  PATCH ME           pointer to your player: patchme.exe+25B50
+
+  you    ammo 18   shots fired 2   
+  bot 1  ammo 28   shots fired 2   
+  bot 2  ammo 23   shots fired 2   
+
+  F fire   R reload   Q quit
+
+> f
+  PATCH ME           pointer to your player: patchme.exe+25B50
+
+  you    ammo 17   shots fired 3   
+  bot 1  ammo 27   shots fired 3   
+  bot 2  ammo 22   shots fired 3   
+
+  F fire   R reload   Q quit
+
+> r
+  PATCH ME           pointer to your player: patchme.exe+25B50
+
+  you    ammo 20   shots fired 3   
+  bot 1  ammo 30   shots fired 3   
+  bot 2  ammo 25   shots fired 3   
+
+  F fire   R reload   Q quit
