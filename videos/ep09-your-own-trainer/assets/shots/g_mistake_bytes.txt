@@ -1,0 +1,5 @@
+ac_client.exe+17E0A8 (8 bytes): 08 62 7F 00 00 00 00 00
+player 007F6208
+player+364 (8 bytes): 40 51 7E 00 40 51 7E 00
+player+364..+377: 40 51 7E 00 40 51 7E 00 40 51 7E 00 40 51 7E 00 00 00 00 00
+{'player': '007F6208', 'mag_addr': '007F6348', 'mag': 20, 'health': 100, 'reserve': 40, 'code': '8B 46 14 FF 08 8D 44 24 1C 50 51 8B CE E8 42 1D 00 00 5F 5E'}

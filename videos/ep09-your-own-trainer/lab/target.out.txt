@@ -1,0 +1,59 @@
+  TARGET                      pid 11732
+
+  target.exe is loaded at     7FF61C5C0000
+  g_player is at              target.exe+25B80
+  g_player holds (8 bytes)    00000148F7A0EFF0
+
+  health  100    at player+10
+  ammo     30    at player+14
+  coins   250    at player+18
+
+  H hit   F fire   R reload   Q quit
+--- key h
+  TARGET                      pid 11732
+
+  target.exe is loaded at     7FF61C5C0000
+  g_player is at              target.exe+25B80
+  g_player holds (8 bytes)    00000148F7A0EFF0
+
+  health   90    at player+10
+  ammo     30    at player+14
+  coins   250    at player+18
+
+  H hit   F fire   R reload   Q quit
+--- key f
+  TARGET                      pid 11732
+
+  target.exe is loaded at     7FF61C5C0000
+  g_player is at              target.exe+25B80
+  g_player holds (8 bytes)    00000148F7A0EFF0
+
+  health   90    at player+10
+  ammo     29    at player+14
+  coins   250    at player+18
+
+  H hit   F fire   R reload   Q quit
+--- key f
+  TARGET                      pid 11732
+
+  target.exe is loaded at     7FF61C5C0000
+  g_player is at              target.exe+25B80
+  g_player holds (8 bytes)    00000148F7A0EFF0
+
+  health   90    at player+10
+  ammo     28    at player+14
+  coins   250    at player+18
+
+  H hit   F fire   R reload   Q quit
+--- key r
+  TARGET                      pid 11732
+
+  target.exe is loaded at     7FF61C5C0000
+  g_player is at              target.exe+25B80
+  g_player holds (8 bytes)    00000148F7A0EFF0
+
+  health   90    at player+10
+  ammo     30    at player+14
+  coins   250    at player+18
+
+  H hit   F fire   R reload   Q quit

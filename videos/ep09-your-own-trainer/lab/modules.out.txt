@@ -1,0 +1,15 @@
+A real run of modules.exe (64-bit) against AssaultCube 1.3.0.2 (32-bit, process 32092), episode 9 capture session,
+copied from the console screenshot shown in the episode. The counts can differ a little between runs (an earlier run
+of the same test counted 7 and 96).
+
+lab> modules.exe 32092
+TH32CS_SNAPMODULE
+  ac_client.exe  0000000000400000
+  ntdll.dll      00007FF9849D0000
+  7 modules, no SDL2.dll
+
+TH32CS_SNAPMODULE | TH32CS_SNAPMODULE32
+  ac_client.exe  0000000000400000
+  ntdll.dll      00007FF9849D0000
+  SDL2.dll       00000000713E0000
+  95 modules

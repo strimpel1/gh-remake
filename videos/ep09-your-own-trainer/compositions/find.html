@@ -1,0 +1,66 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background-color: #E4F2EC;
+      background-image:
+        linear-gradient(#9CCFC0 3px, transparent 3px), linear-gradient(90deg, #9CCFC0 3px, transparent 3px),
+        linear-gradient(#C4E3D9 1px, transparent 1px), linear-gradient(90deg, #C4E3D9 1px, transparent 1px);
+      background-size: 60px 60px, 60px 60px, 20px 20px, 20px 20px; }
+
+    .s7-stage { position: absolute; inset: 0; }
+    .s7-h { position: absolute; font-family: 'Archivo Black', sans-serif; font-size: 96px; line-height: 1.05; letter-spacing: -0.01em; color: #0B2A30; }
+    .s7-m { position: absolute; font-family: 'IBM Plex Mono', monospace; font-weight: 700; font-size: 54px; line-height: 1.15; color: #2E6B63; }
+    .s7-acc { color: #E8490F; }
+    .s7-dim { color: #6A9188; }
+    .s7-cell { position: absolute; background: #fff; border: 8px solid #0B2A30; box-shadow: 10px 10px 0 #0B2A30;
+      font-family: 'IBM Plex Mono', monospace; font-weight: 700; text-align: center; color: #0B2A30; }
+    .s7-cell.on { background: #FF5A1F; color: #fff; }
+    .s7-tile { position: absolute; background: #FF5A1F; color: #fff; border: 12px solid #0B2A30; box-shadow: 16px 16px 0 #0B2A30;
+      font-family: 'IBM Plex Mono', monospace; font-weight: 700; text-align: center; }
+    .s7-card { position: absolute; background: #fff; color: #0B2A30; border: 8px solid #0B2A30; box-shadow: 10px 10px 0 #0B2A30;
+      font-family: 'IBM Plex Mono', monospace; font-weight: 700; text-align: center; }
+    .s7-card.on { background: #FF5A1F; color: #fff; }
+    .s7-card.soft { background: #CFE9DF; }
+    .s7-bar { position: absolute; background: #0B2A30; }
+    .s7-shot { position: absolute; overflow: hidden; background: #fff; border: 8px solid #0B2A30; box-shadow: 12px 12px 0 #0B2A30; }
+    .s7-shot img, .s7-shot video { position: absolute; display: block; max-width: none; }
+    .s7-mark { position: absolute; border: 8px solid #FF5A1F; border-radius: 12px; box-shadow: 0 0 0 6px rgba(255, 90, 31, 0.28); }
+    .s7-tag { position: absolute; background: #FF5A1F; color: #fff; border: 6px solid #0B2A30; box-shadow: 8px 8px 0 #0B2A30;
+      font-family: 'IBM Plex Mono', monospace; font-weight: 700; padding: 6px 22px; white-space: nowrap; }
+    .s7-term { position: absolute; background: #0B2A30; border: 8px solid #0B2A30; box-shadow: 12px 12px 0 #2E6B63; padding: 26px 34px;
+      font-family: 'IBM Plex Mono', monospace; font-weight: 500; color: #E4F2EC; white-space: pre; }
+    .s7-term .hi { color: #FF9A6B; font-weight: 700; }
+    .s7-term .dimc { color: #7FB5A8; }
+    .s7-media { position: absolute; inset: 0; }
+  </style>
+  <div id="root" data-composition-id="find" data-width="1920" data-height="1080">
+    <div id="s7-stage" class="clip s7-stage" data-start="0" data-duration="19.0">
+      <div id="s7-t" class="s7-h" style="left: 80px; top: 40px; font-size: 72px">1. find the process</div>
+      <div id="s7-o" class="s7-term" style="left: 80px; top: 160px; width: 1760px; font-size: 30px"><div id="s7-o-l0" style="height: 43px; line-height: 43px">DWORD find_pid(const wchar_t* exe) {</div><div id="s7-o-l1" style="height: 43px; line-height: 43px">    HANDLE snap = CreateToolhelp32Snapshot(TH32CS_SNAPPROCESS, 0);</div><div id="s7-o-l2" style="height: 43px; line-height: 43px">    PROCESSENTRY32W pe = {};</div><div id="s7-o-l3" style="height: 43px; line-height: 43px">    pe.dwSize = sizeof(pe);</div><div id="s7-o-l4" style="height: 43px; line-height: 43px">    DWORD pid = 0;</div><div id="s7-o-l5" style="height: 43px; line-height: 43px">    if (Process32FirstW(snap, &amp;pe)) {</div><div id="s7-o-l6" style="height: 43px; line-height: 43px">        do {</div><div id="s7-o-l7" style="height: 43px; line-height: 43px">            if (_wcsicmp(pe.szExeFile, exe) == 0) { pid = pe.th32ProcessID; break; }</div><div id="s7-o-l8" style="height: 43px; line-height: 43px">        } while (Process32NextW(snap, &amp;pe));</div><div id="s7-o-l9" style="height: 43px; line-height: 43px">    }</div><div id="s7-o-l10" style="height: 43px; line-height: 43px">    CloseHandle(snap);</div><div id="s7-o-l11" style="height: 43px; line-height: 43px">    return pid;</div><div id="s7-o-l12" style="height: 43px; line-height: 43px">}</div></div>
+      <div id="s7-m1" class="s7-mark" style="left: 440px; top: 233px; width: 444px; height: 51px"></div>
+      <div id="s7-m2" class="s7-mark" style="left: 260px; top: 405px; width: 282px; height: 51px"></div>
+      <div id="s7-m3" class="s7-mark" style="left: 422px; top: 534px; width: 264px; height: 51px"></div>
+      <div id="s7-e" class="s7-m" style="left: 80px; top: 900px; font-size: 34px; color: #6A9188">reader.cpp, lines 20 to 32: the real file</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const blurIn = (sel, t, d = 0.2) =>
+      tl.fromTo(sel, { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: d, ease: "power2.out" }, t);
+    const blurOut = (sel, t, d = 0.2) => tl.to(sel, { opacity: 0, filter: "blur(8px)", duration: d, ease: "power2.in" }, t);
+    const land = (sel, t, from = 1.3, d = 0.35) =>
+      tl.fromTo(sel, { opacity: 0, scale: from }, { opacity: 1, scale: 1, duration: d, ease: "expo.out" }, t);
+    const each = (sel, t, gap = 0.12, from = 1.3) =>
+      tl.fromTo(sel, { opacity: 0, scale: from }, { opacity: 1, scale: 1, duration: 0.3, ease: "expo.out", stagger: gap }, t);
+    const wipe = (sel, t, d = 0.3) =>
+      tl.fromTo(sel, { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: d, ease: "power2.out" }, t);
+    const dim = (sel, t, to = 0.3) => tl.to(sel, { opacity: to, duration: 0.3, ease: "power2.inOut" }, t);
+    blurIn("#s7-stage", 0, 0.25);
+
+    wipe("#s7-t", 0.3, 0.5);
+    land("#s7-o", 0.3, 1.02, 0.4); blurIn("#s7-e", 1.0);
+    land("#s7-m1", 5.33, 1.05); land("#s7-m2", 10.19, 1.05); land("#s7-m3", 14.2, 1.05);
+
+    blurOut("#s7-stage", 18.7, 0.25);
+    window.__timelines["find"] = tl;
+  </script>
+</template>

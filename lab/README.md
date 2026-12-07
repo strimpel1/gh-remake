@@ -253,3 +253,36 @@ Verified in AssaultCube 1.3.0.2 (two sessions):
   `patchme.exe+1022`, followed by `48 8B 44 24 08`; RCX is the player; the pointer to the local player is at `patchme.exe+25B50`.
   NOP: nobody pays. A script with `cmp rcx,[patchme.exe+25B50]` / `je exit` leaves "you" alone while both bots count down
   (needs `alloc(newmem,2048,"patchme.exe"+1022)` so the 5-byte jump reaches; Cheat Engine's template adds that by itself).
+
+## Your own reader in C++: ToolHelp, OpenProcess, ReadProcessMemory (episode 9)
+
+| Script | What it does |
+|---|---|
+| `ep09_cap.py con/target/type/keys/ctrlc/shot/game/gkeys/gcmd/stop` | Classic cmd consoles (prompt `lab> `, Consolas, titled, cwd = the episode's lab folder), the practice `target.exe`, typing into them, client-area screenshots, and typing into the game with US scan codes |
+
+Notes on driving this machine:
+- The desktop keyboard layout is Hebrew (0x040D): `/` arrives in the game as Q, and letters go to the game as keys.
+  `ep09_cap.py gkeys` switches the game window to the US layout (`WM_INPUTLANGCHANGEREQUEST`) and sends US scan codes;
+  `|` stands for Enter. Git Bash turns a lone `/` argument into a path: run it with `MSYS_NO_PATHCONV=1`.
+- The agent shell starts its children with Ctrl+C disabled and they inherit it: typed `^C` and `GenerateConsoleCtrlEvent`
+  are ignored in consoles it starts, so `ep09_cap.py ctrlc` ends the console's child process instead. Lines typed while a
+  program runs are queued and run after it ends.
+- The agent shell sets `NoDefaultCurrentDirectoryInExePath=1` (cmd then does not find `build.bat` in the current folder);
+  `ep09_cap.py` starts consoles without it, like a viewer's cmd.
+- Import `ep07_cap` before setting `e.RAW`: importing it points `e.RAW` at `shots/ep07`.
+- In the gdigrab recordings of conhost, the client area starts 38 px below the window's top (the title bar).
+
+Verified in AssaultCube 1.3.0.2 (one session, process 32092, not elevated, Medium integrity):
+- `reader.exe` (64-bit, MSVC, `videos/ep09-your-own-trainer/lab`) with only `PROCESS_VM_READ` reads the chain:
+  `[ac_client.exe+17E0A8]` = 007F6208, `[player+364]` = 007E5140 (the current weapon), `[weapon+14]` = 007F6348 = player+140,
+  `[007F6348]` = 20 = the HUD's magazine. While firing, it printed every round (two per click), 0, then 20 after the reload.
+- The 4 bytes after the player pointer (`ac_client.exe+17E0AC`) were zero; `player+368` and `+36C`, `+370` held the same weapon
+  pointer as `+364` (007E5140), then zeros. Read as 8 bytes: 00000000007F6208 (looks right) and 007E5140007E5140, then
+  ReadProcessMemory fails with error 998 ERROR_NOACCESS "Invalid access to memory location." at 7E5140007E5154.
+- Closing the game under the reader: ReadProcessMemory fails with error 299 ERROR_PARTIAL_COPY ("Only part of a
+  ReadProcessMemory or WriteProcessMemory request was completed.") on the first read, 4 bytes at 57E0A8.
+- `modules.exe <pid>` from the 64-bit side: `TH32CS_SNAPMODULE` alone lists 7 modules of the game (the first two: ac_client.exe at 400000 and the 64-bit ntdll.dll;
+  no SDL2.dll); with `| TH32CS_SNAPMODULE32` it lists 95 (96 in an earlier run), SDL2.dll at 713E0000.
+- `reader.exe AssaultCube.exe` finds nothing: the window title is AssaultCube, the file name is ac_client.exe.
+- `target.exe` (64-bit, built by `build.bat`): `g_player` at `target.exe+25B80`; its image base stays the same across runs of
+  one build (7FF711E90000 in the capture run) and changed after a rebuild (7FF61C5C0000).

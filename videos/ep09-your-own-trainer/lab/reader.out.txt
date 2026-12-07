@@ -1,0 +1,66 @@
+Real runs of reader.exe and reader_mistake.exe from the episode 9 capture session (2026-12-07), copied from the
+console screenshots shown in the episode. One target.exe run (process 40608) and one AssaultCube 1.3.0.2 run
+(process 32092, single player, offline). Your process ids, bases and heap addresses will differ.
+
+=== 1. the practice target (target.exe was running; H once, then F twice) ===
+lab> reader.exe target.exe
+1. target.exe: process id 40608
+2. opened with PROCESS_VM_READ
+3. target.exe is loaded at 7FF711E90000
+[target.exe+25B80] = 00000135E794EFB0
+  health 100   ammo  30
+  health  90   ammo  30
+  health  90   ammo  29
+  health  90   ammo  28
+
+=== 2. the game is not running yet ===
+lab> reader.exe ac_client.exe
+ac_client.exe is not running
+  (no process has that file name)
+
+=== 3. the game is running, but that is the window title, not the file name ===
+lab> reader.exe AssaultCube.exe
+AssaultCube.exe is not running
+  (no process has that file name)
+
+=== 4. the 8-byte pointer mistake (reader_mistake.exe: the game's pointers read into uintptr_t) ===
+lab> reader_mistake.exe ac_client.exe
+1. ac_client.exe: process id 32092
+2. opened with PROCESS_VM_READ
+3. ac_client.exe is loaded at 400000
+[ac_client.exe+17E0A8] = 00000000007F6208
+[player+364]           = 007E5140007E5140
+ReadProcessMemory failed: error 998
+  Invalid access to memory location.
+  (8 bytes at 7E5140007E5154)
+
+The bytes in the game at that moment (read separately):
+  ac_client.exe+17E0A8, 8 bytes: 08 62 7F 00 00 00 00 00   (the player, then 4 zero bytes)
+  player+364, 8 bytes:           40 51 7E 00 40 51 7E 00   (the weapon, then the same weapon pointer again at +368)
+
+=== 5. fixed: uint32_t (reader.exe) ===
+lab> reader.exe ac_client.exe
+1. ac_client.exe: process id 32092
+2. opened with PROCESS_VM_READ
+3. ac_client.exe is loaded at 400000
+[ac_client.exe+17E0A8] = 007F6208
+[player+364]           = 007E5140
+[weapon+14]            = 007F6348
+  health 100   magazine  20
+
+(007F6348 = 007F6208 + 140: the magazine sits inside the player, as episode 6 found.)
+While firing, one line per round: magazine 20, 19, 18 ... 1, 0, then 20 again after the reload. Nothing hit the
+player in that run, so the health stayed at 100.
+
+=== 6. the game was closed while the reader was running ===
+lab> reader.exe ac_client.exe
+1. ac_client.exe: process id 32092
+2. opened with PROCESS_VM_READ
+3. ac_client.exe is loaded at 400000
+[ac_client.exe+17E0A8] = 007F6208
+[player+364]           = 007E5140
+[weapon+14]            = 007F6348
+  health 100   magazine  16
+ReadProcessMemory failed: error 299
+  Only part of a ReadProcessMemory or WriteProcessMemory request was completed.
+  (4 bytes at 57E0A8)
