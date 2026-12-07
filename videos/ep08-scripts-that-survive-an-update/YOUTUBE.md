@@ -26,6 +26,8 @@ Game Hacking from Scratch, Episode 8. A Cheat Engine script tied to an address i
 🧪 PRACTICE
 Build findme.cpp twice with build_both.bat: build 1, and build 2 after the "update". Write a signature that finds the subss of sprint() exactly once in both builds. "findme.exe answer" prints where it really is in each build, so you can check your result:
 https://github.com/strimpel1/gh-remake/blob/main/videos/ep08-scripts-that-survive-an-update/lab/findme.cpp
+The whole lab folder (findme.cpp, build_both.bat and both builds' output):
+https://github.com/strimpel1/gh-remake/tree/main/videos/ep08-scripts-that-survive-an-update/lab
 
 🛠️ TOOLS IN THIS EPISODE (all free)
 • AssaultCube 1.3.0.2, open-source shooter, single player, offline: https://assault.cubers.net

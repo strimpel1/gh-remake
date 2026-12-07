@@ -180,6 +180,12 @@ before its first episode is made.
   ends before anything the narration does not mention.
 - **No chapter shorter than 10 s** (YouTube then drops all chapters): the title scene is never its own chapter. Round
   chapter times down.
+- **A recording shown before the scene it was captured after still carries that scene's numbers** (ep08: a crash run
+  that started at "hits 4, health 50" because two hits had been blocked by a script shown later). Say on screen where
+  the numbers come from, or record that run fresh.
+- **Check the first and last seconds of every recording for other windows** (ep08: a terminal tab bar with a local
+  user path covered the console for 4 s). Measure it per frame, not on a 2 fps contact sheet; then start the clip
+  later or hold its first clean frame (`ffmpeg ... trim=start_frame=N,setpts=PTS-STARTPTS,tpad=start=N:start_mode=clone`).
 - Hex and addresses are spelled for the voice the way episodes 1 and 2 do it ("zero zero eight nine, seven eight six C").
 
 ## Before you call it done

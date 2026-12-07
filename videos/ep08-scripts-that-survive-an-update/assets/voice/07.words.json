@@ -1,6 +1,6 @@
 {
- "key": "299bff88e570afd48a086238adbca10b3dc275ce",
- "text": "Older thirty-two bit games also use an older family, F L D and F S T P, on a small stack. This game has a couple of hundred of those, next to thousands of the new kind.",
+ "key": "6d6917bcee1f2a23f89158077ef59e7c8e93b296",
+ "text": "Older thirty-two bit games also use an older family, F L D and F S T P, on a small stack. This game has a few hundred of those, next to thousands of the new kind.",
  "words": [
   [
    "Older",
@@ -8,7 +8,7 @@
   ],
   [
    "thirty-two",
-   0.391
+   0.417
   ],
   [
    "bit",
@@ -20,43 +20,43 @@
   ],
   [
    "also",
-   1.641
+   1.693
   ],
   [
    "use",
-   1.979
+   2.057
   ],
   [
    "an",
-   2.201
+   2.279
   ],
   [
    "older",
-   2.357
+   2.422
   ],
   [
    "family",
-   2.63
+   2.682
   ],
   [
    "F",
-   3.372
+   3.398
   ],
   [
    "L",
-   3.672
+   3.711
   ],
   [
    "D",
-   3.906
+   3.945
   ],
   [
    "and",
-   4.284
+   4.31
   ],
   [
    "F",
-   4.622
+   4.635
   ],
   [
    "S",
@@ -68,87 +68,83 @@
   ],
   [
    "P",
-   5.299
+   5.286
   ],
   [
    "on",
-   5.898
+   6.055
   ],
   [
    "a",
-   6.042
+   6.172
   ],
   [
    "small",
-   6.12
+   6.237
   ],
   [
    "stack",
-   6.549
+   6.654
   ],
   [
    "This",
-   7.369
+   7.499
   ],
   [
    "game",
-   7.63
+   7.734
   ],
   [
    "has",
-   7.916
+   8.02
   ],
   [
    "a",
-   8.085
+   8.203
   ],
   [
-   "couple",
-   8.137
-  ],
-  [
-   "of",
-   8.45
+   "few",
+   8.268
   ],
   [
    "hundred",
-   8.515
+   8.541
   ],
   [
    "of",
-   8.815
+   8.867
   ],
   [
    "those",
-   8.906
+   8.971
   ],
   [
    "next",
-   9.622
+   9.7
   ],
   [
    "to",
-   9.882
+   9.999
   ],
   [
    "thousands",
-   9.96
+   10.078
   ],
   [
    "of",
-   10.703
+   10.677
   ],
   [
    "the",
-   10.807
+   10.768
   ],
   [
    "new",
-   10.885
+   10.846
   ],
   [
    "kind",
-   11.106
+   11.054
   ]
  ]
 }

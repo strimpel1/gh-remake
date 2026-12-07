@@ -45,7 +45,8 @@
       <div id="s17-c" class="s17-m" style="left: 1160px; top: 610px; font-size: 42px">exit code -1073741795<br>= C000001D<br>= illegal instruction</div>
       <div id="s17-d" class="s17-h" style="left: 80px; top: 620px; font-size: 50px">a wrong address does not fail politely:</div>
       <div id="s17-e" class="s17-h" style="left: 80px; top: 700px; font-size: 60px"><span class="s17-acc">it damages other code</span></div>
-      <div id="s17-g" class="s17-tag" style="left: 80px; top: 820px; font-size: 32px">a few hits into this run of build 2: health 50</div>
+      <div id="s17-g" class="s17-tag" style="left: 80px; top: 815px; font-size: 32px">same run as the signature test at 6:28, recorded after it:</div>
+      <div id="s17-g2" class="s17-tag" style="left: 80px; top: 875px; font-size: 32px">hits 2 and 3 were blocked by that script (now off): 4 hits, health 50</div>
     </div>
   </div>
   <script>
@@ -62,7 +63,7 @@
     const dim = (sel, t, to = 0.3) => tl.to(sel, { opacity: to, duration: 0.3, ease: "power2.inOut" }, t);
     blurIn("#s17-stage, #s17-media", 0, 0.25);
 
-    wipe("#s17-t", 0.3, 0.5); land("#s17-g", 0.4);
+    wipe("#s17-t", 0.3, 0.5); land("#s17-g", 0.4); land("#s17-g2", 0.6);
     land("#s17-a", 2.94); blurIn("#s17-al", 3.71);
     land("#s17-b", 9.58); land("#s17-m1", 9.88, 1.2); blurIn("#s17-c", 10.95);
     wipe("#s17-d", 8.34, 0.7); wipe("#s17-e", 8.94, 0.7);

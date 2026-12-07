@@ -20,7 +20,8 @@ captured window by window. Everything here targets our own offline AssaultCube p
 
 Install the game with `winget install RabidViperProductions.AssaultCube`. AssaultCube 1.3.0.2 offsets used so far
 (checked with `peek.py`): local player pointer at `ac_client.exe+17E0A8`; health `+EC`, magazine `+140`, reserve `+11C`,
-position x/y/z floats at `+28`, name at `+205`.
+position x/y/z floats at `+28` (what `peek.py` reads) and a second x/y/z at `+4`, the one the movement code writes
+(`movss [edx+04],xmm0` with EDX = the player, episode 8), name at `+205`.
 
 Notes:
 - Games draw with the GPU, so they are grabbed from the screen: the window is brought to the front first. Always crop a

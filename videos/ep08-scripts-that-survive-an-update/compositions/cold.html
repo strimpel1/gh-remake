@@ -44,6 +44,7 @@
       <div id="s1-c" class="s1-m" style="left: 1240px; top: 520px; font-size: 44px">= C000001D:<br>illegal instruction</div>
       <div id="s1-d" class="s1-h" style="left: 80px; top: 660px; font-size: 70px">the script did not change.</div>
       <div id="s1-e" class="s1-h" style="left: 80px; top: 760px; font-size: 70px"><span class="s1-acc">the program was rebuilt.</span></div>
+      <div id="s1-g" class="s1-tag" style="left: 80px; top: 890px; font-size: 30px">the run starts at 4 hits, health 50: 2 of those hits were blocked by a script shown later</div>
     </div>
   </div>
   <script>
@@ -59,7 +60,7 @@
       tl.fromTo(sel, { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: d, ease: "power2.out" }, t);
     const dim = (sel, t, to = 0.3) => tl.to(sel, { opacity: to, duration: 0.3, ease: "power2.inOut" }, t);
 
-    wipe("#s1-t", 0.3, 0.5);
+    wipe("#s1-t", 0.3, 0.5); land("#s1-g", 0.6);
     land("#s1-a", 1.0);
     land("#s1-m2", 6.59, 1.2); land("#s1-b", 6.79); blurIn("#s1-c", 7.56);
     wipe("#s1-d", 9.07, 0.7); wipe("#s1-e", 11.07, 0.7);

@@ -95,8 +95,8 @@ ANSWER = ["&gt; build1\\findme.exe answer",
 
 # ---- recordings ----
 cold_k, cold_m = clip("@p-k", "break_con", 80, 160, 1080, (0, 0, 936, 326), CON, 0.0)
-mult_k, mult_km = clip("@p-k", "mult_con", 80, 170, 1000, (0, 0, 936, 326), CON, 0.0)
-mult_c, mult_cm = clip("@p-ce", "mult_ce", 80, 560, 1000, LIST3, CE, 0.0)
+mult_k, mult_km = clip("@p-k", "mult_con_clean", 80, 170, 1000, (0, 0, 936, 326), CON, 0.0)
+mult_c, mult_cm = clip("@p-ce", "mult_ce_clean", 80, 560, 1000, LIST3, CE, 0.0)
 fix_k, fix_km = clip("@p-k", "fixed_con", 80, 170, 1000, (0, 0, 936, 326), CON, 0.0)
 fix_c, fix_cm = clip("@p-ce", "fixed_ce", 80, 560, 1000, LIST3, CE, 0.0)
 brk_k, brk_m = clip("@p-k", "break_con", 80, 170, 1000, (0, 0, 936, 326), CON, 0.0)
@@ -152,9 +152,10 @@ scenes = [
           + card("@p-b", 1240, 370, 600, 120, "exit code -1073741795", 38)
           + txt("@p-c", 1240, 520, "= C000001D:<br>illegal instruction", "m", fs=44)
           + txt("@p-d", 80, 660, "the script did not change.", "h", fs=70)
-          + txt("@p-e", 80, 760, '<span class="@p-acc">the program was rebuilt.</span>', "h", fs=70),
+          + txt("@p-e", 80, 760, '<span class="@p-acc">the program was rebuilt.</span>', "h", fs=70)
+          + tag("@p-g", 80, 890, "the run starts at 4 hits, health 50: 2 of those hits were blocked by a script shown later", 30),
           js="""
-    wipe("#@p-t", 0.3, 0.5);
+    wipe("#@p-t", 0.3, 0.5); land("#@p-g", 0.6);
     land("#@p-a", <<tick>>);
     land("#@p-m2", <<dead-0.2>>, 1.2); land("#@p-b", <<dead>>); blurIn("#@p-c", <<illegal>>);
     wipe("#@p-d", <<script#2-0.2>>, 0.7); wipe("#@p-e", <<program#2-0.2>>, 0.7);
@@ -236,7 +237,7 @@ scenes = [
           + card("@p-c", 1270, 450, 570, 110, "movss: store", 40, "on")
           + txt("@p-y", 1270, 610, "+08: y &nbsp; +0C: z", "m", fs=46)
           + txt("@p-d", 80, 820, 'load, calculate, store: <span class="@p-acc">the same shape as integer code</span>', "h", fs=52)
-          + txt("@p-e", 80, 910, "real capture: ac_client.exe+BFDDB to +BFE1F", "m", fs=36, color="#6A9188"),
+          + txt("@p-e", 80, 910, "real capture: ac_client.exe+BFDDB to +BFE16", "m", fs=36, color="#6A9188"),
           js="""
     wipe("#@p-t", 0.3, 0.5);
     land("#@p-mv", 0.3, 1.03, 0.4); blurIn("#@p-e", 1.2);
@@ -247,7 +248,7 @@ scenes = [
     wipe("#@p-d", <<load>>, 0.9);
 """),
 
-    Scene("fld", "Older thirty-two bit games also use an older family, F L D and F S T P, on a small stack. This game has a couple of hundred of those, next to thousands of the new kind.",
+    Scene("fld", "Older thirty-two bit games also use an older family, F L D and F S T P, on a small stack. This game has a few hundred of those, next to thousands of the new kind.",
           body=txt("@p-t", 190, 90, "the older family: the FPU", "h", fs=80)
           + card("@p-a", 190, 290, 440, 130, "fld", 64, "soft") + txt("@p-al", 670, 320, "load a float", "m", fs=48)
           + card("@p-b", 190, 450, 440, 130, "fmul", 64, "soft") + txt("@p-bl", 670, 480, "multiply", "m", fs=48)
@@ -434,9 +435,10 @@ scenes = [
           + txt("@p-c", 1160, 610, "exit code -1073741795<br>= C000001D<br>= illegal instruction", "m", fs=42)
           + txt("@p-d", 80, 620, "a wrong address does not fail politely:", "h", fs=50)
           + txt("@p-e", 80, 700, '<span class="@p-acc">it damages other code</span>', "h", fs=60)
-          + tag("@p-g", 80, 820, "a few hits into this run of build 2: health 50", 32),
+          + tag("@p-g", 80, 815, "same run as the signature test at 6:28, recorded after it:", 32)
+          + tag("@p-g2", 80, 875, "hits 2 and 3 were blocked by that script (now off): 4 hits, health 50", 32),
           js="""
-    wipe("#@p-t", 0.3, 0.5); land("#@p-g", 0.4);
+    wipe("#@p-t", 0.3, 0.5); land("#@p-g", 0.4); land("#@p-g2", 0.6);
     land("#@p-a", <<hit>>); blurIn("#@p-al", <<twenty-five-0.3>>);
     land("#@p-b", <<dies-0.3>>); land("#@p-m1", <<dies>>, 1.2); blurIn("#@p-c", <<illegal>>);
     wipe("#@p-d", <<walks>>, 0.7); wipe("#@p-e", <<walks+0.6>>, 0.7);

@@ -35,14 +35,18 @@ def box(x, y, w, h, fill, text, f, color, shadow=14):
 d.text((80, 70), "FIND IT BY", font=font(BLACK, 170), fill=(255, 255, 255))
 d.text((80, 260), "ITS BYTES", font=font(BLACK, 170), fill=ORANGE)
 
-mono = font(MONO, 110)
+# The episode's real 23-byte signature, shortened: its first four bytes (subss xmm1,xmm0, the same in both builds),
+# an ellipsis for the 15 in between, and its last four, the wildcards. Four bytes alone would match twice (scene 23).
+mono = font(MONO, 96)
 x = 90
-for t in ("F3", "0F", "5C", "C8"):                               # subss xmm1,xmm0: the same in both builds
-    box(x, 560, 220, 160, PAPER, t, mono, INK)
-    x += 250
-for t in ("??", "??"):
-    box(x, 560, 220, 160, ORANGE, t, mono, (255, 255, 255))
-    x += 250
+for t in ("F3", "0F", "5C", "C8"):
+    box(x, 570, 165, 140, PAPER, t, mono, INK, shadow=12)
+    x += 185
+d.text((x - 6, 585), "…", font=font(BLACK, 96), fill=(255, 255, 255))
+x += 115
+for t in ("??", "??", "??", "??"):
+    box(x, 570, 165, 140, ORANGE, t, mono, (255, 255, 255), shadow=12)
+    x += 185
 d.text((95, 790), "not by its address", font=font(BLACK, 62), fill=(255, 255, 255))
 box(1240, 890, 590, 110, ORANGE, "GAME HACKING #8", font(BLACK, 52), (255, 255, 255), shadow=10)
 bg.save(D / "thumbnail.png")
