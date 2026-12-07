@@ -286,3 +286,49 @@ Verified in AssaultCube 1.3.0.2 (one session, process 32092, not elevated, Mediu
 - `reader.exe AssaultCube.exe` finds nothing: the window title is AssaultCube, the file name is ac_client.exe.
 - `target.exe` (64-bit, built by `build.bat`): `g_player` at `target.exe+25B80`; its image base stays the same across runs of
   one build (7FF711E90000 in the capture run) and changed after a rebuild (7FF61C5C0000).
+
+## Writing from your own C++ program: WriteProcessMemory, VirtualProtectEx, hotkeys (episode 10)
+
+| Script | What it does |
+|---|---|
+| `ep10_cap.py con/target/type/keys/shot/game/gkeys/gcmd` | Episode 9's consoles and game start, pointed at `videos/ep10-write-it-back/lab` and `shots/ep10` |
+| `ep10_cap.py hot F7` / `fire 2.5` / `truth` / `stop` | A hotkey held 0.3 s (End as an extended key), the left mouse button held in the game, the real chain read with ep07's reader (plus weapon and weapon+14), and stop (also ends the trainer builds) |
+| `ep10_cap.py rec name x y w h "<steps>"` | Records a screen rectangle while running steps (`w:`, `hot:`, `fire:`, `gk:`, `keys:<console>:<keys>`, `front:`, `gcmd:`, `mark:`) and writes `<name>.steps.txt` with the time of every step |
+
+Notes on driving this machine:
+- Send hotkeys with the game (or `target.exe`) in front, never the trainer's console: in a cmd console F7 opens cmd's
+  command-history popup, which then covers the recording.
+- `front()` taps Alt, which releases AssaultCube's mouse grab; the next click only grabs the mouse again and does not fire.
+  Bring the game to the front and prime it with `fire 0.05` before a recording, then record without focus changes
+  (`fire` skips `front()` when the game is already in front).
+- Rebuild before a session (`build.bat`): a trainer.exe older than trainer.cpp ran in the first attempt.
+- `quit` typed in the game's own console (`gcmd quit`) closes the game cleanly.
+
+Verified on this PC (Windows 11 Pro 10.0.26300, not elevated), 64-bit trainer against our 64-bit target.exe and the 32-bit game:
+- `OpenProcess` rights, one probe each: `PROCESS_VM_READ` only, or `VM_READ | VM_WRITE`: `WriteProcessMemory` fails with
+  error 5 (access denied), even on a data address. `VM_READ | VM_OPERATION`: `VirtualProtectEx` works, `WriteProcessMemory`
+  fails with error 5. With `VM_READ | VM_WRITE | VM_OPERATION` both work. `trainer_forgot.exe` (no `VM_OPERATION`) in the
+  game: `VirtualProtectEx failed: error 5`, the code untouched (`FF 08` read back), and `WriteProcessMemory failed: error 5`
+  on the magazine on every pass of the freeze loop.
+- `WriteProcessMemory` with all three rights changed the Execute Read (0x20) code page WITHOUT `VirtualProtectEx`
+  (`trainer_noprotect.exe`: FF C8 became 90 90 in target.exe), and the page's protection was still 0x20 afterwards.
+  Microsoft's documentation of `WriteProcessMemory` does not promise this ("The entire area to be written to must be
+  accessible, and if it is not accessible, the function fails"), so `trainer.exe` calls `VirtualProtectEx` itself
+  (old protection 20, asks for 40 PAGE_EXECUTE_READWRITE, puts 20 back).
+- `FlushInstructionCache` succeeded even with a `PROCESS_VM_READ`-only handle, so the episode claims no right for it.
+- `WaitForSingleObject(h, 0)` without `SYNCHRONIZE`: `WAIT_FAILED`, error 5. With it: 0x102 (`WAIT_TIMEOUT`) while the
+  process runs, `WAIT_OBJECT_0` once it has ended.
+- AssaultCube's default binds (`config/resetbinds.cfg`) leave F7, F8 and END unbound while playing (they are only used in
+  edit mode), so the trainer's hotkeys do nothing in the game itself. 1 = primary weapon, 2 = pistol, R = reload.
+- Game run (process 31228, base 400000): `[ac_client.exe+17E0A8]` = 009358C8, `[player+364]` = 00924770 (rifle) or
+  00924860 (pistol), `[weapon+14]` = 00935A08 = player+140 (rifle, magazine 20) or 009359F4 = player+12C (pistol, 10).
+- Bytes at `ac_client.exe+C73EC` before any write: `8B 46 14 FF 08 8D 44 24 1C 50 51 8B CE E8 42 1D 00 00 5F 5E`
+  (mov eax,[esi+14]; dec [eax] at +C73EF; lea eax,[esp+1C]).
+- Freeze in the game: the HUD flickered between 19 and 20 while the trigger was held (the loop writes every 100 ms); the
+  trainer printed one `19 -> wrote 20` line per round. On `target.exe` (redraws every 100 ms) the screen never showed 29.
+- Patch: `FF 08` to `90 90` at +C73EF, the magazine stayed at 20 while firing; End put `FF 08` back, then firing took it
+  from 20 to 13.
+- The SHA-256 of `bin_win32/ac_client.exe` was the same before and after the session
+  (5b588e6ff7710fa0170553506a50bfa14750ccb438a154e4ea0e0b1ba621cefb): only the running process's memory changed.
+- `target.exe` (episode 10's, built by `build.bat`): `fire()` is at `target.exe+1000` (`__declspec(noinline)`), its
+  `dec eax` (FF C8) at `+100D`; `g_player` at `+25B80` as in episode 9. Capture run: process 40380, base 7FF74F140000.

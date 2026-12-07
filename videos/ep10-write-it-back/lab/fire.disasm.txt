@@ -1,0 +1,12 @@
+fire() in target.exe as build.bat builds it (MSVC 64-bit, /Od), from the real file:
+  dumpbin /disasm /range:0x140001000,0x140001018 target.exe
+(image base 140000000, so 14000100D = target.exe+100D, the address target.exe prints for its dec eax)
+
+  0000000140001000: 48 89 4C 24 08     mov         qword ptr [rsp+8],rcx
+  0000000140001005: 48 8B 44 24 08     mov         rax,qword ptr [rsp+8]
+  000000014000100A: 8B 40 14           mov         eax,dword ptr [rax+14h]
+  000000014000100D: FF C8              dec         eax
+  000000014000100F: 48 8B 4C 24 08     mov         rcx,qword ptr [rsp+8]
+  0000000140001014: 89 41 14           mov         dword ptr [rcx+14h],eax
+  0000000140001017: C3                 ret
+  0000000140001018: CC                 int         3

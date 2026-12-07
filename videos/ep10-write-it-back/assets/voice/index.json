@@ -1,0 +1,156 @@
+{
+ "voice": "en-US-AvaMultilingualNeural",
+ "rate": "-4%",
+ "lines": [
+  {
+   "id": "01",
+   "duration": 13.984,
+   "text": "This is AssaultCube, offline, and I am holding the trigger. The magazine stays at twenty. The window on the right is my own C plus plus program. It turned the two bytes of code that take a round into two NOPs."
+  },
+  {
+   "id": "02",
+   "duration": 12.604,
+   "text": "By the end of this video, you will have written it. Episode nine's reader could only read. Today it writes: a value, then the game's own code, and when it quits, it puts every byte back."
+  },
+  {
+   "id": "03",
+   "duration": 6.356,
+   "text": "This is Game Hacking from Scratch. Episode ten: infinite ammo from your own program."
+  },
+  {
+   "id": "04",
+   "duration": 17.176,
+   "text": "Cheat Engine showed us two ways to keep the ammo. Episode six froze the value: write it back, over and over. Episode seven changed the code: the instruction that takes the round became two NOPs. Today, both, from C plus plus."
+  },
+  {
+   "id": "05",
+   "duration": 7.449,
+   "text": "Two targets again. First Target, episode nine's practice program, with one change. Then the game."
+  },
+  {
+   "id": "06",
+   "duration": 16.219,
+   "text": "Firing now goes through a small function, fire. Its middle: read the ammo, dec E A X, write it back. Dec E A X is two bytes, F F C eight, and Target prints where they are: plus one zero zero D."
+  },
+  {
+   "id": "07",
+   "duration": 20.564,
+   "text": "Each target is a few numbers. Target: the static pointer at plus two five B eight zero, one offset, eight-byte pointers, the code at plus one zero zero D. The game: episode six's chain, three offsets, four-byte pointers, the dec at plus C seven three E F."
+  },
+  {
+   "id": "08",
+   "duration": 16.868,
+   "text": "Walk turns the chain into an address, fresh every time. From the base plus the static pointer, for each offset: read a pointer, add the offset. One read per pair of brackets. P has room for eight bytes; for the game, it reads four."
+  },
+  {
+   "id": "09",
+   "duration": 19.233,
+   "text": "Four zero zero zero zero zero plus one seven E zero A eight holds the player: nine three five eight C eight. Plus three six four: the weapon. Plus one four: nine three five A zero eight, the magazine, twenty. The address the trainer printed."
+  },
+  {
+   "id": "10",
+   "duration": 19.126,
+   "text": "Why fresh? The chain's middle can change. I press two: the pistol, and a new address. One: the rifle, the old one back. An address walked once, at the start, would have missed the switch: the pistol's magazine is at nine three five nine F four."
+  },
+  {
+   "id": "11",
+   "duration": 20.889,
+   "text": "Now the handle: four rights, and the comments say why. V M read, to walk the chain and read bytes back. V M write and V M operation: Write Process Memory needs both, says Microsoft's documentation, and Virtual Protect Ex needs operation. Synchronize, to wait on the process."
+  },
+  {
+   "id": "12",
+   "duration": 17.701,
+   "text": "Leave one out, and Windows says no. This build forgets V M operation, on purpose. F eight: Virtual Protect Ex fails, error five, access is denied. F seven: Write Process Memory fails too, even on the magazine."
+  },
+  {
+   "id": "13",
+   "duration": 16.696,
+   "text": "Write Process Memory is Read Process Memory the other way round: the handle, their address, our variable, a size. Every pass of the loop walks the chain and reads the ammo. If the freeze is on and the ammo changed, it writes the held number back."
+  },
+  {
+   "id": "14",
+   "duration": 18.753,
+   "text": "The game has the focus, so our console never sees the keys. Get Async Key State asks Windows if a key is down right now, whatever has the focus. Pressed keeps the last answer: one press, one toggle. F seven and F eight are keys AssaultCube leaves free."
+  },
+  {
+   "id": "15",
+   "duration": 19.342,
+   "text": "On Target: F seven, holding thirty. I fire three times: Target's screen stays at thirty. F seven off, and the next shots count down: twenty-nine, twenty-eight. Only the trainer's log saw the dips: three times it found twenty-nine, and wrote thirty back."
+  },
+  {
+   "id": "16",
+   "duration": 20.016,
+   "text": "In the game: F seven. I hold the trigger: the H U D flickers, nineteen, twenty, and the log fills: nineteen, wrote twenty. F seven off: the magazine runs down to thirteen. The game took every round; the loop put it back, up to a tenth of a second later."
+  },
+  {
+   "id": "17",
+   "duration": 17.43,
+   "text": "That is the weakness of a freeze. The game's code still takes the round; the loop only undoes it afterwards, ten times a second, for as long as it runs. In between, the value is wrong: the H U D showed it. Better: stop the game from taking the round."
+  },
+  {
+   "id": "18",
+   "duration": 19.614,
+   "text": "Episode seven found that instruction: dec, at the address in E A X, at plus C seven three E F. Two bytes, F F zero eight, read here from this game before any write. Two NOPs, nine zero nine zero, are the same size, and do nothing."
+  },
+  {
+   "id": "19",
+   "duration": 14.91,
+   "text": "But code is not writable: episode eight saw the code section marked Execute Read. Virtual Protect Ex asks for forty, page execute read write, and hands back the old protection: twenty, page execute read."
+  },
+  {
+   "id": "20",
+   "duration": 15.749,
+   "text": "Then Write Process Memory puts the two bytes in, and the old protection goes back. Flush Instruction Cache: Microsoft's documentation asks for it once new code is in place. Then the trainer reads the bytes back, to show what is really there."
+  },
+  {
+   "id": "21",
+   "duration": 19.235,
+   "text": "On Target first. F eight. Now I fire, twice: the ammo stays at twenty-eight, and Target's own screen reads nine zero nine zero. The trainer printed every step: protection twenty to forty, two bytes, protection back, flush, and the bytes read back."
+  },
+  {
+   "id": "22",
+   "duration": 16.698,
+   "text": "This build leaves Virtual Protect Ex out. F eight: on this PC, Write Process Memory alone changed the code, nine zero nine zero, read back. Microsoft's documentation does not promise that, so the trainer does it the documented way."
+  },
+  {
+   "id": "23",
+   "duration": 15.568,
+   "text": "Now the game. F eight: F F zero eight becomes nine zero nine zero. I hold the trigger: the gun fires, and the magazine stays at twenty. No loop fights the game: the instruction that took the round is gone."
+  },
+  {
+   "id": "24",
+   "duration": 16.438,
+   "text": "A freeze leaves the code alone, but the value is wrong for a moment, and the loop runs as long as you play. The patch is written once, and the round is never taken. But that instruction serves every player: episode seven showed the bots going through it too."
+  },
+  {
+   "id": "25",
+   "duration": 17.842,
+   "text": "When the trainer quits, the game must be left as it was. End checks whether the code is patched, puts the original bytes back the same careful way, and reads them back. Only then does it stop. This trainer restores only on End: other ways out are for episode twelve."
+  },
+  {
+   "id": "26",
+   "duration": 11.344,
+   "text": "In the game: End, and F F zero eight is back. I fire: the magazine drops again, to thirteen. The trainer said bye, and the game is as it was."
+  },
+  {
+   "id": "27",
+   "duration": 21.986,
+   "text": "And if the game closes first? Wait For Single Object with a timeout of zero asks: has it ended? That needs synchronize. I patched the code, then typed quit in the game's console: the trainer noticed, and stopped. The patch lived only in memory: the file on disk has the same SHA two fifty-six before and after."
+  },
+  {
+   "id": "28",
+   "duration": 17.999,
+   "text": "So: walk the chain fresh, one read per pair of brackets. Open with the rights you use. Freeze with Write Process Memory in a loop, or patch the code: protect, write, protect back, flush, read back. And before you go, put every byte back."
+  },
+  {
+   "id": "29",
+   "duration": 21.262,
+   "text": "Your practice: the files are in the description. Build with build dot bat, start Target, then trainer target dot E X E. Try F seven and F eight: Target's screen shows every step. Then add F six, to freeze the health at player plus one zero. Press H in Target: it must stay at one hundred."
+  },
+  {
+   "id": "30",
+   "duration": 18.864,
+   "text": "Next time: the trainer knows plus C seven three E F only because episode seven told it, and an update can move it. Episode eleven finds code by its bytes, from your own program. Freeze or patch: which would you use for the health, and why? Tell me in the comments."
+  }
+ ]
+}

@@ -1,0 +1,158 @@
+Real runs of trainer.exe, trainer_forgot.exe and trainer_noprotect.exe from the episode 10 capture session (2026-12-07),
+copied from the console screenshots shown in the episode. One target.exe run (process 40380) and one AssaultCube 1.3.0.2
+run (process 31228, single player, offline, no bots). Your process ids, bases and heap addresses will differ.
+The hotkeys were pressed while the game (or target.exe) had the focus, never in the trainer's own console.
+
+=== 1. the practice target: start, then F7 (freeze), F three times in target.exe, F7 again, F twice ===
+lab> trainer.exe target.exe
+1. target.exe: process id 40380
+2. opened: VM_READ VM_WRITE VM_OPERATION SYNCHRONIZE
+3. target.exe is loaded at 7FF74F140000
+F7 freeze   F8 patch the code   End restore and quit
+ammo is at 1BDE385F1F4
+  ammo  30
+F7: freeze ON, holding 30
+  ammo  29  -> wrote 30
+  ammo  29  -> wrote 30
+  ammo  29  -> wrote 30
+F7: freeze OFF
+  ammo  29
+  ammo  28
+
+(target.exe's own screen never showed 29 during the freeze: it redraws every 100 ms and the trainer had written 30 back
+before the next redraw. The trainer's lines are the only sign of the dip on the target.)
+
+=== 2. the same run: F8 (patch), F twice in target.exe (the ammo stays 28), End, then F once more (27) ===
+F8: target.exe+100D FF C8 -> 90 90
+  VirtualProtectEx: protection 20 -> 40
+  WriteProcessMemory: 2 bytes
+  VirtualProtectEx: protection back to 20
+  FlushInstructionCache
+  target.exe+100D now reads 90 90
+End: target.exe+100D 90 90 -> FF C8
+  VirtualProtectEx: protection 20 -> 40
+  WriteProcessMemory: 2 bytes
+  VirtualProtectEx: protection back to 20
+  FlushInstructionCache
+  target.exe+100D now reads FF C8
+End: bye
+
+=== 3. the same target.exe: trainer_noprotect.exe (built with /DNO_PROTECT: no VirtualProtectEx), F8, F once, End ===
+lab> trainer_noprotect.exe target.exe
+1. target.exe: process id 40380
+2. opened: VM_READ VM_WRITE VM_OPERATION SYNCHRONIZE
+3. target.exe is loaded at 7FF74F140000
+F7 freeze   F8 patch the code   End restore and quit
+ammo is at 1BDE385F1F4
+  ammo  27
+F8: target.exe+100D FF C8 -> 90 90
+  WriteProcessMemory: 2 bytes
+  FlushInstructionCache
+  target.exe+100D now reads 90 90
+End: target.exe+100D 90 90 -> FF C8
+  WriteProcessMemory: 2 bytes
+  FlushInstructionCache
+  target.exe+100D now reads FF C8
+End: bye
+
+(On this PC, Windows 11 Pro 10.0.26300, WriteProcessMemory alone changed the Execute Read code page. Microsoft's
+documentation of WriteProcessMemory says the whole area must be accessible or the call fails, so trainer.exe does
+not rely on it: it calls VirtualProtectEx itself.)
+
+=== 4. AssaultCube: start, then 2 (pistol) and 1 (rifle) in the game ===
+lab> trainer.exe ac_client.exe
+1. ac_client.exe: process id 31228
+2. opened: VM_READ VM_WRITE VM_OPERATION SYNCHRONIZE
+3. ac_client.exe is loaded at 400000
+F7 freeze   F8 patch the code   End restore and quit
+ammo is at 935A08
+  ammo  20
+ammo is at 9359F4
+  ammo  10
+ammo is at 935A08
+  ammo  20
+
+The chain at that moment, read with lab/ep10_cap.py truth (the same reads as walk()):
+  [ac_client.exe+17E0A8] = 009358C8   the player
+  [009358C8+364]         = 00924770   the weapon (rifle)      with the pistol in hand: 00924860
+  [00924770+14]          = 00935A08   = player+140            with the pistol in hand: 009359F4 = player+12C
+  [00935A08]             = 20
+
+=== 5. AssaultCube, a new trainer.exe in the same game: F7, the trigger held for 2.5 s, F7 again, the trigger held ===
+F7: freeze ON, holding 20
+  ammo  19  -> wrote 20
+  ammo  19  -> wrote 20
+  ... (one such line for every round; the earliest scrolled out of the 24-line console)
+F7: freeze OFF
+  ammo  19
+  ammo  18
+  ammo  17
+  ammo  16
+  ammo  15
+  ammo  14
+  ammo  13
+
+(The game's HUD flickered between 19 and 20 while the freeze was on.)
+
+=== 6. AssaultCube, reloaded, a new trainer.exe: F8, the trigger held (the magazine stays 20), then End, then firing ===
+lab> trainer.exe ac_client.exe
+1. ac_client.exe: process id 31228
+2. opened: VM_READ VM_WRITE VM_OPERATION SYNCHRONIZE
+3. ac_client.exe is loaded at 400000
+F7 freeze   F8 patch the code   End restore and quit
+ammo is at 935A08
+  ammo  20
+F8: ac_client.exe+C73EF FF 08 -> 90 90
+  VirtualProtectEx: protection 20 -> 40
+  WriteProcessMemory: 2 bytes
+  VirtualProtectEx: protection back to 20
+  FlushInstructionCache
+  ac_client.exe+C73EF now reads 90 90
+End: ac_client.exe+C73EF 90 90 -> FF 08
+  VirtualProtectEx: protection 20 -> 40
+  WriteProcessMemory: 2 bytes
+  VirtualProtectEx: protection back to 20
+  FlushInstructionCache
+  ac_client.exe+C73EF now reads FF 08
+End: bye
+
+(After End, firing took the magazine from 20 to 13 again.)
+
+=== 7. the mistake: trainer_forgot.exe (built with /DFORGET_VM_OPERATION), F8, then F7 and one short burst ===
+lab> trainer_forgot.exe ac_client.exe
+1. ac_client.exe: process id 31228
+2. opened: VM_READ VM_WRITE SYNCHRONIZE
+3. ac_client.exe is loaded at 400000
+F7 freeze   F8 patch the code   End restore and quit
+ammo is at 935A08
+  ammo  13
+F8: ac_client.exe+C73EF FF 08 -> 90 90
+VirtualProtectEx failed: error 5
+  Access is denied.
+  ac_client.exe+C73EF now reads FF 08
+F7: freeze ON, holding 13
+WriteProcessMemory failed: error 5
+  Access is denied.
+  (the same two lines again on every pass of the loop while the freeze was on)
+F7: freeze OFF
+  ammo  10
+End: bye
+
+=== 8. AssaultCube, reloaded, a new trainer.exe: F8, then "quit" typed into the game's own console ===
+lab> trainer.exe ac_client.exe
+1. ac_client.exe: process id 31228
+2. opened: VM_READ VM_WRITE VM_OPERATION SYNCHRONIZE
+3. ac_client.exe is loaded at 400000
+F7 freeze   F8 patch the code   End restore and quit
+ammo is at 935A08
+  ammo  20
+F8: ac_client.exe+C73EF FF 08 -> 90 90
+  VirtualProtectEx: protection 20 -> 40
+  WriteProcessMemory: 2 bytes
+  VirtualProtectEx: protection back to 20
+  FlushInstructionCache
+  ac_client.exe+C73EF now reads 90 90
+ac_client.exe has closed. Nothing left to put back. Bye.
+
+(ac_client.exe on disk had the same SHA-256 before and after the session: 5b588e6ff7710fa0170553506a50bfa14750ccb438a154e4ea0e0b1ba621cefb.
+Only the running process's memory was ever changed.)

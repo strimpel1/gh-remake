@@ -27,7 +27,7 @@ read `ep01-bytes-behind-the-health-bar/build.py` and `ep02-why-the-address-chang
 | 7 | `ep07-changing-the-code` | Stop Freezing Values: Change the Game's Code Instead | 2.5 code injection and scripts, 2.6 shared code and structures | Scripts That Survive an Update |
 | 8 | `ep08-scripts-that-survive-an-update` | Why Your Cheat Engine Script Breaks After an Update | 2.7 floats and multipliers, 2.8 AOB and updating scripts | Your own trainer, in C++ (end of the Cheat Engine track) |
 | 9 | `ep09-your-own-trainer` | Read a Game's Memory From Your Own C++ Program | §4 brief "ep09" below | Write It Back |
-| 10 | `ep10-write-it-back` | Infinite Ammo From Your Own Program: WriteProcessMemory | §4 brief "ep10" below | Scan for a Signature in C++ |
+| 10 | `ep10-write-it-back` | Infinite Ammo From Your Own C++ Program: WriteProcessMemory | §4 brief "ep10" below | Scan for a Signature in C++ |
 | 11 | `ep11-signature-scan-in-cpp` | Find Code by Its Bytes From Your Own Program | §4 brief "ep11" below | A Trainer Worth Keeping |
 | 12 | `ep12-a-trainer-worth-keeping` | Build a Real Trainer: Hotkeys, Toggles and a Clean Exit | §4 brief "ep12" below | The Same Trainer in Python |
 | 13 | `ep13-the-same-trainer-in-python` | The Same Trainer in Python: Same Four Windows Calls | §4 brief "ep13" below | Every Player in the Match |
@@ -188,6 +188,10 @@ before its first episode is made.
   later or hold its first clean frame (`ffmpeg ... trim=start_frame=N,setpts=PTS-STARTPTS,tpad=start=N:start_mode=clone`).
 - **Check every tag against every capture row and text block in its scene**, not only the capture it labels (ep09: a tag
   hid the fifth row of a console shot, another ran into a text block next to it). Look at a rendered frame.
+- **"Last time ..." quotes only what the previous episode taught or said aloud.** A line that only appeared on the
+  previous episode's "next time" card is not something the viewer was left with (ep03 opened with "Last time, I left
+  you with this line" about an assembly line ep02 showed for its last 5 s, never spoken). Read the previous episode's
+  SCRIPT.md before writing the opening, and say it as new: "this is the line we read today".
 - Hex and addresses are spelled for the voice the way episodes 1 and 2 do it ("zero zero eight nine, seven eight six C").
 
 ## Before you call it done
