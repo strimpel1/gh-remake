@@ -186,6 +186,8 @@ before its first episode is made.
 - **Check the first and last seconds of every recording for other windows** (ep08: a terminal tab bar with a local
   user path covered the console for 4 s). Measure it per frame, not on a 2 fps contact sheet; then start the clip
   later or hold its first clean frame (`ffmpeg ... trim=start_frame=N,setpts=PTS-STARTPTS,tpad=start=N:start_mode=clone`).
+- **Check every tag against every capture row and text block in its scene**, not only the capture it labels (ep09: a tag
+  hid the fifth row of a console shot, another ran into a text block next to it). Look at a rendered frame.
 - Hex and addresses are spelled for the voice the way episodes 1 and 2 do it ("zero zero eight nine, seven eight six C").
 
 ## Before you call it done

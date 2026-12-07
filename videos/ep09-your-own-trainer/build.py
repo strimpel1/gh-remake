@@ -340,7 +340,7 @@ scenes = [
           + card("@p-a", 80, 180, 900, 110, "PROCESS_VM_READ: read", 42, "on") + txt("@p-al", 1020, 205, "what this program does", "m", fs=40)
           + card("@p-b", 80, 320, 900, 110, "PROCESS_VM_WRITE: write", 42, "soft") + txt("@p-bl", 1020, 345, "not asked for: episode 10", "m", fs=40, color=DIMC)
           + card("@p-c", 80, 460, 900, 110, "PROCESS_ALL_ACCESS", 42, "soft") + txt("@p-cl", 1020, 485, "never: more than we use", "m", fs=40, color=DIMC)
-          + title_s.html() + tag("@p-g", 80, 790, "no &quot;Administrator:&quot; in the console's title: not elevated", 30)
+          + title_s.html() + tag("@p-g", 80, 790, "no &quot;Administrator:&quot; in the title: not elevated", 30)
           + txt("@p-e", 1020, 700, "the game and the reader:<br>the same user", "m", fs=44),
           js="""
     wipe("#@p-t", 0.3, 0.5);
@@ -564,7 +564,7 @@ scenes = [
                  "The target keeps its U int pointer T, because its pointers really are eight bytes.",
           body=txt("@p-t", 80, 40, "the fix: uint32_t", "h", fs=80)
           + C_TYPEDEF.html()
-          + C_TYPEDEF.mark("@p-m1", 4, "uint32_t") + C_TYPEDEF.mark("@p-m2", 2, "uintptr_t")
+          + C_TYPEDEF.mark("@p-m1", 4, "uint32_t")
           + card("@p-a", 80, 560, 860, 130, "game: uint32_t, 4 bytes", 46, "on") + card("@p-b", 980, 560, 860, 130, "target: uintptr_t, 8 bytes", 42, "soft")
           + txt("@p-e", 80, 760, 'the variable is <span class="@p-acc">the size of their pointer</span>,', "h", fs=56)
           + txt("@p-f", 80, 850, "not the size of yours", "h", fs=56),
@@ -572,7 +572,7 @@ scenes = [
     wipe("#@p-t", 0.3, 0.5);
     land("#@p-o", 0.3, 1.02, 0.4);
     land("#@p-m1", <<thirty-two-0.3>>, 1.05); land("#@p-a", <<four>>);
-    land("#@p-m2", <<keeps>>, 1.05); land("#@p-b", <<keeps+0.3>>);
+    land("#@p-b", <<keeps>>);
     wipe("#@p-e", <<pointers>>, 0.6); wipe("#@p-f", <<pointers+0.8>>, 0.5);
 """),
 
@@ -676,7 +676,7 @@ scenes = [
                       "And in the game, the reserve ammo at player plus one one C: the H U D shows forty.",
           body=txt("@p-t", 80, 40, "practice", "h", fs=96)
           + tag("@p-g", 620, 70, "target.cpp, reader.cpp, build.bat: links in the description", 32)
-          + build_s.html() + tag("@p-g2", 80, 430, "build.bat, for real", 28)
+          + build_s.html() + tag("@p-g2", 80, 535, "build.bat, for real", 28)
           + txt("@p-a", 700, 200, "1. target.exe, then reader.exe target.exe:", "m", fs=40)
           + txt("@p-a2", 700, 255, '<span class="@p-acc">every number matches</span>', "m", fs=40)
           + txt("@p-b", 700, 360, "2. read the coins at player+18", "m", fs=40)
@@ -698,7 +698,7 @@ scenes = [
                   "Tell me in the comments. See you there.",
           body=txt("@p-s", 192, 150, "WHAT COMES NEXT", "m", fs=64)
           + txt("@p-a", 192, 250, "Infinite Ammo From", "h", fs=110) + txt("@p-b", 192, 380, 'Your Own Program', "h", fs=110)
-          + card("@p-x", 192, 560, 760, 120, "WriteProcessMemory", 50, "on") + card("@p-y", 992, 560, 640, 120, "+ PROCESS_VM_WRITE", 42, "soft")
+          + card("@p-x", 192, 560, 760, 120, "WriteProcessMemory", 50, "on") + card("@p-y", 992, 560, 760, 120, "+ VM_WRITE + VM_OPERATION", 36, "soft")
           + txt("@p-q", 192, 750, "What would you add to your reader first?", "m", fs=46)
           + txt("@p-q2", 192, 820, "reserve ammo, armor, or your position?", "m", fs=46)
           + txt("@p-q3", 192, 890, '<span class="@p-acc">Tell me in the comments.</span>', "m", fs=46),

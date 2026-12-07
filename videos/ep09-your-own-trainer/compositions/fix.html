@@ -37,7 +37,6 @@
       <div id="s23-t" class="s23-h" style="left: 80px; top: 40px; font-size: 80px">the fix: uint32_t</div>
       <div id="s23-o" class="s23-term" style="left: 80px; top: 180px; width: 1760px; font-size: 29px"><div id="s23-o-l0" style="height: 44px; line-height: 44px"><span class="dimc">// AssaultCube is a 32-bit game: every pointer in it is 4 bytes.</span></div><div id="s23-o-l1" style="height: 44px; line-height: 44px">#ifdef MISTAKE</div><div id="s23-o-l2" style="height: 44px; line-height: 44px">typedef uintptr_t gameptr;  <span class="dimc">// the mistake: 8 bytes. A copy of the target's code, unchanged</span></div><div id="s23-o-l3" style="height: 44px; line-height: 44px">#else</div><div id="s23-o-l4" style="height: 44px; line-height: 44px"><span class="hi">typedef uint32_t gameptr;  <span class="dimc">// right: 4 bytes, the size of the game's own pointers</span></span></div><div id="s23-o-l5" style="height: 44px; line-height: 44px">#endif</div></div>
       <div id="s23-m1" class="s23-mark" style="left: 255px; top: 386px; width: 151px; height: 52px"></div>
-      <div id="s23-m2" class="s23-mark" style="left: 255px; top: 298px; width: 169px; height: 52px"></div>
       <div id="s23-a" class="s23-card on" style="left: 80px; top: 560px; width: 860px; height: 130px; line-height: 114px; font-size: 46px">game: uint32_t, 4 bytes</div>
       <div id="s23-b" class="s23-card soft" style="left: 980px; top: 560px; width: 860px; height: 130px; line-height: 114px; font-size: 42px">target: uintptr_t, 8 bytes</div>
       <div id="s23-e" class="s23-h" style="left: 80px; top: 760px; font-size: 56px">the variable is <span class="s23-acc">the size of their pointer</span>,</div>
@@ -61,7 +60,7 @@
     wipe("#s23-t", 0.3, 0.5);
     land("#s23-o", 0.3, 1.02, 0.4);
     land("#s23-m1", 2.56, 1.05); land("#s23-a", 4.19);
-    land("#s23-m2", 8.43, 1.05); land("#s23-b", 8.73);
+    land("#s23-b", 8.43);
     wipe("#s23-e", 6.85, 0.6); wipe("#s23-f", 7.65, 0.5);
 
     blurOut("#s23-stage", 13.4, 0.25);
