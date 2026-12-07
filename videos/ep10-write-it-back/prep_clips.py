@@ -32,9 +32,11 @@ CUTS = {
     # g_fresh: 2 (pistol) at raw 4.6, the trainer prints 9359F4 at 4.7; 1 (rifle) at 8.1, 935A08 at 8.3
     "fresh": ("g_fresh", (0.5, 11.9), {"game": GAME, "con": GCON}),
     # g_freeze: F7 at 2.5; trigger held 3.8-6.4 (HUD 19/20 flicker, "19 -> wrote 20" lines); F7 off 8.1; firing 9.4-10.1 to 13
-    "gfreeze": ("g_freeze", (1.5, 12.9), {"game": GAME, "con": GCON}),
+    # held 3.8 s at raw 7.0 (trigger released, freeze still on) so F7 off lands on "off" and 13 on "thirteen" (review, attempt 1)
+    "gfreeze": ("g_freeze", (1.5, 12.9), {"game": GAME, "con": GCON}, (7.0, 3.8)),
     # g_end: End at 3.0 (FF 08 read back, bye); firing 5.3-6.0: 20 down to 13
-    "gend": ("g_end", (1.5, 9.2), {"game": GAME, "con": GCON}),
+    # held 1.6 s at raw 5.0 (before the firing) so the drop to 13 follows "I fire" (review, attempt 1)
+    "gend": ("g_end", (1.5, 9.2), {"game": GAME, "con": GCON}, (5.0, 1.6)),
     # t_freeze: F7 at 3.6; three "29 -> wrote 30" lines at 6.1, 7.1, 8.1 (target.exe keeps showing 30); F7 off 10.6;
     # 29 at 13.0, 28 at 14.0 on both screens
     "tfreeze": ("t_freeze", (2.5, 17.5), {"target": TCON, "con": RCON}),
@@ -46,17 +48,24 @@ CUTS = {
 }
 
 if __name__ == "__main__":
-    for name, (raw, (a, b), wins) in CUTS.items():
+    import sys
+    only = sys.argv[1:]
+    for name, (raw, (a, b), wins, *hold) in CUTS.items():
+        if only and name not in only:
+            continue
         for win, (w, h, x, y) in wins.items():
-            chain = f"[0:v]trim={a}:{b},setpts=PTS-STARTPTS,crop={w}:{h}:{x}:{y}"
-            if win in CONSOLES:
-                chain += f",pad={w + M}:{h}:{M}:0:color=0x0C0C0C"
-            chain += ",fps=30[o]"
+            look = f"crop={w}:{h}:{x}:{y}" + (f",pad={w + M}:{h}:{M}:0:color=0x0C0C0C" if win in CONSOLES else "") + ",fps=30"
+            if hold:    # one frame held for `secs` at raw time `t`: nothing is sped up or altered, the run just pauses
+                t, secs = hold[0]
+                chain = (f"[0:v]split=2[x][y];[x]trim={a}:{t},setpts=PTS-STARTPTS,{look},tpad=stop_mode=clone:stop_duration={secs}[p];"
+                         f"[y]trim={t}:{b},setpts=PTS-STARTPTS,{look}[q];[p][q]concat=n=2:v=1[o]")
+            else:
+                chain = f"[0:v]trim={a}:{b},setpts=PTS-STARTPTS,{look}[o]"
             out = CLIPS / f"{name}_{win}.mp4"
             subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(RAW / f"{raw}.mp4"), "-filter_complex", chain, "-map", "[o]",
                             "-c:v", "libx264", "-crf", "16", "-pix_fmt", "yuv420p", "-g", "30", "-an", str(out)], check=True)
             print(out.name)
-    for old in CLIPS.glob("*_fit*.mp4"):
+    for old in CLIPS.glob("*_fit*.mp4"):  # stale fits of changed clips
         old.unlink()
 
     # console screenshots: the same margin as the clips

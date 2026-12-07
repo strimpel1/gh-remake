@@ -1,194 +1,194 @@
 {
- "key": "428b73179cb5d9d3e5628ac745438fc1597ea08b",
- "text": "Episode seven found that instruction: dec, at the address in E A X, at plus C seven three E F. Two bytes, F F zero eight, read here from this game before any write. Two NOPs, nine zero nine zero, are the same size, and do nothing.",
+ "key": "78ccee29901cc652a9dcd3aa618fbf95194734a7",
+ "text": "Episode three found that instruction: dec, at the address in E A X, at plus C seven three E F. Two bytes, F F zero eight, read here from this game before any write. Two NOPs, nine zero nine zero, are the same size, and do nothing.",
  "words": [
   [
    "Episode",
-   0.091
-  ],
-  [
-   "seven",
-   0.599
-  ],
-  [
-   "found",
-   1.029
-  ],
-  [
-   "that",
-   1.302
-  ],
-  [
-   "instruction",
-   1.419
-  ],
-  [
-   "dec",
-   2.669
-  ],
-  [
-   "at",
-   3.516
-  ],
-  [
-   "the",
-   3.62
-  ],
-  [
-   "address",
-   3.724
-  ],
-  [
-   "in",
-   4.349
-  ],
-  [
-   "E",
-   4.805
-  ],
-  [
-   "A",
-   4.974
-  ],
-  [
-   "X",
-   5.13
-  ],
-  [
-   "at",
-   5.964
-  ],
-  [
-   "plus",
-   6.146
-  ],
-  [
-   "C",
-   6.589
-  ],
-  [
-   "seven",
-   6.849
+   0.078
   ],
   [
    "three",
-   7.396
+   0.703
   ],
   [
-   "E",
-   7.799
+   "found",
+   1.068
   ],
   [
-   "F",
-   7.93
+   "that",
+   1.38
   ],
   [
-   "Two",
-   8.802
+   "instruction",
+   1.497
   ],
   [
-   "bytes",
-   9.049
+   "dec",
+   2.747
   ],
   [
-   "F",
-   10.013
-  ],
-  [
-   "F",
-   10.299
-  ],
-  [
-   "zero",
-   10.495
-  ],
-  [
-   "eight",
-   10.99
-  ],
-  [
-   "read",
-   11.81
-  ],
-  [
-   "here",
-   12.044
-  ],
-  [
-   "from",
-   12.292
-  ],
-  [
-   "this",
-   12.474
-  ],
-  [
-   "game",
-   12.656
-  ],
-  [
-   "before",
-   13.255
-  ],
-  [
-   "any",
-   13.88
-  ],
-  [
-   "write",
-   14.102
-  ],
-  [
-   "Two",
-   14.883
-  ],
-  [
-   "NOPs",
-   15.117
-  ],
-  [
-   "nine",
-   15.755
-  ],
-  [
-   "zero",
-   16.068
-  ],
-  [
-   "nine",
-   16.38
-  ],
-  [
-   "zero",
-   16.641
-  ],
-  [
-   "are",
-   17.331
+   "at",
+   3.594
   ],
   [
    "the",
-   17.474
+   3.711
+  ],
+  [
+   "address",
+   3.815
+  ],
+  [
+   "in",
+   4.362
+  ],
+  [
+   "E",
+   4.622
+  ],
+  [
+   "A",
+   4.805
+  ],
+  [
+   "X",
+   4.974
+  ],
+  [
+   "at",
+   5.807
+  ],
+  [
+   "plus",
+   5.977
+  ],
+  [
+   "C",
+   6.406
+  ],
+  [
+   "seven",
+   6.68
+  ],
+  [
+   "three",
+   7.188
+  ],
+  [
+   "E",
+   7.565
+  ],
+  [
+   "F",
+   7.682
+  ],
+  [
+   "Two",
+   8.529
+  ],
+  [
+   "bytes",
+   8.789
+  ],
+  [
+   "F",
+   9.727
+  ],
+  [
+   "F",
+   10.026
+  ],
+  [
+   "zero",
+   10.221
+  ],
+  [
+   "eight",
+   10.703
+  ],
+  [
+   "read",
+   11.523
+  ],
+  [
+   "here",
+   11.732
+  ],
+  [
+   "from",
+   12.005
+  ],
+  [
+   "this",
+   12.174
+  ],
+  [
+   "game",
+   12.37
+  ],
+  [
+   "before",
+   12.982
+  ],
+  [
+   "any",
+   13.568
+  ],
+  [
+   "write",
+   13.776
+  ],
+  [
+   "Two",
+   14.544
+  ],
+  [
+   "NOPs",
+   14.818
+  ],
+  [
+   "nine",
+   15.508
+  ],
+  [
+   "zero",
+   15.833
+  ],
+  [
+   "nine",
+   16.133
+  ],
+  [
+   "zero",
+   16.406
+  ],
+  [
+   "are",
+   17.083
+  ],
+  [
+   "the",
+   17.214
   ],
   [
    "same",
-   17.578
+   17.318
   ],
   [
    "size",
-   17.93
+   17.656
   ],
   [
    "and",
-   18.438
+   18.151
   ],
   [
    "do",
-   18.568
+   18.32
   ],
   [
    "nothing",
-   18.776
+   18.49
   ]
  ]
 }

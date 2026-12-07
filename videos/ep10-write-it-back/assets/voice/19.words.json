@@ -1,142 +1,150 @@
 {
- "key": "243cf812ddc8ef5edccca411f53edf57bb2bc415",
- "text": "But code is not writable: episode eight saw the code section marked Execute Read. Virtual Protect Ex asks for forty, page execute read write, and hands back the old protection: twenty, page execute read.",
+ "key": "d4cf62c0859fab571a484f11d9617d11472a273e",
+ "text": "But the code's page is marked Execute Read: episode four saw it in the section table. Virtual Protect Ex asks for forty, page execute read write, and hands back the old protection: twenty, page execute read.",
  "words": [
   [
    "But",
-   0.091
+   0.078
   ],
   [
-   "code",
-   0.247
+   "the",
+   0.195
+  ],
+  [
+   "code's",
+   0.273
+  ],
+  [
+   "page",
+   0.677
   ],
   [
    "is",
-   0.729
-  ],
-  [
-   "not",
-   0.898
-  ],
-  [
-   "writable",
-   1.224
-  ],
-  [
-   "episode",
-   2.305
-  ],
-  [
-   "eight",
-   2.878
-  ],
-  [
-   "saw",
-   3.086
-  ],
-  [
-   "the",
-   3.32
-  ],
-  [
-   "code",
-   3.438
-  ],
-  [
-   "section",
-   3.75
+   1.211
   ],
   [
    "marked",
-   4.219
+   1.406
   ],
   [
    "Execute",
-   4.609
+   1.797
   ],
   [
    "Read",
-   5.078
+   2.266
   ],
   [
-   "Virtual",
-   5.781
+   "episode",
+   3.216
   ],
   [
-   "Protect",
-   6.197
+   "four",
+   3.672
   ],
   [
-   "Ex",
-   6.666
+   "saw",
+   3.945
   ],
   [
-   "asks",
-   6.901
+   "it",
+   4.219
   ],
   [
-   "for",
-   7.265
-  ],
-  [
-   "forty",
-   7.421
-  ],
-  [
-   "page",
-   8.19
-  ],
-  [
-   "execute",
-   8.632
-  ],
-  [
-   "read",
-   9.14
-  ],
-  [
-   "write",
-   9.348
-  ],
-  [
-   "and",
-   10.117
-  ],
-  [
-   "hands",
-   10.26
-  ],
-  [
-   "back",
-   10.69
+   "in",
+   4.31
   ],
   [
    "the",
-   10.976
+   4.375
   ],
   [
-   "old",
-   11.171
+   "section",
+   4.466
   ],
   [
-   "protection",
-   11.432
+   "table",
+   4.844
   ],
   [
-   "twenty",
-   12.578
+   "Virtual",
+   5.676
+  ],
+  [
+   "Protect",
+   6.067
+  ],
+  [
+   "Ex",
+   6.561
+  ],
+  [
+   "asks",
+   6.796
+  ],
+  [
+   "for",
+   7.16
+  ],
+  [
+   "forty",
+   7.317
   ],
   [
    "page",
-   13.242
+   8.267
   ],
   [
    "execute",
-   13.736
+   8.723
   ],
   [
    "read",
-   14.218
+   9.244
+  ],
+  [
+   "write",
+   9.452
+  ],
+  [
+   "and",
+   10.22
+  ],
+  [
+   "hands",
+   10.39
+  ],
+  [
+   "back",
+   10.819
+  ],
+  [
+   "the",
+   11.132
+  ],
+  [
+   "old",
+   11.353
+  ],
+  [
+   "protection",
+   11.588
+  ],
+  [
+   "twenty",
+   12.72
+  ],
+  [
+   "page",
+   13.384
+  ],
+  [
+   "execute",
+   13.905
+  ],
+  [
+   "read",
+   14.4
   ]
  ]
 }

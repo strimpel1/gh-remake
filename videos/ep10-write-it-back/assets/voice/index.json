@@ -19,8 +19,8 @@
   },
   {
    "id": "04",
-   "duration": 17.176,
-   "text": "Cheat Engine showed us two ways to keep the ammo. Episode six froze the value: write it back, over and over. Episode seven changed the code: the instruction that takes the round became two NOPs. Today, both, from C plus plus."
+   "duration": 16.973,
+   "text": "Cheat Engine showed us two ways to keep the ammo. Episode five froze the value: write it back, over and over. Episode seven changed the code: the instruction that takes the round became two NOPs. Today, both, from C plus plus."
   },
   {
    "id": "05",
@@ -89,13 +89,13 @@
   },
   {
    "id": "18",
-   "duration": 19.614,
-   "text": "Episode seven found that instruction: dec, at the address in E A X, at plus C seven three E F. Two bytes, F F zero eight, read here from this game before any write. Two NOPs, nine zero nine zero, are the same size, and do nothing."
+   "duration": 19.223,
+   "text": "Episode three found that instruction: dec, at the address in E A X, at plus C seven three E F. Two bytes, F F zero eight, read here from this game before any write. Two NOPs, nine zero nine zero, are the same size, and do nothing."
   },
   {
    "id": "19",
-   "duration": 14.91,
-   "text": "But code is not writable: episode eight saw the code section marked Execute Read. Virtual Protect Ex asks for forty, page execute read write, and hands back the old protection: twenty, page execute read."
+   "duration": 15.071,
+   "text": "But the code's page is marked Execute Read: episode four saw it in the section table. Virtual Protect Ex asks for forty, page execute read write, and hands back the old protection: twenty, page execute read."
   },
   {
    "id": "20",

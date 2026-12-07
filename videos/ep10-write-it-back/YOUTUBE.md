@@ -8,7 +8,7 @@
 
 **Description:**
 
-Game Hacking from Scratch, Episode 10. Last time our own C++ program could only read a game. Today it writes, in the two ways Cheat Engine showed us in episodes 6 and 7: first by freezing the value, writing the magazine back again and again from a loop, then by changing the game's code, turning the two bytes of the instruction that takes a round into two NOPs. All with hotkeys, while the game has the focus. And when the trainer quits, it puts every byte back. First on a practice program, Target, that prints its own ammo and its own code bytes, so every step can be checked. Then on a real open-source game running offline.
+Game Hacking from Scratch, Episode 10. Last time our own C++ program could only read a game. Today it writes, in the two ways Cheat Engine showed us in episodes 5 and 7: first by freezing the value, writing the magazine back again and again from a loop, then by changing the game's code, turning the two bytes of the instruction that takes a round into two NOPs. All with hotkeys, while the game has the focus. And when the trainer quits, it puts every byte back. First on a practice program, Target, that prints its own ammo and its own code bytes, so every step can be checked. Then on a real open-source game running offline.
 
 📚 IN THIS EPISODE
 ✅ Two ways to keep the ammo: freeze the value, or change the code
@@ -47,17 +47,17 @@ Everything in this series is practiced on open-source games, offline, and on pro
 0:36 Two ways to keep the ammo
 0:54 Two targets, and fire() in Target
 1:20 What the trainer knows
-1:42 walk(): one read per pair of brackets
-2:00 The chain, by hand
+1:41 walk(): one read per pair of brackets
+1:59 The chain, by hand
 2:20 Why fresh every time
 2:40 OpenProcess: four rights
 3:02 One right missing: error 5
 3:21 Freeze: WriteProcessMemory in a loop
 3:39 A hotkey: GetAsyncKeyState
-3:59 Freeze, on the target
+3:58 Freeze, on the target
 4:19 Freeze, in the game
 4:40 The weakness of a freeze
-4:59 The code that takes the round
+4:58 The code that takes the round
 5:19 VirtualProtectEx: make it writable
 5:35 Write, protection back, flush
 5:52 The patch, on the target
@@ -66,8 +66,8 @@ Everything in this series is practiced on open-source games, offline, and on pro
 6:47 Freeze or patch?
 7:04 End: put the bytes back
 7:23 End, in the game
-7:36 The game closed first
-7:59 Recap
+7:35 The game closed first
+7:58 Recap
 8:18 Practice
 8:40 Next: find code by its bytes
 

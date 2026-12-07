@@ -1,6 +1,6 @@
 {
- "key": "2be69ffdb211c0e8d3bb445ec82fb487ec9625e8",
- "text": "Cheat Engine showed us two ways to keep the ammo. Episode six froze the value: write it back, over and over. Episode seven changed the code: the instruction that takes the round became two NOPs. Today, both, from C plus plus.",
+ "key": "fd8b0172e8a05b211a449579c98afa4b64df0a24",
+ "text": "Cheat Engine showed us two ways to keep the ammo. Episode five froze the value: write it back, over and over. Episode seven changed the code: the instruction that takes the round became two NOPs. Today, both, from C plus plus.",
  "words": [
   [
    "Cheat",
@@ -8,55 +8,55 @@
   ],
   [
    "Engine",
-   0.456
+   0.469
   ],
   [
    "showed",
-   0.885
+   0.859
   ],
   [
    "us",
-   1.172
+   1.159
   ],
   [
    "two",
-   1.367
+   1.328
   ],
   [
    "ways",
-   1.628
+   1.602
   ],
   [
    "to",
-   1.979
+   1.953
   ],
   [
    "keep",
-   2.07
+   2.044
   ],
   [
    "the",
-   2.253
+   2.279
   ],
   [
    "ammo",
-   2.344
+   2.383
   ],
   [
    "Episode",
-   3.229
+   3.255
   ],
   [
-   "six",
-   3.802
+   "five",
+   3.789
   ],
   [
    "froze",
-   4.284
+   4.258
   ],
   [
    "the",
-   4.57
+   4.557
   ],
   [
    "value",
@@ -64,11 +64,11 @@
   ],
   [
    "write",
-   5.703
+   5.729
   ],
   [
    "it",
-   5.872
+   5.885
   ],
   [
    "back",
@@ -76,95 +76,95 @@
   ],
   [
    "over",
-   6.615
+   6.797
   ],
   [
    "and",
-   7.161
+   7.344
   ],
   [
    "over",
-   7.37
+   7.539
   ],
   [
    "Episode",
-   8.19
+   8.372
   ],
   [
    "seven",
-   8.724
+   8.906
   ],
   [
    "changed",
-   9.232
+   9.401
   ],
   [
    "the",
-   9.648
+   9.805
   ],
   [
    "code",
-   9.727
+   9.87
   ],
   [
    "the",
-   10.651
+   10.781
   ],
   [
    "instruction",
-   10.703
+   10.859
   ],
   [
    "that",
-   11.328
+   11.484
   ],
   [
    "takes",
-   11.471
+   11.628
   ],
   [
    "the",
-   11.745
+   11.875
   ],
   [
    "round",
-   11.849
+   11.966
   ],
   [
    "became",
-   12.201
+   12.331
   ],
   [
    "two",
-   12.669
+   12.799
   ],
   [
    "NOPs",
-   13.008
+   13.164
   ],
   [
    "Today",
-   14.219
+   14.388
   ],
   [
    "both",
-   14.727
+   14.831
   ],
   [
    "from",
-   15.286
+   15.234
   ],
   [
    "C",
-   15.547
+   15.495
   ],
   [
    "plus",
-   15.924
+   15.807
   ],
   [
    "plus",
-   16.328
+   16.146
   ]
  ]
 }

@@ -192,6 +192,10 @@ before its first episode is made.
   previous episode's "next time" card is not something the viewer was left with (ep03 opened with "Last time, I left
   you with this line" about an assembly line ep02 showed for its last 5 s, never spoken). Read the previous episode's
   SCRIPT.md before writing the opening, and say it as new: "this is the line we read today".
+- **Every "episode N did X" is checked against episode N's own SCRIPT.md**, never against the season table or a brief
+  (ep10 credited the freeze to 6, finding `dec [eax]` to 7 and Execute Read to 8: they were 5, 3 and 4).
+- **A game recording that runs ahead of the voice is paused, not sped up:** hold one frame at a quiet moment
+  (`prep_clips.py` in ep10 takes a `(raw time, seconds)` hold) and check the events on snapshot frames at their words.
 - Hex and addresses are spelled for the voice the way episodes 1 and 2 do it ("zero zero eight nine, seven eight six C").
 
 ## Before you call it done

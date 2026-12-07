@@ -171,11 +171,11 @@ build_s = con("@p-k", "p_build", 80, 180, 480, 1, 5, cols=18)
 
 def chain_row(y):
     """Episode 6's chain, with this run's real values (game process 31228)."""
-    return (card("@p-c0", 80, y, 470, 120, "ac_client.exe+17E0A8", 34, "on") + txt("@p-v0", 80, y + 135, "holds 009358C8", "m", fs=34)
+    return (card("@p-c0", 80, y, 470, 120, "ac_client.exe+17E0A8", 34, "on") + txt("@p-v0", 80, y + 135, "holds<br>009358C8", "m", fs=34)
             + bar("@p-b0", 550, y + 54, 50, 12)
-            + card("@p-c1", 600, y, 360, 120, "player", 50) + txt("@p-v1", 600, y + 135, "+364 holds 00924770", "m", fs=34)
+            + card("@p-c1", 600, y, 360, 120, "player", 50) + txt("@p-v1", 600, y + 135, "+364 holds<br>00924770", "m", fs=34)
             + bar("@p-b1", 960, y + 54, 50, 12)
-            + card("@p-c2", 1010, y, 360, 120, "weapon", 50) + txt("@p-v2", 1010, y + 135, "+14 holds 00935A08", "m", fs=34)
+            + card("@p-c2", 1010, y, 360, 120, "weapon", 50) + txt("@p-v2", 1010, y + 135, "+14 holds<br>00935A08", "m", fs=34)
             + bar("@p-b2", 1370, y + 54, 50, 12)
             + tile("@p-c3", 1420, y - 10, 300, 140, "20", 90) + txt("@p-v3", 1420, y + 150, "the magazine", "m", fs=34))
 
@@ -223,10 +223,10 @@ scenes = [
 """),
 
     # ------------------------------------------------------------------ the plan
-    Scene("twoways", "Cheat Engine showed us two ways to keep the ammo. Episode six froze the value: write it back, over and over. Episode "
+    Scene("twoways", "Cheat Engine showed us two ways to keep the ammo. Episode five froze the value: write it back, over and over. Episode "
                      "seven changed the code: the instruction that takes the round became two NOPs. Today, both, from C plus plus.",
           body=txt("@p-t", 80, 50, "two ways to keep the ammo", "h", fs=80)
-          + card("@p-a", 80, 220, 860, 130, "1. freeze the value", 50, "soft") + txt("@p-al", 80, 380, "episode 6: write 20 back,<br>again and again", "m", fs=40)
+          + card("@p-a", 80, 220, 860, 130, "1. freeze the value", 50, "soft") + txt("@p-al", 80, 380, "episode 5: write the value back,<br>again and again", "m", fs=40)
           + card("@p-b", 980, 220, 860, 130, "2. change the code", 50, "on") + txt("@p-bl", 980, 380, "episode 7: dec [eax]<br>FF 08 &rarr; 90 90", "m", fs=40)
           + txt("@p-e", 80, 700, 'today: both, <span class="@p-acc">from our own program</span>', "h", fs=64)
           + txt("@p-f", 80, 820, "no Cheat Engine", "m", fs=44, color=DIMC),
@@ -433,10 +433,11 @@ scenes = [
           media=gfr_m, early=False,
           body=txt("@p-t", 80, 40, "freeze, in the game", "h", fs=72)
           + tag("@p-a", 80, 850, "HUD: 19 and 20 in turn while the freeze is on", 28)
-          + tag("@p-b", 1110, 850, "the same game run", 28),
+          + tag("@p-b", 1110, 850, "the same game run", 28)
+          + tag("@p-c", 80, 920, "the view climbs from the recoil while I hold the trigger", 26),
           js="""
     wipe("#@p-t", 0.3, 0.5); land("#@p-b", 0.5);
-    land("#@p-a", <<flickers>>);
+    land("#@p-a", <<flickers>>); land("#@p-c", <<trigger>>);
 """),
 
     Scene("weakness", "That is the weakness of a freeze. The game's code still takes the round; the loop only undoes it afterwards, ten times a "
@@ -461,7 +462,7 @@ scenes = [
 """),
 
     # ------------------------------------------------------------------ change the code
-    Scene("thecode", "Episode seven found that instruction: dec, at the address in E A X, at plus C seven three E F. Two bytes, F F zero eight, "
+    Scene("thecode", "Episode three found that instruction: dec, at the address in E A X, at plus C seven three E F. Two bytes, F F zero eight, "
                      "read here from this game before any write. Two NOPs, nine zero nine zero, are the same size, and do nothing.",
           body=txt("@p-t", 80, 40, "the code that takes the round", "h", fs=70)
           + term("@p-o", 80, 180, 1200, ["ac_client.exe+C73EC   8B 46 14      mov eax,[esi+14]",
@@ -483,17 +484,17 @@ scenes = [
     wipe("#@p-e", <<nothing>>, 0.6);
 """),
 
-    Scene("protect", "But code is not writable: episode eight saw the code section marked Execute Read. Virtual Protect Ex asks for forty, page "
+    Scene("protect", "But the code's page is marked Execute Read: episode four saw it in the section table. Virtual Protect Ex asks for forty, page "
                      "execute read write, and hands back the old protection: twenty, page execute read.",
           body=txt("@p-t", 80, 40, "VirtualProtectEx: make it writable", "h", fs=66)
           + C_PROT.html()
           + C_PROT.mark("@p-m1", 4, "VirtualProtectEx") + C_PROT.mark("@p-m2", 4, "PAGE_EXECUTE_READWRITE") + C_PROT.mark("@p-m3", 4, "&old")
           + card("@p-a", 80, 680, 860, 110, "40 = PAGE_EXECUTE_READWRITE", 36, "on")
           + card("@p-b", 980, 680, 860, 110, "20 = PAGE_EXECUTE_READ", 38, "soft")
-          + txt("@p-e", 80, 840, "episode 8: .text is Execute Read", "m", fs=40, color=DIMC),
+          + txt("@p-e", 80, 840, "episode 4: .text is execute and read", "m", fs=40, color=DIMC),
           js="""
     wipe("#@p-t", 0.3, 0.5);
-    land("#@p-o", 0.3, 1.02, 0.4); blurIn("#@p-e", <<eight>>);
+    land("#@p-o", 0.3, 1.02, 0.4); blurIn("#@p-e", <<four>>);
     land("#@p-m1", <<virtual>>, 1.05);
     land("#@p-m2", <<forty>>, 1.03); land("#@p-a", <<forty+0.4>>);
     land("#@p-m3", <<old>>, 1.1); land("#@p-b", <<twenty>>);

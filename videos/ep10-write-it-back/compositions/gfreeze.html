@@ -41,6 +41,7 @@
       <div id="s16-t" class="s16-h" style="left: 80px; top: 40px; font-size: 72px">freeze, in the game</div>
       <div id="s16-a" class="s16-tag" style="left: 80px; top: 850px; font-size: 28px">HUD: 19 and 20 in turn while the freeze is on</div>
       <div id="s16-b" class="s16-tag" style="left: 1110px; top: 850px; font-size: 28px">the same game run</div>
+      <div id="s16-c" class="s16-tag" style="left: 80px; top: 920px; font-size: 26px">the view climbs from the recoil while I hold the trigger</div>
     </div>
   </div>
   <script>
@@ -58,7 +59,7 @@
     blurIn("#s16-stage, #s16-media", 0, 0.25);
 
     wipe("#s16-t", 0.3, 0.5); land("#s16-b", 0.5);
-    land("#s16-a", 4.84);
+    land("#s16-a", 4.84); land("#s16-c", 3.23);
 
     blurOut("#s16-stage, #s16-media", 20.8, 0.25);
     window.__timelines["gfreeze"] = tl;

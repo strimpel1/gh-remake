@@ -33,7 +33,7 @@
     .s19-media { position: absolute; inset: 0; }
   </style>
   <div id="root" data-composition-id="protect" data-width="1920" data-height="1080">
-    <div id="s19-stage" class="clip s19-stage" data-start="0" data-duration="16.0">
+    <div id="s19-stage" class="clip s19-stage" data-start="0" data-duration="16.2">
       <div id="s19-t" class="s19-h" style="left: 80px; top: 40px; font-size: 66px">VirtualProtectEx: make it writable</div>
       <div id="s19-o" class="s19-term" style="left: 80px; top: 160px; width: 1760px; font-size: 28px"><div id="s19-o-l0" style="height: 40px; line-height: 40px"><span class="dimc">// Write bytes into code: make the page writable, write, put the old protection back, flush.</span></div><div id="s19-o-l1" style="height: 40px; line-height: 40px">bool write_code(HANDLE h, uintptr_t at, const BYTE* bytes, size_t n) {</div><div id="s19-o-l2" style="height: 40px; line-height: 40px">#ifndef NO_PROTECT</div><div id="s19-o-l3" style="height: 40px; line-height: 40px">    DWORD old = 0;</div><div id="s19-o-l4" style="height: 40px; line-height: 40px">    if (!VirtualProtectEx(h, (LPVOID)at, n, PAGE_EXECUTE_READWRITE, &amp;old)) {</div><div id="s19-o-l5" style="height: 40px; line-height: 40px">        fail("VirtualProtectEx");</div><div id="s19-o-l6" style="height: 40px; line-height: 40px">        return false;</div><div id="s19-o-l7" style="height: 40px; line-height: 40px">    }</div><div id="s19-o-l8" style="height: 40px; line-height: 40px">    printf("  VirtualProtectEx: protection %lX -&gt; 40\n", old);  <span class="dimc">// 40 = PAGE_EXECUTE_READWRITE</span></div><div id="s19-o-l9" style="height: 40px; line-height: 40px">#endif</div></div>
       <div id="s19-m1" class="s19-mark" style="left: 267px; top: 350px; width: 281px; height: 48px"></div>
@@ -41,7 +41,7 @@
       <div id="s19-m3" class="s19-mark" style="left: 1258px; top: 350px; width: 79px; height: 48px"></div>
       <div id="s19-a" class="s19-card on" style="left: 80px; top: 680px; width: 860px; height: 110px; line-height: 94px; font-size: 36px">40 = PAGE_EXECUTE_READWRITE</div>
       <div id="s19-b" class="s19-card soft" style="left: 980px; top: 680px; width: 860px; height: 110px; line-height: 94px; font-size: 38px">20 = PAGE_EXECUTE_READ</div>
-      <div id="s19-e" class="s19-m" style="left: 80px; top: 840px; font-size: 40px; color: #6A9188">episode 8: .text is Execute Read</div>
+      <div id="s19-e" class="s19-m" style="left: 80px; top: 840px; font-size: 40px; color: #6A9188">episode 4: .text is execute and read</div>
     </div>
   </div>
   <script>
@@ -59,12 +59,12 @@
     blurIn("#s19-stage", 0, 0.25);
 
     wipe("#s19-t", 0.3, 0.5);
-    land("#s19-o", 0.3, 1.02, 0.4); blurIn("#s19-e", 3.28);
-    land("#s19-m1", 6.18, 1.05);
-    land("#s19-m2", 7.82, 1.03); land("#s19-a", 8.22);
-    land("#s19-m3", 11.57, 1.1); land("#s19-b", 12.98);
+    land("#s19-o", 0.3, 1.02, 0.4); blurIn("#s19-e", 4.07);
+    land("#s19-m1", 6.08, 1.05);
+    land("#s19-m2", 7.72, 1.03); land("#s19-a", 8.12);
+    land("#s19-m3", 11.75, 1.1); land("#s19-b", 13.12);
 
-    blurOut("#s19-stage", 15.7, 0.25);
+    blurOut("#s19-stage", 15.9, 0.25);
     window.__timelines["protect"] = tl;
   </script>
 </template>
