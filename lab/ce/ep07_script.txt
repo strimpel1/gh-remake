@@ -5,7 +5,9 @@ label(originalcode)
 label(exit)
 
 newmem:
-  // dec [eax] is not copied here
+  cmp edi,[ac_client.exe+17E0A8]
+  je originalcode
+  dec [eax]
 
 originalcode:
   lea eax,[esp+1C]

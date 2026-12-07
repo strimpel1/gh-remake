@@ -1,0 +1,10 @@
+1269 | 004C0A46 - 66 0FD6 01  - movq [ecx],xmm0
+17713 | 004C1D8E - 66 0FD6 17  - movq [edi],xmm2
+1268 | 004BFD7D - 66 0FD6 42 04  - movq [edx+04],xmm0
+965 | 004BFDEE - F3 0F11 42 04  - movss [edx+04],xmm0
+440 | 004C1E87 - F3 0F11 00  - movss [eax],xmm0
+440 | 004C1EB5 - 66 0FD6 00  - movq [eax],xmm0
+440 | 004C26D0 - 66 0FD6 07  - movq [edi],xmm0
+440 | 004C29A2 - F3 0F11 07  - movss [edi],xmm0
+440 | 004C2BA5 - 66 0FD6 07  - movq [edi],xmm0
+440 | 004C2BB5 - F3 0F11 07  - movss [edi],xmm0

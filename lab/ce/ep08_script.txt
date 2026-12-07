@@ -1,0 +1,12 @@
+[ENABLE]
+aobscanmodule(AMMO,ac_client.exe,FF 08 8D 44 24 1C 50 51 8B CE E8 ?? ?? ?? ??)
+registersymbol(AMMO)
+
+AMMO:
+  db 90 90
+
+[DISABLE]
+AMMO:
+  db FF 08
+
+unregistersymbol(AMMO)

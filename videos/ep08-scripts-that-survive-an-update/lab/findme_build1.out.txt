@@ -1,0 +1,27 @@
+  FIND ME            build 1
+
+  health   100.00     hits taken 0     
+  energy   100.00     sprints    0     
+
+  H hit (25)   S sprint (10)   Q quit
+--- key h
+  FIND ME            build 1
+
+  health   75.00      hits taken 1     
+  energy   100.00     sprints    0     
+
+  H hit (25)   S sprint (10)   Q quit
+--- key h
+  FIND ME            build 1
+
+  health   50.00      hits taken 2     
+  energy   100.00     sprints    0     
+
+  H hit (25)   S sprint (10)   Q quit
+--- key s
+  FIND ME            build 1
+
+  health   50.00      hits taken 2     
+  energy   90.00      sprints    1     
+
+  H hit (25)   S sprint (10)   Q quit

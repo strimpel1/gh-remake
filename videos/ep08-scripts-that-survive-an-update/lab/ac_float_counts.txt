@@ -1,0 +1,13 @@
+ac_client.exe 1.3.0.2, executable section, linear disassembly with capstone (lab/ep08_static.py). Approximate: a linear sweep can misread data inside code.
+movss      8231
+addss      1862
+subss      1588
+mulss      2972
+divss      250
+comiss     883
+cvtsi2ss   120
+cvttss2si  414
+fld        242
+fstp       273
+fmul       26
+fadd       7

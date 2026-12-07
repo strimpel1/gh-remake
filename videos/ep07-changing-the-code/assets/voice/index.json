@@ -1,0 +1,186 @@
+{
+ "voice": "en-US-AvaMultilingualNeural",
+ "rate": "-4%",
+ "lines": [
+  {
+   "id": "01",
+   "duration": 12.534,
+   "text": "I am firing, and the counter stays at twenty. Nothing is frozen. No value is being written back. I changed two bytes of the game's own code, and it forgot how to take a round."
+  },
+  {
+   "id": "02",
+   "duration": 14.652,
+   "text": "So far, we changed values. Today we leave the value alone, and change the instruction that writes it. First with the bluntest tool there is. Then a script with a switch. And then a script that knows who is firing."
+  },
+  {
+   "id": "03",
+   "duration": 5.13,
+   "text": "This is Game Hacking from Scratch. Episode seven: changing the code."
+  },
+  {
+   "id": "04",
+   "duration": 15.209,
+   "text": "You have met this line. In episode three, we found the instruction that takes a round when I fire. Two bytes, F F, zero eight: D E C, brackets, E A X. Back then, we only read it."
+  },
+  {
+   "id": "05",
+   "duration": 14.654,
+   "text": "Why change code? A freeze means Cheat Engine writes the old number back, on a timer, while the game keeps subtracting. Two programs, fighting over four bytes. Change the instruction, and the subtraction never happens."
+  },
+  {
+   "id": "06",
+   "duration": 16.266,
+   "text": "The simplest change is an instruction that does nothing: NOP, no operation. One byte: nine zero. Our instruction is two bytes, so it takes two of them. Never one or three: every byte after it must stay where it was."
+  },
+  {
+   "id": "07",
+   "duration": 11.763,
+   "text": "In the Memory Viewer, right click the line, and choose: replace with code that does nothing. Cheat Engine asks for a name, because it keeps the original bytes in a list, so you can put them back."
+  },
+  {
+   "id": "08",
+   "duration": 10.978,
+   "text": "The same address, before and after. F F, zero eight is gone. Nine zero, nine zero: two NOPs where the decrement used to be."
+  },
+  {
+   "id": "09",
+   "duration": 11.422,
+   "text": "So I fire. Five clicks, and the magazine stays at twenty. The game still fires, and still draws the flash. It just skips the one step that costs a round."
+  },
+  {
+   "id": "10",
+   "duration": 12.77,
+   "text": "To undo it, open Advanced Options, at the bottom of the main window: it holds that code list. Right click the entry, restore with original code. F F, zero eight is back."
+  },
+  {
+   "id": "11",
+   "duration": 14.717,
+   "text": "And the game charges me again. A few test shots already took it to sixteen. Now fourteen. Then twelve. Then ten. This lives in the running process only: close the game, and it is gone."
+  },
+  {
+   "id": "12",
+   "duration": 14.07,
+   "text": "A NOP is blunt. It can only delete, it cannot decide, and you redo it by hand on every start. For a change with a switch, and room for logic, Cheat Engine has a small language: Auto Assemble."
+  },
+  {
+   "id": "13",
+   "duration": 12.802,
+   "text": "With our line selected: Tools, Auto Assemble. In its Template menu, pick Cheat Table framework code, then Code injection. It asks where the jump should go, and offers our line."
+  },
+  {
+   "id": "14",
+   "duration": 10.792,
+   "text": "And it writes this. It looks like a lot, but it has two halves. ENABLE runs when you tick the script. DISABLE runs when you untick it. Let's read the top half."
+  },
+  {
+   "id": "15",
+   "duration": 11.733,
+   "text": "Alloc asks for new memory inside the game, two thousand forty-eight bytes, named newmem. Our code will live there. Label only declares names, so that jumps can point at them."
+  },
+  {
+   "id": "16",
+   "duration": 13.271,
+   "text": "Then the hook. At our address, the script writes J M P newmem. A jump like this needs five bytes: E nine, then four bytes of distance. But our instruction has only two."
+  },
+  {
+   "id": "17",
+   "duration": 18.648,
+   "text": "So the jump also runs over the next instruction, a four byte L E A. Six bytes: five for the jump, one NOP. So the template copied both instructions into the new memory. They run there, then J M P returnhere goes back into the game. A detour: out, and back."
+  },
+  {
+   "id": "18",
+   "duration": 13.245,
+   "text": "The bottom half undoes it. D B writes raw bytes: the original six, starting F F, zero eight. Dealloc hands the memory back. Off must mean: exactly as before."
+  },
+  {
+   "id": "19",
+   "duration": 15.785,
+   "text": "Now our change. I removed the template's comments, and deleted one line from the copy: D E C, brackets, E A X. I left a note where it was. That is the whole cheat: a detour that forgets to subtract."
+  },
+  {
+   "id": "20",
+   "duration": 10.332,
+   "text": "File, Assign to current cheat table. The script becomes a row in the table, with its own checkbox. And like any row, it can have a hotkey."
+  },
+  {
+   "id": "21",
+   "duration": 16.786,
+   "text": "Watch three windows. I tick the box. In the disassembler, our line turns into a jump. Then I fire: eighteen, and it stays eighteen. The jump goes to zero zero A eight, zero zero zero zero: the new memory."
+  },
+  {
+   "id": "22",
+   "duration": 14.261,
+   "text": "Now I untick it. The jump is gone, D E C is back, and the new memory is freed. Fire again: sixteen. Then thirteen. Then eleven. Then nine. A switch, instead of a patch."
+  },
+  {
+   "id": "23",
+   "duration": 12.14,
+   "text": "One problem is left, and you cannot see it on an empty map. So: same game, new match, this time with seven bots. Four on my team, three against us."
+  },
+  {
+   "id": "24",
+   "duration": 14.132,
+   "text": "On the original instruction, I ask Cheat Engine: find out what addresses this instruction accesses. I fire, and wait. Thirteen addresses. One is my magazine. The other twelve are not mine."
+  },
+  {
+   "id": "25",
+   "duration": 17.295,
+   "text": "The game has one firing function, and it runs the same instructions for whoever fires. That is shared code. So my first script gave free ammo to the bots too. I checked: with it on, one bot fired four rounds, and its magazine stayed at twenty."
+  },
+  {
+   "id": "26",
+   "duration": 16.138,
+   "text": "So who is firing? Right click an address: show register states. For my address, E D I holds zero zero eight D, six B zero eight. For a bot's, something else. E D I is the player who owns the gun."
+  },
+  {
+   "id": "27",
+   "duration": 14.723,
+   "text": "And we know which player is me: the player pointer from episode two, A C client plus one seven E zero A eight. In this run it holds zero zero eight D, six B zero eight. The same number."
+  },
+  {
+   "id": "28",
+   "duration": 19.378,
+   "text": "Three new lines. C M P compares E D I with the value at the player pointer. J E, jump if equal: if it is me, skip past the decrement. Anyone else falls through to D E C, and pays. Compare, then jump: the if from episode three."
+  },
+  {
+   "id": "29",
+   "duration": 14.094,
+   "text": "Now the proof. I ask the same question about the D E C inside my new memory, fire five more times, and wait. Seven addresses went through it. Mine is not one of them, and my magazine has not moved from ten."
+  },
+  {
+   "id": "30",
+   "duration": 12.865,
+   "text": "One rule for injected code: leave things as you found them. Push a register before you borrow it, and pop it after. And C M P changes the flags: here, nothing after us reads them."
+  },
+  {
+   "id": "31",
+   "duration": 15.634,
+   "text": "One more tool. Instead of remembering player plus E C, and player plus one four zero: Tools, Dissect data structures. Give it the player's address, define a new structure, and Cheat Engine guesses a type for every field."
+  },
+  {
+   "id": "32",
+   "duration": 12.472,
+   "text": "Scroll down, and there they are. Offset E C: one hundred, my health. Offset one four zero: the magazine, eighteen at that moment. I typed those names myself."
+  },
+  {
+   "id": "33",
+   "duration": 14.301,
+   "text": "Our script has one weakness: it names an address. A C client plus C seven three E F is right for this exact build. After an update, the code can move, and the jump would land on the wrong bytes."
+  },
+  {
+   "id": "34",
+   "duration": 16.07,
+   "text": "Let's recap. A NOP replaces an instruction with nothing, in the same number of bytes. A script jumps to new memory, runs the displaced instructions, and jumps back. And code is shared, so compare a register before you act."
+  },
+  {
+   "id": "35",
+   "duration": 18.314,
+   "text": "Your practice. Compile patch me dot C P P from the description: you and two bots fire through one function. Find the instruction that writes the ammo, NOP it, restore it. Then write a script, so only you keep your rounds. The screen is your answer key."
+  },
+  {
+   "id": "36",
+   "duration": 19.317,
+   "text": "Next time, we fix that weakness: a script that finds its instruction by its bytes, not by its address, so it still works after the game is rebuilt. Scripts that survive an update. One question before you go: which game value would you go after first? Tell me in the comments. See you there."
+  }
+ ]
+}

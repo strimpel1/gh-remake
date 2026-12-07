@@ -1,0 +1,3 @@
+build 1
+the subss of hit():    findme.exe+102A
+the subss of sprint(): findme.exe+107A

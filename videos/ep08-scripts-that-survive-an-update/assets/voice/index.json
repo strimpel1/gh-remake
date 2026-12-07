@@ -1,0 +1,181 @@
+{
+ "voice": "en-US-AvaMultilingualNeural",
+ "rate": "-4%",
+ "lines": [
+  {
+   "id": "01",
+   "duration": 12.549,
+   "text": "This script worked yesterday. Today I tick it, take one hit, press one more key, and the program is dead. Illegal instruction. The script did not change. The program was rebuilt."
+  },
+  {
+   "id": "02",
+   "duration": 16.943,
+   "text": "By the end of this video, your scripts will find their code by its bytes, so an update does not break them. A script tied to an address is tied to one build. Today we tie it to the code itself, with a signature: an array of bytes. But first: floats."
+  },
+  {
+   "id": "03",
+   "duration": 6.063,
+   "text": "This is Game Hacking from Scratch. Episode eight: scripts that survive an update."
+  },
+  {
+   "id": "04",
+   "duration": 17.769,
+   "text": "Code does not touch a float with move, add and sub. Floats get their own registers, X M M zero and up, and their own instructions. Move S S copies one float. Then add S S, sub S S, and mull S S, for multiply."
+  },
+  {
+   "id": "05",
+   "duration": 17.041,
+   "text": "Here it is in the real game. I ask Cheat Engine what writes to the player's X position, and walk forward. Ten instructions. Look at the fourth: move S S, brackets E D X plus four, X M M zero. E D X is the player."
+  },
+  {
+   "id": "06",
+   "duration": 17.491,
+   "text": "In the disassembler, three lines do the work. Mull S S: multiply. Add S S: add the old position. Move S S: store the result. Then the same three lines for Y, and for Z. Load, calculate, store."
+  },
+  {
+   "id": "07",
+   "duration": 11.946,
+   "text": "Older thirty-two bit games also use an older family, F L D and F S T P, on a small stack. This game has a couple of hundred of those, next to thousands of the new kind."
+  },
+  {
+   "id": "08",
+   "duration": 16.302,
+   "text": "For exact numbers, I wrote a practice program: Find Me. Health: one hundred. Every press of H is a hit of twenty-five. But the source has one more factor: damage, times armor. Armor is a multiplier, and it starts at one."
+  },
+  {
+   "id": "09",
+   "duration": 15.918,
+   "text": "Same steps as episode six. Find the health as a float, find out what writes to it, and press H. One instruction: move S S, brackets R A X plus four, X M M zero. The health is at offset four."
+  },
+  {
+   "id": "10",
+   "duration": 18.553,
+   "text": "The whole function. Move S S: load a float from a fixed address, Find Me plus two five thousand. Cheat Engine shows its value: one point zero. Mull S S: multiply the damage by it. Load the health. Sub S S. And store."
+  },
+  {
+   "id": "11",
+   "duration": 16.911,
+   "text": "So that address is the multiplier. I add it to the list as a float. A hit: one hundred, down to seventy-five. Now I change the multiplier to zero point five, and take another hit. Sixty-two point five. Half the damage."
+  },
+  {
+   "id": "12",
+   "duration": 13.948,
+   "text": "Now a script, the way episode seven wrote them. Enable: at Find Me plus one zero two A, our sub S S, write four bytes of ninety: four no-ops. Disable: write the original bytes back."
+  },
+  {
+   "id": "13",
+   "duration": 9.677,
+   "text": "I tick it, and take two hits. The counter says four, then five. The health stays at fifty. I untick it, and the next hit costs twenty-five again."
+  },
+  {
+   "id": "14",
+   "duration": 9.178,
+   "text": "Then the program gets an update. Build two has one new function, rest, and one new key for it. Nothing about taking a hit was touched."
+  },
+  {
+   "id": "15",
+   "duration": 18.426,
+   "text": "Now the same address in both builds. Build one, plus one zero two A: our sub S S. Build two, the same address: a move S S, in the middle of the new function. Our sub S S moved sixty hex down, to plus one zero eight A."
+  },
+  {
+   "id": "16",
+   "duration": 14.163,
+   "text": "The old script does not know that. It ticks without a complaint, and writes its four no-ops over the wrong instruction. That one was five bytes long. Its last byte is left behind, and what follows is nonsense."
+  },
+  {
+   "id": "17",
+   "duration": 11.889,
+   "text": "And the script does not even do its job. A hit still costs twenty-five. Then I press E, to rest. The program walks into the nonsense, and dies: illegal instruction."
+  },
+  {
+   "id": "18",
+   "duration": 15.614,
+   "text": "But look at the bytes. Build one. Build two. F three, zero F, five C, C eight. The address moved. The bytes did not. So do not remember where the code is. Remember what it looks like."
+  },
+  {
+   "id": "19",
+   "duration": 18.081,
+   "text": "Cheat Engine can search for that. Value type: array of byte. Writable must not be ticked: code is not writable memory. I type our instruction and the lines after it, twenty-three bytes, and scan. Found: one. Plus one zero two A."
+  },
+  {
+   "id": "20",
+   "duration": 19.36,
+   "text": "The same scan in build two. Found: zero. Compare the builds: the difference is inside this instruction. It reads a global counter, and its last four bytes are the distance from the instruction to the counter. The code moved. The counter did not. So the distance changed."
+  },
+  {
+   "id": "21",
+   "duration": 17.742,
+   "text": "So those four bytes become wildcards: two question marks each, meaning any byte. Build two: found one, at plus one zero eight A. Build one: found one, at plus one zero two A. One signature. Both builds."
+  },
+  {
+   "id": "22",
+   "duration": 13.376,
+   "text": "Which bytes need a wildcard? The target of a call or a long jump. The address of a global. The opcode itself is stable, and so, usually, is a small offset inside a structure, like our plus four."
+  },
+  {
+   "id": "23",
+   "duration": 14.842,
+   "text": "How long should it be? Try only the four bytes of the instruction itself. Found: two. The second is the sprint function, which subtracts the same way. Add neighbouring bytes until exactly one result is left."
+  },
+  {
+   "id": "24",
+   "duration": 18.285,
+   "text": "Now the script. One new line. A O B scan module: search the module Find Me dot E X E for these bytes, and call the place HIT. Register symbol keeps that name, so the disable part finds the place again. And where the fixed address stood, it now says HIT."
+  },
+  {
+   "id": "25",
+   "duration": 13.172,
+   "text": "Build two, the signature script. Ticked: two hits, the counter moves on, the health stays at seventy-five. Unticked: fifty. And the very same script works in build one."
+  },
+  {
+   "id": "26",
+   "duration": 13.988,
+   "text": "Cheat Engine can write this for you: Template, A O B Injection. It chooses a signature by itself. Always read it. If it holds an address, put question marks there, and scan to check it is still unique."
+  },
+  {
+   "id": "27",
+   "duration": 15.205,
+   "text": "Back to the game, and to the line from episode three: D E C, brackets E A X. Two bytes: F F, zero eight. As a signature, that is hopeless. Found: fifty-three."
+  },
+  {
+   "id": "28",
+   "duration": 11.526,
+   "text": "So add the next instruction, the L E A. Six bytes. Found: one. A C client dot E X E, plus C seven three E F."
+  },
+  {
+   "id": "29",
+   "duration": 14.264,
+   "text": "Here is episode seven's cheat as a signature script. A few more bytes, up to the call, whose target is four wildcards. Enable writes two no-ops. Disable writes F F, zero eight back."
+  },
+  {
+   "id": "30",
+   "duration": 5.483,
+   "text": "Ticked. I fire, and keep firing. The magazine stays at eighteen."
+  },
+  {
+   "id": "31",
+   "duration": 10.077,
+   "text": "Unticked: the original bytes are back, and every shot costs a round again. If this game is ever rebuilt, this script has a good chance of still working."
+  },
+  {
+   "id": "32",
+   "duration": 15.691,
+   "text": "A signature does not survive everything. If an update changes the instructions themselves, the scan finds nothing, and Cheat Engine says so. Then you find the code again: scan for the value, find out what writes to it, and take a new signature."
+  },
+  {
+   "id": "33",
+   "duration": 15.929,
+   "text": "That closes the Cheat Engine track. Scan memory for a value. Follow the code to a pointer, and save it in a table. Change the instruction, and wrap that change in a script. And find the code by a signature, so the script survives an update."
+  },
+  {
+   "id": "34",
+   "duration": 16.491,
+   "text": "Your practice. Find me dot C P P is in the description. Build both versions, and write a signature that finds the sub S S of the sprint function: exactly one result, in both builds. Run Find Me with the word answer to check."
+  },
+  {
+   "id": "35",
+   "duration": 21.789,
+   "text": "Until now, Cheat Engine did all of this for us: reading memory, writing it, scanning it for bytes. Next, we stop borrowing the tool, and write our own trainer: a small program in C plus plus that does the same from the outside. One question before you go: which value would your first trainer change? Tell me in the comments. See you there."
+  }
+ ]
+}

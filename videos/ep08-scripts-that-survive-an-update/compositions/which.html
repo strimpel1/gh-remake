@@ -1,0 +1,76 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background-color: #E4F2EC;
+      background-image:
+        linear-gradient(#9CCFC0 3px, transparent 3px), linear-gradient(90deg, #9CCFC0 3px, transparent 3px),
+        linear-gradient(#C4E3D9 1px, transparent 1px), linear-gradient(90deg, #C4E3D9 1px, transparent 1px);
+      background-size: 60px 60px, 60px 60px, 20px 20px, 20px 20px; }
+
+    .s22-stage { position: absolute; inset: 0; }
+    .s22-h { position: absolute; font-family: 'Archivo Black', sans-serif; font-size: 96px; line-height: 1.05; letter-spacing: -0.01em; color: #0B2A30; }
+    .s22-m { position: absolute; font-family: 'IBM Plex Mono', monospace; font-weight: 700; font-size: 54px; line-height: 1.15; color: #2E6B63; }
+    .s22-acc { color: #E8490F; }
+    .s22-dim { color: #6A9188; }
+    .s22-cell { position: absolute; background: #fff; border: 8px solid #0B2A30; box-shadow: 10px 10px 0 #0B2A30;
+      font-family: 'IBM Plex Mono', monospace; font-weight: 700; text-align: center; color: #0B2A30; }
+    .s22-cell.on { background: #FF5A1F; color: #fff; }
+    .s22-tile { position: absolute; background: #FF5A1F; color: #fff; border: 12px solid #0B2A30; box-shadow: 16px 16px 0 #0B2A30;
+      font-family: 'IBM Plex Mono', monospace; font-weight: 700; text-align: center; }
+    .s22-card { position: absolute; background: #fff; color: #0B2A30; border: 8px solid #0B2A30; box-shadow: 10px 10px 0 #0B2A30;
+      font-family: 'IBM Plex Mono', monospace; font-weight: 700; text-align: center; }
+    .s22-card.on { background: #FF5A1F; color: #fff; }
+    .s22-card.soft { background: #CFE9DF; }
+    .s22-bar { position: absolute; background: #0B2A30; }
+    .s22-shot { position: absolute; overflow: hidden; background: #fff; border: 8px solid #0B2A30; box-shadow: 12px 12px 0 #0B2A30; }
+    .s22-shot img, .s22-shot video { position: absolute; display: block; max-width: none; }
+    .s22-mark { position: absolute; border: 8px solid #FF5A1F; border-radius: 12px; box-shadow: 0 0 0 6px rgba(255, 90, 31, 0.28); }
+    .s22-tag { position: absolute; background: #FF5A1F; color: #fff; border: 6px solid #0B2A30; box-shadow: 8px 8px 0 #0B2A30;
+      font-family: 'IBM Plex Mono', monospace; font-weight: 700; padding: 6px 22px; white-space: nowrap; }
+    .s22-term { position: absolute; background: #0B2A30; border: 8px solid #0B2A30; box-shadow: 12px 12px 0 #2E6B63; padding: 26px 34px;
+      font-family: 'IBM Plex Mono', monospace; font-weight: 500; color: #E4F2EC; white-space: pre; }
+    .s22-term .hi { color: #FF9A6B; font-weight: 700; }
+    .s22-term .dimc { color: #7FB5A8; }
+    .s22-media { position: absolute; inset: 0; }
+  </style>
+  <div id="root" data-composition-id="which" data-width="1920" data-height="1080">
+    <div id="s22-stage" class="clip s22-stage" data-start="0" data-duration="14.5">
+      <div id="s22-t" class="s22-h" style="left: 190px; top: 80px; font-size: 76px">which bytes change in a rebuild?</div>
+      <div id="s22-a" class="s22-card soft" style="left: 190px; top: 260px; width: 760px; height: 120px; line-height: 104px; font-size: 46px">call / jmp target</div>
+      <div id="s22-a1" class="s22-card " style="left: 1000px; top: 260px; width: 420px; height: 120px; line-height: 104px; font-size: 38px">E8 ?? ?? ?? ??</div>
+      <div id="s22-a2" class="s22-tile" style="left: 1470px; top: 255px; width: 300px; height: 130px; line-height: 106px; font-size: 70px">??</div>
+      <div id="s22-b" class="s22-card soft" style="left: 190px; top: 420px; width: 760px; height: 120px; line-height: 104px; font-size: 46px">address of a global</div>
+      <div id="s22-b1" class="s22-card " style="left: 1000px; top: 420px; width: 420px; height: 120px; line-height: 104px; font-size: 34px">8B 05 ?? ?? ?? ??</div>
+      <div id="s22-b2" class="s22-tile" style="left: 1470px; top: 415px; width: 300px; height: 130px; line-height: 106px; font-size: 70px">??</div>
+      <div id="s22-c" class="s22-card soft" style="left: 190px; top: 620px; width: 760px; height: 120px; line-height: 104px; font-size: 46px">the opcode</div>
+      <div id="s22-c1" class="s22-card " style="left: 1000px; top: 620px; width: 420px; height: 120px; line-height: 104px; font-size: 42px">F3 0F 5C</div>
+      <div id="s22-c2" class="s22-card on" style="left: 1470px; top: 620px; width: 300px; height: 120px; line-height: 104px; font-size: 50px">keep</div>
+      <div id="s22-d" class="s22-card soft" style="left: 190px; top: 780px; width: 760px; height: 120px; line-height: 104px; font-size: 46px">offset in a structure</div>
+      <div id="s22-d1" class="s22-card " style="left: 1000px; top: 780px; width: 420px; height: 120px; line-height: 104px; font-size: 42px">... 40 04</div>
+      <div id="s22-d2" class="s22-card on" style="left: 1470px; top: 780px; width: 300px; height: 120px; line-height: 104px; font-size: 50px">keep*</div>
+      <div id="s22-e" class="s22-m" style="left: 190px; top: 925px; font-size: 34px; color: #6A9188">* until the structure itself changes</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const blurIn = (sel, t, d = 0.2) =>
+      tl.fromTo(sel, { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: d, ease: "power2.out" }, t);
+    const blurOut = (sel, t, d = 0.2) => tl.to(sel, { opacity: 0, filter: "blur(8px)", duration: d, ease: "power2.in" }, t);
+    const land = (sel, t, from = 1.3, d = 0.35) =>
+      tl.fromTo(sel, { opacity: 0, scale: from }, { opacity: 1, scale: 1, duration: d, ease: "expo.out" }, t);
+    const each = (sel, t, gap = 0.12, from = 1.3) =>
+      tl.fromTo(sel, { opacity: 0, scale: from }, { opacity: 1, scale: 1, duration: 0.3, ease: "expo.out", stagger: gap }, t);
+    const wipe = (sel, t, d = 0.3) =>
+      tl.fromTo(sel, { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: d, ease: "power2.out" }, t);
+    const dim = (sel, t, to = 0.3) => tl.to(sel, { opacity: to, duration: 0.3, ease: "power2.inOut" }, t);
+    blurIn("#s22-stage", 0, 0.25);
+
+    wipe("#s22-t", 0.3, 0.6);
+    land("#s22-a", 1.0); land("#s22-a1", 3.27); land("#s22-a2", 3.67);
+    land("#s22-b", 5.84); land("#s22-b1", 6.34); land("#s22-b2", 6.74);
+    land("#s22-c", 7.14); land("#s22-c1", 7.44); land("#s22-c2", 8.43);
+    land("#s22-d", 10.22); land("#s22-d1", 10.96); land("#s22-d2", 11.83); blurIn("#s22-e", 12.13);
+
+    blurOut("#s22-stage", 14.2, 0.25);
+    window.__timelines["which"] = tl;
+  </script>
+</template>

@@ -16,7 +16,7 @@ read `ep01-bytes-behind-the-health-bar/build.py` and `ep02-why-the-address-chang
 
 ## The season
 
-| # | Folder | Title on YouTube | Site lessons it merges | Teases next as |
+| # | Folder | Title on YouTube | Source: site lessons (1-8) or curriculum units (9+) | Teases next as |
 |---|---|---|---|---|
 | 1 | `ep01-bytes-behind-the-health-bar` | What 100 Health Really Looks Like in Memory | 1.1, 1.2 | Why the Address Changes |
 | 2 | `ep02-why-the-address-changes` | Why the Health Address Changes Every Restart | 1.3, 1.4 | Read One Line of Assembly |
@@ -24,18 +24,97 @@ read `ep01-bytes-behind-the-health-bar/build.py` and `ep02-why-the-address-chang
 | 4 | `ep04-inside-the-files` | 9999 Gold With a Hex Editor, and What Is Inside an EXE | 1.6 hex editing files, 1.8 PE, processes and WinAPI | Your First Memory Scan |
 | 5 | `ep05-your-first-memory-scan` | How to Find a Value in a Game's Memory with Cheat Engine | 2.1 first scan, 2.2 scan types and unknown values | Finding the Pointer |
 | 6 | `ep06-finding-the-pointer` | How to Find a Pointer in a Game You Have Never Seen | 2.3 finding pointers, 2.4 cheat tables and hotkeys | Changing the Code |
-| 7 | `ep07-changing-the-code` | (write it) | 2.5 code injection and scripts, 2.6 shared code and structures | Scripts That Survive an Update |
-| 8 | `ep08-scripts-that-survive-an-update` | (write it) | 2.7 floats and multipliers, 2.8 AOB and updating scripts | (end of the Cheat Engine track: tease external trainers in general terms) |
+| 7 | `ep07-changing-the-code` | Stop Freezing Values: Change the Game's Code Instead | 2.5 code injection and scripts, 2.6 shared code and structures | Scripts That Survive an Update |
+| 8 | `ep08-scripts-that-survive-an-update` | Why Your Cheat Engine Script Breaks After an Update | 2.7 floats and multipliers, 2.8 AOB and updating scripts | Your own trainer, in C++ (end of the Cheat Engine track) |
+| 9 | `ep09-your-own-trainer` | Read a Game's Memory From Your Own C++ Program | §4 brief "ep09" below | Write It Back |
+| 10 | `ep10-write-it-back` | Infinite Ammo From Your Own Program: WriteProcessMemory | §4 brief "ep10" below | Scan for a Signature in C++ |
+| 11 | `ep11-signature-scan-in-cpp` | Find Code by Its Bytes From Your Own Program | §4 brief "ep11" below | A Trainer Worth Keeping |
+| 12 | `ep12-a-trainer-worth-keeping` | Build a Real Trainer: Hotkeys, Toggles and a Clean Exit | §4 brief "ep12" below | The Same Trainer in Python |
+| 13 | `ep13-the-same-trainer-in-python` | The Same Trainer in Python: Same Four Windows Calls | §4 brief "ep13" below | Every Player in the Match |
+| 14 | `ep14-every-player-in-the-match` | Read Every Player in the Match: the Entity List | §4 brief "ep14" below | Reverse engineering tools: x64dbg (start of the next arc) |
 
-The lesson texts are in `site/_source/01-foundations/` and `site/_source/02-cheat-engine/` (Hebrew). Use them for what to
-cover and in what order; write the English narration fresh. An episode may assume everything earlier episodes taught, and
-nothing else. Titles follow the pattern `"<Concrete promise or question> (Game Hacking from Scratch #N)"`.
+Episodes 1-8: the lesson texts are in `site/_source/01-foundations/` and `site/_source/02-cheat-engine/` (Hebrew). Use them
+for what to cover and in what order; write the English narration fresh. Episodes 9 and later have no site lesson: the
+brief under "Arc 3" below says what to cover, and the curriculum unit it names (`CURRICULUM.md`) is the source of the
+topic only, never of facts: every fact is verified on our own captures and programs as for any episode. An episode may
+assume everything earlier episodes taught, and nothing else. Titles follow the pattern
+`"<Concrete promise or question> (Game Hacking from Scratch #N)"`. A title in the table is a working title: the producer
+may sharpen it, then writes the final one back into the table.
 
 ## The one rule of the series (never break it)
 
 Practice only on open-source games played **offline** and on programs written for the episode. Never an online game,
 never other players, nothing about getting past an anti-cheat. Episode 1 says this out loud; later episodes show it by
 example. If a lesson's source text goes beyond that, leave that part out.
+
+The owner extended it on 2026-12-07 for the full curriculum (sections 0-15): everything offline, on open-source,
+intentionally vulnerable or purpose-built practice targets only. Malware content is analysis and defence, never a
+deployable sample. Nothing is built to beat a live anti-cheat or to defraud a real service; the few later units that
+would need that are made as "how it works" episodes on our own targets, not dropped. If one specific episode would still
+cross into real operational harm, the producer stops and flags that episode to the owner instead of making it.
+
+## Arc 3: your own trainer (episodes 9-14)
+
+Curriculum section 4 (External Trainers). The Cheat Engine track ended with "until now Cheat Engine did all of this for
+us"; this arc writes each of those jobs ourselves, in C++, one per episode, and every episode ends with a trainer that
+works. The CSGO units of section 4 (radar, triggerbot, anti-flash) are about an online game with an anti-cheat: their
+techniques are taught here on AssaultCube offline with bots, the rest of them is left out.
+
+Things every episode of the arc shares:
+- **Two targets.** Our own practice program first (exact numbers, nothing hidden), then AssaultCube 1.3.0.2 offline,
+  with the offsets in `lab/README.md` (player pointer `ac_client.exe+17E0A8`, health `+EC`, magazine via
+  `[[[ac_client.exe+17E0A8]+364]+14]`, `dec [eax]` at `ac_client.exe+C73EF`). Re-verify each one with `lab/peek.py`.
+- **AssaultCube is 32-bit, the trainer is built 64-bit** (`build.bat`). Pointers read from the game are 4 bytes:
+  `uint32_t`, never `uintptr_t`. Episode 9 shows this mistake happening once, on screen, and fixes it.
+- **The trainer source is the practice program.** It lives in `videos/epNN-*/lab/`, compiles with `build.bat`, and its
+  real output (`<name>.out.txt`) is captured next to it. Code cards show the real file; a shortened card says so.
+- **Least access.** `OpenProcess` asks only for the rights the episode uses, and the narration says which and why.
+  The trainer runs as the normal user, like Cheat Engine did in this series.
+- Captures: the trainer's console next to the game or the practice program, with Cheat Engine open only when its
+  value is the proof.
+
+Briefs (what to cover; the producer decides the scenes):
+- **ep09 `ep09-your-own-trainer`: read memory.** Find the process by name (`CreateToolhelp32Snapshot`,
+  `Process32FirstW`/`NextW`) and its PID; `OpenProcess` with `PROCESS_VM_READ` (plus `PROCESS_QUERY_LIMITED_INFORMATION`
+  if used); the module's base (`Module32FirstW`, `TH32CS_SNAPMODULE | TH32CS_SNAPMODULE32` from a 64-bit trainer);
+  `ReadProcessMemory` of the player pointer, then the health and the magazine, printed live while you play. The errors a
+  viewer will hit (game not running, wrong process name, the 8-byte pointer mistake) and `GetLastError`. Practice: a
+  small target program with a static pointer to a heap player, and the reader for it; then point the reader at the game.
+- **ep10 `ep10-write-it-back`: write memory.** A function that walks a pointer chain fresh every time (episode 6's
+  `[[[base+17E0A8]+364]+14]`), `WriteProcessMemory` to the magazine, a hotkey with `GetAsyncKeyState`. Freezing from a
+  loop against changing the code: episode 7's `FF 08` to `90 90` done from C++, which needs `VirtualProtectEx` (code is
+  not writable, episode 8 said so), then the old protection back, `FlushInstructionCache`, and the original bytes back
+  when the trainer quits. Notice the game closing (`GetExitCodeProcess` or `WaitForSingleObject(h, 0)`).
+- **ep11 `ep11-signature-scan-in-cpp`: scan for bytes.** Episode 8's signature from our own program: parse
+  `"F3 0F 5C C8 ?? ??"` into bytes and a mask, read the module's memory region by region (`VirtualQueryEx`; a read across
+  an uncommitted page fails), search, and accept only exactly one result. Proof: the same trainer patches `findme.exe`
+  build 1 and build 2 (episode 8's practice program, reused), then AssaultCube's `dec [eax]` by its six bytes.
+- **ep12 `ep12-a-trainer-worth-keeping`: structure.** The C++ that makes the trainer safe to leave running: a `Process`
+  class owning the handle (RAII), `read<T>`/`write<T>` templates, a `Patch` that remembers the original bytes and puts
+  them back in its destructor, `SetConsoleCtrlHandler` so closing the console restores the game, a status line with every
+  toggle and its hotkey, and a cheat that switches itself off with a message when its signature is not found.
+- **ep13 `ep13-the-same-trainer-in-python`: same calls, another language.** `ctypes` and `kernel32`: `OpenProcess`,
+  `ReadProcessMemory`, `WriteProcessMemory`, `c_uint32` for the game's 4-byte pointers. The point of the episode: the
+  language changes, the four Windows calls underneath do not. One scene shows the same calls in C# (`DllImport`) without
+  building a C# trainer. Python is the practice program (`lab/trainer.py`, standard library only).
+- **ep14 `ep14-every-player-in-the-match`: the entity list.** A match with bots, offline. Find the player count (a value
+  that changes when a bot is added or removed) and the list of player pointers next to it, read each bot's name, health,
+  team and position (Dissect data/structures from episode 7 to name the fields), and print them as a table in the
+  trainer; end with a top-down text radar of where every bot stands relative to you. Bots only: nothing in the episode
+  is used against or about real players.
+
+## Next arcs (draft, not in the season table yet)
+
+The director adds them to the table, one arc at a time, when the table runs out. Each arc gets briefs like Arc 3's
+before its first episode is made.
+- **Arc 4, reverse engineering tools (curriculum section 3), about 5 episodes:** x64dbg on our own program and on the
+  game (breakpoints, stepping, the call stack); Ghidra (open source) reading episode 3's ammo function without running
+  it: strings, cross-references, the decompiler; ReClass.NET rebuilding the player class and exporting it as a C++
+  struct for the trainer; RTTI and vtables (only if AssaultCube's binary really has RTTI: check first); the Visual
+  Studio debugger on our own trainer.
+- **Arc 5 onward:** sections 5 (DLL injection), 6 (hooking, pattern scanning, calling functions), 7 (overlays and
+  menus) and 8 (features on practice games), then 9-15, under the extended rule above. Section 11 (anti-cheat and
+  anti-debug) and 13 (malware) are "how it works" and analysis episodes on our own programs and purpose-built samples.
 
 ## Steps
 

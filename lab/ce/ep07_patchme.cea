@@ -1,0 +1,26 @@
+[ENABLE]
+alloc(newmem,2048,"patchme.exe"+1022)
+label(returnhere)
+label(originalcode)
+label(exit)
+
+newmem:
+  cmp rcx,[patchme.exe+25B50]
+  je exit
+
+originalcode:
+  mov [rcx+08],eax
+
+exit:
+  mov rax,[rsp+08]
+  jmp returnhere
+
+"patchme.exe"+1022:
+  jmp newmem
+  nop 3
+returnhere:
+
+[DISABLE]
+dealloc(newmem)
+"patchme.exe"+1022:
+  db 89 41 08 48 8B 44 24 08

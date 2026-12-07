@@ -19,3 +19,7 @@ lab/shots/
 lab/*.log
 lab/ce/cmd.*
 lab/locks/
+# episode scratch: snapshot and contact-sheet folders
+videos/*/_snaps*/
+videos/*/_sheets/
+videos/*/_snapdir.txt

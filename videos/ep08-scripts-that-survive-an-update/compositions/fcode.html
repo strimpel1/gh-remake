@@ -1,0 +1,79 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background-color: #E4F2EC;
+      background-image:
+        linear-gradient(#9CCFC0 3px, transparent 3px), linear-gradient(90deg, #9CCFC0 3px, transparent 3px),
+        linear-gradient(#C4E3D9 1px, transparent 1px), linear-gradient(90deg, #C4E3D9 1px, transparent 1px);
+      background-size: 60px 60px, 60px 60px, 20px 20px, 20px 20px; }
+
+    .s10-stage { position: absolute; inset: 0; }
+    .s10-h { position: absolute; font-family: 'Archivo Black', sans-serif; font-size: 96px; line-height: 1.05; letter-spacing: -0.01em; color: #0B2A30; }
+    .s10-m { position: absolute; font-family: 'IBM Plex Mono', monospace; font-weight: 700; font-size: 54px; line-height: 1.15; color: #2E6B63; }
+    .s10-acc { color: #E8490F; }
+    .s10-dim { color: #6A9188; }
+    .s10-cell { position: absolute; background: #fff; border: 8px solid #0B2A30; box-shadow: 10px 10px 0 #0B2A30;
+      font-family: 'IBM Plex Mono', monospace; font-weight: 700; text-align: center; color: #0B2A30; }
+    .s10-cell.on { background: #FF5A1F; color: #fff; }
+    .s10-tile { position: absolute; background: #FF5A1F; color: #fff; border: 12px solid #0B2A30; box-shadow: 16px 16px 0 #0B2A30;
+      font-family: 'IBM Plex Mono', monospace; font-weight: 700; text-align: center; }
+    .s10-card { position: absolute; background: #fff; color: #0B2A30; border: 8px solid #0B2A30; box-shadow: 10px 10px 0 #0B2A30;
+      font-family: 'IBM Plex Mono', monospace; font-weight: 700; text-align: center; }
+    .s10-card.on { background: #FF5A1F; color: #fff; }
+    .s10-card.soft { background: #CFE9DF; }
+    .s10-bar { position: absolute; background: #0B2A30; }
+    .s10-shot { position: absolute; overflow: hidden; background: #fff; border: 8px solid #0B2A30; box-shadow: 12px 12px 0 #0B2A30; }
+    .s10-shot img, .s10-shot video { position: absolute; display: block; max-width: none; }
+    .s10-mark { position: absolute; border: 8px solid #FF5A1F; border-radius: 12px; box-shadow: 0 0 0 6px rgba(255, 90, 31, 0.28); }
+    .s10-tag { position: absolute; background: #FF5A1F; color: #fff; border: 6px solid #0B2A30; box-shadow: 8px 8px 0 #0B2A30;
+      font-family: 'IBM Plex Mono', monospace; font-weight: 700; padding: 6px 22px; white-space: nowrap; }
+    .s10-term { position: absolute; background: #0B2A30; border: 8px solid #0B2A30; box-shadow: 12px 12px 0 #2E6B63; padding: 26px 34px;
+      font-family: 'IBM Plex Mono', monospace; font-weight: 500; color: #E4F2EC; white-space: pre; }
+    .s10-term .hi { color: #FF9A6B; font-weight: 700; }
+    .s10-term .dimc { color: #7FB5A8; }
+    .s10-media { position: absolute; inset: 0; }
+  </style>
+  <div id="root" data-composition-id="fcode" data-width="1920" data-height="1080">
+    <div id="s10-stage" class="clip s10-stage" data-start="0" data-duration="19.7">
+      <div id="s10-t" class="s10-h" style="left: 80px; top: 40px; font-size: 68px">hit(), in the Memory Viewer</div>
+      <div id="s10-mv" class="s10-shot" style="left: 80px; top: 160px; width: 1120px; height: 585px"><img src="assets/shots/mv_b1.png" style="left: 0.0px; top: -133.1px; width: 1424.6px; height: 943.7px"></div>
+      <div id="s10-m1" class="s10-mark" style="left: 585px; top: 269px; width: 397px; height: 37px"></div>
+      <div id="s10-m1b" class="s10-mark" style="left: 1084px; top: 269px; width: 83px; height: 37px"></div>
+      <div id="s10-m2" class="s10-mark" style="left: 585px; top: 335px; width: 306px; height: 37px"></div>
+      <div id="s10-m3" class="s10-mark" style="left: 585px; top: 435px; width: 306px; height: 37px"></div>
+      <div id="s10-m4" class="s10-mark" style="left: 585px; top: 468px; width: 306px; height: 37px"></div>
+      <div id="s10-m5" class="s10-mark" style="left: 585px; top: 568px; width: 306px; height: 37px"></div>
+      <div id="s10-a" class="s10-card on" style="left: 1230px; top: 160px; width: 610px; height: 110px; line-height: 94px; font-size: 34px">load: [findme.exe+25000]</div>
+      <div id="s10-al" class="s10-m" style="left: 1230px; top: 285px; font-size: 40px; color: #E8490F">its value: 1.00</div>
+      <div id="s10-b" class="s10-card soft" style="left: 1230px; top: 370px; width: 610px; height: 100px; line-height: 84px; font-size: 38px">mulss: damage &times; it</div>
+      <div id="s10-c" class="s10-card soft" style="left: 1230px; top: 500px; width: 610px; height: 100px; line-height: 84px; font-size: 38px">load the health</div>
+      <div id="s10-d" class="s10-card on" style="left: 1230px; top: 630px; width: 610px; height: 100px; line-height: 84px; font-size: 38px">subss: subtract</div>
+      <div id="s10-e" class="s10-card soft" style="left: 1230px; top: 760px; width: 610px; height: 100px; line-height: 84px; font-size: 38px">movss: store</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const blurIn = (sel, t, d = 0.2) =>
+      tl.fromTo(sel, { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: d, ease: "power2.out" }, t);
+    const blurOut = (sel, t, d = 0.2) => tl.to(sel, { opacity: 0, filter: "blur(8px)", duration: d, ease: "power2.in" }, t);
+    const land = (sel, t, from = 1.3, d = 0.35) =>
+      tl.fromTo(sel, { opacity: 0, scale: from }, { opacity: 1, scale: 1, duration: d, ease: "expo.out" }, t);
+    const each = (sel, t, gap = 0.12, from = 1.3) =>
+      tl.fromTo(sel, { opacity: 0, scale: from }, { opacity: 1, scale: 1, duration: 0.3, ease: "expo.out", stagger: gap }, t);
+    const wipe = (sel, t, d = 0.3) =>
+      tl.fromTo(sel, { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: d, ease: "power2.out" }, t);
+    const dim = (sel, t, to = 0.3) => tl.to(sel, { opacity: to, duration: 0.3, ease: "power2.inOut" }, t);
+    blurIn("#s10-stage", 0, 0.25);
+
+    wipe("#s10-t", 0.3, 0.5);
+    land("#s10-mv", 0.3, 1.02, 0.4);
+    land("#s10-m1", 1.98, 1.1); land("#s10-a", 3.9);
+    land("#s10-m1b", 8.71, 1.3); blurIn("#s10-al", 8.71);
+    land("#s10-m2", 11.6, 1.1); land("#s10-b", 11.6);
+    land("#s10-m3", 14.98, 1.1); land("#s10-c", 14.98);
+    land("#s10-m4", 16.17, 1.1); land("#s10-d", 16.17);
+    land("#s10-m5", 18.08, 1.1); land("#s10-e", 18.08);
+
+    blurOut("#s10-stage", 19.4, 0.25);
+    window.__timelines["fcode"] = tl;
+  </script>
+</template>

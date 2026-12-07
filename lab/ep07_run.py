@@ -367,7 +367,7 @@ def bots():
 
 def chgshot(name="c_chg"):
     rows = e.val("""local l=E6F('TfrmChangedAddresses').Changedlist local s='' for i=0,l.Items.Count-1 do
-      s=s..l.Items[i].Caption..' | '..l.Items[i].SubItems[0]..' | '..l.Items[i].SubItems[1]..'\n' end return s""")
+      s=s..l.Items[i].Caption..' | '..l.Items[i].SubItems[0]..' | '..l.Items[i].SubItems[1]..'\\n' end return s""")
     print(rows, c.truth())
     open(os.path.join(e.RAW, name + ".txt"), "w").write(rows)
     e.shot(name, "Accessed addresses")
@@ -416,6 +416,76 @@ def log(addr=0x4C73EF, secs=20, name="log"):
     r = luaf(DUMP)
     luaf(f"debug_removeBreakpoint(0x{addr:X}) return 1")
     open(os.path.join(e.RAW, name + ".txt"), "w").write(r)
+
+
+def aim(dx=0, dy=0):
+    """Turn the player's view with relative mouse moves (the game reads raw mouse motion)."""
+    import ctypes
+    e.front("game")
+    time.sleep(0.4)
+    e.fire(1, 0.5)
+    for _ in range(20):
+        ctypes.windll.user32.mouse_event(1, int(dx) // 20, int(dy) // 20, 0, 0)
+        time.sleep(0.02)
+    time.sleep(0.4)
+    e.shot("s_aim", "game")
+
+
+def right():
+    aim(800, 0)
+
+
+def down():
+    aim(0, 260)
+
+
+def newmem():
+    b = bytes.fromhex(c.truth()["code"].replace(" ", ""))
+    return 0x4C73EF + 5 + int.from_bytes(b[4:8], "little")
+
+
+def v1test():
+    """Bots in the match, the blunt script on: who goes through the new memory, and does anyone's magazine drop?"""
+    script_on(True)
+    log(newmem(), 25, "log_v1")
+    script_on(False)
+
+
+def v2on():
+    """Tick version 2 with a real click, then the jump and the new memory in the disassembler."""
+    e.front("ce")
+    x, y = row(1)
+    e.click(x + 21, y)
+    time.sleep(0.8)
+    e.cclick("main", "foundcountlabel")
+    e.shot("t2_on", "ce")
+    t = newmem()
+    st(newmem2="%08X" % t, jmp2=c.truth()["code"])
+    mv(t, t)
+    e.shot("j_newmem2", "Memory Viewer", True)
+    r = luaf(f"local a=0x{t:X} local s='' for i=1,6 do s=s..disassemble(a)..'\\n' a=a+getInstructionSize(a) end return s")
+    open(os.path.join(e.RAW, "newmem2.txt"), "w").write(r)
+
+
+def v2proof(secs=25):
+    """Find out what addresses the dec inside the new memory accesses: with version 2 it never runs for our own player."""
+    t = newmem()
+    d = int(e.val(f"local a=0x{t:X} for i=1,6 do if disassemble(a):find('dec') then return a end a=a+getInstructionSize(a) end return 0"))
+    print("dec at %08X" % d)
+    luaf(f"local m=getMemoryViewForm() m.DisassemblerView.TopAddress=0x{t:X} m.DisassemblerView.SelectedAddress=0x{d:X} return 1")
+    time.sleep(0.5)
+    e.shot("j_newmem2_dec", "Memory Viewer", True)
+    luaf("""if not debug_isDebugging() then debugProcess() end
+      createTimer(500,function() getMemoryViewForm().Findoutwhataddressesthisinstructionaccesses1.doClick() end) return 1""")
+    time.sleep(2.5)
+    luaf("local f=E6F('TfrmChangedAddresses') f.Left=100 f.Top=945 f.Width=640 f.Height=360 return f.Caption")
+    before = c.truth()["mag"]
+    e.fire(1, 0.8)
+    e.fire(4, 1.0)
+    print("my magazine before and after my own shots:", before, c.truth()["mag"])
+    time.sleep(secs)
+    chgshot("c_v2")
+    e.shot("c_v2_game", "game")
 
 
 def script_on(on=True):
@@ -475,7 +545,8 @@ def dis_scroll(name="d_fields", names=True):
     e.front("Structure dissect")
     e.click(x + 250, y + 182)
     e.keys("{HOME}", 0.05)
-    e.keys("{DOWN 85}", 0.01)
+    n = int(e.val("local st=E7D.MainStruct for i=0,st.Count-1 do if st.Element[i].Offset==0x140 then return i end end return 81"))
+    e.keys("{DOWN %d}" % (n + 5), 0.01)
     e.keys("{UP 4}", 0.03)
     time.sleep(0.6)
     e.click(x + 900, y + 60)

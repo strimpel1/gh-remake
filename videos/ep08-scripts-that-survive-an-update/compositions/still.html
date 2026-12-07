@@ -1,0 +1,77 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background-color: #E4F2EC;
+      background-image:
+        linear-gradient(#9CCFC0 3px, transparent 3px), linear-gradient(90deg, #9CCFC0 3px, transparent 3px),
+        linear-gradient(#C4E3D9 1px, transparent 1px), linear-gradient(90deg, #C4E3D9 1px, transparent 1px);
+      background-size: 60px 60px, 60px 60px, 20px 20px, 20px 20px; }
+
+    .s32-stage { position: absolute; inset: 0; }
+    .s32-h { position: absolute; font-family: 'Archivo Black', sans-serif; font-size: 96px; line-height: 1.05; letter-spacing: -0.01em; color: #0B2A30; }
+    .s32-m { position: absolute; font-family: 'IBM Plex Mono', monospace; font-weight: 700; font-size: 54px; line-height: 1.15; color: #2E6B63; }
+    .s32-acc { color: #E8490F; }
+    .s32-dim { color: #6A9188; }
+    .s32-cell { position: absolute; background: #fff; border: 8px solid #0B2A30; box-shadow: 10px 10px 0 #0B2A30;
+      font-family: 'IBM Plex Mono', monospace; font-weight: 700; text-align: center; color: #0B2A30; }
+    .s32-cell.on { background: #FF5A1F; color: #fff; }
+    .s32-tile { position: absolute; background: #FF5A1F; color: #fff; border: 12px solid #0B2A30; box-shadow: 16px 16px 0 #0B2A30;
+      font-family: 'IBM Plex Mono', monospace; font-weight: 700; text-align: center; }
+    .s32-card { position: absolute; background: #fff; color: #0B2A30; border: 8px solid #0B2A30; box-shadow: 10px 10px 0 #0B2A30;
+      font-family: 'IBM Plex Mono', monospace; font-weight: 700; text-align: center; }
+    .s32-card.on { background: #FF5A1F; color: #fff; }
+    .s32-card.soft { background: #CFE9DF; }
+    .s32-bar { position: absolute; background: #0B2A30; }
+    .s32-shot { position: absolute; overflow: hidden; background: #fff; border: 8px solid #0B2A30; box-shadow: 12px 12px 0 #0B2A30; }
+    .s32-shot img, .s32-shot video { position: absolute; display: block; max-width: none; }
+    .s32-mark { position: absolute; border: 8px solid #FF5A1F; border-radius: 12px; box-shadow: 0 0 0 6px rgba(255, 90, 31, 0.28); }
+    .s32-tag { position: absolute; background: #FF5A1F; color: #fff; border: 6px solid #0B2A30; box-shadow: 8px 8px 0 #0B2A30;
+      font-family: 'IBM Plex Mono', monospace; font-weight: 700; padding: 6px 22px; white-space: nowrap; }
+    .s32-term { position: absolute; background: #0B2A30; border: 8px solid #0B2A30; box-shadow: 12px 12px 0 #2E6B63; padding: 26px 34px;
+      font-family: 'IBM Plex Mono', monospace; font-weight: 500; color: #E4F2EC; white-space: pre; }
+    .s32-term .hi { color: #FF9A6B; font-weight: 700; }
+    .s32-term .dimc { color: #7FB5A8; }
+    .s32-media { position: absolute; inset: 0; }
+  </style>
+  <div id="root" data-composition-id="still" data-width="1920" data-height="1080">
+    <div id="s32-stage" class="clip s32-stage" data-start="0" data-duration="16.8">
+      <div id="s32-t" class="s32-h" style="left: 80px; top: 40px; font-size: 72px">when the code itself changed</div>
+      <div id="s32-er" class="s32-shot" style="left: 80px; top: 170px; width: 800px; height: 330px"><img src="assets/shots/err_aob.png" style="left: 0.0px; top: 0.0px; width: 784.0px; height: 314.3px"></div>
+      <div id="s32-g" class="s32-tag" style="left: 80px; top: 520px; font-size: 30px">real message: the signature without wildcards, in build 2</div>
+      <div id="s32-c" class="s32-m" style="left: 960px; top: 200px; font-size: 44px">no match = no write.<br>nothing gets damaged.</div>
+      <div id="s32-a" class="s32-card soft" style="left: 80px; top: 640px; width: 540px; height: 130px; line-height: 114px; font-size: 40px">scan for the value</div>
+      <div id="s32-al" class="s32-m" style="left: 80px; top: 785px; font-size: 36px; color: #6A9188">episode 5</div>
+      <div id="s32-b1" class="s32-bar" style="left: 620px; top: 698px; width: 70px; height: 14px"></div>
+      <div id="s32-b" class="s32-card soft" style="left: 690px; top: 640px; width: 540px; height: 130px; line-height: 114px; font-size: 40px">what writes to it?</div>
+      <div id="s32-bl" class="s32-m" style="left: 690px; top: 785px; font-size: 36px; color: #6A9188">episode 6</div>
+      <div id="s32-b2" class="s32-bar" style="left: 1230px; top: 698px; width: 70px; height: 14px"></div>
+      <div id="s32-d" class="s32-card on" style="left: 1300px; top: 640px; width: 540px; height: 130px; line-height: 114px; font-size: 44px">new signature</div>
+      <div id="s32-dl" class="s32-m" style="left: 1300px; top: 785px; font-size: 36px; color: #6A9188">episode 7 and today</div>
+      <div id="s32-e" class="s32-m" style="left: 80px; top: 880px; font-size: 36px">several scripts for one object broke together? its structure probably grew</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const blurIn = (sel, t, d = 0.2) =>
+      tl.fromTo(sel, { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: d, ease: "power2.out" }, t);
+    const blurOut = (sel, t, d = 0.2) => tl.to(sel, { opacity: 0, filter: "blur(8px)", duration: d, ease: "power2.in" }, t);
+    const land = (sel, t, from = 1.3, d = 0.35) =>
+      tl.fromTo(sel, { opacity: 0, scale: from }, { opacity: 1, scale: 1, duration: d, ease: "expo.out" }, t);
+    const each = (sel, t, gap = 0.12, from = 1.3) =>
+      tl.fromTo(sel, { opacity: 0, scale: from }, { opacity: 1, scale: 1, duration: 0.3, ease: "expo.out", stagger: gap }, t);
+    const wipe = (sel, t, d = 0.3) =>
+      tl.fromTo(sel, { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: d, ease: "power2.out" }, t);
+    const dim = (sel, t, to = 0.3) => tl.to(sel, { opacity: to, duration: 0.3, ease: "power2.inOut" }, t);
+    blurIn("#s32-stage", 0, 0.25);
+
+    wipe("#s32-t", 0.3, 0.6);
+    land("#s32-er", 1.0, 1.03, 0.4); land("#s32-g", 6.75);
+    blurIn("#s32-c", 8.68);
+    land("#s32-a", 11.48); blurIn("#s32-al", 11.68);
+    wipe("#s32-b1", 13.0, 0.2); land("#s32-b", 13.2); blurIn("#s32-bl", 13.6);
+    wipe("#s32-b2", 14.35, 0.2); land("#s32-d", 14.55); blurIn("#s32-dl", 14.81);
+    blurIn("#s32-e", 10.62);
+
+    blurOut("#s32-stage", 16.5, 0.25);
+    window.__timelines["still"] = tl;
+  </script>
+</template>

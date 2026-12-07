@@ -1,0 +1,3 @@
+F3 0F 5C C8 0F 28 C1 48 8B 44 24 08 F3 0F 11 40 04 8B 05 ?? ?? ?? ??
+true 1/true
+findme.exe+108A 
