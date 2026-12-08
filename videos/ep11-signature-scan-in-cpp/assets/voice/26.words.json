@@ -1,182 +1,214 @@
 {
- "key": "f81fb4c228dc7082a9b3dbfa092470eedf18f72c",
- "text": "Now all six bytes. One B nine thousand bytes, in five regions: the same ones episode four found in the section table, with the code at plus one thousand. One result: plus C seven three E F, the address we typed in last time.",
+ "key": "fb519aa12ed223e1bae3d5aa9dbf07ea0f991a37",
+ "text": "Now all six bytes. One B nine thousand bytes, in five regions: the header, then the sections from episode four's table. Two neighbours with the same protection share one region. The code is at plus one thousand. One result: plus C seven three E F, the address we typed in last time.",
  "words": [
   [
    "Now",
-   0.091
+   0.078
   ],
   [
    "all",
-   0.599
+   0.651
   ],
   [
    "six",
-   0.938
+   0.99
   ],
   [
    "bytes",
-   1.25
+   1.315
   ],
   [
    "One",
-   2.188
+   2.305
   ],
   [
    "B",
-   2.487
+   2.63
   ],
   [
    "nine",
-   2.656
+   2.799
   ],
   [
    "thousand",
-   2.969
+   3.138
   ],
   [
    "bytes",
-   3.359
+   3.542
   ],
   [
    "in",
-   4.128
+   4.362
   ],
   [
    "five",
-   4.31
+   4.557
   ],
   [
    "regions",
-   4.622
+   4.935
   ],
   [
    "the",
-   5.651
+   6.003
   ],
   [
-   "same",
-   5.755
+   "header",
+   6.094
   ],
   [
-   "ones",
-   6.159
+   "then",
+   6.992
+  ],
+  [
+   "the",
+   7.148
+  ],
+  [
+   "sections",
+   7.24
+  ],
+  [
+   "from",
+   7.786
   ],
   [
    "episode",
-   6.497
+   8.125
   ],
   [
-   "four",
-   7.018
-  ],
-  [
-   "found",
-   7.383
-  ],
-  [
-   "in",
-   7.695
-  ],
-  [
-   "the",
-   7.76
-  ],
-  [
-   "section",
-   7.852
+   "four's",
+   8.594
   ],
   [
    "table",
-   8.268
+   9.01
+  ],
+  [
+   "Two",
+   9.896
+  ],
+  [
+   "neighbours",
+   10.143
   ],
   [
    "with",
-   9.089
+   10.677
   ],
   [
    "the",
-   9.219
+   10.82
   ],
   [
-   "code",
-   9.336
+   "same",
+   10.924
   ],
   [
-   "at",
-   9.805
+   "protection",
+   11.289
   ],
   [
-   "plus",
-   10.0
+   "share",
+   11.888
   ],
   [
    "one",
-   10.586
+   12.344
   ],
   [
-   "thousand",
-   10.938
+   "region",
+   12.591
   ],
   [
-   "One",
-   12.018
+   "The",
+   13.49
   ],
   [
-   "result",
-   12.266
-  ],
-  [
-   "plus",
-   13.203
-  ],
-  [
-   "C",
+   "code",
    13.581
   ],
   [
+   "is",
+   14.049
+  ],
+  [
+   "at",
+   14.258
+  ],
+  [
+   "plus",
+   14.427
+  ],
+  [
+   "one",
+   14.831
+  ],
+  [
+   "thousand",
+   15.091
+  ],
+  [
+   "One",
+   16.081
+  ],
+  [
+   "result",
+   16.302
+  ],
+  [
+   "plus",
+   17.24
+  ],
+  [
+   "C",
+   17.591
+  ],
+  [
    "seven",
-   13.802
+   17.839
   ],
   [
    "three",
-   14.232
+   18.268
   ],
   [
    "E",
-   14.544
+   18.594
   ],
   [
    "F",
-   14.661
+   18.737
   ],
   [
    "the",
-   15.365
+   19.414
   ],
   [
    "address",
-   15.534
+   19.596
   ],
   [
    "we",
-   16.016
+   20.078
   ],
   [
    "typed",
-   16.146
+   20.208
   ],
   [
    "in",
-   16.562
+   20.612
   ],
   [
    "last",
-   16.706
+   20.781
   ],
   [
    "time",
-   17.005
+   21.081
   ]
  ]
 }

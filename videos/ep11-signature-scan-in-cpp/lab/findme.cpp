@@ -1,7 +1,7 @@
 // findme.cpp: one tiny console "game", built twice, to practise signatures on. Yours, offline, nothing to break.
 // Game Hacking from Scratch, episode 8.
 //
-//   Build both versions (MSVC, 64-bit):   build_both.bat
+//   Build both versions (MSVC, 64-bit):   build.bat (episode 11 lab)
 //       build1\findme.exe    the game as it shipped
 //       build2\findme.exe    the same game after an "update": one new function (rest) and one new key
 //   Run:  build1\findme.exe      or      build2\findme.exe

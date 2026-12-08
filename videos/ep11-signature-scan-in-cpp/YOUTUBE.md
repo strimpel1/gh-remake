@@ -10,6 +10,8 @@
 
 Game Hacking from Scratch, Episode 11. Last time our C++ trainer patched the game at an address we typed in, and an update can move that address. Today the trainer finds the code itself, by its bytes: episode 8's signature, searched from our own program, the way Cheat Engine did it for us. We turn a pattern like "F3 0F 5C C8 ?? ??" into bytes and a list of which ones count, ask Windows where every region of the module starts and ends with VirtualQueryEx, read each readable region in one piece, and patch only when there is exactly one result. Proof: the same trainer.exe, not rebuilt, patches Find Me build 1 and build 2, whose code sits at different places, and then finds AssaultCube's dec [eax] by six bytes alone.
 
+Which byte of a signature would you turn into a wildcard first, and why? Tell me in the comments.
+
 📚 IN THIS EPISODE
 ✅ Why a fixed address belongs to one build, and why the bytes survive an update
 ✅ Episode 8's signature: 23 bytes, the last four of them wildcards
@@ -54,7 +56,7 @@ Everything in this series is practiced on open-source games, offline, and on pro
 2:31 Job 2: the module's base and size
 2:46 A module is several regions
 3:04 Reading 64 KB at a time: error 299
-3:23 One bad page fails the whole read
+3:23 One bad page fails the call
 3:39 Job 3: VirtualQueryEx, region by region
 3:59 One more right: PROCESS_QUERY_INFORMATION
 4:14 The scan of Find Me
@@ -65,14 +67,14 @@ Everything in this series is practiced on open-source games, offline, and on pro
 5:37 End: the bytes back
 5:50 Build 2: the same trainer
 6:21 AssaultCube: episode 8's six bytes
-6:37 FF 08 alone: 54 results
-6:52 Six bytes: exactly one
-7:10 The patch, in the game
-7:26 End, in the game
-7:40 No address anywhere
-7:58 Recap
-8:18 Practice
-8:40 Next: a trainer worth keeping
+6:38 FF 08 alone: 54 results
+7:00 Six bytes: exactly one
+7:23 The patch, in the game
+7:38 End, in the game
+7:52 No address anywhere
+8:10 Recap
+8:30 Practice
+8:52 Next: a trainer worth keeping
 
 ▶️ New to C++? Start with the full C++ course on this channel.
 🤖 Created with AI assistance.

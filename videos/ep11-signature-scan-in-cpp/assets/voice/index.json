@@ -119,18 +119,18 @@
   },
   {
    "id": "24",
-   "duration": 15.588,
-   "text": "Now the game. Episode eight's six bytes: F F zero eight, the dec at E A X, then eight D, four four, two four, one C, the L E A after it. In Cheat Engine, they found exactly one place."
+   "duration": 16.254,
+   "text": "Now the game. Episode eight's six bytes: F F zero eight, the dec at the address in E A X, then eight D, four four, two four, one C, the L E A after it. In Cheat Engine, they found exactly one place."
   },
   {
    "id": "25",
-   "duration": 13.173,
-   "text": "First, only F F zero eight. In A C client's own module: fifty-four results, forty-four of them in the code alone. Two bytes are not a signature, and the trainer refuses."
+   "duration": 20.59,
+   "text": "First, only F F zero eight. In A C client's own module: fifty-four results, forty-four of them in the code. Cheat Engine said fifty-three in episode eight: Writable was not ticked, so it skipped the one in read write memory. Two bytes are not a signature, and the trainer refuses."
   },
   {
    "id": "26",
-   "duration": 17.74,
-   "text": "Now all six bytes. One B nine thousand bytes, in five regions: the same ones episode four found in the section table, with the code at plus one thousand. One result: plus C seven three E F, the address we typed in last time."
+   "duration": 21.789,
+   "text": "Now all six bytes. One B nine thousand bytes, in five regions: the header, then the sections from episode four's table. Two neighbours with the same protection share one region. The code is at plus one thousand. One result: plus C seven three E F, the address we typed in last time."
   },
   {
    "id": "27",

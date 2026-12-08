@@ -410,7 +410,7 @@ scenes = [
     Scene("inaccessible", "Microsoft's documentation says it plainly: the read fails if it crosses into an area of the process that is "
                           "inaccessible. Here our signature sat in the first piece, so it was found. In the last forty-four K, nothing would "
                           "ever be.",
-          body=txt("@p-t", 80, 40, "one bad page fails the whole read", "h", fs=66)
+          body=txt("@p-t", 80, 40, "one bad page fails the call", "h", fs=66)
           + card("@p-q0", 80, 180, 1760, 200, "", 30, "soft")
           + txt("@p-q", 110, 205, "ReadProcessMemory, Microsoft Learn:", "m", fs=34, color=DIMC)
           + txt("@p-q2", 110, 265, "&quot;The function fails if the requested read operation crosses", "m", fs=38)
@@ -598,7 +598,7 @@ scenes = [
 """),
 
     # ------------------------------------------------------------------ the game
-    Scene("gsig", "Now the game. Episode eight's six bytes: F F zero eight, the dec at E A X, then eight D, four four, two four, one C, the "
+    Scene("gsig", "Now the game. Episode eight's six bytes: F F zero eight, the dec at the address in E A X, then eight D, four four, two four, one C, the "
                   "L E A after it. In Cheat Engine, they found exactly one place.",
           body=txt("@p-t", 80, 40, "AssaultCube: episode 8's six bytes", "h", fs=64)
           + term("@p-d", 80, 170, 1300, ["ac_client.exe+C73EC   8B 46 14      mov eax,[esi+14]",
@@ -617,38 +617,43 @@ scenes = [
     land("#@p-a", <<exactly>>); blurIn("#@p-al", <<cheat>>);
 """),
 
-    Scene("gtwo", "First, only F F zero eight. In A C client's own module: fifty-four results, forty-four of them in the code alone. Two "
-                  "bytes are not a signature, and the trainer refuses.",
+    Scene("gtwo", "First, only F F zero eight. In A C client's own module: fifty-four results, forty-four of them in the code. "
+                  "Cheat Engine said fifty-three in episode eight: Writable was not ticked, so it skipped the one in read write memory. "
+                  "Two bytes are not a signature, and the trainer refuses.",
           body=txt("@p-t", 80, 40, '"FF 08" alone: 54 results', "h", fs=68)
           + g_two.html()
           + cm(g_two, "@p-m1", 6, 0, 36) + cm(g_two, "@p-m2", 10, 3, 40) + cm(g_two, "@p-m3", 23, 0, 51)
           + tag("@p-g", 1000, 170, 'trainer.exe ac_client.exe "FF 08"', 28)
           + tile("@p-a", 1000, 300, 700, 140, "54", 90) + txt("@p-al", 1000, 470, "44 in the code region", "m", fs=40)
-          + txt("@p-e", 1000, 600, "the trainer refuses:<br>nothing is patched", "m", fs=40, color=ACC),
+          + txt("@p-c", 1000, 560, "episode 8, Cheat Engine: 53<br>(Writable not ticked: the 1 in<br>read write memory skipped)", "m", fs=34, color=DIMC)
+          + txt("@p-e", 1000, 760, "the trainer refuses:<br>nothing is patched", "m", fs=40, color=ACC),
           js="""
     wipe("#@p-t", 0.3, 0.5);
     land("#@p-k", 0.3, 1.02, 0.4); land("#@p-g", 0.9);
     land("#@p-m3", <<results>>, 1.05); land("#@p-a", <<fifty-four>>);
     land("#@p-m2", <<forty-four>>, 1.05); blurIn("#@p-al", <<code>>);
+    blurIn("#@p-c", <<fifty-three>>);
     blurIn("#@p-e", <<signature>>);
 """),
 
-    Scene("gscan", "Now all six bytes. One B nine thousand bytes, in five regions: the same ones episode four found in the section "
-                   "table, with the code at plus one thousand. One result: plus C seven three E F, the address we typed in last time.",
+    Scene("gscan", "Now all six bytes. One B nine thousand bytes, in five regions: the header, then the sections from episode four's "
+                   "table. Two neighbours with the same protection share one region. The code is at plus one thousand. One result: plus "
+                   "C seven three E F, the address we typed in last time.",
           body=txt("@p-t", 80, 40, "six bytes: exactly one", "h", fs=72)
           + g_scan.html()
           + cm(g_scan, "@p-m1", 5, 26, 12) + cm(g_scan, "@p-m2", 10, 3, 39) + cm(g_scan, "@p-m3", 15, 3, 32)
           + tag("@p-g", 80, 580, "trainer.exe ac_client.exe, the same game run", 28)
           + card("@p-a", 1000, 180, 840, 110, "episode 4: .text at 401000", 38, "soft")
-          + txt("@p-al", 1000, 310, "400000 + 1000: execute and read", "m", fs=34, color=DIMC)
-          + tile("@p-b", 1000, 400, 840, 150, "+C73EF", 90)
-          + txt("@p-bl", 1000, 580, "episode 10: typed in.<br>today: found by its bytes", "m", fs=40)
+          + txt("@p-al", 1000, 306, "+0: the header, not a section", "m", fs=30, color=DIMC)
+          + txt("@p-al2", 1000, 350, "+1A5000: _RDATA and .rsrc, one region", "m", fs=30, color=DIMC)
+          + tile("@p-b", 1000, 420, 840, 150, "+C73EF", 90)
+          + txt("@p-bl", 1000, 600, "episode 10: typed in.<br>today: found by its bytes", "m", fs=40)
           + txt("@p-e", 80, 690, "a 32-bit game, a 64-bit trainer: the scan only compares bytes", "m", fs=34, color=DIMC),
           js="""
     wipe("#@p-t", 0.3, 0.5);
     land("#@p-k", 0.3, 1.02, 0.4); land("#@p-g", 0.9); blurIn("#@p-e", 1.3);
     land("#@p-m1", <<nine>>, 1.05);
-    land("#@p-a", <<section>>); blurIn("#@p-al", <<section+0.4>>);
+    blurIn("#@p-al", <<header>>); land("#@p-a", <<table>>); blurIn("#@p-al2", <<share>>);
     land("#@p-m2", <<code>>, 1.05);
     land("#@p-m3", <<result>>, 1.05); land("#@p-b", <<plus#2>>); blurIn("#@p-bl", <<plus#2+0.6>>);
 """),
@@ -754,7 +759,7 @@ scenes = [
           + txt("@p-q3", 192, 850, '<span class="@p-acc">Tell me in the comments.</span>', "m", fs=46),
           js="""
     blurIn("#@p-s", 0.3);
-    land("#@p-x", <<end>>); land("#@p-y", <<stays>>);
+    land("#@p-x", <<only>>); land("#@p-y", <<stays>>);
     wipe("#@p-a", <<twelve>>, 0.6); wipe("#@p-b", <<keeping>>, 0.5);
     blurIn("#@p-q", <<byte-0.2>>); blurIn("#@p-q2", <<wildcard>>); blurIn("#@p-q3", <<tell-0.2>>);
 """),

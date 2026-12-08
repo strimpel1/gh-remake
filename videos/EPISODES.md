@@ -197,6 +197,9 @@ before its first episode is made.
 - **A game recording that runs ahead of the voice is paused, not sped up:** hold one frame at a quiet moment
   (`prep_clips.py` in ep10 takes a `(raw time, seconds)` hold) and check the events on snapshot frames at their words.
 - Hex and addresses are spelled for the voice the way episodes 1 and 2 do it ("zero zero eight nine, seven eight six C").
+- **"These are the same as episode N's X" is checked item by item against the real table**; a module's regions are the
+  header plus its sections, and neighbouring sections with the same protection merge into one region (ep11: five
+  regions are not episode 4's five sections).
 
 ## Before you call it done
 
