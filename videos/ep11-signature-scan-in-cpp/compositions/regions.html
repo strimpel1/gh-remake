@@ -1,0 +1,82 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background-color: #E4F2EC;
+      background-image:
+        linear-gradient(#9CCFC0 3px, transparent 3px), linear-gradient(90deg, #9CCFC0 3px, transparent 3px),
+        linear-gradient(#C4E3D9 1px, transparent 1px), linear-gradient(90deg, #C4E3D9 1px, transparent 1px);
+      background-size: 60px 60px, 60px 60px, 20px 20px, 20px 20px; }
+
+    .s11-stage { position: absolute; inset: 0; }
+    .s11-h { position: absolute; font-family: 'Archivo Black', sans-serif; font-size: 96px; line-height: 1.05; letter-spacing: -0.01em; color: #0B2A30; }
+    .s11-m { position: absolute; font-family: 'IBM Plex Mono', monospace; font-weight: 700; font-size: 54px; line-height: 1.15; color: #2E6B63; }
+    .s11-acc { color: #E8490F; }
+    .s11-dim { color: #6A9188; }
+    .s11-cell { position: absolute; background: #fff; border: 8px solid #0B2A30; box-shadow: 10px 10px 0 #0B2A30;
+      font-family: 'IBM Plex Mono', monospace; font-weight: 700; text-align: center; color: #0B2A30; }
+    .s11-cell.on { background: #FF5A1F; color: #fff; }
+    .s11-tile { position: absolute; background: #FF5A1F; color: #fff; border: 12px solid #0B2A30; box-shadow: 16px 16px 0 #0B2A30;
+      font-family: 'IBM Plex Mono', monospace; font-weight: 700; text-align: center; }
+    .s11-card { position: absolute; background: #fff; color: #0B2A30; border: 8px solid #0B2A30; box-shadow: 10px 10px 0 #0B2A30;
+      font-family: 'IBM Plex Mono', monospace; font-weight: 700; text-align: center; }
+    .s11-card.on { background: #FF5A1F; color: #fff; }
+    .s11-card.soft { background: #CFE9DF; }
+    .s11-bar { position: absolute; background: #0B2A30; }
+    .s11-shot { position: absolute; overflow: hidden; background: #fff; border: 8px solid #0B2A30; box-shadow: 12px 12px 0 #0B2A30; }
+    .s11-shot img, .s11-shot video { position: absolute; display: block; max-width: none; }
+    .s11-mark { position: absolute; border: 8px solid #FF5A1F; border-radius: 12px; box-shadow: 0 0 0 6px rgba(255, 90, 31, 0.28); }
+    .s11-tag { position: absolute; background: #FF5A1F; color: #fff; border: 6px solid #0B2A30; box-shadow: 8px 8px 0 #0B2A30;
+      font-family: 'IBM Plex Mono', monospace; font-weight: 700; padding: 6px 22px; white-space: nowrap; }
+    .s11-term { position: absolute; background: #0B2A30; border: 8px solid #0B2A30; box-shadow: 12px 12px 0 #2E6B63; padding: 26px 34px;
+      font-family: 'IBM Plex Mono', monospace; font-weight: 500; color: #E4F2EC; white-space: pre; }
+    .s11-term .hi { color: #FF9A6B; font-weight: 700; }
+    .s11-term .dimc { color: #7FB5A8; }
+    .s11-media { position: absolute; inset: 0; }
+  </style>
+  <div id="root" data-composition-id="regions" data-width="1920" data-height="1080">
+    <div id="s11-stage" class="clip s11-stage" data-start="0" data-duration="17.7">
+      <div id="s11-t" class="s11-h" style="left: 80px; top: 40px; font-size: 72px">a module is several regions</div>
+      <div id="s11-l" class="s11-m" style="left: 80px; top: 180px; font-size: 40px">findme.exe in memory: 2B000 bytes, five regions</div>
+      <div id="s11-r0" class="s11-card soft" style="left: 80px; top: 260px; width: 41px; height: 140px; line-height: 124px; font-size: 30px"></div>
+      <div id="s11-o0" class="s11-m" style="left: 80px; top: 418px; font-size: 28px; color: #6A9188">+0</div>
+      <div id="s11-r1" class="s11-card on" style="left: 121px; top: 260px; width: 982px; height: 140px; line-height: 124px; font-size: 30px">execute read</div>
+      <div id="s11-o1" class="s11-m" style="left: 121px; top: 418px; font-size: 28px; color: #6A9188">+1000</div>
+      <div id="s11-r2" class="s11-card soft" style="left: 1103px; top: 260px; width: 491px; height: 140px; line-height: 124px; font-size: 30px">read only</div>
+      <div id="s11-o2" class="s11-m" style="left: 1103px; top: 418px; font-size: 28px; color: #6A9188">+19000</div>
+      <div id="s11-r3" class="s11-card soft" style="left: 1594px; top: 260px; width: 82px; height: 140px; line-height: 124px; font-size: 30px"></div>
+      <div id="s11-r4" class="s11-card soft" style="left: 1676px; top: 260px; width: 164px; height: 140px; line-height: 124px; font-size: 30px"></div>
+      <div id="s11-o4" class="s11-m" style="left: 1676px; top: 418px; font-size: 28px; color: #6A9188">+27000</div>
+      <div id="s11-a" class="s11-card on" style="left: 80px; top: 520px; width: 540px; height: 120px; line-height: 104px; font-size: 46px">execute read</div>
+      <div id="s11-al" class="s11-m" style="left: 80px; top: 660px; font-size: 40px">the code</div>
+      <div id="s11-b" class="s11-card soft" style="left: 690px; top: 520px; width: 540px; height: 120px; line-height: 104px; font-size: 46px">read only</div>
+      <div id="s11-bl" class="s11-m" style="left: 690px; top: 660px; font-size: 40px">constants</div>
+      <div id="s11-c" class="s11-card soft" style="left: 1300px; top: 520px; width: 540px; height: 120px; line-height: 104px; font-size: 46px">read write</div>
+      <div id="s11-cl" class="s11-m" style="left: 1300px; top: 660px; font-size: 40px">globals</div>
+      <div id="s11-e" class="s11-m" style="left: 80px; top: 790px; font-size: 38px; color: #6A9188">episode 2: the memory map. episode 4: the section table</div>
+      <div id="s11-f" class="s11-m" style="left: 80px; top: 870px; font-size: 30px; color: #6A9188">sizes as VirtualQueryEx reported them, build 1</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const blurIn = (sel, t, d = 0.2) =>
+      tl.fromTo(sel, { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: d, ease: "power2.out" }, t);
+    const blurOut = (sel, t, d = 0.2) => tl.to(sel, { opacity: 0, filter: "blur(8px)", duration: d, ease: "power2.in" }, t);
+    const land = (sel, t, from = 1.3, d = 0.35) =>
+      tl.fromTo(sel, { opacity: 0, scale: from }, { opacity: 1, scale: 1, duration: d, ease: "expo.out" }, t);
+    const each = (sel, t, gap = 0.12, from = 1.3) =>
+      tl.fromTo(sel, { opacity: 0, scale: from }, { opacity: 1, scale: 1, duration: 0.3, ease: "expo.out", stagger: gap }, t);
+    const wipe = (sel, t, d = 0.3) =>
+      tl.fromTo(sel, { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: d, ease: "power2.out" }, t);
+    const dim = (sel, t, to = 0.3) => tl.to(sel, { opacity: to, duration: 0.3, ease: "power2.inOut" }, t);
+    blurIn("#s11-stage", 0, 0.25);
+
+    wipe("#s11-t", 0.3, 0.5); blurIn("#s11-l", 0.5);
+    each("#s11-r0, #s11-r1, #s11-r2, #s11-r3, #s11-r4", 2.24, 0.12); each("#s11-o0, #s11-o1, #s11-o2, #s11-o4", 2.44, 0.12); blurIn("#s11-f", 2.84);
+    blurIn("#s11-e", 3.72);
+    land("#s11-a", 11.47); blurIn("#s11-al", 11.67);
+    land("#s11-b", 13.58); blurIn("#s11-bl", 13.78);
+    land("#s11-c", 15.19); blurIn("#s11-cl", 15.39);
+
+    blurOut("#s11-stage", 17.4, 0.25);
+    window.__timelines["regions"] = tl;
+  </script>
+</template>

@@ -332,3 +332,47 @@ Verified on this PC (Windows 11 Pro 10.0.26300, not elevated), 64-bit trainer ag
   (5b588e6ff7710fa0170553506a50bfa14750ccb438a154e4ea0e0b1ba621cefb): only the running process's memory changed.
 - `target.exe` (episode 10's, built by `build.bat`): `fire()` is at `target.exe+1000` (`__declspec(noinline)`), its
   `dec eax` (FF C8) at `+100D`; `g_player` at `+25B80` as in episode 9. Capture run: process 40380, base 7FF74F140000.
+
+## A signature scan from your own C++ program: VirtualQueryEx, region by region (episode 11)
+
+| Script | What it does |
+|---|---|
+| `ep11_cap.py con/type/keys/shot/hot/game/gkeys/gcmd/fire/truth/stop` | Episode 10's tools, pointed at `videos/ep11-signature-scan-in-cpp/lab` and `shots/ep11` (`stop` also ends findme.exe and trainer_chunks.exe) |
+| `ep11_cap.py findme 1 x y` | Episode 8's findme.exe (build 1 or 2, built by episode 11's `build.bat`) in its own classic console, Consolas like the trainer's |
+| `ep11_cap.py rec name x y w h "<steps>"` | Episode 10's recorder; the steps file gives the time of every key (`keys:findme:h` for findme's own H key) |
+
+Notes on driving this machine:
+- `build.bat` cannot be started by name from Git Bash here (NoDefaultCurrentDirectoryInExePath is set): use
+  `cmd //c ".\build.bat"`. A harmless "vswhere.exe is not recognized" line appears when run from bash.
+- Before recording in the game: start the trainer first, reload (`gkeys r`), then `fire 0.05` to make the game grab the
+  mouse, and check the cursor is hidden. In the first attempt the game had not grabbed the mouse and the recording shows
+  no shot fired.
+- Console stills are cropped from the client area at x 902 (not 901: one grey pixel column of the frame showed).
+
+Verified on this PC (Windows 11 Pro 10.0.26300, not elevated), 64-bit trainer:
+- `VirtualQueryEx` with a handle opened with only one of `PROCESS_VM_READ`, `PROCESS_VM_WRITE`, `PROCESS_VM_OPERATION` or
+  `SYNCHRONIZE`, or with `VM_READ | VM_WRITE | SYNCHRONIZE`: fails, error 5. With `PROCESS_QUERY_LIMITED_INFORMATION` or
+  `PROCESS_QUERY_INFORMATION`: works. With episode 10's four rights together (`VM_READ | VM_WRITE | VM_OPERATION |
+  SYNCHRONIZE`) it also worked. Microsoft's page for `VirtualQueryEx` says "The handle must have been opened with the
+  PROCESS_QUERY_INFORMATION access right", so `trainer.exe` adds it (the documented way, as in episode 10).
+- findme.exe's image is five committed MEM_IMAGE regions (`+0 1000` read only, `+1000 18000` execute read, `+19000 C000`
+  read only, `+25000 2000` read write, `+27000 4000` read only; 2B000 bytes in all, both builds). In a probe run (base
+  7FF62C2D0000) the region right after the image was MEM_FREE.
+- `ReadProcessMemory` of exactly the module: works. The module plus one page: fails with error 299
+  (ERROR_PARTIAL_COPY) but the module's bytes were copied. A 0x20-byte read that starts 0x10 before the end: 0x10 bytes
+  copied, error 299. `trainer_chunks.exe` (64 KB pieces, `/DREAD_IN_CHUNKS`): pieces 1 and 2 read, piece 3
+  (+20000..+30000) fails with 299. Microsoft's `ReadProcessMemory` page: "The function fails if the requested read
+  operation crosses into an area of the process that is inaccessible."
+- AssaultCube 1.3.0.2 (process 27136, base 400000): `ac_client.exe` is 1B9000 bytes in five regions (`+0 1000` read only,
+  `+1000 124000` execute read, `+125000 46000` read only, `+16B000 3A000` read write, `+1A5000 14000` read only), the same
+  addresses as the section table in episode 4 (401000, 525000, 56B000).
+- `FF 08` alone: 54 results in the module (44 in the code region, 1 in the read-write region, 9 in the last read-only
+  region). Episode 8's Cheat Engine scan reported 53; whether the difference is Cheat Engine's scan settings was not
+  checked. `FF 08 8D 44 24 1C`: exactly one, `+C73EF`, in the code region.
+- Bytes at `ac_client.exe+C73EC`, before and after the session: `8B 46 14 FF 08 8D 44 24 1C 50 51 8B CE E8 42 1D 00 00
+  5F 5E` (mov eax,[esi+14]; dec [eax]; lea eax,[esp+1C]; push eax).
+- Patch in the game: F8 wrote `90 90` at +C73EF and the magazine stayed at 20 while the trigger was held; End put `FF 08`
+  back and the next burst took the magazine from 20 to 10 (seen in the recording, sampled every 0.5 s: 20, 17, 13, 10).
+- findme.exe, both builds, with the same trainer.exe: build 1 patched at +102A, build 2 at +108A; while patched, H left
+  health at 100.00 (hits taken still counted up); after End the next H cost 25 (75.00).
+- `"F3 0F 5C C8 ?? ??"` on build 1: 2 results, +102A (hit) and +107A (sprint); the trainer patches nothing.

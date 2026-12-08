@@ -1,0 +1,75 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background-color: #E4F2EC;
+      background-image:
+        linear-gradient(#9CCFC0 3px, transparent 3px), linear-gradient(90deg, #9CCFC0 3px, transparent 3px),
+        linear-gradient(#C4E3D9 1px, transparent 1px), linear-gradient(90deg, #C4E3D9 1px, transparent 1px);
+      background-size: 60px 60px, 60px 60px, 20px 20px, 20px 20px; }
+
+    .s24-stage { position: absolute; inset: 0; }
+    .s24-h { position: absolute; font-family: 'Archivo Black', sans-serif; font-size: 96px; line-height: 1.05; letter-spacing: -0.01em; color: #0B2A30; }
+    .s24-m { position: absolute; font-family: 'IBM Plex Mono', monospace; font-weight: 700; font-size: 54px; line-height: 1.15; color: #2E6B63; }
+    .s24-acc { color: #E8490F; }
+    .s24-dim { color: #6A9188; }
+    .s24-cell { position: absolute; background: #fff; border: 8px solid #0B2A30; box-shadow: 10px 10px 0 #0B2A30;
+      font-family: 'IBM Plex Mono', monospace; font-weight: 700; text-align: center; color: #0B2A30; }
+    .s24-cell.on { background: #FF5A1F; color: #fff; }
+    .s24-tile { position: absolute; background: #FF5A1F; color: #fff; border: 12px solid #0B2A30; box-shadow: 16px 16px 0 #0B2A30;
+      font-family: 'IBM Plex Mono', monospace; font-weight: 700; text-align: center; }
+    .s24-card { position: absolute; background: #fff; color: #0B2A30; border: 8px solid #0B2A30; box-shadow: 10px 10px 0 #0B2A30;
+      font-family: 'IBM Plex Mono', monospace; font-weight: 700; text-align: center; }
+    .s24-card.on { background: #FF5A1F; color: #fff; }
+    .s24-card.soft { background: #CFE9DF; }
+    .s24-bar { position: absolute; background: #0B2A30; }
+    .s24-shot { position: absolute; overflow: hidden; background: #fff; border: 8px solid #0B2A30; box-shadow: 12px 12px 0 #0B2A30; }
+    .s24-shot img, .s24-shot video { position: absolute; display: block; max-width: none; }
+    .s24-mark { position: absolute; border: 8px solid #FF5A1F; border-radius: 12px; box-shadow: 0 0 0 6px rgba(255, 90, 31, 0.28); }
+    .s24-tag { position: absolute; background: #FF5A1F; color: #fff; border: 6px solid #0B2A30; box-shadow: 8px 8px 0 #0B2A30;
+      font-family: 'IBM Plex Mono', monospace; font-weight: 700; padding: 6px 22px; white-space: nowrap; }
+    .s24-term { position: absolute; background: #0B2A30; border: 8px solid #0B2A30; box-shadow: 12px 12px 0 #2E6B63; padding: 26px 34px;
+      font-family: 'IBM Plex Mono', monospace; font-weight: 500; color: #E4F2EC; white-space: pre; }
+    .s24-term .hi { color: #FF9A6B; font-weight: 700; }
+    .s24-term .dimc { color: #7FB5A8; }
+    .s24-media { position: absolute; inset: 0; }
+  </style>
+  <div id="root" data-composition-id="gsig" data-width="1920" data-height="1080">
+    <div id="s24-stage" class="clip s24-stage" data-start="0" data-duration="16.7">
+      <div id="s24-t" class="s24-h" style="left: 80px; top: 40px; font-size: 64px">AssaultCube: episode 8's six bytes</div>
+      <div id="s24-d" class="s24-term" style="left: 80px; top: 170px; width: 1300px; font-size: 32px"><div id="s24-d-l0" style="height: 51px; line-height: 51px">ac_client.exe+C73EC   8B 46 14      mov eax,[esi+14]</div><div id="s24-d-l1" style="height: 51px; line-height: 51px">ac_client.exe+C73EF   <span class="hi">FF 08</span>         <span class="hi">dec [eax]</span></div><div id="s24-d-l2" style="height: 51px; line-height: 51px">ac_client.exe+C73F1   <span class="hi">8D 44 24 1C</span>   <span class="hi">lea eax,[esp+1C]</span></div></div>
+      <div id="s24-g" class="s24-tag" style="left: 80px; top: 410px; font-size: 28px">bytes read from this game run (process 27136) before the scan</div>
+      <div id="s24-x0" class="s24-cell c-s24-x" style="left: 80px; top: 520px; width: 150px; height: 150px; line-height: 134px; font-size: 75px">FF</div>
+      <div id="s24-x1" class="s24-cell c-s24-x" style="left: 248px; top: 520px; width: 150px; height: 150px; line-height: 134px; font-size: 75px">08</div>
+      <div id="s24-y0" class="s24-cell c-s24-y on" style="left: 450px; top: 520px; width: 150px; height: 150px; line-height: 134px; font-size: 75px">8D</div>
+      <div id="s24-y1" class="s24-cell c-s24-y on" style="left: 618px; top: 520px; width: 150px; height: 150px; line-height: 134px; font-size: 75px">44</div>
+      <div id="s24-y2" class="s24-cell c-s24-y on" style="left: 786px; top: 520px; width: 150px; height: 150px; line-height: 134px; font-size: 75px">24</div>
+      <div id="s24-y3" class="s24-cell c-s24-y on" style="left: 954px; top: 520px; width: 150px; height: 150px; line-height: 134px; font-size: 75px">1C</div>
+      <div id="s24-xl" class="s24-m" style="left: 80px; top: 700px; font-size: 40px">dec [eax]</div>
+      <div id="s24-yl" class="s24-m" style="left: 450px; top: 700px; font-size: 40px">lea eax,[esp+1C]</div>
+      <div id="s24-a" class="s24-card soft" style="left: 1260px; top: 520px; width: 580px; height: 150px; line-height: 134px; font-size: 64px">Found: 1</div>
+      <div id="s24-al" class="s24-m" style="left: 1260px; top: 700px; font-size: 34px; color: #6A9188">episode 8, Cheat Engine</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const blurIn = (sel, t, d = 0.2) =>
+      tl.fromTo(sel, { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: d, ease: "power2.out" }, t);
+    const blurOut = (sel, t, d = 0.2) => tl.to(sel, { opacity: 0, filter: "blur(8px)", duration: d, ease: "power2.in" }, t);
+    const land = (sel, t, from = 1.3, d = 0.35) =>
+      tl.fromTo(sel, { opacity: 0, scale: from }, { opacity: 1, scale: 1, duration: d, ease: "expo.out" }, t);
+    const each = (sel, t, gap = 0.12, from = 1.3) =>
+      tl.fromTo(sel, { opacity: 0, scale: from }, { opacity: 1, scale: 1, duration: 0.3, ease: "expo.out", stagger: gap }, t);
+    const wipe = (sel, t, d = 0.3) =>
+      tl.fromTo(sel, { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: d, ease: "power2.out" }, t);
+    const dim = (sel, t, to = 0.3) => tl.to(sel, { opacity: to, duration: 0.3, ease: "power2.inOut" }, t);
+    blurIn("#s24-stage", 0, 0.25);
+
+    wipe("#s24-t", 0.3, 0.5);
+    land("#s24-d", 0.3, 1.02, 0.4); land("#s24-g", 1.0);
+    each(".c-s24-x", 3.96, 0.2); blurIn("#s24-xl", 5.66);
+    each(".c-s24-y", 7.44, 0.2); blurIn("#s24-yl", 10.89);
+    land("#s24-a", 14.25); blurIn("#s24-al", 12.76);
+
+    blurOut("#s24-stage", 16.4, 0.25);
+    window.__timelines["gsig"] = tl;
+  </script>
+</template>

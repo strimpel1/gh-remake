@@ -1,0 +1,146 @@
+Real runs of trainer.exe and trainer_chunks.exe from the episode 11 capture session (2026-12-08), copied from the
+console screenshots shown in the episode. Two findme.exe runs (build 1: process 39268, build 2: process 27276) and one
+AssaultCube 1.3.0.2 run (process 27136, single player, offline). Your process ids and bases will differ.
+The hotkeys (F8, End) and H were pressed while findme.exe or the game had the focus, never in the trainer's own console.
+
+=== 1. findme.exe build 1: the short pattern from the command line (scan only) ===
+lab> trainer.exe findme.exe "F3 0F 5C C8 ?? ??"
+1. findme.exe: process id 39268
+2. opened: VM_READ VM_WRITE VM_OPERATION
+   QUERY_INFORMATION SYNCHRONIZE
+3. findme.exe: 7FF656240000, 2B000 bytes
+4. signature, 6 bytes, 2 of them ??:
+   F3 0F 5C C8 ?? ??
+5. scan, region by region:
+   +0        1000  read only      0 found
+   +1000    18000  execute read   2 found
+   +19000    C000  read only      0 found
+   +25000    2000  read write     0 found
+   +27000    4000  read only      0 found
+   found at findme.exe+102A
+   found at findme.exe+107A
+6. 2 results, not exactly one: nothing is patched
+
+(+102A is the subss of hit(), +107A the subss of sprint(): "build1\findme.exe answer" says so.)
+
+=== 2. the mistake build: trainer_chunks.exe reads 64 KB at a time without asking (build.bat: /DREAD_IN_CHUNKS) ===
+lab> trainer_chunks.exe findme.exe
+1. findme.exe: process id 39268
+2. opened: VM_READ VM_WRITE VM_OPERATION
+   QUERY_INFORMATION SYNCHRONIZE
+3. findme.exe: 7FF656240000, 2B000 bytes
+4. signature, 23 bytes, 4 of them ??:
+   F3 0F 5C C8 0F 28 C1 48 8B 44 24 08
+   F3 0F 11 40 04 8B 05 ?? ?? ?? ??
+5. scan, region by region:
+   +0      64 KB  read, 1 found
+   +10000  64 KB  read, 0 found
+   +20000  64 KB  ReadProcessMemory failed: error 299
+  Only part of a ReadProcessMemory or WriteProcessMemory request was completed.
+   found at findme.exe+102A
+6. exactly one: findme.exe+102A
+F8 patch   End restore and quit
+End: bye
+
+(The third piece, +20000 to +30000, runs past the module's end at +2B000. The signature happened to sit in the first
+piece; anything in the last B000 bytes would never have been searched.)
+
+=== 3. findme.exe build 1: the full signature, F8, H twice (health stays 100.00), End, H once (75.00) ===
+lab> trainer.exe findme.exe
+1. findme.exe: process id 39268
+2. opened: VM_READ VM_WRITE VM_OPERATION
+   QUERY_INFORMATION SYNCHRONIZE
+3. findme.exe: 7FF656240000, 2B000 bytes
+4. signature, 23 bytes, 4 of them ??:
+   F3 0F 5C C8 0F 28 C1 48 8B 44 24 08
+   F3 0F 11 40 04 8B 05 ?? ?? ?? ??
+5. scan, region by region:
+   +0        1000  read only      0 found
+   +1000    18000  execute read   1 found
+   +19000    C000  read only      0 found
+   +25000    2000  read write     0 found
+   +27000    4000  read only      0 found
+   found at findme.exe+102A
+6. exactly one: findme.exe+102A
+F8 patch   End restore and quit
+F8: findme.exe+102A F3 0F 5C C8 -> 90 90 90 90
+  findme.exe+102A now reads 90 90 90 90
+End: original bytes back
+  findme.exe+102A now reads F3 0F 5C C8
+End: bye
+
+findme.exe's own screen at the end: health 75.00, hits taken 3 (two hits while patched, one after End).
+
+=== 4. findme.exe build 2: the same trainer.exe, not rebuilt; the same steps ===
+lab> trainer.exe findme.exe
+1. findme.exe: process id 27276
+2. opened: VM_READ VM_WRITE VM_OPERATION
+   QUERY_INFORMATION SYNCHRONIZE
+3. findme.exe: 7FF712770000, 2B000 bytes
+4. signature, 23 bytes, 4 of them ??:
+   F3 0F 5C C8 0F 28 C1 48 8B 44 24 08
+   F3 0F 11 40 04 8B 05 ?? ?? ?? ??
+5. scan, region by region:
+   +0        1000  read only      0 found
+   +1000    18000  execute read   1 found
+   +19000    C000  read only      0 found
+   +25000    2000  read write     0 found
+   +27000    4000  read only      0 found
+   found at findme.exe+108A
+6. exactly one: findme.exe+108A
+F8 patch   End restore and quit
+F8: findme.exe+108A F3 0F 5C C8 -> 90 90 90 90
+  findme.exe+108A now reads 90 90 90 90
+End: original bytes back
+  findme.exe+108A now reads F3 0F 5C C8
+End: bye
+
+findme.exe's own screen at the end: health 75.00, hits taken 3.
+
+=== 5. AssaultCube: the two bytes alone (scan only) ===
+lab> trainer.exe ac_client.exe "FF 08"
+1. ac_client.exe: process id 27136
+2. opened: VM_READ VM_WRITE VM_OPERATION
+   QUERY_INFORMATION SYNCHRONIZE
+3. ac_client.exe: 400000, 1B9000 bytes
+4. signature, 2 bytes, 0 of them ??:
+   FF 08
+5. scan, region by region:
+   +0        1000  read only      0 found
+   +1000   124000  execute read   44 found
+   +125000  46000  read only      0 found
+   +16B000  3A000  read write     1 found
+   +1A5000  14000  read only      9 found
+   found at ac_client.exe+1292B
+   found at ac_client.exe+17C57
+   found at ac_client.exe+2BF51
+   found at ac_client.exe+2C067
+   found at ac_client.exe+3A80E
+   found at ac_client.exe+3B111
+   found at ac_client.exe+41959
+   found at ac_client.exe+49EAE
+   ... and 46 more
+6. 54 results, not exactly one: nothing is patched
+
+=== 6. AssaultCube: episode 8's six bytes, F8, fire (the magazine stays at 20), End, fire (20 down to 10) ===
+lab> trainer.exe ac_client.exe
+1. ac_client.exe: process id 27136
+2. opened: VM_READ VM_WRITE VM_OPERATION
+   QUERY_INFORMATION SYNCHRONIZE
+3. ac_client.exe: 400000, 1B9000 bytes
+4. signature, 6 bytes, 0 of them ??:
+   FF 08 8D 44 24 1C
+5. scan, region by region:
+   +0        1000  read only      0 found
+   +1000   124000  execute read   1 found
+   +125000  46000  read only      0 found
+   +16B000  3A000  read write     0 found
+   +1A5000  14000  read only      0 found
+   found at ac_client.exe+C73EF
+6. exactly one: ac_client.exe+C73EF
+F8 patch   End restore and quit
+F8: ac_client.exe+C73EF FF 08 -> 90 90
+  ac_client.exe+C73EF now reads 90 90
+End: original bytes back
+  ac_client.exe+C73EF now reads FF 08
+End: bye

@@ -1,0 +1,76 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background-color: #E4F2EC;
+      background-image:
+        linear-gradient(#9CCFC0 3px, transparent 3px), linear-gradient(90deg, #9CCFC0 3px, transparent 3px),
+        linear-gradient(#C4E3D9 1px, transparent 1px), linear-gradient(90deg, #C4E3D9 1px, transparent 1px);
+      background-size: 60px 60px, 60px 60px, 20px 20px, 20px 20px; }
+
+    .s22-stage { position: absolute; inset: 0; }
+    .s22-h { position: absolute; font-family: 'Archivo Black', sans-serif; font-size: 96px; line-height: 1.05; letter-spacing: -0.01em; color: #0B2A30; }
+    .s22-m { position: absolute; font-family: 'IBM Plex Mono', monospace; font-weight: 700; font-size: 54px; line-height: 1.15; color: #2E6B63; }
+    .s22-acc { color: #E8490F; }
+    .s22-dim { color: #6A9188; }
+    .s22-cell { position: absolute; background: #fff; border: 8px solid #0B2A30; box-shadow: 10px 10px 0 #0B2A30;
+      font-family: 'IBM Plex Mono', monospace; font-weight: 700; text-align: center; color: #0B2A30; }
+    .s22-cell.on { background: #FF5A1F; color: #fff; }
+    .s22-tile { position: absolute; background: #FF5A1F; color: #fff; border: 12px solid #0B2A30; box-shadow: 16px 16px 0 #0B2A30;
+      font-family: 'IBM Plex Mono', monospace; font-weight: 700; text-align: center; }
+    .s22-card { position: absolute; background: #fff; color: #0B2A30; border: 8px solid #0B2A30; box-shadow: 10px 10px 0 #0B2A30;
+      font-family: 'IBM Plex Mono', monospace; font-weight: 700; text-align: center; }
+    .s22-card.on { background: #FF5A1F; color: #fff; }
+    .s22-card.soft { background: #CFE9DF; }
+    .s22-bar { position: absolute; background: #0B2A30; }
+    .s22-shot { position: absolute; overflow: hidden; background: #fff; border: 8px solid #0B2A30; box-shadow: 12px 12px 0 #0B2A30; }
+    .s22-shot img, .s22-shot video { position: absolute; display: block; max-width: none; }
+    .s22-mark { position: absolute; border: 8px solid #FF5A1F; border-radius: 12px; box-shadow: 0 0 0 6px rgba(255, 90, 31, 0.28); }
+    .s22-tag { position: absolute; background: #FF5A1F; color: #fff; border: 6px solid #0B2A30; box-shadow: 8px 8px 0 #0B2A30;
+      font-family: 'IBM Plex Mono', monospace; font-weight: 700; padding: 6px 22px; white-space: nowrap; }
+    .s22-term { position: absolute; background: #0B2A30; border: 8px solid #0B2A30; box-shadow: 12px 12px 0 #2E6B63; padding: 26px 34px;
+      font-family: 'IBM Plex Mono', monospace; font-weight: 500; color: #E4F2EC; white-space: pre; }
+    .s22-term .hi { color: #FF9A6B; font-weight: 700; }
+    .s22-term .dimc { color: #7FB5A8; }
+    .s22-media { position: absolute; inset: 0; }
+  </style>
+  <div id="root" data-composition-id="b2" data-width="1920" data-height="1080">
+    <div id="s22-media" class="s22-media">
+      <div id="s22-f" class="s22-shot" style="left: 80px; top: 190px; width: 848px; height: 304px"><video id="s22-f-v" class="clip" src="assets/clips/fb2_findme_fit0_218.mp4" muted playsinline data-start="0" data-duration="21.8" data-media-start="0" data-track-index="2" style="left: 0.0px; top: 0.0px; width: 832.0px; height: 288.0px"></video></div>
+      <div id="s22-k" class="s22-shot" style="left: 1020px; top: 150px; width: 804px; height: 808px"><video id="s22-k-v" class="clip" src="assets/clips/fb2_con_fit0_218.mp4" muted playsinline data-start="0" data-duration="21.8" data-media-start="0" data-track-index="2" style="left: 0.0px; top: 0.0px; width: 788.0px; height: 792.0px"></video></div>
+    </div>
+    <div id="s22-stage" class="clip s22-stage" data-start="0" data-duration="21.8">
+      <div id="s22-t" class="s22-h" style="left: 80px; top: 40px; font-size: 66px">build 2: same trainer</div>
+      <div id="s22-g1" class="s22-tag" style="left: 80px; top: 120px; font-size: 30px">findme.exe, build 2</div>
+      <div id="s22-g2" class="s22-tag" style="left: 1020px; top: 60px; font-size: 28px">trainer.exe findme.exe</div>
+      <div id="s22-m1" class="s22-mark" style="left: 1090px; top: 696px; width: 460px; height: 44px"></div>
+      <div id="s22-m2" class="s22-mark" style="left: 1042px; top: 768px; width: 748px; height: 44px"></div>
+      <div id="s22-m4" class="s22-mark" style="left: 378px; top: 192px; width: 172px; height: 48px"></div>
+      <div id="s22-m3" class="s22-mark" style="left: 222px; top: 264px; width: 152px; height: 48px"></div>
+      <div id="s22-m5" class="s22-mark" style="left: 422px; top: 264px; width: 232px; height: 48px"></div>
+      <div id="s22-a" class="s22-card soft" style="left: 80px; top: 620px; width: 860px; height: 110px; line-height: 94px; font-size: 44px">build 1: +102A</div>
+      <div id="s22-b" class="s22-card on" style="left: 80px; top: 760px; width: 860px; height: 110px; line-height: 94px; font-size: 44px">build 2: +108A</div>
+      <div id="s22-p0" class="s22-tag" style="left: 700px; top: 120px; font-size: 28px">paused 11.2 s</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const blurIn = (sel, t, d = 0.2) =>
+      tl.fromTo(sel, { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: d, ease: "power2.out" }, t);
+    const blurOut = (sel, t, d = 0.2) => tl.to(sel, { opacity: 0, filter: "blur(8px)", duration: d, ease: "power2.in" }, t);
+    const land = (sel, t, from = 1.3, d = 0.35) =>
+      tl.fromTo(sel, { opacity: 0, scale: from }, { opacity: 1, scale: 1, duration: d, ease: "expo.out" }, t);
+    const each = (sel, t, gap = 0.12, from = 1.3) =>
+      tl.fromTo(sel, { opacity: 0, scale: from }, { opacity: 1, scale: 1, duration: 0.3, ease: "expo.out", stagger: gap }, t);
+    const wipe = (sel, t, d = 0.3) =>
+      tl.fromTo(sel, { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: d, ease: "power2.out" }, t);
+    const dim = (sel, t, to = 0.3) => tl.to(sel, { opacity: to, duration: 0.3, ease: "power2.inOut" }, t);
+    blurIn("#s22-stage, #s22-media", 0, 0.25);
+
+    wipe("#s22-t", 0.3, 0.5); land("#s22-g1", 0.3); land("#s22-g2", 0.4); land("#s22-m4", 2.22, 1.1);
+    land("#s22-a", 7.21); land("#s22-m1", 10.49, 1.1); land("#s22-b", 10.89);
+    land("#s22-m2", 13.56, 1.05); land("#s22-m5", 18.07, 1.1); land("#s22-m3", 19.34, 1.1);
+    land("#s22-p0", 1.6); blurOut("#s22-p0", 12.8);
+
+    blurOut("#s22-stage, #s22-media", 21.5, 0.25);
+    window.__timelines["b2"] = tl;
+  </script>
+</template>

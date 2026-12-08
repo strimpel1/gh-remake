@@ -1,0 +1,25 @@
+Real output of build.bat and of findme.exe's "answer" mode, episode 11 capture session (2026-12-08), copied from the
+console screenshots shown in the episode. findme.cpp is episode 8's file, unchanged; build.bat builds it exactly as
+episode 8 did (cl /Od, /DBUILD=1 and /DBUILD=2), so the answers match episode 8's.
+
+=== build.bat (Visual Studio's cl prints the name of each file it compiles) ===
+lab> build.bat
+findme.cpp
+findme.cpp
+trainer.cpp
+trainer.cpp
+
+=== where each build's subss really is ===
+lab> build1\findme.exe answer
+build 1
+the subss of hit():    findme.exe+102A
+the subss of sprint(): findme.exe+107A
+
+lab> build2\findme.exe answer
+build 2
+the subss of hit():    findme.exe+108A
+the subss of sprint(): findme.exe+10DA
+
+Practice: find a signature for the subss of sprint() that gives exactly one result in build 1 AND in build 2, with
+    trainer.exe findme.exe "your bytes"
+(scan only: it lists every place it finds and patches nothing). The answer above tells you whether you found the right one.
