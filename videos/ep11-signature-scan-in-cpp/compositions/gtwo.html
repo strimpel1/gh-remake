@@ -33,17 +33,20 @@
     .s25-media { position: absolute; inset: 0; }
   </style>
   <div id="root" data-composition-id="gtwo" data-width="1920" data-height="1080">
-    <div id="s25-stage" class="clip s25-stage" data-start="0" data-duration="21.7">
+    <div id="s25-stage" class="clip s25-stage" data-start="0" data-duration="27.1">
       <div id="s25-t" class="s25-h" style="left: 80px; top: 40px; font-size: 68px">"FF 08" alone: 54 results</div>
       <div id="s25-k" class="s25-shot" style="left: 80px; top: 150px; width: 880px; height: 700px"><img src="assets/shots/g_two.png" style="left: 0.0px; top: -180.0px; width: 980.0px; height: 936.0px"></div>
       <div id="s25-m1" class="s25-mark" style="left: 102px; top: 192px; width: 588px; height: 44px"></div>
       <div id="s25-m2" class="s25-mark" style="left: 150px; top: 336px; width: 652px; height: 44px"></div>
       <div id="s25-m3" class="s25-mark" style="left: 102px; top: 804px; width: 828px; height: 44px"></div>
+      <div id="s25-m5" class="s25-mark" style="left: 150px; top: 444px; width: 652px; height: 44px"></div>
+      <div id="s25-m4" class="s25-mark" style="left: 150px; top: 408px; width: 652px; height: 44px"></div>
       <div id="s25-g" class="s25-tag" style="left: 1000px; top: 170px; font-size: 28px">trainer.exe ac_client.exe "FF 08"</div>
       <div id="s25-a" class="s25-tile" style="left: 1000px; top: 300px; width: 700px; height: 140px; line-height: 116px; font-size: 90px">54</div>
       <div id="s25-al" class="s25-m" style="left: 1000px; top: 470px; font-size: 40px">44 in the code region</div>
-      <div id="s25-c" class="s25-m" style="left: 1000px; top: 560px; font-size: 34px; color: #6A9188">episode 8, Cheat Engine: 53<br>(Writable not ticked: the 1 in<br>read write memory skipped)</div>
-      <div id="s25-e" class="s25-m" style="left: 1000px; top: 760px; font-size: 40px; color: #E8490F">the trainer refuses:<br>nothing is patched</div>
+      <div id="s25-c" class="s25-m" style="left: 1000px; top: 545px; font-size: 34px; color: #6A9188">episode 8, Cheat Engine: 53<br>= 44 code + 9 read only</div>
+      <div id="s25-c2" class="s25-m" style="left: 1000px; top: 645px; font-size: 34px; color: #6A9188">#54, read write: not in the file,<br>written at run time</div>
+      <div id="s25-e" class="s25-m" style="left: 1000px; top: 780px; font-size: 40px; color: #E8490F">the trainer refuses:<br>nothing is patched</div>
     </div>
   </div>
   <script>
@@ -62,12 +65,13 @@
 
     wipe("#s25-t", 0.3, 0.5);
     land("#s25-k", 0.3, 1.02, 0.4); land("#s25-g", 0.9);
-    land("#s25-m3", 6.78, 1.05); land("#s25-a", 6.25);
-    land("#s25-m2", 7.69, 1.05); blurIn("#s25-al", 8.6);
-    blurIn("#s25-c", 10.52);
-    blurIn("#s25-e", 18.33);
+    land("#s25-m3", 6.49, 1.05); land("#s25-a", 5.95);
+    land("#s25-m2", 7.38, 1.05); blurIn("#s25-al", 8.37);
+    blurIn("#s25-c", 10.43); land("#s25-m5", 14.68, 1.05);
+    blurIn("#s25-c2", 16.3); land("#s25-m4", 16.3, 1.05);
+    blurIn("#s25-e", 23.84);
 
-    blurOut("#s25-stage", 21.4, 0.25);
+    blurOut("#s25-stage", 26.8, 0.25);
     window.__timelines["gtwo"] = tl;
   </script>
 </template>

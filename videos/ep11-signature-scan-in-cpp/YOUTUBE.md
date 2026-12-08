@@ -68,13 +68,13 @@ Everything in this series is practiced on open-source games, offline, and on pro
 5:50 Build 2: the same trainer
 6:21 AssaultCube: episode 8's six bytes
 6:38 FF 08 alone: 54 results
-7:00 Six bytes: exactly one
-7:23 The patch, in the game
-7:38 End, in the game
-7:52 No address anywhere
-8:10 Recap
-8:30 Practice
-8:52 Next: a trainer worth keeping
+7:05 Six bytes: exactly one
+7:28 The patch, in the game
+7:43 End, in the game
+7:58 No address anywhere
+8:16 Recap
+8:36 Practice
+8:57 Next: a trainer worth keeping
 
 ▶️ New to C++? Start with the full C++ course on this channel.
 🤖 Created with AI assistance.

@@ -618,21 +618,24 @@ scenes = [
 """),
 
     Scene("gtwo", "First, only F F zero eight. In A C client's own module: fifty-four results, forty-four of them in the code. "
-                  "Cheat Engine said fifty-three in episode eight: Writable was not ticked, so it skipped the one in read write memory. "
+                  "Cheat Engine found fifty-three in episode eight: the same forty-four in the code, and nine read only. The fifty-fourth "
+                  "is in read write memory, and it is not in the file: it was written there while the game ran. "
                   "Two bytes are not a signature, and the trainer refuses.",
           body=txt("@p-t", 80, 40, '"FF 08" alone: 54 results', "h", fs=68)
           + g_two.html()
-          + cm(g_two, "@p-m1", 6, 0, 36) + cm(g_two, "@p-m2", 10, 3, 40) + cm(g_two, "@p-m3", 23, 0, 51)
+          + cm(g_two, "@p-m1", 6, 0, 36) + cm(g_two, "@p-m2", 10, 3, 40) + cm(g_two, "@p-m3", 23, 0, 51) + cm(g_two, "@p-m5", 13, 3, 40) + cm(g_two, "@p-m4", 12, 3, 40)
           + tag("@p-g", 1000, 170, 'trainer.exe ac_client.exe "FF 08"', 28)
           + tile("@p-a", 1000, 300, 700, 140, "54", 90) + txt("@p-al", 1000, 470, "44 in the code region", "m", fs=40)
-          + txt("@p-c", 1000, 560, "episode 8, Cheat Engine: 53<br>(Writable not ticked: the 1 in<br>read write memory skipped)", "m", fs=34, color=DIMC)
-          + txt("@p-e", 1000, 760, "the trainer refuses:<br>nothing is patched", "m", fs=40, color=ACC),
+          + txt("@p-c", 1000, 545, "episode 8, Cheat Engine: 53<br>= 44 code + 9 read only", "m", fs=34, color=DIMC)
+          + txt("@p-c2", 1000, 645, "#54, read write: not in the file,<br>written at run time", "m", fs=34, color=DIMC)
+          + txt("@p-e", 1000, 780, "the trainer refuses:<br>nothing is patched", "m", fs=40, color=ACC),
           js="""
     wipe("#@p-t", 0.3, 0.5);
     land("#@p-k", 0.3, 1.02, 0.4); land("#@p-g", 0.9);
     land("#@p-m3", <<results>>, 1.05); land("#@p-a", <<fifty-four>>);
     land("#@p-m2", <<forty-four>>, 1.05); blurIn("#@p-al", <<code>>);
-    blurIn("#@p-c", <<fifty-three>>);
+    blurIn("#@p-c", <<fifty-three>>); land("#@p-m5", <<nine>>, 1.05);
+    blurIn("#@p-c2", <<fifty-fourth>>); land("#@p-m4", <<fifty-fourth>>, 1.05);
     blurIn("#@p-e", <<signature>>);
 """),
 
@@ -648,7 +651,7 @@ scenes = [
           + txt("@p-al2", 1000, 350, "+1A5000: _RDATA and .rsrc, one region", "m", fs=30, color=DIMC)
           + tile("@p-b", 1000, 420, 840, 150, "+C73EF", 90)
           + txt("@p-bl", 1000, 600, "episode 10: typed in.<br>today: found by its bytes", "m", fs=40)
-          + txt("@p-e", 80, 690, "a 32-bit game, a 64-bit trainer: the scan only compares bytes", "m", fs=34, color=DIMC),
+          + txt("@p-e", 80, 800, "a 32-bit game, a 64-bit trainer: the scan only compares bytes", "m", fs=34, color=DIMC),
           js="""
     wipe("#@p-t", 0.3, 0.5);
     land("#@p-k", 0.3, 1.02, 0.4); land("#@p-g", 0.9); blurIn("#@p-e", 1.3);

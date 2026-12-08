@@ -200,6 +200,10 @@ before its first episode is made.
 - **"These are the same as episode N's X" is checked item by item against the real table**; a module's regions are the
   header plus its sections, and neighbouring sections with the same protection merge into one region (ep11: five
   regions are not episode 4's five sections).
+- **A reason for a difference between two runs is checked on the earlier run's own capture** (its settings and its
+  range), not on a line from another scene of that episode; memory written at run time can differ between runs (ep11:
+  episode 8's FF 08 scan had Writable in the "does not matter" state; its 53 against our 54 is a read-write match that
+  is not in the file, written at run time).
 
 ## Before you call it done
 

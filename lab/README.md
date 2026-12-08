@@ -367,8 +367,9 @@ Verified on this PC (Windows 11 Pro 10.0.26300, not elevated), 64-bit trainer:
   `+1000 124000` execute read, `+125000 46000` read only, `+16B000 3A000` read write, `+1A5000 14000` read only), the same
   addresses as the section table in episode 4 (401000, 525000, 56B000).
 - `FF 08` alone: 54 results in the module (44 in the code region, 1 in the read-write region, 9 in the last read-only
-  region). Episode 8's Cheat Engine scan reported 53; whether the difference is Cheat Engine's scan settings was not
-  checked. `FF 08 8D 44 24 1C`: exactly one, `+C73EF`, in the code region.
+  region). Episode 8's Cheat Engine scan reported 53 (range 400000-5B9000, Writable in the "does not matter"
+  state). The file `ac_client.exe` holds `FF 08` 44 times in `.text`, 9 times in `.rsrc` and 0 times in `.data`, so the
+  one in the read-write region is not in the file: it was written there at run time. `FF 08 8D 44 24 1C`: exactly one, `+C73EF`, in the code region.
 - Bytes at `ac_client.exe+C73EC`, before and after the session: `8B 46 14 FF 08 8D 44 24 1C 50 51 8B CE E8 42 1D 00 00
   5F 5E` (mov eax,[esi+14]; dec [eax]; lea eax,[esp+1C]; push eax).
 - Patch in the game: F8 wrote `90 90` at +C73EF and the magazine stayed at 20 while the trigger was held; End put `FF 08`

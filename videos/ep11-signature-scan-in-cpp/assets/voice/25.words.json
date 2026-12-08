@@ -1,10 +1,10 @@
 {
- "key": "a289dfc999bf67e0697cd1bf47b9ab0c2026a7d3",
- "text": "First, only F F zero eight. In A C client's own module: fifty-four results, forty-four of them in the code. Cheat Engine said fifty-three in episode eight: Writable was not ticked, so it skipped the one in read write memory. Two bytes are not a signature, and the trainer refuses.",
+ "key": "7c05988a814bba897c43e33d80c0dff7eb4676f6",
+ "text": "First, only F F zero eight. In A C client's own module: fifty-four results, forty-four of them in the code. Cheat Engine found fifty-three in episode eight: the same forty-four in the code, and nine read only. The fifty-fourth is in read write memory, and it is not in the file: it was written there while the game ran. Two bytes are not a signature, and the trainer refuses.",
  "words": [
   [
    "First",
-   0.156
+   0.169
   ],
   [
    "only",
@@ -16,191 +16,267 @@
   ],
   [
    "F",
-   1.745
+   1.706
   ],
   [
    "zero",
-   1.992
+   1.966
   ],
   [
    "eight",
-   2.682
+   2.539
   ],
   [
    "In",
-   3.398
+   3.242
   ],
   [
    "A",
-   3.594
+   3.464
   ],
   [
    "C",
-   3.763
+   3.646
   ],
   [
    "client's",
-   4.115
+   4.023
   ],
   [
    "own",
-   4.544
+   4.453
   ],
   [
    "module",
-   4.779
+   4.714
   ],
   [
    "fifty-four",
-   5.846
+   5.547
   ],
   [
    "results",
-   6.38
+   6.094
   ],
   [
    "forty-four",
-   7.292
+   6.979
   ],
   [
    "of",
-   7.826
+   7.552
   ],
   [
    "them",
-   7.917
+   7.656
   ],
   [
    "in",
-   8.06
+   7.826
   ],
   [
    "the",
-   8.125
+   7.878
   ],
   [
    "code",
-   8.203
+   7.969
   ],
   [
    "Cheat",
-   9.062
+   8.828
   ],
   [
    "Engine",
-   9.44
+   9.219
   ],
   [
-   "said",
-   9.831
+   "found",
+   9.661
   ],
   [
    "fifty-three",
-   10.117
+   10.026
   ],
   [
    "in",
-   10.82
+   10.794
   ],
   [
    "episode",
-   10.911
+   10.898
   ],
   [
    "eight",
-   11.367
-  ],
-  [
-   "Writable",
-   12.305
-  ],
-  [
-   "was",
-   12.708
-  ],
-  [
-   "not",
-   12.852
-  ],
-  [
-   "ticked",
-   13.086
-  ],
-  [
-   "so",
-   13.867
-  ],
-  [
-   "it",
-   14.193
-  ],
-  [
-   "skipped",
-   14.336
+   11.341
   ],
   [
    "the",
-   14.727
+   12.266
   ],
   [
-   "one",
-   14.87
+   "same",
+   12.383
+  ],
+  [
+   "forty-four",
+   12.747
   ],
   [
    "in",
-   15.169
-  ],
-  [
-   "read",
-   15.378
-  ],
-  [
-   "write",
-   15.703
-  ],
-  [
-   "memory",
-   15.924
-  ],
-  [
-   "Two",
-   16.836
-  ],
-  [
-   "bytes",
-   17.109
-  ],
-  [
-   "are",
-   17.539
-  ],
-  [
-   "not",
-   17.669
-  ],
-  [
-   "a",
-   17.878
-  ],
-  [
-   "signature",
-   17.93
-  ],
-  [
-   "and",
-   18.75
+   13.346
   ],
   [
    "the",
-   19.023
+   13.398
   ],
   [
-   "trainer",
+   "code",
+   13.49
+  ],
+  [
+   "and",
+   14.102
+  ],
+  [
+   "nine",
+   14.284
+  ],
+  [
+   "read",
+   14.583
+  ],
+  [
+   "only",
+   14.922
+  ],
+  [
+   "The",
+   15.807
+  ],
+  [
+   "fifty-fourth",
+   15.898
+  ],
+  [
+   "is",
+   16.693
+  ],
+  [
+   "in",
+   16.862
+  ],
+  [
+   "read",
+   17.044
+  ],
+  [
+   "write",
+   17.344
+  ],
+  [
+   "memory",
+   17.565
+  ],
+  [
+   "and",
+   18.268
+  ],
+  [
+   "it",
+   18.633
+  ],
+  [
+   "is",
+   18.711
+  ],
+  [
+   "not",
+   18.854
+  ],
+  [
+   "in",
    19.115
   ],
   [
+   "the",
+   19.167
+  ],
+  [
+   "file",
+   19.258
+  ],
+  [
+   "it",
+   20.234
+  ],
+  [
+   "was",
+   20.299
+  ],
+  [
+   "written",
+   20.469
+  ],
+  [
+   "there",
+   20.781
+  ],
+  [
+   "while",
+   20.964
+  ],
+  [
+   "the",
+   21.159
+  ],
+  [
+   "game",
+   21.25
+  ],
+  [
+   "ran",
+   21.589
+  ],
+  [
+   "Two",
+   22.383
+  ],
+  [
+   "bytes",
+   22.643
+  ],
+  [
+   "are",
+   23.047
+  ],
+  [
+   "not",
+   23.177
+  ],
+  [
+   "a",
+   23.385
+  ],
+  [
+   "signature",
+   23.438
+  ],
+  [
+   "and",
+   24.284
+  ],
+  [
+   "the",
+   24.466
+  ],
+  [
+   "trainer",
+   24.544
+  ],
+  [
    "refuses",
-   19.505
+   24.896
   ]
  ]
 }
