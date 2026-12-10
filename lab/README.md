@@ -377,3 +377,50 @@ Verified on this PC (Windows 11 Pro 10.0.26300, not elevated), 64-bit trainer:
 - findme.exe, both builds, with the same trainer.exe: build 1 patched at +102A, build 2 at +108A; while patched, H left
   health at 100.00 (hits taken still counted up); after End the next H cost 25 (75.00).
 - `"F3 0F 5C C8 ?? ??"` on build 1: 2 results, +102A (hit) and +107A (sprint); the trainer patches nothing.
+
+## A trainer you can leave running: console handler, Ctrl+C, the window's X (episode 12)
+
+| Script | What it does |
+|---|---|
+| `ep12_cap.py con/type/keys/shot/hot/game/gkeys/gcmd/fire/truth` | Episode 10's tools, pointed at `videos/ep12-a-trainer-worth-keeping/lab` and `shots/ep12` (F6 added to `hot`) |
+| `ep12_cap.py conc name cols lines x y` | A console like `con`, but with Ctrl+C processed normally (see below); closes an older console of the same name first |
+| `ep12_cap.py target x y` | target.exe in its own console, found by its exact title "Target" |
+| `ep12_cap.py closex name` | Brings the console to the front, glides the mouse to its X and clicks it |
+| `ep12_cap.py ctrlkey name c` | Ctrl+C typed into a console (real key presses) |
+| `ep12_cap.py stop` | Ends trainer.exe, trainer_ep10.exe, peek.exe and the consoles it started. Never Cheat Engine |
+| `ep12_cap.py rec name x y w h "<steps>"` | Episode 10's recorder plus `x:<console>` (the X), `t:<console>:<text, ~ for space>`, `front:<win>`, `gr` (R to the game) |
+
+Notes on driving this machine:
+- This shell starts its children with Ctrl+C ignored, and that attribute is inherited ("This attribute is inherited
+  by child processes", Microsoft's `SetConsoleCtrlHandler` page). A console started from it ignored Ctrl+C until
+  `conc` called `SetConsoleCtrlHandler(NULL, FALSE)` before starting it.
+- The game keeps the mouse while it has it: a click meant for a console's X landed in the game in the first take (the
+  patch stayed until End). `closex` fronts the console first. Before firing in a recording, prime the grab (`front:game
+  fire:0.05 ... fire:0.3 gr`) and check the HUD: in one take the first bursts fired nothing.
+- After the X the raw recording shows the desktop (wallpaper, icons) where the console was: cut each console clip at
+  the frame its window disappeared (`prep_clips.py`, `CLOSE_RAW`).
+- An older console at the same place showed through after a close and looked like a window that did not close: `conc`
+  closes the old console of the same name first.
+- `lab/lock.py` takes over a lock older than 45 minutes, and its takeover (like `ep07_cap.stop()`) ends
+  `cheatengine-x86_64.exe` by image name: refresh a long session's lock (acquire again as the same owner) and never call
+  `ep07_cap.stop()` while someone else's Cheat Engine is open.
+
+Verified on this PC (Windows 11 Pro 10.0.26300, not elevated), 64-bit trainer, target.exe loaded at 7FF7545C0000:
+- Episode 10's trainer (`trainer_ep10.exe`, unchanged) closed with the X after F8: its window and process were gone at
+  once, and target.exe+100D still read `90 90` (target's own line and `peek.exe target.exe 100D 2`). The next
+  `trainer.exe target.exe` on that process: "F8 NOP: signature found 0 times, not 1"; F8 stayed off, F6 held health at
+  100 through two H, and after End the next H cost 10.
+- `trainer.exe` closed with the X while F8 was on: window and process gone about 0.4 s after the click (timed in a probe
+  run); trainer.log: "the window is closing / +100D: original bytes back, reads FF C8 / handle closed. Bye.";
+  `peek.exe` read `FF C8`, and F took ammo 30, 29, 28, 27 again. Ctrl+C: the same three lines in the console. Q in
+  target.exe first: "target.exe has closed / +100D: the process has ended, nothing to put back".
+- After a close the trainer prints nothing and writes trainer.log (`SetConsoleCtrlHandler` page: console functions "may
+  not work reliably" during the close), and `wmain` sleeps instead of returning, so Windows ends the process once the
+  handler returns TRUE (`HandlerRoutine` page; `CTRL_CLOSE_EVENT` time-out 5000 ms).
+- AssaultCube 1.3.0.2 (process 22800, base 400000): "F7 ammo: freeze [[[ac_client.exe+17E0A8]+364]+14]", "F8 NOP: found at
+  +C73EF, saved FF 08". F7 on: the HUD showed 19 and 20 in turn while firing. F8 on: 20 held, muzzle flash seen. The
+  X: "+C73EF: original bytes back, reads FF 08"; `peek.exe ac_client.exe C73EF 6` read `FF 08 8D 44 24 1C`; the next
+  burst took the magazine from 20 to 4. Bytes at `ac_client.exe+C73EC` at the end of the session: `8B 46 14 FF 08 8D 44
+  24 1C 50 51 8B CE E8 42 1D 00 00 5F 5E`.
+- target.exe holds F8's signature `FF C8 48 8B 4C 24 08 89 41 14` once; with its last byte changed to 15 it occurs 0
+  times (counted in target.exe's file), so the practice task's changed signature is not found.

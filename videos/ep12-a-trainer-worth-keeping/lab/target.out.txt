@@ -1,0 +1,77 @@
+Real output of "target.exe demo" (episode 12 build, 2026-12-10). target.cpp is episode 10's code, unchanged: the same
+addresses as in episode 10 (g_player at target.exe+25B80, fire()'s dec eax at target.exe+100D). Your process id and base will differ.
+
+  TARGET                      pid 28516
+
+  target.exe is loaded at     7FF7988B0000
+  g_player is at              target.exe+25B80
+  g_player holds (8 bytes)    0000015C0E26F0E0
+
+  health  100    at player+10
+  ammo     30    at player+14
+  coins   250    at player+18
+
+  fire()'s dec eax is at      target.exe+100D
+  the 2 bytes there now       FF C8
+
+  H hit   F fire   R reload   Q quit
+--- key h
+  TARGET                      pid 28516
+
+  target.exe is loaded at     7FF7988B0000
+  g_player is at              target.exe+25B80
+  g_player holds (8 bytes)    0000015C0E26F0E0
+
+  health   90    at player+10
+  ammo     30    at player+14
+  coins   250    at player+18
+
+  fire()'s dec eax is at      target.exe+100D
+  the 2 bytes there now       FF C8
+
+  H hit   F fire   R reload   Q quit
+--- key f
+  TARGET                      pid 28516
+
+  target.exe is loaded at     7FF7988B0000
+  g_player is at              target.exe+25B80
+  g_player holds (8 bytes)    0000015C0E26F0E0
+
+  health   90    at player+10
+  ammo     29    at player+14
+  coins   250    at player+18
+
+  fire()'s dec eax is at      target.exe+100D
+  the 2 bytes there now       FF C8
+
+  H hit   F fire   R reload   Q quit
+--- key f
+  TARGET                      pid 28516
+
+  target.exe is loaded at     7FF7988B0000
+  g_player is at              target.exe+25B80
+  g_player holds (8 bytes)    0000015C0E26F0E0
+
+  health   90    at player+10
+  ammo     28    at player+14
+  coins   250    at player+18
+
+  fire()'s dec eax is at      target.exe+100D
+  the 2 bytes there now       FF C8
+
+  H hit   F fire   R reload   Q quit
+--- key r
+  TARGET                      pid 28516
+
+  target.exe is loaded at     7FF7988B0000
+  g_player is at              target.exe+25B80
+  g_player holds (8 bytes)    0000015C0E26F0E0
+
+  health   90    at player+10
+  ammo     30    at player+14
+  coins   250    at player+18
+
+  fire()'s dec eax is at      target.exe+100D
+  the 2 bytes there now       FF C8
+
+  H hit   F fire   R reload   Q quit

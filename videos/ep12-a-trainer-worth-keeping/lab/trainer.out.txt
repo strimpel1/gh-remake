@@ -1,0 +1,150 @@
+Real runs from the episode 12 capture session (2026-12-10), copied from the console screenshots and trainer.log files
+shown in the episode. Two target.exe processes (27488, then 36744) and one AssaultCube 1.3.0.2 run (process 22800,
+single player, offline). Your process ids and bases will differ.
+The hotkeys (F6, F7, F8, End) were pressed while target.exe or the game had the focus, never in the trainer's console.
+"The X" is the close button of the trainer's console window, clicked with the mouse.
+After the session, trainer.cpp had three comments reworded and three long lines wrapped; without comments and
+whitespace it is the same code that ran here (compared character by character).
+
+=== 1. The problem: episode 10's trainer (trainer_ep10.exe, built by build.bat from episode 10's trainer.cpp, unchanged)
+===    on target.exe (process 27488). F8, then the console closed with the X.
+lab> trainer_ep10.exe target.exe
+1. target.exe: process id 27488
+2. opened: VM_READ VM_WRITE VM_OPERATION SYNCHRONIZE
+3. target.exe is loaded at 7FF7545C0000
+F7 freeze   F8 patch the code   End restore and quit
+ammo is at 21A1729F2D4
+  ammo  30
+F8: target.exe+100D FF C8 -> 90 90
+  VirtualProtectEx: protection 20 -> 40
+  WriteProcessMemory: 2 bytes
+  VirtualProtectEx: protection back to 20
+  FlushInstructionCache
+  target.exe+100D now reads 90 90
+(the X: the window and the trainer are gone at once)
+
+target.exe's own screen after the close, and after F pressed three times: ammo 30, "the 2 bytes there now 90 90".
+lab> peek.exe target.exe 100D 2
+target.exe+100D: 90 90
+
+=== 2. Today's trainer on that same target.exe (process 27488), still patched: the signature is not found.
+===    F8 (stays off), F6, H twice (health stays 100), End, then H once more: health 90 (the freeze is off).
+lab> trainer.exe target.exe
+target.exe: process 27488, loaded at 7FF7545C0000
+opened: VM_READ VM_WRITE VM_OPERATION
+        QUERY_INFORMATION SYNCHRONIZE
+F6 health: freeze [target.exe+25B80]+10
+F7 ammo: freeze [target.exe+25B80]+14
+F8 NOP: signature found 0 times, not 1
+  switched off: FF C8 48 8B 4C 24 08 89 41 14
+End or closing this window: every byte goes back
+F8 NOP: not found, stays off
+F6 health: ON, holding 100
+End: putting everything back
+handle closed. Bye.
+
+(The signature starts with FF C8, and target.exe+100D held 90 90: the patch episode 10's trainer left behind.
+Target was then restarted: only a fresh process has fire() as it was built.)
+
+=== 3. A fresh target.exe (process 36744): F7, F twice (ammo stays 30), F7 off, F8, F twice (ammo stays 30),
+===    then the X. trainer.log afterwards, and peek.
+lab> trainer.exe target.exe
+target.exe: process 36744, loaded at 7FF7545C0000
+opened: VM_READ VM_WRITE VM_OPERATION
+        QUERY_INFORMATION SYNCHRONIZE
+F6 health: freeze [target.exe+25B80]+10
+F7 ammo: freeze [target.exe+25B80]+14
+F8 NOP: found at +100D, saved FF C8
+End or closing this window: every byte goes back
+F7 ammo: ON, holding 30
+F7 ammo: off
+F8 NOP: ON, +100D reads 90 90
+F6 health: off  F7 ammo: off  F8 NOP: ON  End: quit
+(the X)
+
+target.exe's own screen right after the close: "the 2 bytes there now FF C8"; then F three times: ammo 27.
+
+lab> type trainer.log
+target.exe: process 36744, loaded at 7FF7545C0000
+opened: VM_READ VM_WRITE VM_OPERATION
+        QUERY_INFORMATION SYNCHRONIZE
+F6 health: freeze [target.exe+25B80]+10
+F7 ammo: freeze [target.exe+25B80]+14
+F8 NOP: found at +100D, saved FF C8
+End or closing this window: every byte goes back
+F7 ammo: ON, holding 30
+F7 ammo: off
+F8 NOP: ON, +100D reads 90 90
+the window is closing
+  +100D: original bytes back, reads FF C8
+handle closed. Bye.
+
+lab> peek.exe target.exe 100D 2
+target.exe+100D: FF C8
+
+=== 4. The same target.exe: F8, then Ctrl+C in the trainer's console (a cmd where Ctrl+C is processed normally)
+lab> trainer.exe target.exe
+target.exe: process 36744, loaded at 7FF7545C0000
+opened: VM_READ VM_WRITE VM_OPERATION
+        QUERY_INFORMATION SYNCHRONIZE
+F6 health: freeze [target.exe+25B80]+10
+F7 ammo: freeze [target.exe+25B80]+14
+F8 NOP: found at +100D, saved FF C8
+End or closing this window: every byte goes back
+F8 NOP: ON, +100D reads 90 90
+Ctrl+C
+  +100D: original bytes back, reads FF C8
+handle closed. Bye.
+
+=== 5. The same target.exe: F8, then Q in target.exe (the program closes first)
+lab> trainer.exe target.exe
+target.exe: process 36744, loaded at 7FF7545C0000
+opened: VM_READ VM_WRITE VM_OPERATION
+        QUERY_INFORMATION SYNCHRONIZE
+F6 health: freeze [target.exe+25B80]+10
+F7 ammo: freeze [target.exe+25B80]+14
+F8 NOP: found at +100D, saved FF C8
+End or closing this window: every byte goes back
+F8 NOP: ON, +100D reads 90 90
+target.exe has closed
+  +100D: the process has ended, nothing to put back
+handle closed. Bye.
+
+=== 6. AssaultCube 1.3.0.2 (process 22800): F7, trigger held (the HUD flickers 19 and 20), F7 off, F8, trigger held
+===    (stays 20), then the X. peek in a second console, then firing: 20 down to 4.
+lab> trainer.exe ac_client.exe
+ac_client.exe: process 22800, loaded at 400000
+opened: VM_READ VM_WRITE VM_OPERATION
+        QUERY_INFORMATION SYNCHRONIZE
+F7 ammo: freeze [[[ac_client.exe+17E0A8]+364]+14]
+F8 NOP: found at +C73EF, saved FF 08
+End or closing this window: every byte goes back
+F7 ammo: ON, holding 20
+F7 ammo: off
+F8 NOP: ON, +C73EF reads 90 90
+F7 ammo: off  F8 NOP: ON  End: quit
+(the X)
+
+lab> peek.exe ac_client.exe C73EF 6
+ac_client.exe+C73EF: FF 08 8D 44 24 1C
+
+trainer.log of that run:
+ac_client.exe: process 22800, loaded at 400000
+opened: VM_READ VM_WRITE VM_OPERATION
+        QUERY_INFORMATION SYNCHRONIZE
+F7 ammo: freeze [[[ac_client.exe+17E0A8]+364]+14]
+F8 NOP: found at +C73EF, saved FF 08
+End or closing this window: every byte goes back
+F7 ammo: ON, holding 20
+F7 ammo: off
+F8 NOP: ON, +C73EF reads 90 90
+the window is closing
+  +C73EF: original bytes back, reads FF 08
+handle closed. Bye.
+
+=== build.bat (Visual Studio's cl prints the name of each file it compiles; the last trainer.cpp is episode 10's)
+lab> build.bat
+target.cpp
+trainer.cpp
+peek.cpp
+trainer.cpp

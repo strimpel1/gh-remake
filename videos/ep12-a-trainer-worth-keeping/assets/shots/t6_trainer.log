@@ -1,0 +1,11 @@
+target.exe: process 36744, loaded at 7FF7545C0000
+opened: VM_READ VM_WRITE VM_OPERATION
+        QUERY_INFORMATION SYNCHRONIZE
+F6 health: freeze [target.exe+25B80]+10
+F7 ammo: freeze [target.exe+25B80]+14
+F8 NOP: found at +100D, saved FF C8
+End or closing this window: every byte goes back
+F8 NOP: ON, +100D reads 90 90
+target.exe has closed
+  +100D: the process has ended, nothing to put back
+handle closed. Bye.

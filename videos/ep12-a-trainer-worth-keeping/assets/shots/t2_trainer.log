@@ -1,0 +1,12 @@
+target.exe: process 27488, loaded at 7FF7545C0000
+opened: VM_READ VM_WRITE VM_OPERATION
+        QUERY_INFORMATION SYNCHRONIZE
+F6 health: freeze [target.exe+25B80]+10
+F7 ammo: freeze [target.exe+25B80]+14
+F8 NOP: signature found 0 times, not 1
+  switched off: FF C8 48 8B 4C 24 08 89 41 14
+End or closing this window: every byte goes back
+F8 NOP: not found, stays off
+F6 health: ON, holding 100
+End: putting everything back
+handle closed. Bye.
