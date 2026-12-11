@@ -227,3 +227,8 @@ before its first episode is made.
 Studio project `game-hacking` (`D:\AI\studio\projects\game-hacking.json`), autopilot kind `gh` (Thursdays 16:00):
 `studio.py package game-hacking <ep> --thumbnail <png>`, then `autopilot.py add game-hacking <ep> --kind gh`. The
 reviewer agent gives the verdict; a remake is fixed in `build.py`, re-rendered, re-packaged and resubmitted.
+
+Course site (https://strimpel1.github.io/gh-remake/): once an approved episode is uploaded (the queue has its YouTube
+link), write `site/_course/notes/epNN.md` (the narration as written notes: same order, no new facts, spoken spellings
+turned into notation, ends with `## Recap` and `## Practice`), run `python site/_course/build_site.py` and push. The
+page shows the video from its publish time on and a premiere card before it.
