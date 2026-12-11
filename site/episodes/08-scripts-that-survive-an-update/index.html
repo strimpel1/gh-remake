@@ -30,7 +30,6 @@
     <nav class="nav" id="nav" aria-label="Main">
       <a href="../../course/index.html">Course</a>
       <a href="../../setup/index.html">Setup</a>
-      <a href="../../index.html#rule">The rule</a>
       <a href="../../index.html#faq">FAQ</a>
       <a href="https://www.youtube.com/playlist?list=PLXykfKldGTDs" target="_blank" rel="noopener">YouTube <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </nav>
@@ -48,7 +47,7 @@
     <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a><span>/</span><a href="../../course/index.html">Course</a><span>/</span><a href="../../course/index.html#arc-2">Arc 2: Cheat Engine</a></nav>
     <div class="ep-eyebrow">Episode 8<span class="sep"></span>Cheat Engine</div>
     <h1>Why Your Cheat Engine Script Breaks After an Update</h1>
-    <p class="lead">A Cheat Engine script tied to an address is tied to one build of the program. Here a practice program gets an update, the old script writes its no-ops over the wrong instruction, and the program dies with an illegal instruction. The fix is a signature: an array of bytes that finds the code by what it looks like, with wildcards on the bytes that change when the program is rebuilt. Before that, floats: the instructions that load, multiply and store them, in a real open-source game running offline and in our own program, where a damage multiplier is hiding in plain sight. At the end, episode 7&#x27;s ammo script for the game is rewritten to find its code by a signature.</p>
+    <p class="lead">A Cheat Engine script tied to an address is tied to one build of the program. Here a practice program gets an update, the old script writes its no-ops over the wrong instruction, and the program dies with an illegal instruction. The fix is a signature: an array of bytes that finds the code by what it looks like, with wildcards on the bytes that change when the program is rebuilt. Before that, floats: the instructions that load, multiply and store them, in a real open-source game and in our own program, where a damage multiplier is hiding in plain sight. At the end, episode 7&#x27;s ammo script for the game is rewritten to find its code by a signature.</p>
     <ul class="meta">
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>9:16</li>
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span data-date="2027-01-07T16:00:00+02:00">Premieres Jan 7, 2027</span></li>
@@ -80,7 +79,7 @@
 <p>This script worked yesterday. Today you tick it, take one hit, press one more key, and the program is dead: exit code <code>-1073741795</code>, which is <code>C000001D</code>, illegal instruction. The script did not change. The program was rebuilt.</p>
 <p>A script tied to an address is tied to one build. In this episode you tie it to the code itself, with a signature: an array of bytes. Then an update does not break it. But first: floats.</p>
 <blockquote class="callout callout-note">
-<p><strong>Note:</strong> The one rule of the series: practice on open-source games, offline, and on programs we wrote ourselves. Never on online games, never against other players. Every change here is made in the memory of your own running process and is gone when the program closes; no file of the game is modified. All addresses, offsets and bytes are hexadecimal.</p>
+<p><strong>Note:</strong> Every change here is made in the memory of your own running process and is gone when the program closes; no file of the game is modified. All addresses, offsets and bytes are hexadecimal.</p>
 </blockquote>
 <h2 id="floats-have-their-own-instructions">Floats have their own instructions</h2>
 <p>Code does not touch a float with <code>mov</code>, <code>add</code> and <code>sub</code>. Floats get their own registers, <code>xmm0</code>, <code>xmm1</code> and up, and their own instructions:</p>
@@ -112,7 +111,7 @@
 </table></div>
 <p><code>ss</code> stands for scalar single: one float, four bytes.</p>
 <h3 id="in-the-real-game-what-writes-to-the-position">In the real game: what writes to the position?</h3>
-<p>In AssaultCube (offline), ask Cheat Engine <strong>Find out what writes to this address</strong> for the player's X position, and walk forward. Ten instructions. The fourth:</p>
+<p>In AssaultCube, ask Cheat Engine <strong>Find out what writes to this address</strong> for the player's X position, and walk forward. Ten instructions. The fourth:</p>
 <div class="hl"><pre><span></span><code><span class="nf">movss</span><span class="w"> </span><span class="p">[</span><span class="no">edx</span><span class="err">+</span><span class="mi">04</span><span class="p">],</span><span class="no">xmm0</span>
 </code></pre></div>
 
@@ -497,9 +496,7 @@ build2\findme.exe answer
 </details>
       </section>
 
-      <section class="card tools" aria-labelledby="tools-h"><h2 id="tools-h">Tools in this episode</h2><ul class="tool-list"><li><a href="https://assault.cubers.net" target="_blank" rel="noopener"><b>AssaultCube 1.3.0.2</b><span>open-source shooter, single player, offline</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="https://github.com/cheat-engine/cheat-engine" target="_blank" rel="noopener"><b>Cheat Engine 7.7</b><span>open-source memory scanner, disassembler and auto assembler</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul></section>
-
-      <aside class="rule-note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.9-7.5-9.5V6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.5 12l2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><p><b>The one rule.</b> Everything in this series is practiced on open-source games, offline, and on programs we wrote ourselves. Never on online games, never against other players. Every change in this episode is made in the memory of our own running process and is gone when the program closes; no file of the game is modified.</p></aside>
+      <section class="card tools" aria-labelledby="tools-h"><h2 id="tools-h">Tools in this episode</h2><ul class="tool-list"><li><a href="https://assault.cubers.net" target="_blank" rel="noopener"><b>AssaultCube 1.3.0.2</b><span>open-source shooter, single player</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="https://github.com/cheat-engine/cheat-engine" target="_blank" rel="noopener"><b>Cheat Engine 7.7</b><span>open-source memory scanner, disassembler and auto assembler</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul></section>
 
       <nav class="pager" aria-label="Episodes"><a class="pager-card prev" href="../../episodes/07-changing-the-code/index.html"><img src="../../assets/img/ep07-sm.webp" alt="" loading="lazy" width="640" height="360"><div><small>Previous</small><b>Episode 7: Stop Freezing Values: Change the Game&#x27;s Code Instead</b></div></a><a class="pager-card next" href="../../episodes/09-your-own-trainer/index.html"><img src="../../assets/img/ep09-sm.webp" alt="" loading="lazy" width="640" height="360"><div><small>Next</small><b>Episode 9: Read a Game&#x27;s Memory From Your Own C++ Program</b></div></a></nav>
     </article>
@@ -521,15 +518,15 @@ build2\findme.exe answer
     <div class="footer-brand">
       <a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
       <span class="brand-text"><b>Game Hacking</b><small>from Scratch</small></span></a>
-      <p>A video course by <a href="https://www.youtube.com/@PixelCode_Academy" target="_blank" rel="noopener">PixelCode Academy</a>. Practiced only on open-source games played offline and on programs written for the course.</p>
+      <p>A video course by <a href="https://www.youtube.com/@PixelCode_Academy" target="_blank" rel="noopener">PixelCode Academy</a>.</p>
     </div>
     <div class="footer-cols">
-      <div><h4>Course</h4><a href="../../course/index.html">All episodes</a><a href="../../setup/index.html">Setup and tools</a><a href="../../index.html#rule">The one rule</a></div>
+      <div><h4>Course</h4><a href="../../course/index.html">All episodes</a><a href="../../setup/index.html">Setup and tools</a><a href="../../index.html#faq">FAQ</a></div>
       <div><h4>Watch</h4><a href="https://www.youtube.com/playlist?list=PLXykfKldGTDs" target="_blank" rel="noopener">YouTube playlist</a><a href="https://www.youtube.com/@PixelCode_Academy" target="_blank" rel="noopener">PixelCode Academy</a></div>
       <div><h4>Code</h4><a href="https://github.com/strimpel1/gh-remake" target="_blank" rel="noopener">Practice programs on GitHub</a><a href="../../he/index.html" lang="he">שיעורים בעברית</a></div>
     </div>
   </div>
-  <div class="wrap footer-base"><span>© 2026 PixelCode Academy</span><span>For learning on your own machine. Never online games, never other players.</span></div>
+  <div class="wrap footer-base"><span>© 2026 PixelCode Academy</span><span>Free on YouTube. Notes and practice programs here and on GitHub.</span></div>
 </footer>
 <div class="search" id="search" hidden>
   <div class="search-panel" role="dialog" aria-modal="true" aria-label="Search episodes">

@@ -30,7 +30,6 @@
     <nav class="nav" id="nav" aria-label="Main">
       <a href="../../course/index.html">Course</a>
       <a href="../../setup/index.html">Setup</a>
-      <a href="../../index.html#rule">The rule</a>
       <a href="../../index.html#faq">FAQ</a>
       <a href="https://www.youtube.com/playlist?list=PLXykfKldGTDs" target="_blank" rel="noopener">YouTube <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </nav>
@@ -48,7 +47,7 @@
     <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a><span>/</span><a href="../../course/index.html">Course</a><span>/</span><a href="../../course/index.html#arc-2">Arc 2: Cheat Engine</a></nav>
     <div class="ep-eyebrow">Episode 5<span class="sep"></span>Cheat Engine</div>
     <h1>How to Find a Value in a Game&#x27;s Memory with Cheat Engine</h1>
-    <p class="lead">Until now every address in this series was handed to you. This is the episode where you find one yourself. A first scan for the ammo counter returns 2,253 addresses; one scan later there are 2, and writing to each tells you which one the game uses. Then the harder case: a health bar with no number at all, found with an unknown initial value scan. Everything is done for real in Cheat Engine, on an open-source game running offline and on a small practice program you can compile yourself.</p>
+    <p class="lead">Until now every address in this series was handed to you. This is the episode where you find one yourself. A first scan for the ammo counter returns 2,253 addresses; one scan later there are 2, and writing to each tells you which one the game uses. Then the harder case: a health bar with no number at all, found with an unknown initial value scan. Everything is done for real in Cheat Engine, on an open-source game and on a small practice program you can compile yourself.</p>
     <ul class="meta">
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>9:01</li>
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span data-date="2026-12-17T16:00:00+02:00">Premieres Dec 17, 2026</span></li>
@@ -81,12 +80,9 @@
 <p>Two thousand answers is not an answer. In this episode you cut that list down to a single address, change the number inside it, and watch the game obey.</p>
 <p>Until now, the series showed you values at addresses that were already known. Here you find them yourself. The tools:</p>
 <ul>
-<li>AssaultCube: open source, single player, offline.</li>
+<li>AssaultCube: open source, single player.</li>
 <li>Cheat Engine: a free memory scanner.</li>
 </ul>
-<blockquote class="callout callout-note">
-<p><strong>Note:</strong> The one rule of the series: everything is practiced on open-source games, offline, and on programs we wrote ourselves. Never on online games, never against other players.</p>
-</blockquote>
 <h2 id="attach-and-the-three-parts-of-the-window">Attach, and the three parts of the window</h2>
 <p>Step one is to tell Cheat Engine which program to look at:</p>
 <ol>
@@ -354,9 +350,7 @@
 </details>
       </section>
 
-      <section class="card tools" aria-labelledby="tools-h"><h2 id="tools-h">Tools in this episode</h2><ul class="tool-list"><li><a href="https://assault.cubers.net" target="_blank" rel="noopener"><b>AssaultCube 1.3.0.2</b><span>open-source shooter, single player, offline</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="https://github.com/cheat-engine/cheat-engine" target="_blank" rel="noopener"><b>Cheat Engine 7.7</b><span>open-source memory scanner</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul></section>
-
-      <aside class="rule-note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.9-7.5-9.5V6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.5 12l2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><p><b>The one rule.</b> Everything in this series is practiced on open-source games, offline, and on programs we wrote ourselves. Never on online games, never against other players.</p></aside>
+      <section class="card tools" aria-labelledby="tools-h"><h2 id="tools-h">Tools in this episode</h2><ul class="tool-list"><li><a href="https://assault.cubers.net" target="_blank" rel="noopener"><b>AssaultCube 1.3.0.2</b><span>open-source shooter, single player</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="https://github.com/cheat-engine/cheat-engine" target="_blank" rel="noopener"><b>Cheat Engine 7.7</b><span>open-source memory scanner</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul></section>
 
       <nav class="pager" aria-label="Episodes"><a class="pager-card prev" href="../../episodes/04-inside-the-files/index.html"><img src="../../assets/img/ep04-sm.webp" alt="" loading="lazy" width="640" height="360"><div><small>Previous</small><b>Episode 4: 9999 Gold With a Hex Editor, and What Is Inside an EXE</b></div></a><a class="pager-card next" href="../../episodes/06-finding-the-pointer/index.html"><img src="../../assets/img/ep06-sm.webp" alt="" loading="lazy" width="640" height="360"><div><small>Next</small><b>Episode 6: How to Find a Pointer in a Game You Have Never Seen</b></div></a></nav>
     </article>
@@ -378,15 +372,15 @@
     <div class="footer-brand">
       <a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
       <span class="brand-text"><b>Game Hacking</b><small>from Scratch</small></span></a>
-      <p>A video course by <a href="https://www.youtube.com/@PixelCode_Academy" target="_blank" rel="noopener">PixelCode Academy</a>. Practiced only on open-source games played offline and on programs written for the course.</p>
+      <p>A video course by <a href="https://www.youtube.com/@PixelCode_Academy" target="_blank" rel="noopener">PixelCode Academy</a>.</p>
     </div>
     <div class="footer-cols">
-      <div><h4>Course</h4><a href="../../course/index.html">All episodes</a><a href="../../setup/index.html">Setup and tools</a><a href="../../index.html#rule">The one rule</a></div>
+      <div><h4>Course</h4><a href="../../course/index.html">All episodes</a><a href="../../setup/index.html">Setup and tools</a><a href="../../index.html#faq">FAQ</a></div>
       <div><h4>Watch</h4><a href="https://www.youtube.com/playlist?list=PLXykfKldGTDs" target="_blank" rel="noopener">YouTube playlist</a><a href="https://www.youtube.com/@PixelCode_Academy" target="_blank" rel="noopener">PixelCode Academy</a></div>
       <div><h4>Code</h4><a href="https://github.com/strimpel1/gh-remake" target="_blank" rel="noopener">Practice programs on GitHub</a><a href="../../he/index.html" lang="he">שיעורים בעברית</a></div>
     </div>
   </div>
-  <div class="wrap footer-base"><span>© 2026 PixelCode Academy</span><span>For learning on your own machine. Never online games, never other players.</span></div>
+  <div class="wrap footer-base"><span>© 2026 PixelCode Academy</span><span>Free on YouTube. Notes and practice programs here and on GitHub.</span></div>
 </footer>
 <div class="search" id="search" hidden>
   <div class="search-panel" role="dialog" aria-modal="true" aria-label="Search episodes">

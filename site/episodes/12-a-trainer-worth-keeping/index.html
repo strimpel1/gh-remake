@@ -30,7 +30,6 @@
     <nav class="nav" id="nav" aria-label="Main">
       <a href="../../course/index.html">Course</a>
       <a href="../../setup/index.html">Setup</a>
-      <a href="../../index.html#rule">The rule</a>
       <a href="../../index.html#faq">FAQ</a>
       <a href="https://www.youtube.com/playlist?list=PLXykfKldGTDs" target="_blank" rel="noopener">YouTube <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </nav>
@@ -78,10 +77,10 @@
         <div class="notes-head"><div class="eyebrow">Lesson notes</div><span class="muted">The same lesson as the video, in text.</span></div>
         <h2 id="a-trainer-you-can-close">A trainer you can close</h2>
 <p>The trainers of episodes 10 and 11 put the bytes back only on End: close the window, and the patch stays. In this episode the trainer becomes safe to leave running. Every way out puts the bytes back, and a cheat that cannot find its code switches itself off.</p>
-<p>The proof, in AssaultCube running offline: F8 patches the code that takes a round, and the magazine stays at 20 while you hold the trigger. Then you close the trainer's window with the X. A second console reads the code: <code>FF 08</code>, the original bytes. Fire again, and the magazine counts down.</p>
+<p>The proof, in AssaultCube: F8 patches the code that takes a round, and the magazine stays at 20 while you hold the trigger. Then you close the trainer's window with the X. A second console reads the code: <code>FF 08</code>, the original bytes. Fire again, and the magazine counts down.</p>
 <blockquote class="callout callout-note">
 <p><strong>Note:</strong> All addresses and offsets in these notes are hexadecimal, as in the episode.</p>
-<p><strong>Note:</strong> The series' one rule: everything is practiced on open-source games, offline, and on programs we wrote ourselves. Never on online games, never against other players. The trainer in this episode reads and changes only the memory of a running offline game on your own PC, puts the original bytes back however it is closed, and never touches the game's files on disk.</p>
+<p><strong>Note:</strong> The trainer in this episode reads and changes only the memory of a running game on your own PC, puts the original bytes back however it is closed, and never touches the game's files on disk.</p>
 </blockquote>
 <h2 id="the-problem-the-x-skips-the-restore">The problem: the X skips the restore</h2>
 <p>Take episode 10's trainer, unchanged (<code>build.bat</code> builds it as <code>trainer_ep10.exe</code>), on its practice target. F8: <code>target.exe+100D</code> reads <code>90 90</code>. Close the trainer's window with the X. Target still reads <code>90 90</code>, and nothing will ever put those bytes back.</p>
@@ -741,9 +740,7 @@ ac_client.exe+C73EF: FF 08 8D 44 24 1C
 </details>
       </section>
 
-      <section class="card tools" aria-labelledby="tools-h"><h2 id="tools-h">Tools in this episode</h2><ul class="tool-list"><li><a href="https://assault.cubers.net" target="_blank" rel="noopener"><b>AssaultCube 1.3.0.2</b><span>open-source shooter, single player, offline</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="https://visualstudio.microsoft.com" target="_blank" rel="noopener"><b>Visual Studio Community</b><span>for the MSVC C++ compiler (cl) that build.bat uses</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul></section>
-
-      <aside class="rule-note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.9-7.5-9.5V6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.5 12l2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><p><b>The one rule.</b> Everything in this series is practiced on open-source games, offline, and on programs we wrote ourselves. Never on online games, never against other players. The trainer in this episode reads and changes only the memory of a running offline game on your own PC, puts the original bytes back however it is closed, and never touches the game&#x27;s files on disk.</p></aside>
+      <section class="card tools" aria-labelledby="tools-h"><h2 id="tools-h">Tools in this episode</h2><ul class="tool-list"><li><a href="https://assault.cubers.net" target="_blank" rel="noopener"><b>AssaultCube 1.3.0.2</b><span>open-source shooter, single player</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="https://visualstudio.microsoft.com" target="_blank" rel="noopener"><b>Visual Studio Community</b><span>for the MSVC C++ compiler (cl) that build.bat uses</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul></section>
 
       <nav class="pager" aria-label="Episodes"><a class="pager-card prev" href="../../episodes/11-signature-scan-in-cpp/index.html"><img src="../../assets/img/ep11-sm.webp" alt="" loading="lazy" width="640" height="360"><div><small>Previous</small><b>Episode 11: Find Code by Its Bytes From Your Own Program</b></div></a><div class="pager-card next is-soon"><small>Next</small><b>Episode 13: The Same Trainer in Python: Same Four Windows Calls</b><span class="muted">Coming soon</span></div></nav>
     </article>
@@ -765,15 +762,15 @@ ac_client.exe+C73EF: FF 08 8D 44 24 1C
     <div class="footer-brand">
       <a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
       <span class="brand-text"><b>Game Hacking</b><small>from Scratch</small></span></a>
-      <p>A video course by <a href="https://www.youtube.com/@PixelCode_Academy" target="_blank" rel="noopener">PixelCode Academy</a>. Practiced only on open-source games played offline and on programs written for the course.</p>
+      <p>A video course by <a href="https://www.youtube.com/@PixelCode_Academy" target="_blank" rel="noopener">PixelCode Academy</a>.</p>
     </div>
     <div class="footer-cols">
-      <div><h4>Course</h4><a href="../../course/index.html">All episodes</a><a href="../../setup/index.html">Setup and tools</a><a href="../../index.html#rule">The one rule</a></div>
+      <div><h4>Course</h4><a href="../../course/index.html">All episodes</a><a href="../../setup/index.html">Setup and tools</a><a href="../../index.html#faq">FAQ</a></div>
       <div><h4>Watch</h4><a href="https://www.youtube.com/playlist?list=PLXykfKldGTDs" target="_blank" rel="noopener">YouTube playlist</a><a href="https://www.youtube.com/@PixelCode_Academy" target="_blank" rel="noopener">PixelCode Academy</a></div>
       <div><h4>Code</h4><a href="https://github.com/strimpel1/gh-remake" target="_blank" rel="noopener">Practice programs on GitHub</a><a href="../../he/index.html" lang="he">שיעורים בעברית</a></div>
     </div>
   </div>
-  <div class="wrap footer-base"><span>© 2026 PixelCode Academy</span><span>For learning on your own machine. Never online games, never other players.</span></div>
+  <div class="wrap footer-base"><span>© 2026 PixelCode Academy</span><span>Free on YouTube. Notes and practice programs here and on GitHub.</span></div>
 </footer>
 <div class="search" id="search" hidden>
   <div class="search-panel" role="dialog" aria-modal="true" aria-label="Search episodes">

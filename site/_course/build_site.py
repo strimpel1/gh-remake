@@ -108,6 +108,7 @@ def parse_youtube(text):
             sec = "chapters"; lines = lines[1:]
         elif not out["summary"]:
             out["summary"] = re.sub(r"^Game Hacking from Scratch, Episode \d+\.\s*", "", b.replace("\n", " "))
+            out["summary"] = out["summary"].replace(" running offline", "")
             continue
         else:
             sec = None
@@ -119,6 +120,7 @@ def parse_youtube(text):
         elif sec == "tools":
             for l in lines:
                 l = re.sub(r"^[^\w]+", "", l).strip()
+                l = l.replace(", offline", "")   # the site doesn't advertise how the game is played
                 m = re.match(r"(.*?):\s*(https?://\S+)$", l)
                 out["tools"].append((m.group(1), m.group(2)) if m else (l, ""))
         elif sec == "rule":
@@ -260,7 +262,6 @@ def page(title, body, root, desc, path, og_img="assets/img/og.jpg", extra_head="
     <nav class="nav" id="nav" aria-label="Main">
       <a href="{root}course/index.html">Course</a>
       <a href="{root}setup/index.html">Setup</a>
-      <a href="{root}index.html#rule">The rule</a>
       <a href="{root}index.html#faq">FAQ</a>
       <a href="{PLAYLIST}" target="_blank" rel="noopener">YouTube {ICON['ext']}</a>
     </nav>
@@ -279,15 +280,15 @@ def page(title, body, root, desc, path, og_img="assets/img/og.jpg", extra_head="
     <div class="footer-brand">
       <a class="brand" href="{root}index.html"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
       <span class="brand-text"><b>Game Hacking</b><small>from Scratch</small></span></a>
-      <p>A video course by <a href="{CHANNEL}" target="_blank" rel="noopener">PixelCode Academy</a>. Practiced only on open-source games played offline and on programs written for the course.</p>
+      <p>A video course by <a href="{CHANNEL}" target="_blank" rel="noopener">PixelCode Academy</a>.</p>
     </div>
     <div class="footer-cols">
-      <div><h4>Course</h4><a href="{root}course/index.html">All episodes</a><a href="{root}setup/index.html">Setup and tools</a><a href="{root}index.html#rule">The one rule</a></div>
+      <div><h4>Course</h4><a href="{root}course/index.html">All episodes</a><a href="{root}setup/index.html">Setup and tools</a><a href="{root}index.html#faq">FAQ</a></div>
       <div><h4>Watch</h4><a href="{PLAYLIST}" target="_blank" rel="noopener">YouTube playlist</a><a href="{CHANNEL}" target="_blank" rel="noopener">PixelCode Academy</a></div>
       <div><h4>Code</h4><a href="{GH}" target="_blank" rel="noopener">Practice programs on GitHub</a><a href="{root}he/index.html" lang="he">שיעורים בעברית</a></div>
     </div>
   </div>
-  <div class="wrap footer-base"><span>© {datetime.now().year} PixelCode Academy</span><span>For learning on your own machine. Never online games, never other players.</span></div>
+  <div class="wrap footer-base"><span>© {datetime.now().year} PixelCode Academy</span><span>Free on YouTube. Notes and practice programs here and on GitHub.</span></div>
 </footer>
 <div class="search" id="search" hidden>
   <div class="search-panel" role="dialog" aria-modal="true" aria-label="Search episodes">
@@ -387,7 +388,7 @@ def build_index(eps, now):
     <div class="hero-copy">
       <div class="eyebrow"><span class="dot"></span>Free video course · C++ · Windows</div>
       <h1>Game Hacking<br><span class="accent">from Scratch</span></h1>
-      <p class="lead">From the four bytes behind a health bar to your own C++ trainer. Real tools on a real open-source game, played offline, with every number on screen taken from a real run.</p>
+      <p class="lead">From the four bytes behind a health bar to your own C++ trainer. Real tools on a real open-source game, with every number on screen taken from a real run.</p>
       <div class="hero-actions">
         <a class="btn btn-primary btn-lg" href="episodes/{made[0]['slug']}/index.html" data-continue>Start Episode 1 {ICON['arrow']}</a>
         <a class="btn btn-ghost btn-lg" href="course/index.html">See all {len(eps)} episodes</a>
@@ -396,7 +397,7 @@ def build_index(eps, now):
         <div><dt>Episodes</dt><dd>{len(made)}</dd></div>
         <div><dt>Of video</dt><dd>{int(total_min // 60)}h {int(total_min % 60)}m</dd></div>
         <div><dt>Practice programs</dt><dd>{programs}</dd></div>
-        <div><dt>Online games</dt><dd>0</dd></div>
+        <div><dt>Free tools</dt><dd>{len(tool_names)}</dd></div>
       </dl>
     </div>
     <div class="hero-art" aria-hidden="false">
@@ -431,17 +432,6 @@ def build_index(eps, now):
   </div>
 </section>
 
-<section class="section rule" id="rule">
-  <div class="wrap rule-in">
-    <div class="rule-icon">{ICON['shield']}</div>
-    <div>
-      <div class="eyebrow">The one rule of the course</div>
-      <h2>Offline. Open source. Your own programs.</h2>
-      <p class="lead">Everything in this course is practiced on open-source games, played offline, and on programs written for the course. Never on online games, never against other players, nothing about getting past an anti-cheat. Episode 1 says it out loud; every episode after it shows it by example.</p>
-    </div>
-  </div>
-</section>
-
 <section class="section learn-grid">
   <div class="wrap">
     <div class="section-head"><div class="eyebrow">What you need</div><h2>A Windows PC and free tools</h2></div>
@@ -459,8 +449,7 @@ def build_index(eps, now):
     <div class="section-head"><div class="eyebrow">FAQ</div><h2>Questions</h2></div>
     <div class="faq-list">
       <details><summary>Is it really free?</summary><p>Yes. Every episode is on YouTube, the written notes are on this site, and the practice programs are on GitHub.</p></details>
-      <details><summary>Will this get me banned from a game?</summary><p>The course never touches an online game. Everything runs on an open-source game played offline, against bots or alone, and on small programs written for the course.</p></details>
-      <details><summary>What game do you use?</summary><p>AssaultCube 1.3.0.2, an open-source shooter, played offline. Episodes also use practice programs of our own, where every address is printed so you can check your work.</p></details>
+      <details><summary>What game do you use?</summary><p>AssaultCube 1.3.0.2, an open-source shooter. Episodes also use practice programs of our own, where every address is printed so you can check your work.</p></details>
       <details><summary>Do I need to know C++?</summary><p>Not to start. In the first two arcs you compile and run small practice programs that are already written. Arc 3 writes a trainer in C++ step by step; the channel's C++ course covers the language itself.</p></details>
       <details><summary>Why do some episodes say "Premieres"?</summary><p>A new episode goes public on YouTube every Thursday. The written notes and practice files are here before that, so you can read ahead.</p></details>
       <details><summary>Where is my progress saved?</summary><p>In your browser's local storage, on this device only. Nothing is sent anywhere.</p></details>
@@ -469,7 +458,7 @@ def build_index(eps, now):
 </section>
 """
     desc = ("A free video course: from the bytes behind a health bar to your own C++ trainer. Cheat Engine, "
-            "the Windows API and assembly, on an open-source game played offline.")
+            "the Windows API and assembly, on a real open-source game.")
     return page(COURSE, body, root, desc, "", body_class="home")
 
 
@@ -613,8 +602,6 @@ def build_episode(ep, eps, now):
 
       {f'<section class="card tools" aria-labelledby="tools-h"><h2 id="tools-h">Tools in this episode</h2><ul class="tool-list">{tools}</ul></section>' if tools else ''}
 
-      <aside class="rule-note">{ICON['shield']}<p><b>The one rule.</b> {e(ep['rule'])}</p></aside>
-
       <nav class="pager" aria-label="Episodes">{pager_card(prev_ep, 'Previous', 'prev')}{pager_card(next_ep, 'Next', 'next')}</nav>
     </article>
 
@@ -679,10 +666,9 @@ def build_setup(eps, now):
         <li>Every program has its real output from the video saved next to it as <code>*.out.txt</code>: run yours and compare.</li>
       </ol></div>
     <div class="card"><h2>The game</h2>
-      <p>The course uses <b>AssaultCube 1.3.0.2</b>, an open-source shooter, played offline: single player, alone or against bots. The addresses and offsets in the episodes are for that exact version.</p>
+      <p>The course uses <b>AssaultCube 1.3.0.2</b>, an open-source shooter, in single player, alone or against bots. The addresses and offsets in the episodes are for that exact version.</p>
       <p class="muted">Cheat Engine runs as your normal user throughout the course, without administrator rights.</p></div>
   </div>
-  <aside class="rule-note big">{ICON['shield']}<p><b>The one rule.</b> Practice only on open-source games played offline and on programs written for the course. Never online games, never other players, nothing about getting past an anti-cheat.</p></aside>
 </div></section>
 """
     return page("Setup and tools", body, root, "The free tools Game Hacking from Scratch uses, with links, and how to build the practice programs.", "setup/")

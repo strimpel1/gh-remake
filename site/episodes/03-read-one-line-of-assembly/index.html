@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Episode 3: The One Line of Assembly That Takes Your Ammo | Game Hacking from Scratch</title>
-<meta name="description" content="Every shot takes one round from your magazine, and one instruction in the game does it: dec [eax]. This episode finds that instruction in a real open-source game running offline, reads it part by part, and then follows a function call on the stack: where the arguments go, where the return address si">
+<meta name="description" content="Every shot takes one round from your magazine, and one instruction in the game does it: dec [eax]. This episode finds that instruction in a real open-source game, reads it part by part, and then follows a function call on the stack: where the arguments go, where the return address sits, and how 32-b">
 <link rel="canonical" href="https://strimpel1.github.io/gh-remake/episodes/03-read-one-line-of-assembly/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Episode 3: The One Line of Assembly That Takes Your Ammo | Game Hacking from Scratch">
-<meta property="og:description" content="Every shot takes one round from your magazine, and one instruction in the game does it: dec [eax]. This episode finds that instruction in a real open-source game running offline, reads it part by part, and then follows a function call on the stack: where the arguments go, where the return address si">
+<meta property="og:description" content="Every shot takes one round from your magazine, and one instruction in the game does it: dec [eax]. This episode finds that instruction in a real open-source game, reads it part by part, and then follows a function call on the stack: where the arguments go, where the return address sits, and how 32-b">
 <meta property="og:image" content="https://strimpel1.github.io/gh-remake/assets/img/ep03.webp">
 <meta property="og:url" content="https://strimpel1.github.io/gh-remake/episodes/03-read-one-line-of-assembly/">
 <meta name="twitter:card" content="summary_large_image">
@@ -30,7 +30,6 @@
     <nav class="nav" id="nav" aria-label="Main">
       <a href="../../course/index.html">Course</a>
       <a href="../../setup/index.html">Setup</a>
-      <a href="../../index.html#rule">The rule</a>
       <a href="../../index.html#faq">FAQ</a>
       <a href="https://www.youtube.com/playlist?list=PLXykfKldGTDs" target="_blank" rel="noopener">YouTube <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </nav>
@@ -48,7 +47,7 @@
     <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a><span>/</span><a href="../../course/index.html">Course</a><span>/</span><a href="../../course/index.html#arc-1">Arc 1: Foundations</a></nav>
     <div class="ep-eyebrow">Episode 3<span class="sep"></span>Foundations</div>
     <h1>The One Line of Assembly That Takes Your Ammo</h1>
-    <p class="lead">Every shot takes one round from your magazine, and one instruction in the game does it: dec [eax]. This episode finds that instruction in a real open-source game running offline, reads it part by part, and then follows a function call on the stack: where the arguments go, where the return address sits, and how 32-bit and 64-bit code differ.</p>
+    <p class="lead">Every shot takes one round from your magazine, and one instruction in the game does it: dec [eax]. This episode finds that instruction in a real open-source game, reads it part by part, and then follows a function call on the stack: where the arguments go, where the return address sits, and how 32-bit and 64-bit code differ.</p>
     <ul class="meta">
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>8:58</li>
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span data-date="2026-12-03T16:00:00+02:00">Out Dec 3, 2026</span></li>
@@ -84,7 +83,7 @@
 
 <p>By the end of this lesson you will read lines like it straight out of a running game, and you will know where a function keeps its arguments.</p>
 <blockquote class="callout callout-note">
-<p><strong>Note:</strong> The series' one rule: everything is practiced on open-source games, offline, against bots, and on programs we wrote ourselves. Never on online games, never against other players. In this episode we only read code; nothing is changed.</p>
+<p><strong>Note:</strong> In this episode we only read code; nothing is changed.</p>
 </blockquote>
 <h2 id="machine-code-written-as-text">Machine code, written as text</h2>
 <p>A game on your disk is not C++ anymore. The compiler turned it into machine code: bytes that the processor runs. Assembly is those same bytes, written as text. The bytes <code>FF 08</code>, for example, are written as <code>dec [eax]</code>. One line is one instruction.</p>
@@ -433,9 +432,7 @@ offset of health: 4   offset of ammo: 8
 </details>
       </section>
 
-      <section class="card tools" aria-labelledby="tools-h"><h2 id="tools-h">Tools in this episode</h2><ul class="tool-list"><li><a href="https://assault.cubers.net" target="_blank" rel="noopener"><b>AssaultCube 1.3.0.2</b><span>open-source shooter, offline</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="https://github.com/cheat-engine/cheat-engine" target="_blank" rel="noopener"><b>Cheat Engine</b><span>open-source memory scanner and debugger</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="https://visualstudio.microsoft.com/vs/community/" target="_blank" rel="noopener"><b>Microsoft C++ compiler (cl) from Visual Studio Community</b><span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul></section>
-
-      <aside class="rule-note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.9-7.5-9.5V6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.5 12l2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><p><b>The one rule.</b> Everything in this series is practiced on open-source games, offline, against bots, and on programs we wrote ourselves. Never on online games, never against other players. In this episode we only read code; nothing is changed.</p></aside>
+      <section class="card tools" aria-labelledby="tools-h"><h2 id="tools-h">Tools in this episode</h2><ul class="tool-list"><li><a href="https://assault.cubers.net" target="_blank" rel="noopener"><b>AssaultCube 1.3.0.2</b><span>open-source shooter</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="https://github.com/cheat-engine/cheat-engine" target="_blank" rel="noopener"><b>Cheat Engine</b><span>open-source memory scanner and debugger</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="https://visualstudio.microsoft.com/vs/community/" target="_blank" rel="noopener"><b>Microsoft C++ compiler (cl) from Visual Studio Community</b><span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul></section>
 
       <nav class="pager" aria-label="Episodes"><a class="pager-card prev" href="../../episodes/02-why-the-address-changes/index.html"><img src="../../assets/img/ep02-sm.webp" alt="" loading="lazy" width="640" height="360"><div><small>Previous</small><b>Episode 2: Why the Health Address Changes Every Restart</b></div></a><a class="pager-card next" href="../../episodes/04-inside-the-files/index.html"><img src="../../assets/img/ep04-sm.webp" alt="" loading="lazy" width="640" height="360"><div><small>Next</small><b>Episode 4: 9999 Gold With a Hex Editor, and What Is Inside an EXE</b></div></a></nav>
     </article>
@@ -457,15 +454,15 @@ offset of health: 4   offset of ammo: 8
     <div class="footer-brand">
       <a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
       <span class="brand-text"><b>Game Hacking</b><small>from Scratch</small></span></a>
-      <p>A video course by <a href="https://www.youtube.com/@PixelCode_Academy" target="_blank" rel="noopener">PixelCode Academy</a>. Practiced only on open-source games played offline and on programs written for the course.</p>
+      <p>A video course by <a href="https://www.youtube.com/@PixelCode_Academy" target="_blank" rel="noopener">PixelCode Academy</a>.</p>
     </div>
     <div class="footer-cols">
-      <div><h4>Course</h4><a href="../../course/index.html">All episodes</a><a href="../../setup/index.html">Setup and tools</a><a href="../../index.html#rule">The one rule</a></div>
+      <div><h4>Course</h4><a href="../../course/index.html">All episodes</a><a href="../../setup/index.html">Setup and tools</a><a href="../../index.html#faq">FAQ</a></div>
       <div><h4>Watch</h4><a href="https://www.youtube.com/playlist?list=PLXykfKldGTDs" target="_blank" rel="noopener">YouTube playlist</a><a href="https://www.youtube.com/@PixelCode_Academy" target="_blank" rel="noopener">PixelCode Academy</a></div>
       <div><h4>Code</h4><a href="https://github.com/strimpel1/gh-remake" target="_blank" rel="noopener">Practice programs on GitHub</a><a href="../../he/index.html" lang="he">שיעורים בעברית</a></div>
     </div>
   </div>
-  <div class="wrap footer-base"><span>© 2026 PixelCode Academy</span><span>For learning on your own machine. Never online games, never other players.</span></div>
+  <div class="wrap footer-base"><span>© 2026 PixelCode Academy</span><span>Free on YouTube. Notes and practice programs here and on GitHub.</span></div>
 </footer>
 <div class="search" id="search" hidden>
   <div class="search-panel" role="dialog" aria-modal="true" aria-label="Search episodes">

@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Episode 7: Stop Freezing Values: Change the Game&#x27;s Code Instead | Game Hacking from Scratch</title>
-<meta name="description" content="Until now we changed values. This episode changes the instruction that writes them. In a real open-source game running offline, two bytes of code (FF 08, dec [eax]) become 90 90, and the ammo counter stops dropping with nothing frozen. Then the same change is rebuilt as a Cheat Engine script with a ">
+<meta name="description" content="Until now we changed values. This episode changes the instruction that writes them. In a real open-source game, two bytes of code (FF 08, dec [eax]) become 90 90, and the ammo counter stops dropping with nothing frozen. Then the same change is rebuilt as a Cheat Engine script with a checkbox: a five">
 <link rel="canonical" href="https://strimpel1.github.io/gh-remake/episodes/07-changing-the-code/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Episode 7: Stop Freezing Values: Change the Game&#x27;s Code Instead | Game Hacking from Scratch">
-<meta property="og:description" content="Until now we changed values. This episode changes the instruction that writes them. In a real open-source game running offline, two bytes of code (FF 08, dec [eax]) become 90 90, and the ammo counter stops dropping with nothing frozen. Then the same change is rebuilt as a Cheat Engine script with a ">
+<meta property="og:description" content="Until now we changed values. This episode changes the instruction that writes them. In a real open-source game, two bytes of code (FF 08, dec [eax]) become 90 90, and the ammo counter stops dropping with nothing frozen. Then the same change is rebuilt as a Cheat Engine script with a checkbox: a five">
 <meta property="og:image" content="https://strimpel1.github.io/gh-remake/assets/img/ep07.webp">
 <meta property="og:url" content="https://strimpel1.github.io/gh-remake/episodes/07-changing-the-code/">
 <meta name="twitter:card" content="summary_large_image">
@@ -30,7 +30,6 @@
     <nav class="nav" id="nav" aria-label="Main">
       <a href="../../course/index.html">Course</a>
       <a href="../../setup/index.html">Setup</a>
-      <a href="../../index.html#rule">The rule</a>
       <a href="../../index.html#faq">FAQ</a>
       <a href="https://www.youtube.com/playlist?list=PLXykfKldGTDs" target="_blank" rel="noopener">YouTube <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </nav>
@@ -48,7 +47,7 @@
     <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a><span>/</span><a href="../../course/index.html">Course</a><span>/</span><a href="../../course/index.html#arc-2">Arc 2: Cheat Engine</a></nav>
     <div class="ep-eyebrow">Episode 7<span class="sep"></span>Cheat Engine</div>
     <h1>Stop Freezing Values: Change the Game&#x27;s Code Instead</h1>
-    <p class="lead">Until now we changed values. This episode changes the instruction that writes them. In a real open-source game running offline, two bytes of code (FF 08, dec [eax]) become 90 90, and the ammo counter stops dropping with nothing frozen. Then the same change is rebuilt as a Cheat Engine script with a checkbox: a five-byte jump into new memory and back, with the original bytes restored when you untick it. Finally, a match with bots shows why that first script is wrong: the same instruction runs for every player, so the script learns to check who is firing.</p>
+    <p class="lead">Until now we changed values. This episode changes the instruction that writes them. In a real open-source game, two bytes of code (FF 08, dec [eax]) become 90 90, and the ammo counter stops dropping with nothing frozen. Then the same change is rebuilt as a Cheat Engine script with a checkbox: a five-byte jump into new memory and back, with the original bytes restored when you untick it. Finally, a match with bots shows why that first script is wrong: the same instruction runs for every player, so the script learns to check who is firing.</p>
     <ul class="meta">
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>9:10</li>
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span data-date="2026-12-31T16:00:00+02:00">Premieres Dec 31, 2026</span></li>
@@ -85,7 +84,7 @@
 <li>A script that knows who is firing.</li>
 </ol>
 <blockquote class="callout callout-note">
-<p><strong>Note:</strong> The one rule of the series: practice on open-source games, offline, against bots, and on programs we wrote ourselves. Never on online games, never against other players. Every change here is made in the memory of your own running process and is gone when the game closes; no file of the game is modified.</p>
+<p><strong>Note:</strong> Every change here is made in the memory of your own running process and is gone when the game closes; no file of the game is modified.</p>
 </blockquote>
 <p>You have met this line. In episode 3 you found the instruction that takes a round when you fire. In the <strong>Memory Viewer</strong> it sits at <code>ac_client.exe+C73EF</code> (<code>004C73EF</code>): two bytes, <code>FF 08</code>, which is <code>dec [eax]</code>. Back then, you only read it.</p>
 <h2 id="freeze-the-value-or-change-the-code">Freeze the value, or change the code?</h2>
@@ -240,7 +239,7 @@
 </ul>
 <p>A switch, instead of a patch.</p>
 <h2 id="shared-code-one-instruction-thirteen-addresses">Shared code: one instruction, thirteen addresses</h2>
-<p>One problem is left, and you cannot see it on an empty map. So: same game, new match, this time with seven bots. Four on your team, three against. Offline: bots only, no other players.</p>
+<p>One problem is left, and you cannot see it on an empty map. So: same game, new match, this time with seven bots. Four on your team, three against. Bots only.</p>
 <p>On the original instruction, ask Cheat Engine: <strong>Find out what addresses this instruction accesses</strong>. Fire, and wait. Thirteen addresses. One is your magazine, <code>008D6C48</code>. The other twelve are not yours.</p>
 <p>The game has one firing function, and it runs the same instructions for whoever fires. That is shared code. So version 1 gave free ammo to the bots too. Measured with it on: one bot fired four rounds, and its magazine stayed at 20.</p>
 <h3 id="who-is-firing-the-registers">Who is firing? The registers</h3>
@@ -342,7 +341,7 @@
 <li>A script does <code>jmp newmem</code>, runs the displaced instructions, and jumps back.</li>
 <li><code>[ENABLE]</code> sets it up; <code>[DISABLE]</code> restores every byte.</li>
 <li>Code is shared, so compare a register, then jump, before you act.</li>
-<li>All of it happens in memory only, on your own offline game.</li>
+<li>All of it happens in memory only, on your own game.</li>
 </ul>
 <h2 id="practice">Practice</h2>
 <p>Use <code>patchme.cpp</code> (in the episode's <code>lab/</code> folder, linked in the description). You and two bots fire through one function, <code>fire()</code>. Keys: <code>F</code> everyone fires one round, <code>R</code> everyone reloads, <code>Q</code> quit.</p>
@@ -465,9 +464,7 @@
 </details>
       </section>
 
-      <section class="card tools" aria-labelledby="tools-h"><h2 id="tools-h">Tools in this episode</h2><ul class="tool-list"><li><a href="https://assault.cubers.net" target="_blank" rel="noopener"><b>AssaultCube 1.3.0.2</b><span>open-source shooter, single player with bots, offline</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="https://github.com/cheat-engine/cheat-engine" target="_blank" rel="noopener"><b>Cheat Engine 7.7</b><span>open-source memory scanner, disassembler and auto assembler</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul></section>
-
-      <aside class="rule-note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.9-7.5-9.5V6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.5 12l2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><p><b>The one rule.</b> Everything in this series is practiced on open-source games, offline, against bots, and on programs we wrote ourselves. Never on online games, never against other players. Every change in this episode is made in the memory of our own running process and is gone when the game closes; no file of the game is modified.</p></aside>
+      <section class="card tools" aria-labelledby="tools-h"><h2 id="tools-h">Tools in this episode</h2><ul class="tool-list"><li><a href="https://assault.cubers.net" target="_blank" rel="noopener"><b>AssaultCube 1.3.0.2</b><span>open-source shooter, single player with bots</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="https://github.com/cheat-engine/cheat-engine" target="_blank" rel="noopener"><b>Cheat Engine 7.7</b><span>open-source memory scanner, disassembler and auto assembler</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul></section>
 
       <nav class="pager" aria-label="Episodes"><a class="pager-card prev" href="../../episodes/06-finding-the-pointer/index.html"><img src="../../assets/img/ep06-sm.webp" alt="" loading="lazy" width="640" height="360"><div><small>Previous</small><b>Episode 6: How to Find a Pointer in a Game You Have Never Seen</b></div></a><a class="pager-card next" href="../../episodes/08-scripts-that-survive-an-update/index.html"><img src="../../assets/img/ep08-sm.webp" alt="" loading="lazy" width="640" height="360"><div><small>Next</small><b>Episode 8: Why Your Cheat Engine Script Breaks After an Update</b></div></a></nav>
     </article>
@@ -489,15 +486,15 @@
     <div class="footer-brand">
       <a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
       <span class="brand-text"><b>Game Hacking</b><small>from Scratch</small></span></a>
-      <p>A video course by <a href="https://www.youtube.com/@PixelCode_Academy" target="_blank" rel="noopener">PixelCode Academy</a>. Practiced only on open-source games played offline and on programs written for the course.</p>
+      <p>A video course by <a href="https://www.youtube.com/@PixelCode_Academy" target="_blank" rel="noopener">PixelCode Academy</a>.</p>
     </div>
     <div class="footer-cols">
-      <div><h4>Course</h4><a href="../../course/index.html">All episodes</a><a href="../../setup/index.html">Setup and tools</a><a href="../../index.html#rule">The one rule</a></div>
+      <div><h4>Course</h4><a href="../../course/index.html">All episodes</a><a href="../../setup/index.html">Setup and tools</a><a href="../../index.html#faq">FAQ</a></div>
       <div><h4>Watch</h4><a href="https://www.youtube.com/playlist?list=PLXykfKldGTDs" target="_blank" rel="noopener">YouTube playlist</a><a href="https://www.youtube.com/@PixelCode_Academy" target="_blank" rel="noopener">PixelCode Academy</a></div>
       <div><h4>Code</h4><a href="https://github.com/strimpel1/gh-remake" target="_blank" rel="noopener">Practice programs on GitHub</a><a href="../../he/index.html" lang="he">שיעורים בעברית</a></div>
     </div>
   </div>
-  <div class="wrap footer-base"><span>© 2026 PixelCode Academy</span><span>For learning on your own machine. Never online games, never other players.</span></div>
+  <div class="wrap footer-base"><span>© 2026 PixelCode Academy</span><span>Free on YouTube. Notes and practice programs here and on GitHub.</span></div>
 </footer>
 <div class="search" id="search" hidden>
   <div class="search-panel" role="dialog" aria-modal="true" aria-label="Search episodes">

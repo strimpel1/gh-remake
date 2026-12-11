@@ -171,11 +171,7 @@ kbd { font: 600 .72rem/1 var(--mono); padding: 4px 6px; border-radius: 6px; bord
 .badge-premiere { color: var(--orange-2); background: var(--orange-dim); border-color: rgba(255, 106, 43, .3); }
 .badge-soon { color: var(--muted); background: rgba(255, 255, 255, .04); border-color: var(--line-2); }
 
-/* ------------------------------------------------ rule, needs, cta, faq */
-.rule-in { display: grid; grid-template-columns: auto 1fr; gap: 36px; align-items: start; padding: 48px; border-radius: 24px;
-  background: linear-gradient(135deg, rgba(53, 208, 192, .10), rgba(53, 208, 192, .02) 60%), var(--bg-2); border: 1px solid rgba(53, 208, 192, .25); }
-.rule-icon { font-size: 3.4rem; color: var(--teal); background: var(--teal-dim); width: 88px; height: 88px; border-radius: 22px; display: grid; place-items: center; }
-.rule-in .lead { margin: 0; }
+/* ------------------------------------------------ needs, cta, faq */
 .need { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
 .need-card { padding: 30px; border-radius: var(--radius); background: var(--panel); border: 1px solid var(--line); }
 .need-card p { color: var(--ink-2); }
@@ -299,11 +295,6 @@ kbd { font: 600 .72rem/1 var(--mono); padding: 4px 6px; border-radius: 6px; bord
 .tool-list a:hover { border-color: rgba(53, 208, 192, .4); color: var(--ink); }
 .tool-list span { color: var(--muted); font-size: .9rem; }
 .tool-list a svg { margin-left: auto; color: var(--muted); }
-.rule-note { display: flex; gap: 14px; align-items: flex-start; padding: 18px 20px; border-radius: 14px; border: 1px solid rgba(53, 208, 192, .25); background: var(--teal-dim); }
-.rule-note svg { color: var(--teal); font-size: 1.5rem; margin-top: 2px; }
-.rule-note p { margin: 0; color: var(--ink-2); font-size: .95rem; }
-.rule-note b { color: var(--ink); }
-.rule-note.big { margin-top: 28px; padding: 24px 26px; }
 .pager { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .pager-card { display: flex; gap: 14px; align-items: center; padding: 12px; border-radius: 14px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); transition: border-color .15s, transform .15s; }
 a.pager-card:hover { border-color: rgba(53, 208, 192, .4); color: var(--ink); transform: translateY(-2px); }
@@ -395,7 +386,6 @@ a.pager-card:hover { border-color: rgba(53, 208, 192, .4); color: var(--ink); tr
   .arc-head { grid-template-columns: 1fr; gap: 10px; }
   .need, .setup-cols, .faq-in, .footer-in { grid-template-columns: 1fr; }
   .cta-in, .offer-in { grid-template-columns: 1fr; padding: 36px 28px; }
-  .rule-in { grid-template-columns: 1fr; padding: 32px 26px; }
   .stats { grid-template-columns: 1fr 1fr; width: 100%; }
   .stats div:nth-child(3) { border-left: 0; }
   .stats div:nth-child(n+3) { border-top: 1px solid var(--line); }
