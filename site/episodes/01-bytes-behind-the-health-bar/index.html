@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Episode 1: What 100 Health Really Looks Like in Memory | Game Hacking from Scratch</title>
+<meta name="description" content="Your health bar says 100. The game&#x27;s memory says 64 00 00 00. This episode teaches you to read that line: bits, bytes, hex, data types, little endian and floats, shown on a real open-source game running offline.">
+<link rel="canonical" href="https://strimpel1.github.io/gh-remake/episodes/01-bytes-behind-the-health-bar/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Episode 1: What 100 Health Really Looks Like in Memory | Game Hacking from Scratch">
+<meta property="og:description" content="Your health bar says 100. The game&#x27;s memory says 64 00 00 00. This episode teaches you to read that line: bits, bytes, hex, data types, little endian and floats, shown on a real open-source game running offline.">
+<meta property="og:image" content="https://strimpel1.github.io/gh-remake/assets/img/ep01.webp">
+<meta property="og:url" content="https://strimpel1.github.io/gh-remake/episodes/01-bytes-behind-the-health-bar/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#06191b">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/Inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css">
+<link rel="stylesheet" href="../../assets/css/code.css">
+
+</head>
+<body class="episode">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar" id="top">
+  <div class="wrap topbar-in">
+    <a class="brand" href="../../index.html" aria-label="Game Hacking from Scratch, home">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span class="brand-text"><b>Game Hacking</b><small>from Scratch</small></span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="../../course/index.html">Course</a>
+      <a href="../../setup/index.html">Setup</a>
+      <a href="../../index.html#rule">The rule</a>
+      <a href="../../index.html#faq">FAQ</a>
+      <a href="https://www.youtube.com/playlist?list=PLXykfKldGTDs" target="_blank" rel="noopener">YouTube <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </nav>
+    <div class="top-actions">
+      <button class="search-btn" type="button" data-search aria-label="Search episodes"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Search</span><kbd>Ctrl K</kbd></button>
+      <a class="btn btn-sm btn-primary" href="../../course/index.html" data-continue>Start free</a>
+      <button class="menu-btn" type="button" aria-label="Menu" aria-controls="nav" aria-expanded="false" data-menu><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<section class="ep-hero">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a><span>/</span><a href="../../course/index.html">Course</a><span>/</span><a href="../../course/index.html#arc-1">Arc 1: Foundations</a></nav>
+    <div class="ep-eyebrow">Episode 1<span class="sep"></span>Foundations</div>
+    <h1>What 100 Health Really Looks Like in Memory</h1>
+    <p class="lead">Your health bar says 100. The game&#x27;s memory says 64 00 00 00. This episode teaches you to read that line: bits, bytes, hex, data types, little endian and floats, shown on a real open-source game running offline.</p>
+    <ul class="meta">
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>8:10</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span data-date="2026-11-19T16:00:00+02:00">Out Nov 19, 2026</span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>1 practice program</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l5 5v13H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 3v5h5" fill="none" stroke="currentColor" stroke-width="2"/></svg>2 lab files</li>
+    </ul>
+  </div>
+</section>
+
+<section class="ep-main">
+  <div class="wrap ep-grid">
+    <article class="ep-article">
+      <div class="player" data-player data-video="lPrGQiN-P1c" data-publish="2026-11-19T16:00:00+02:00">
+        <img src="../../assets/img/ep01.webp" alt="Episode 1 thumbnail" width="1280" height="720">
+        <button class="play" type="button" aria-label="Play episode 1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></button>
+        <div class="premiere-card"><div><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="2"/></svg><b>Premieres on YouTube</b><span data-premiere>Nov 19, 2026</span>
+        <small>Read the notes and build the practice program now.</small>
+        <a class="btn btn-sm btn-ghost" href="https://www.youtube.com/@PixelCode_Academy?sub_confirmation=1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 7.2a2.7 2.7 0 0 0-1.9-1.9C18 4.8 12 4.8 12 4.8s-6 0-7.7.5a2.7 2.7 0 0 0-1.9 1.9C2 8.9 2 12 2 12s0 3.1.4 4.8a2.7 2.7 0 0 0 1.9 1.9c1.7.5 7.7.5 7.7.5s6 0 7.7-.5a2.7 2.7 0 0 0 1.9-1.9c.4-1.7.4-4.8.4-4.8s0-3.1-.4-4.8z" fill="currentColor"/><path d="M10 15.2V8.8l5.2 3.2z" fill="#06191b"/></svg> Subscribe to get it</a></div></div>
+      </div>
+
+      <section class="card learn" aria-labelledby="learn-h">
+        <h2 id="learn-h">In this episode</h2>
+        <ul class="ticks two"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Bits, bytes and why one byte stops at 255</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Hexadecimal: one byte, two digits (100 = 0x64)</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>How to read a memory viewer: address, bytes, text</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>char, short, int, long long: the type decides the size</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Little endian: why 1000 is stored as E8 03 00 00</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Floats, and why the same bytes can be two different numbers</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Why every memory scanner asks you for a value type</span></li></ul>
+      </section>
+
+      <section class="notes prose" id="notes" aria-label="Lesson notes">
+        <div class="notes-head"><div class="eyebrow">Lesson notes</div><span class="muted">The same lesson as the video, in text.</span></div>
+        <h2 id="what-memory-really-looks-like">What memory really looks like</h2>
+<p>AssaultCube is an open-source shooter. In this episode it runs offline on the presenter's own machine. The HUD shows health 100 and ammo 20.</p>
+<p>Those numbers live somewhere in the game's memory. When you look at that memory, you don't see a 100 anywhere. You see this:</p>
+<div class="hl"><pre><span></span><code>64 00 00 00
+</code></pre></div>
+
+<p>By the end of this lesson you will read a line like that as easily as the health bar itself.</p>
+<h2 id="the-one-rule">The one rule</h2>
+<p>The rule holds for the whole series. You only practice on things you are allowed to touch:</p>
+<ul>
+<li>open-source games</li>
+<li>offline, against bots</li>
+<li>programs you wrote yourself</li>
+</ul>
+<p>Never online games. Never other players.</p>
+<h2 id="bits-and-bytes">Bits and bytes</h2>
+<p>Memory is a very long row of boxes. Each box is one byte, and every byte has its own address.</p>
+<p>A byte is eight switches, called bits. Each bit is off or on: <code>0</code> or <code>1</code>. Each bit has a place value, and every place is worth double the one to its right.</p>
+<p>To store 100, you switch on 64, 32 and 4. Add them up: 64 + 32 + 4 = 100. So in binary, the health is <code>0110 0100</code>:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Place value</th>
+<th>128</th>
+<th>64</th>
+<th>32</th>
+<th>16</th>
+<th>8</th>
+<th>4</th>
+<th>2</th>
+<th>1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bit</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+<p>With all eight bits on, a byte holds 255. That is the largest number one byte can store, so one byte covers 0 to 255.</p>
+<h2 id="hexadecimal">Hexadecimal</h2>
+<p>Binary is exact, but nobody wants to read eight digits for every byte. So tools use hexadecimal: base 16.</p>
+<p>Hex has sixteen digits. <code>0</code> to <code>9</code>, then letters keep counting:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Hex digit</th>
+<th>A</th>
+<th>B</th>
+<th>C</th>
+<th>D</th>
+<th>E</th>
+<th>F</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Value</td>
+<td>10</td>
+<td>11</td>
+<td>12</td>
+<td>13</td>
+<td>14</td>
+<td>15</td>
+</tr>
+</tbody>
+</table></div>
+<p>Here is the trick: one hex digit is exactly four bits. So split the byte in half:</p>
+<ul>
+<li><code>0110</code> is <code>6</code></li>
+<li><code>0100</code> is <code>4</code></li>
+</ul>
+<p>100 is hex <code>64</code>.</p>
+<p>You don't have to take this on trust. Windows Calculator has a programmer mode. Type 100 and it shows the same number three ways: decimal <code>100</code>, hex <code>64</code>, binary <code>0110 0100</code>.</p>
+<p>To avoid confusion, hex numbers are written with <code>0x</code> in front:</p>
+<ul>
+<li><code>0x10</code> is not ten. It is 16.</li>
+<li><code>0xFF</code> is 255: a full byte in two digits.</li>
+</ul>
+<p>Bigger hex numbers work the same way as decimal, only the places are powers of 16 (256, 16, 1). For <code>0x1F4</code>:</p>
+<div class="hl"><pre><span></span><code>1×256 + 15×16 + 4 = 500
+</code></pre></div>
+
+<h2 id="reading-a-memory-viewer">Reading a memory viewer</h2>
+<p>This is why every tool in this series shows memory in hex: two digits per byte, and the columns line up. A memory viewer has three parts:</p>
+<ul>
+<li><strong>Left:</strong> the address of each row.</li>
+<li><strong>Middle:</strong> the bytes.</li>
+<li><strong>Right:</strong> the same bytes shown as text.</li>
+</ul>
+<h2 id="bigger-numbers-and-data-types">Bigger numbers and data types</h2>
+<p>One byte tops out at 255. Ammo, money and score get much bigger than that, so a program uses several bytes side by side. Money of 5000, for example, takes four bytes: <code>88 13 00 00</code>.</p>
+<p>In C and C++, the type decides how many bytes:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Size</th>
+<th>Range</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>char</code></td>
+<td>1 byte</td>
+<td>256 values</td>
+</tr>
+<tr>
+<td><code>short</code></td>
+<td>2 bytes</td>
+<td>65,536 values</td>
+</tr>
+<tr>
+<td><code>int</code></td>
+<td>4 bytes</td>
+<td>about 4 billion values</td>
+</tr>
+<tr>
+<td><code>long long</code></td>
+<td>8 bytes</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>The game stores health as a four-byte integer. That is why you saw four bytes: <code>64</code>, then three zeros.</p>
+<h2 id="little-endian">Little endian</h2>
+<p>Look at the order. <code>64</code> comes first and the zeros come after. If you wrote this number on paper, it would be the other way round:</p>
+<div class="hl"><pre><span></span><code>in memory:  64 00 00 00
+on paper:   00 00 00 64
+</code></pre></div>
+
+<p>This is called little endian: the smallest part of the number is stored first. Take 1000. In hex that is <code>0x3E8</code>, or <code>0x000003E8</code> as four bytes. In memory it becomes <code>E8 03 00 00</code>, flipped byte by byte.</p>
+<h3 id="proof-with-a-c-program">Proof with a C++ program</h3>
+<p>This small program prints the bytes of any value. It copies the value into a byte array with <code>memcpy</code> and prints each byte in hex:</p>
+<div class="hl"><pre><span></span><code><span class="c1">// Episode 1 practice program: print the bytes a value really occupies in memory.</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;cstdio&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;cstring&gt;</span>
+
+<span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="k">class</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+<span class="kt">void</span><span class="w"> </span><span class="n">dump</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">label</span><span class="p">,</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="n">value</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="n">bytes</span><span class="p">[</span><span class="k">sizeof</span><span class="p">(</span><span class="n">T</span><span class="p">)];</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">memcpy</span><span class="p">(</span><span class="n">bytes</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">value</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">T</span><span class="p">));</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">printf</span><span class="p">(</span><span class="s">"%-16s"</span><span class="p">,</span><span class="w"> </span><span class="n">label</span><span class="p">);</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">bytes</span><span class="p">)</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">printf</span><span class="p">(</span><span class="s">"%02X "</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">);</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">printf</span><span class="p">(</span><span class="s">"</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="n">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">dump</span><span class="p">(</span><span class="s">"char 100"</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="kt">char</span><span class="p">)</span><span class="mi">100</span><span class="p">);</span>
+<span class="w">    </span><span class="n">dump</span><span class="p">(</span><span class="s">"short 100"</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="kt">short</span><span class="p">)</span><span class="mi">100</span><span class="p">);</span>
+<span class="w">    </span><span class="n">dump</span><span class="p">(</span><span class="s">"int 100"</span><span class="p">,</span><span class="w"> </span><span class="mi">100</span><span class="p">);</span>
+<span class="w">    </span><span class="n">dump</span><span class="p">(</span><span class="s">"int 1000"</span><span class="p">,</span><span class="w"> </span><span class="mi">1000</span><span class="p">);</span>
+<span class="w">    </span><span class="n">dump</span><span class="p">(</span><span class="s">"int 300"</span><span class="p">,</span><span class="w"> </span><span class="mi">300</span><span class="p">);</span><span class="w">        </span><span class="c1">// the practice question: predict this line first</span>
+<span class="w">    </span><span class="n">dump</span><span class="p">(</span><span class="s">"int -1"</span><span class="p">,</span><span class="w"> </span><span class="mi">-1</span><span class="p">);</span>
+<span class="w">    </span><span class="n">dump</span><span class="p">(</span><span class="s">"float 100.0"</span><span class="p">,</span><span class="w"> </span><span class="mf">100.0f</span><span class="p">);</span>
+<span class="w">    </span><span class="n">dump</span><span class="p">(</span><span class="s">"float 43.0"</span><span class="p">,</span><span class="w"> </span><span class="mf">43.0f</span><span class="p">);</span>
+<span class="w">    </span><span class="n">dump</span><span class="p">(</span><span class="s">"double 43.0"</span><span class="p">,</span><span class="w"> </span><span class="mf">43.0</span><span class="p">);</span>
+
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">health</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">100</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">as_float</span><span class="p">;</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">memcpy</span><span class="p">(</span><span class="o">&amp;</span><span class="n">as_float</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">health</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">);</span><span class="w">          </span><span class="c1">// same four bytes, read as a float</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">printf</span><span class="p">(</span><span class="s">"int 100 read as a float: %g</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">as_float</span><span class="p">);</span>
+
+<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">43.0f</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">as_int</span><span class="p">;</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">memcpy</span><span class="p">(</span><span class="o">&amp;</span><span class="n">as_int</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">);</span><span class="w">                 </span><span class="c1">// same four bytes, read as an integer</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">printf</span><span class="p">(</span><span class="s">"float 43.0 read as an int: %d</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">as_int</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>The real output, exactly as predicted:</p>
+<div class="hl"><pre><span></span><code># shortened: only the lines shown in the video
+int 100         64 00 00 00 
+int 1000        E8 03 00 00 
+int -1          FF FF FF FF 
+</code></pre></div>
+
+<p>And <code>-1</code>? Four bytes of <code>FF</code>. A signed integer uses the top half of its range for negative numbers. Read those same bytes as unsigned, and you get more than four billion:</p>
+<ul>
+<li>signed: <code>-1</code></li>
+<li>unsigned: <code>4,294,967,295</code></li>
+</ul>
+<h2 id="floats">Floats</h2>
+<p>Not everything is a whole number. Positions, speeds and angles need a decimal point. For those, programs use a <code>float</code>: four bytes with a completely different layout.</p>
+<p>A float splits its 32 bits into three parts:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Sign</th>
+<th>Exponent</th>
+<th>Fraction</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 bit</td>
+<td>8 bits</td>
+<td>23 bits</td>
+</tr>
+</tbody>
+</table></div>
+<p>It is scientific notation, in binary.</p>
+<p>Here is the player's real position in the game, in Cheat Engine. X is <code>43.0</code>, and its bytes are <code>00 00 2C 42</code>. Nothing in there looks like 43.</p>
+<h2 id="same-bytes-different-number">Same bytes, different number</h2>
+<p>Read those same four bytes as an integer, and you get 1,110,179,840. Same bytes, different number.</p>
+<p>It works the other way too. Health is 100. Read its bytes as a float, and you get 1.4 × 10⁻⁴³: practically zero.</p>
+<blockquote class="callout callout-note">
+<p><strong>Note:</strong> Memory does not store types. It only stores bytes. The type is a decision made by whoever is reading.</p>
+</blockquote>
+<p>Even text works this way. The player name in the episode is <code>pixel</code>. In memory it is five bytes, one number per letter (ASCII):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Letter</th>
+<th>p</th>
+<th>i</th>
+<th>x</th>
+<th>e</th>
+<th>l</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Byte</td>
+<td><code>70</code></td>
+<td><code>69</code></td>
+<td><code>78</code></td>
+<td><code>65</code></td>
+<td><code>6C</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="watching-it-live-and-why-scanners-ask-for-a-type">Watching it live, and why scanners ask for a type</h2>
+<p>In the live recording, the game is on top. A few rounds have already been fired, so the magazine is at 12. Below it is Cheat Engine, an open-source memory scanner, showing the magazine's address and its raw bytes.</p>
+<p>Fire a few rounds and the counter on screen drops, and the bytes in memory drop with it. Cheat Engine re-reads the value a few times a second, so it follows a moment behind. The number on your screen is just a picture of those bytes.</p>
+<p>This is why every memory scanner asks you for a value type before it searches. Pick 4 Bytes when the game uses a float, and you will find nothing, even though the value is right there.</p>
+<p>Your cheat sheet:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>What you're looking for</th>
+<th>Value type to try</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Whole numbers: health, ammo, money</td>
+<td>4 Bytes (usually)</td>
+</tr>
+<tr>
+<td>Anything with a decimal point: position, speed, timers</td>
+<td>Float</td>
+</tr>
+<tr>
+<td>Not sure?</td>
+<td>4 Bytes first, then Float, then the rest</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="recap">Recap</h2>
+<ul>
+<li>A byte is eight bits and holds 0 to 255.</li>
+<li>Hex writes one byte as two digits (100 = <code>0x64</code>).</li>
+<li>Bigger numbers use more bytes, stored smallest part first.</li>
+<li>The same bytes mean different things, depending on the type you read them as.</li>
+</ul>
+<h2 id="practice">Practice</h2>
+<ol>
+<li>Get <code>bytes.cpp</code> from the episode's <code>lab/</code> folder (link in the video description) and compile it.</li>
+<li>Before you run it, predict the bytes of the integer 300:</li>
+<li>Write 300 in hex.</li>
+<li>Pad it to four bytes.</li>
+<li>Flip the order.</li>
+<li>Run <code>bytes.exe</code> and compare your prediction with the <code>int 300</code> line. You can also check it against the real output in <code>bytes.out.txt</code>.</li>
+</ol>
+      </section>
+
+      <section class="card practice" id="practice-files" aria-labelledby="pf-h">
+        <div class="card-head"><h2 id="pf-h">Practice files</h2><a class="link" href="https://github.com/strimpel1/gh-remake/tree/main/videos/ep01-bytes-behind-the-health-bar/lab" target="_blank" rel="noopener">Open the lab folder on GitHub <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+        
+        <ul class="files"><li><a href="https://github.com/strimpel1/gh-remake/blob/main/videos/ep01-bytes-behind-the-health-bar/lab/bytes.cpp" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l5 5v13H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 3v5h5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="fname">bytes.cpp</span><span class="fkind">C++ source</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="https://github.com/strimpel1/gh-remake/blob/main/videos/ep01-bytes-behind-the-health-bar/lab/bytes.out.txt" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l5 5v13H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 3v5h5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="fname">bytes.out.txt</span><span class="fkind">Real output from the video</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul>
+        <details class="source"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Read <b>bytes.cpp</b> here</span><span class="muted">35 lines</span></summary><div class="hl"><pre><span></span><span class="c1">// Episode 1 practice program: print the bytes a value really occupies in memory.</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;cstdio&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;cstring&gt;</span>
+
+<span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="k">class</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+<span class="kt">void</span><span class="w"> </span><span class="n">dump</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">label</span><span class="p">,</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="n">value</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="n">bytes</span><span class="p">[</span><span class="k">sizeof</span><span class="p">(</span><span class="n">T</span><span class="p">)];</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">memcpy</span><span class="p">(</span><span class="n">bytes</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">value</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">T</span><span class="p">));</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">printf</span><span class="p">(</span><span class="s">"%-16s"</span><span class="p">,</span><span class="w"> </span><span class="n">label</span><span class="p">);</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">bytes</span><span class="p">)</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">printf</span><span class="p">(</span><span class="s">"%02X "</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">);</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">printf</span><span class="p">(</span><span class="s">"</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="n">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">dump</span><span class="p">(</span><span class="s">"char 100"</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="kt">char</span><span class="p">)</span><span class="mi">100</span><span class="p">);</span>
+<span class="w">    </span><span class="n">dump</span><span class="p">(</span><span class="s">"short 100"</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="kt">short</span><span class="p">)</span><span class="mi">100</span><span class="p">);</span>
+<span class="w">    </span><span class="n">dump</span><span class="p">(</span><span class="s">"int 100"</span><span class="p">,</span><span class="w"> </span><span class="mi">100</span><span class="p">);</span>
+<span class="w">    </span><span class="n">dump</span><span class="p">(</span><span class="s">"int 1000"</span><span class="p">,</span><span class="w"> </span><span class="mi">1000</span><span class="p">);</span>
+<span class="w">    </span><span class="n">dump</span><span class="p">(</span><span class="s">"int 300"</span><span class="p">,</span><span class="w"> </span><span class="mi">300</span><span class="p">);</span><span class="w">        </span><span class="c1">// the practice question: predict this line first</span>
+<span class="w">    </span><span class="n">dump</span><span class="p">(</span><span class="s">"int -1"</span><span class="p">,</span><span class="w"> </span><span class="mi">-1</span><span class="p">);</span>
+<span class="w">    </span><span class="n">dump</span><span class="p">(</span><span class="s">"float 100.0"</span><span class="p">,</span><span class="w"> </span><span class="mf">100.0f</span><span class="p">);</span>
+<span class="w">    </span><span class="n">dump</span><span class="p">(</span><span class="s">"float 43.0"</span><span class="p">,</span><span class="w"> </span><span class="mf">43.0f</span><span class="p">);</span>
+<span class="w">    </span><span class="n">dump</span><span class="p">(</span><span class="s">"double 43.0"</span><span class="p">,</span><span class="w"> </span><span class="mf">43.0</span><span class="p">);</span>
+
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">health</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">100</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">as_float</span><span class="p">;</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">memcpy</span><span class="p">(</span><span class="o">&amp;</span><span class="n">as_float</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">health</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">);</span><span class="w">          </span><span class="c1">// same four bytes, read as a float</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">printf</span><span class="p">(</span><span class="s">"int 100 read as a float: %g</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">as_float</span><span class="p">);</span>
+
+<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">43.0f</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">as_int</span><span class="p">;</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">memcpy</span><span class="p">(</span><span class="o">&amp;</span><span class="n">as_int</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">);</span><span class="w">                 </span><span class="c1">// same four bytes, read as an integer</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">printf</span><span class="p">(</span><span class="s">"float 43.0 read as an int: %d</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">as_int</span><span class="p">);</span>
+<span class="p">}</span>
+</pre></div>
+</details>
+      </section>
+
+      <section class="card tools" aria-labelledby="tools-h"><h2 id="tools-h">Tools in this episode</h2><ul class="tool-list"><li><a href="https://assault.cubers.net" target="_blank" rel="noopener"><b>AssaultCube 1.3.0.2</b><span>open-source shooter, offline</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="https://github.com/cheat-engine/cheat-engine" target="_blank" rel="noopener"><b>Cheat Engine</b><span>open-source memory scanner</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><div><b>Windows Calculator</b><span>programmer mode</span></div></li></ul></section>
+
+      <aside class="rule-note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.9-7.5-9.5V6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.5 12l2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><p><b>The one rule.</b> Everything in this series is practiced on open-source games, offline, against bots, and on programs we wrote ourselves. Never on online games, never against other players.</p></aside>
+
+      <nav class="pager" aria-label="Episodes"><span></span><a class="pager-card next" href="../../episodes/02-why-the-address-changes/index.html"><img src="../../assets/img/ep02-sm.webp" alt="" loading="lazy" width="640" height="360"><div><small>Next</small><b>Episode 2: Why the Health Address Changes Every Restart</b></div></a></nav>
+    </article>
+
+    <aside class="ep-side-col">
+      <div class="side-sticky">
+        <button class="btn btn-done" type="button" data-done="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Mark as complete</span></button>
+        <a class="btn btn-ghost btn-block" href="https://youtu.be/lPrGQiN-P1c" target="_blank" rel="noopener" data-ytlink><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 7.2a2.7 2.7 0 0 0-1.9-1.9C18 4.8 12 4.8 12 4.8s-6 0-7.7.5a2.7 2.7 0 0 0-1.9 1.9C2 8.9 2 12 2 12s0 3.1.4 4.8a2.7 2.7 0 0 0 1.9 1.9c1.7.5 7.7.5 7.7.5s6 0 7.7-.5a2.7 2.7 0 0 0 1.9-1.9c.4-1.7.4-4.8.4-4.8s0-3.1-.4-4.8z" fill="currentColor"/><path d="M10 15.2V8.8l5.2 3.2z" fill="#06191b"/></svg> Watch on YouTube</a>
+        <div class="side-box"><h3>Chapters</h3><ol class="chapters"><li><button type="button" data-seek="0"><span class="t">0:00</span><span>What memory really looks like</span></button></li><li><button type="button" data-seek="37"><span class="t">0:37</span><span>The one rule</span></button></li><li><button type="button" data-seek="52"><span class="t">0:52</span><span>Bits and bytes</span></button></li><li><button type="button" data-seek="104"><span class="t">1:44</span><span>Hexadecimal</span></button></li><li><button type="button" data-seek="189"><span class="t">3:09</span><span>Reading a memory viewer</span></button></li><li><button type="button" data-seek="206"><span class="t">3:26</span><span>Bigger numbers and data types</span></button></li><li><button type="button" data-seek="241"><span class="t">4:01</span><span>Little endian</span></button></li><li><button type="button" data-seek="268"><span class="t">4:28</span><span>Proof with a C++ program</span></button></li><li><button type="button" data-seek="300"><span class="t">5:00</span><span>Floats</span></button></li><li><button type="button" data-seek="325"><span class="t">5:25</span><span>Same bytes, different number</span></button></li><li><button type="button" data-seek="373"><span class="t">6:13</span><span>Text is bytes too</span></button></li><li><button type="button" data-seek="386"><span class="t">6:26</span><span>Live: the game and its memory</span></button></li><li><button type="button" data-seek="418"><span class="t">6:58</span><span>Why scanners ask for a type</span></button></li><li><button type="button" data-seek="445"><span class="t">7:25</span><span>Recap and practice</span></button></li></ol></div>
+        <div class="side-box"><h3>Notes</h3><ol class="toc"><li><a href="#what-memory-really-looks-like">What memory really looks like</a></li><li><a href="#the-one-rule">The one rule</a></li><li><a href="#bits-and-bytes">Bits and bytes</a></li><li><a href="#hexadecimal">Hexadecimal</a></li><li><a href="#reading-a-memory-viewer">Reading a memory viewer</a></li><li><a href="#bigger-numbers-and-data-types">Bigger numbers and data types</a></li><li><a href="#little-endian">Little endian</a></li><li><a href="#floats">Floats</a></li><li><a href="#same-bytes-different-number">Same bytes, different number</a></li><li><a href="#watching-it-live-and-why-scanners-ask-for-a-type">Watching it live, and why scanners ask for a type</a></li><li><a href="#recap">Recap</a></li><li><a href="#practice">Practice</a></li></ol></div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+</main>
+<footer class="footer">
+  <div class="wrap footer-in">
+    <div class="footer-brand">
+      <a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span class="brand-text"><b>Game Hacking</b><small>from Scratch</small></span></a>
+      <p>A video course by <a href="https://www.youtube.com/@PixelCode_Academy" target="_blank" rel="noopener">PixelCode Academy</a>. Practiced only on open-source games played offline and on programs written for the course.</p>
+    </div>
+    <div class="footer-cols">
+      <div><h4>Course</h4><a href="../../course/index.html">All episodes</a><a href="../../setup/index.html">Setup and tools</a><a href="../../index.html#rule">The one rule</a></div>
+      <div><h4>Watch</h4><a href="https://www.youtube.com/playlist?list=PLXykfKldGTDs" target="_blank" rel="noopener">YouTube playlist</a><a href="https://www.youtube.com/@PixelCode_Academy" target="_blank" rel="noopener">PixelCode Academy</a></div>
+      <div><h4>Code</h4><a href="https://github.com/strimpel1/gh-remake" target="_blank" rel="noopener">Practice programs on GitHub</a><a href="../../he/index.html" lang="he">שיעורים בעברית</a></div>
+    </div>
+  </div>
+  <div class="wrap footer-base"><span>© 2026 PixelCode Academy</span><span>For learning on your own machine. Never online games, never other players.</span></div>
+</footer>
+<div class="search" id="search" hidden>
+  <div class="search-panel" role="dialog" aria-modal="true" aria-label="Search episodes">
+    <div class="search-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><input type="search" placeholder="Search episodes, topics, Windows calls..." autocomplete="off" aria-label="Search"><kbd>Esc</kbd></div>
+    <ul class="search-results" role="listbox"></ul>
+  </div>
+</div>
+<script>window.GHROOT="../../";</script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/site.js" defer></script>
+</body>
+</html>

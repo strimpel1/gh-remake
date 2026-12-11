@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Episode 2: Why the Health Address Changes Every Restart | Game Hacking from Scratch</title>
+<meta name="description" content="You find the health address, restart the game, and it holds garbage. Nothing broke: the player moved. This episode shows the real memory map of a running game, why the heap moves on every run, and how a pointer chain leads you back to the same value every time.">
+<link rel="canonical" href="https://strimpel1.github.io/gh-remake/episodes/02-why-the-address-changes/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Episode 2: Why the Health Address Changes Every Restart | Game Hacking from Scratch">
+<meta property="og:description" content="You find the health address, restart the game, and it holds garbage. Nothing broke: the player moved. This episode shows the real memory map of a running game, why the heap moves on every run, and how a pointer chain leads you back to the same value every time.">
+<meta property="og:image" content="https://strimpel1.github.io/gh-remake/assets/img/ep02.webp">
+<meta property="og:url" content="https://strimpel1.github.io/gh-remake/episodes/02-why-the-address-changes/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#06191b">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/Inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css">
+<link rel="stylesheet" href="../../assets/css/code.css">
+
+</head>
+<body class="episode">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar" id="top">
+  <div class="wrap topbar-in">
+    <a class="brand" href="../../index.html" aria-label="Game Hacking from Scratch, home">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span class="brand-text"><b>Game Hacking</b><small>from Scratch</small></span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="../../course/index.html">Course</a>
+      <a href="../../setup/index.html">Setup</a>
+      <a href="../../index.html#rule">The rule</a>
+      <a href="../../index.html#faq">FAQ</a>
+      <a href="https://www.youtube.com/playlist?list=PLXykfKldGTDs" target="_blank" rel="noopener">YouTube <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </nav>
+    <div class="top-actions">
+      <button class="search-btn" type="button" data-search aria-label="Search episodes"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Search</span><kbd>Ctrl K</kbd></button>
+      <a class="btn btn-sm btn-primary" href="../../course/index.html" data-continue>Start free</a>
+      <button class="menu-btn" type="button" aria-label="Menu" aria-controls="nav" aria-expanded="false" data-menu><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<section class="ep-hero">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a><span>/</span><a href="../../course/index.html">Course</a><span>/</span><a href="../../course/index.html#arc-1">Arc 1: Foundations</a></nav>
+    <div class="ep-eyebrow">Episode 2<span class="sep"></span>Foundations</div>
+    <h1>Why the Health Address Changes Every Restart</h1>
+    <p class="lead">You find the health address, restart the game, and it holds garbage. Nothing broke: the player moved. This episode shows the real memory map of a running game, why the heap moves on every run, and how a pointer chain leads you back to the same value every time.</p>
+    <ul class="meta">
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>7:10</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span data-date="2026-11-26T16:00:00+02:00">Out Nov 26, 2026</span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>1 practice program</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l5 5v13H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 3v5h5" fill="none" stroke="currentColor" stroke-width="2"/></svg>2 lab files</li>
+    </ul>
+  </div>
+</section>
+
+<section class="ep-main">
+  <div class="wrap ep-grid">
+    <article class="ep-article">
+      <div class="player" data-player data-video="xnom7s3lTrE" data-publish="2026-11-26T16:00:00+02:00">
+        <img src="../../assets/img/ep02.webp" alt="Episode 2 thumbnail" width="1280" height="720">
+        <button class="play" type="button" aria-label="Play episode 2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></button>
+        <div class="premiere-card"><div><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="2"/></svg><b>Premieres on YouTube</b><span data-premiere>Nov 26, 2026</span>
+        <small>Read the notes and build the practice program now.</small>
+        <a class="btn btn-sm btn-ghost" href="https://www.youtube.com/@PixelCode_Academy?sub_confirmation=1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 7.2a2.7 2.7 0 0 0-1.9-1.9C18 4.8 12 4.8 12 4.8s-6 0-7.7.5a2.7 2.7 0 0 0-1.9 1.9C2 8.9 2 12 2 12s0 3.1.4 4.8a2.7 2.7 0 0 0 1.9 1.9c1.7.5 7.7.5 7.7.5s6 0 7.7-.5a2.7 2.7 0 0 0 1.9-1.9c.4-1.7.4-4.8.4-4.8s0-3.1-.4-4.8z" fill="currentColor"/><path d="M10 15.2V8.8l5.2 3.2z" fill="#06191b"/></svg> Subscribe to get it</a></div></div>
+      </div>
+
+      <section class="card learn" aria-labelledby="learn-h">
+        <h2 id="learn-h">In this episode</h2>
+        <ul class="ticks two"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Virtual memory: every process gets its own address space</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Reading a real memory map: regions, permissions, sizes</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>The module and the heap, and which of them moves</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Base + offset, and what ASLR changes</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>A pointer is just a number that holds an address</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Pointer chains with real numbers: player, weapon, ammo</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>The bracket notation, and why a zero pointer means stop</span></li></ul>
+      </section>
+
+      <section class="notes prose" id="notes" aria-label="Lesson notes">
+        <div class="notes-head"><div class="eyebrow">Lesson notes</div><span class="muted">The same lesson as the video, in text.</span></div>
+        <h2 id="the-address-that-stopped-working">The address that stopped working</h2>
+<p>In episode 1 the player's health was found at <code>0x0089786C</code>, holding 100.</p>
+<p>Close the game, start it again, and look at the same address: it now holds 8292. That is not your health. That is garbage.</p>
+<p>Nothing broke. The player simply moved. And yet the game itself never loses it. This lesson shows how the game finds its player, and how you can find it the same way, on every run.</p>
+<blockquote class="callout callout-note">
+<p><strong>Note:</strong> The series' one rule still applies. Everything is practiced on open-source games, offline, against bots, and on programs we wrote ourselves. Never on online games, never against other players.</p>
+</blockquote>
+<h2 id="three-runs-and-virtual-memory">Three runs, and virtual memory</h2>
+<p>First, the evidence. The game was started three times on the same machine, and each time the health address was written down:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Run</th>
+<th>Health address</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>0x0089786C</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>0x00965E7C</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>0x009761DC</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Three runs, three different addresses.</p>
+<p>To see why, you need the map. Every process gets its own address space. For a 32-bit game like this one, addresses are four bytes, which gives 4 GB of addresses: from <code>0x00000000</code> all the way up to <code>0xFFFFFFFF</code>.</p>
+<p>And that space is private. The same address in two programs is two completely different places. In <code>game.exe</code>, <code>0x0089786C</code> might hold the health; in <code>notepad.exe</code>, the same address might hold a letter of text. That is why it is called virtual memory: each process sees only its own.</p>
+<h2 id="the-real-memory-map">The real memory map</h2>
+<p>Cheat Engine's memory regions view shows the real map of the game. Every row is one region, and tells you:</p>
+<ul>
+<li>where it starts</li>
+<li>what you are allowed to do there</li>
+<li>how big it is</li>
+</ul>
+<p>Find address <code>0x400000</code>. This is the game's own file, <code>ac_client.exe</code>, loaded into memory: its module. Inside it, the regions come in this order:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Part of the module</th>
+<th>Permissions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Code</td>
+<td>Execute + Read</td>
+</tr>
+<tr>
+<td>Constants</td>
+<td>Read</td>
+</tr>
+<tr>
+<td>Global variables</td>
+<td>Read + Write</td>
+</tr>
+</tbody>
+</table></div>
+<p>Those permissions are enforced by the processor. Code can be read and run, never written. Variables can be read and written, never run. Write to a read-only page, or try to run data as code, and the program crashes with an access violation.</p>
+<h2 id="the-heap-and-why-the-player-moves">The heap, and why the player moves</h2>
+<p>Further down the map is the heap: private, read and write. This is where a program creates things while it runs: bullets, enemies, and your player. In this run the player is at <code>0x009760F0</code>, inside the region at <code>0x00940000</code>.</p>
+<p>That is the answer. The player object is created on the heap while the game runs. Wherever there is free space at that moment, that is where it goes. Different run, different spot.</p>
+<h3 id="proof-with-a-c-program">Proof with a C++ program</h3>
+<p>You can watch this with a few lines of C++. <code>where.cpp</code> creates a player on the heap and prints where things live:</p>
+<div class="hl"><pre><span></span><code><span class="c1">// Episode 2 practice program: where do things live, and does it change between runs?</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;cstdio&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;windows.h&gt;</span>
+
+<span class="k">struct</span><span class="w"> </span><span class="nc">Player</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">health</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">100</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">ammo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">20</span><span class="p">;</span>
+<span class="p">};</span>
+
+<span class="n">Player</span><span class="o">*</span><span class="w"> </span><span class="n">g_player</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">nullptr</span><span class="p">;</span><span class="w">   </span><span class="c1">// a global pointer: it lives inside the module</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">g_player</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Player</span><span class="p">;</span><span class="w">    </span><span class="c1">// the player itself lives on the heap</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">local</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">7</span><span class="p">;</span><span class="w">            </span><span class="c1">// a local variable lives on the stack</span>
+
+<span class="w">    </span><span class="k">auto</span><span class="w"> </span><span class="n">base</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="p">)</span><span class="n">GetModuleHandle</span><span class="p">(</span><span class="nb">nullptr</span><span class="p">);</span>
+<span class="w">    </span><span class="k">auto</span><span class="w"> </span><span class="n">global</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="p">)</span><span class="o">&amp;</span><span class="n">g_player</span><span class="p">;</span>
+
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">printf</span><span class="p">(</span><span class="s">"module base       %012llX</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">base</span><span class="p">);</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">printf</span><span class="p">(</span><span class="s">"&amp;g_player         %012llX   = base + %llX</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">global</span><span class="p">,</span><span class="w"> </span><span class="n">global</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">base</span><span class="p">);</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">printf</span><span class="p">(</span><span class="s">"player (heap)     %012llX</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="p">)</span><span class="n">g_player</span><span class="p">);</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">printf</span><span class="p">(</span><span class="s">"local (stack)     %012llX</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="p">)</span><span class="o">&amp;</span><span class="n">local</span><span class="p">);</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">printf</span><span class="p">(</span><span class="s">"health through the pointer: %d</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">g_player</span><span class="o">-&gt;</span><span class="n">health</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>Three real runs:</p>
+<div class="hl"><pre><span></span><code>--- run 1
+module base       7FF7D6F10000
+&amp;g_player         7FF7D6F32B70   = base + 22B70
+player (heap)     01C5484C7E40
+local (stack)     00C1818FF730
+health through the pointer: 100
+--- run 2
+module base       7FF7D6F10000
+&amp;g_player         7FF7D6F32B70   = base + 22B70
+player (heap)     01FE8CB00680
+local (stack)     0061D30FF780
+health through the pointer: 100
+--- run 3
+module base       7FF7D6F10000
+&amp;g_player         7FF7D6F32B70   = base + 22B70
+player (heap)     01A630C60680
+local (stack)     0001000FFCB0
+health through the pointer: 100
+</code></pre></div>
+
+<p>The heap address is different every time. The global variable is at base + <code>0x22B70</code> on every run.</p>
+<h2 id="base-offset-and-aslr">Base, offset and ASLR</h2>
+<p>A module has a base address, and everything inside it sits at a fixed offset from that base. Windows is free to move the base, usually when the machine restarts. That is ASLR: address space layout randomization. The base can move; the offset inside the module cannot. Base + offset always lands on the same variable.</p>
+<p>That gives you the first rule of this series:</p>
+<blockquote class="callout callout-watch-out">
+<p><strong>Watch out:</strong> Never save a raw address. Save the module name and the offset. A raw heap address like <code>0x0089786C</code> dies on the next run; <code>ac_client.exe+17E0A8</code> survives.</p>
+</blockquote>
+<h2 id="what-a-pointer-is">What a pointer is</h2>
+<p>So how does the game find a player that keeps moving? It keeps a note. Somewhere in its global data, at a fixed offset, it stores the player's current address. That note is called a pointer.</p>
+<p>A pointer is not magic. It is just a number: four bytes in a 32-bit game, eight in a 64-bit one. And that number happens to be an address.</p>
+<p>Here it is, for real. At <code>ac_client.exe+17E0A8</code> there are four bytes:</p>
+<div class="hl"><pre><span></span><code>F0 60 97 00
+</code></pre></div>
+
+<p>Little endian, remember? Flip them: <code>0x009760F0</code>. That is where the player is, in this run.</p>
+<p>The player is a structure: a block of fields in a fixed order. Each field is always the same distance from the start of the player:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Offset</th>
+<th>Field</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>+28</code></td>
+<td>position x</td>
+</tr>
+<tr>
+<td><code>+EC</code></td>
+<td>health</td>
+</tr>
+<tr>
+<td><code>+140</code></td>
+<td>ammo</td>
+</tr>
+<tr>
+<td><code>+205</code></td>
+<td>name</td>
+</tr>
+</tbody>
+</table></div>
+<p>Those offsets were decided by the compiler when the game was built. They never change between runs.</p>
+<h2 id="read-then-add">Read, then add</h2>
+<p>So the recipe has two steps:</p>
+<ol>
+<li>Read the pointer: <code>[game+17E0A8]</code> gives <code>0x009760F0</code>.</li>
+<li>Add the offset: <code>0x009760F0 + 0xEC = 0x009761DC</code>.</li>
+</ol>
+<p>At <code>0x009761DC</code>: 100.</p>
+<p>Cheat Engine can do this for you. A pointer row in its address list uses the pointer instead of a raw address, and shows 100. The rows holding the raw addresses from runs 1 and 2 show wrong values. The pointer row survives every restart.</p>
+<blockquote class="callout callout-watch-out">
+<p><strong>Watch out:</strong> Order matters. Read first, then add. If you add the offset to the pointer's own address and then read, you land somewhere else in the module and get nonsense.</p>
+</blockquote>
+<div class="hl"><pre><span></span><code>[game+17E0A8] + EC     read, then add  = the health
+[game+17E0A8 + EC]     add, then read  = nonsense
+</code></pre></div>
+
+<p>The brackets say what gets read.</p>
+<h2 id="pointer-chains">Pointer chains</h2>
+<p>Real games chain several of these. In AssaultCube, the player holds a pointer to its current weapon, and the weapon holds a pointer to its ammo: read, add, read, add.</p>
+<p>With real numbers from this run:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Address</th>
+<th>Holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Read the static pointer</td>
+<td><code>ac_client.exe+17E0A8</code></td>
+<td><code>0x009760F0</code>, the player</td>
+</tr>
+<tr>
+<td>Player + <code>364</code></td>
+<td><code>0x009760F0 + 0x364</code></td>
+<td><code>0x00967C20</code>, the weapon</td>
+</tr>
+<tr>
+<td>Weapon + <code>14</code></td>
+<td><code>0x00967C20 + 0x14</code></td>
+<td><code>0x00976230</code>, the address of the ammo</td>
+</tr>
+<tr>
+<td>One last read</td>
+<td><code>0x00976230</code></td>
+<td>20</td>
+</tr>
+</tbody>
+</table></div>
+<p>You will see this written with square brackets. A pair of brackets means: read what is stored at this address. So the whole chain fits on one line, with four reads and four pairs of brackets:</p>
+<div class="hl"><pre><span></span><code>[[[[ac_client.exe+17E0A8]+364]+14]]  =  20
+</code></pre></div>
+
+<h2 id="zero-pointers">Zero pointers</h2>
+<p>A pointer can also hold zero. In many games, before a match starts, there is no player yet, so there is nothing to point at. Follow a zero pointer and you read address zero, which is never mapped: reading it crashes.</p>
+<blockquote class="callout callout-watch-out">
+<p><strong>Watch out:</strong> Every tool, and every program you write, should check the pointer for zero, and stop.</p>
+</blockquote>
+<p>How do you discover a pointer like this in a game you have never seen? That is a skill of its own, and it comes in the Cheat Engine episodes. This lesson was about knowing what you are looking for.</p>
+<h2 id="recap">Recap</h2>
+<ul>
+<li>Every process has its own virtual address space, split into regions with permissions.</li>
+<li>The module sits at a base, with fixed offsets inside it. The heap moves on every run.</li>
+<li>A pointer is a number that holds an address.</li>
+<li>A pointer chain is the path the game itself walks to its own data.</li>
+</ul>
+<h2 id="practice">Practice</h2>
+<ol>
+<li>Get <code>where.cpp</code> from the episode's <code>lab/</code> folder (link in the video description) and compile it.</li>
+<li>Run <code>where.exe</code> three times. For each run, write down the four addresses: <code>module base</code>, <code>&amp;g_player</code>, <code>player (heap)</code> and <code>local (stack)</code>.</li>
+<li>Mark what moved between the runs and what stayed. Compare with the real runs in <code>where.out.txt</code>.</li>
+<li>Restart your computer and run it once more. What moved now?</li>
+</ol>
+      </section>
+
+      <section class="card practice" id="practice-files" aria-labelledby="pf-h">
+        <div class="card-head"><h2 id="pf-h">Practice files</h2><a class="link" href="https://github.com/strimpel1/gh-remake/tree/main/videos/ep02-why-the-address-changes/lab" target="_blank" rel="noopener">Open the lab folder on GitHub <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+        
+        <ul class="files"><li><a href="https://github.com/strimpel1/gh-remake/blob/main/videos/ep02-why-the-address-changes/lab/where.cpp" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l5 5v13H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 3v5h5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="fname">where.cpp</span><span class="fkind">C++ source</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="https://github.com/strimpel1/gh-remake/blob/main/videos/ep02-why-the-address-changes/lab/where.out.txt" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l5 5v13H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 3v5h5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="fname">where.out.txt</span><span class="fkind">Real output from the video</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul>
+        <details class="source"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Read <b>where.cpp</b> here</span><span class="muted">25 lines</span></summary><div class="hl"><pre><span></span><span class="c1">// Episode 2 practice program: where do things live, and does it change between runs?</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;cstdio&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;windows.h&gt;</span>
+
+<span class="k">struct</span><span class="w"> </span><span class="nc">Player</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">health</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">100</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">ammo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">20</span><span class="p">;</span>
+<span class="p">};</span>
+
+<span class="n">Player</span><span class="o">*</span><span class="w"> </span><span class="n">g_player</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">nullptr</span><span class="p">;</span><span class="w">   </span><span class="c1">// a global pointer: it lives inside the module</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">g_player</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Player</span><span class="p">;</span><span class="w">    </span><span class="c1">// the player itself lives on the heap</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">local</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">7</span><span class="p">;</span><span class="w">            </span><span class="c1">// a local variable lives on the stack</span>
+
+<span class="w">    </span><span class="k">auto</span><span class="w"> </span><span class="n">base</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="p">)</span><span class="n">GetModuleHandle</span><span class="p">(</span><span class="nb">nullptr</span><span class="p">);</span>
+<span class="w">    </span><span class="k">auto</span><span class="w"> </span><span class="n">global</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="p">)</span><span class="o">&amp;</span><span class="n">g_player</span><span class="p">;</span>
+
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">printf</span><span class="p">(</span><span class="s">"module base       %012llX</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">base</span><span class="p">);</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">printf</span><span class="p">(</span><span class="s">"&amp;g_player         %012llX   = base + %llX</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">global</span><span class="p">,</span><span class="w"> </span><span class="n">global</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">base</span><span class="p">);</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">printf</span><span class="p">(</span><span class="s">"player (heap)     %012llX</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="p">)</span><span class="n">g_player</span><span class="p">);</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">printf</span><span class="p">(</span><span class="s">"local (stack)     %012llX</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="p">)</span><span class="o">&amp;</span><span class="n">local</span><span class="p">);</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">printf</span><span class="p">(</span><span class="s">"health through the pointer: %d</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">g_player</span><span class="o">-&gt;</span><span class="n">health</span><span class="p">);</span>
+<span class="p">}</span>
+</pre></div>
+</details>
+      </section>
+
+      <section class="card tools" aria-labelledby="tools-h"><h2 id="tools-h">Tools in this episode</h2><ul class="tool-list"><li><a href="https://assault.cubers.net" target="_blank" rel="noopener"><b>AssaultCube 1.3.0.2</b><span>open-source shooter, offline</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="https://github.com/cheat-engine/cheat-engine" target="_blank" rel="noopener"><b>Cheat Engine</b><span>open-source memory scanner</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul></section>
+
+      <aside class="rule-note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.9-7.5-9.5V6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.5 12l2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><p><b>The one rule.</b> Everything in this series is practiced on open-source games, offline, against bots, and on programs we wrote ourselves. Never on online games, never against other players.</p></aside>
+
+      <nav class="pager" aria-label="Episodes"><a class="pager-card prev" href="../../episodes/01-bytes-behind-the-health-bar/index.html"><img src="../../assets/img/ep01-sm.webp" alt="" loading="lazy" width="640" height="360"><div><small>Previous</small><b>Episode 1: What 100 Health Really Looks Like in Memory</b></div></a><a class="pager-card next" href="../../episodes/03-read-one-line-of-assembly/index.html"><img src="../../assets/img/ep03-sm.webp" alt="" loading="lazy" width="640" height="360"><div><small>Next</small><b>Episode 3: The One Line of Assembly That Takes Your Ammo</b></div></a></nav>
+    </article>
+
+    <aside class="ep-side-col">
+      <div class="side-sticky">
+        <button class="btn btn-done" type="button" data-done="2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Mark as complete</span></button>
+        <a class="btn btn-ghost btn-block" href="https://youtu.be/xnom7s3lTrE" target="_blank" rel="noopener" data-ytlink><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 7.2a2.7 2.7 0 0 0-1.9-1.9C18 4.8 12 4.8 12 4.8s-6 0-7.7.5a2.7 2.7 0 0 0-1.9 1.9C2 8.9 2 12 2 12s0 3.1.4 4.8a2.7 2.7 0 0 0 1.9 1.9c1.7.5 7.7.5 7.7.5s6 0 7.7-.5a2.7 2.7 0 0 0 1.9-1.9c.4-1.7.4-4.8.4-4.8s0-3.1-.4-4.8z" fill="currentColor"/><path d="M10 15.2V8.8l5.2 3.2z" fill="#06191b"/></svg> Watch on YouTube</a>
+        <div class="side-box"><h3>Chapters</h3><ol class="chapters"><li><button type="button" data-seek="0"><span class="t">0:00</span><span>The address that stopped working</span></button></li><li><button type="button" data-seek="44"><span class="t">0:44</span><span>Three runs, and virtual memory</span></button></li><li><button type="button" data-seek="81"><span class="t">1:21</span><span>The real memory map</span></button></li><li><button type="button" data-seek="122"><span class="t">2:02</span><span>The heap, and why the player moves</span></button></li><li><button type="button" data-seek="147"><span class="t">2:27</span><span>Proof with a C++ program</span></button></li><li><button type="button" data-seek="167"><span class="t">2:47</span><span>Base, offset and ASLR</span></button></li><li><button type="button" data-seek="197"><span class="t">3:17</span><span>What a pointer is</span></button></li><li><button type="button" data-seek="223"><span class="t">3:43</span><span>The real pointer in memory</span></button></li><li><button type="button" data-seek="262"><span class="t">4:22</span><span>Read, then add</span></button></li><li><button type="button" data-seek="309"><span class="t">5:09</span><span>Pointer chains</span></button></li><li><button type="button" data-seek="351"><span class="t">5:51</span><span>Zero pointers</span></button></li><li><button type="button" data-seek="385"><span class="t">6:25</span><span>Recap and practice</span></button></li></ol></div>
+        <div class="side-box"><h3>Notes</h3><ol class="toc"><li><a href="#the-address-that-stopped-working">The address that stopped working</a></li><li><a href="#three-runs-and-virtual-memory">Three runs, and virtual memory</a></li><li><a href="#the-real-memory-map">The real memory map</a></li><li><a href="#the-heap-and-why-the-player-moves">The heap, and why the player moves</a></li><li><a href="#base-offset-and-aslr">Base, offset and ASLR</a></li><li><a href="#what-a-pointer-is">What a pointer is</a></li><li><a href="#read-then-add">Read, then add</a></li><li><a href="#pointer-chains">Pointer chains</a></li><li><a href="#zero-pointers">Zero pointers</a></li><li><a href="#recap">Recap</a></li><li><a href="#practice">Practice</a></li></ol></div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+</main>
+<footer class="footer">
+  <div class="wrap footer-in">
+    <div class="footer-brand">
+      <a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span class="brand-text"><b>Game Hacking</b><small>from Scratch</small></span></a>
+      <p>A video course by <a href="https://www.youtube.com/@PixelCode_Academy" target="_blank" rel="noopener">PixelCode Academy</a>. Practiced only on open-source games played offline and on programs written for the course.</p>
+    </div>
+    <div class="footer-cols">
+      <div><h4>Course</h4><a href="../../course/index.html">All episodes</a><a href="../../setup/index.html">Setup and tools</a><a href="../../index.html#rule">The one rule</a></div>
+      <div><h4>Watch</h4><a href="https://www.youtube.com/playlist?list=PLXykfKldGTDs" target="_blank" rel="noopener">YouTube playlist</a><a href="https://www.youtube.com/@PixelCode_Academy" target="_blank" rel="noopener">PixelCode Academy</a></div>
+      <div><h4>Code</h4><a href="https://github.com/strimpel1/gh-remake" target="_blank" rel="noopener">Practice programs on GitHub</a><a href="../../he/index.html" lang="he">שיעורים בעברית</a></div>
+    </div>
+  </div>
+  <div class="wrap footer-base"><span>© 2026 PixelCode Academy</span><span>For learning on your own machine. Never online games, never other players.</span></div>
+</footer>
+<div class="search" id="search" hidden>
+  <div class="search-panel" role="dialog" aria-modal="true" aria-label="Search episodes">
+    <div class="search-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><input type="search" placeholder="Search episodes, topics, Windows calls..." autocomplete="off" aria-label="Search"><kbd>Esc</kbd></div>
+    <ul class="search-results" role="listbox"></ul>
+  </div>
+</div>
+<script>window.GHROOT="../../";</script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/site.js" defer></script>
+</body>
+</html>

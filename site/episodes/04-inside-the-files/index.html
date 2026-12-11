@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Episode 4: 9999 Gold With a Hex Editor, and What Is Inside an EXE | Game Hacking from Scratch</title>
+<meta name="description" content="A file on disk is just bytes, the same bytes we have been reading in memory. First we write a tiny game that keeps its state in a 28-byte save file, open that file in a hex editor and type over two bytes: 1000 gold becomes 9999. Then we open an EXE the same way and read what is inside: the MZ and PE">
+<link rel="canonical" href="https://strimpel1.github.io/gh-remake/episodes/04-inside-the-files/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Episode 4: 9999 Gold With a Hex Editor, and What Is Inside an EXE | Game Hacking from Scratch">
+<meta property="og:description" content="A file on disk is just bytes, the same bytes we have been reading in memory. First we write a tiny game that keeps its state in a 28-byte save file, open that file in a hex editor and type over two bytes: 1000 gold becomes 9999. Then we open an EXE the same way and read what is inside: the MZ and PE">
+<meta property="og:image" content="https://strimpel1.github.io/gh-remake/assets/img/ep04.webp">
+<meta property="og:url" content="https://strimpel1.github.io/gh-remake/episodes/04-inside-the-files/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#06191b">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/Inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css">
+<link rel="stylesheet" href="../../assets/css/code.css">
+
+</head>
+<body class="episode">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar" id="top">
+  <div class="wrap topbar-in">
+    <a class="brand" href="../../index.html" aria-label="Game Hacking from Scratch, home">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span class="brand-text"><b>Game Hacking</b><small>from Scratch</small></span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="../../course/index.html">Course</a>
+      <a href="../../setup/index.html">Setup</a>
+      <a href="../../index.html#rule">The rule</a>
+      <a href="../../index.html#faq">FAQ</a>
+      <a href="https://www.youtube.com/playlist?list=PLXykfKldGTDs" target="_blank" rel="noopener">YouTube <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </nav>
+    <div class="top-actions">
+      <button class="search-btn" type="button" data-search aria-label="Search episodes"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Search</span><kbd>Ctrl K</kbd></button>
+      <a class="btn btn-sm btn-primary" href="../../course/index.html" data-continue>Start free</a>
+      <button class="menu-btn" type="button" aria-label="Menu" aria-controls="nav" aria-expanded="false" data-menu><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<section class="ep-hero">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a><span>/</span><a href="../../course/index.html">Course</a><span>/</span><a href="../../course/index.html#arc-1">Arc 1: Foundations</a></nav>
+    <div class="ep-eyebrow">Episode 4<span class="sep"></span>Foundations</div>
+    <h1>9999 Gold With a Hex Editor, and What Is Inside an EXE</h1>
+    <p class="lead">A file on disk is just bytes, the same bytes we have been reading in memory. First we write a tiny game that keeps its state in a 28-byte save file, open that file in a hex editor and type over two bytes: 1000 gold becomes 9999. Then we open an EXE the same way and read what is inside: the MZ and PE headers, the sections, the image base and the import table, and we match them against the memory map from episode 2.</p>
+    <ul class="meta">
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>8:55</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span data-date="2026-12-10T16:00:00+02:00">Out Dec 10, 2026</span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>2 practice programs</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l5 5v13H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 3v5h5" fill="none" stroke="currentColor" stroke-width="2"/></svg>10 lab files</li>
+    </ul>
+  </div>
+</section>
+
+<section class="ep-main">
+  <div class="wrap ep-grid">
+    <article class="ep-article">
+      <div class="player" data-player data-video="j3DGKXgWEdM" data-publish="2026-12-10T16:00:00+02:00">
+        <img src="../../assets/img/ep04.webp" alt="Episode 4 thumbnail" width="1280" height="720">
+        <button class="play" type="button" aria-label="Play episode 4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></button>
+        <div class="premiere-card"><div><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="2"/></svg><b>Premieres on YouTube</b><span data-premiere>Dec 10, 2026</span>
+        <small>Read the notes and build the practice program now.</small>
+        <a class="btn btn-sm btn-ghost" href="https://www.youtube.com/@PixelCode_Academy?sub_confirmation=1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 7.2a2.7 2.7 0 0 0-1.9-1.9C18 4.8 12 4.8 12 4.8s-6 0-7.7.5a2.7 2.7 0 0 0-1.9 1.9C2 8.9 2 12 2 12s0 3.1.4 4.8a2.7 2.7 0 0 0 1.9 1.9c1.7.5 7.7.5 7.7.5s6 0 7.7-.5a2.7 2.7 0 0 0 1.9-1.9c.4-1.7.4-4.8.4-4.8s0-3.1-.4-4.8z" fill="currentColor"/><path d="M10 15.2V8.8l5.2 3.2z" fill="#06191b"/></svg> Subscribe to get it</a></div></div>
+      </div>
+
+      <section class="card learn" aria-labelledby="learn-h">
+        <h2 id="learn-h">In this episode</h2>
+        <ul class="ticks two"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Reading a hex editor: offset, bytes, text</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>A save file is a structure written to disk</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Changing a value byte by byte (little endian again)</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Why you type over bytes and never insert them</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Checksums, compression and encryption in real save files</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>The PE format: MZ, PE, sections, entry point, image base</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Why the memory map is the section table, loaded</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>From file to process, and the Windows API in the import table</span></li></ul>
+      </section>
+
+      <section class="notes prose" id="notes" aria-label="Lesson notes">
+        <div class="notes-head"><div class="eyebrow">Lesson notes</div><span class="muted">The same lesson as the video, in text.</span></div>
+        <h2 id="1000-gold-becomes-9999">1000 gold becomes 9999</h2>
+<p>This is the save file of a tiny game: 28 bytes. Four of those bytes are the gold, 1000: <code>E8 03 00 00</code>.</p>
+<p>Type over two of them, load the save, and the gold is now 9999. The game was not even running: the file was edited on disk, with the game closed.</p>
+<p>A file on disk is just bytes: the same bytes you have been reading in memory. In this lesson you open two files: a save file, and an executable.</p>
+<blockquote class="callout callout-note">
+<p><strong>Note:</strong> The series' one rule: everything is practiced on open-source games, offline, against bots, and on programs we wrote ourselves. Never on online games, never against other players. The game's EXE, <code>ac_client.exe</code>, is only read in this episode, never changed.</p>
+</blockquote>
+<h2 id="a-tiny-game-and-its-save-file">A tiny game and its save file</h2>
+<p>The game is one small C++ program, <code>savegame.cpp</code>. Its whole state is one structure: four letters, the health, the gold, and a name of up to sixteen characters. 4 + 4 + 4 + 16 = 28 bytes.</p>
+<div class="hl"><pre><span></span><code><span class="c1">// shortened: the structure from savegame.cpp, the full file is in the lab folder</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">Save</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="n">magic</span><span class="p">[</span><span class="mi">4</span><span class="p">];</span><span class="w">    </span><span class="c1">// offset 00: the letters S A V E, so we can recognise our own file</span>
+<span class="w">    </span><span class="kt">int</span><span class="w">  </span><span class="n">health</span><span class="p">;</span><span class="w">      </span><span class="c1">// offset 04: 4 bytes, little endian</span>
+<span class="w">    </span><span class="kt">int</span><span class="w">  </span><span class="n">gold</span><span class="p">;</span><span class="w">        </span><span class="c1">// offset 08: 4 bytes, little endian</span>
+<span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="n">name</span><span class="p">[</span><span class="mi">16</span><span class="p">];</span><span class="w">    </span><span class="c1">// offset 0C: text, padded with zero bytes</span>
+<span class="p">};</span><span class="w">                    </span><span class="c1">// 28 bytes in total</span>
+</code></pre></div>
+
+<p>Run it with the word <code>new</code>, and it writes those 28 bytes into a file called <code>save.dat</code>:</p>
+<div class="hl"><pre><span></span><code>&gt; savegame new
+wrote save.dat (28 bytes)
+health  100
+gold    1000
+name    Hero
+</code></pre></div>
+
+<h2 id="reading-a-hex-editor">Reading a hex editor</h2>
+<p>Open <code>save.dat</code> in a hex editor. The one used here is ImHex: free, and open source.</p>
+<p>It looks just like the memory viewer from episode 1:</p>
+<ul>
+<li><strong>Left:</strong> the offset, the distance from the start of the file. The second row starts at offset <code>0x10</code>: 16 bytes in.</li>
+<li><strong>Middle:</strong> the bytes, 16 per row.</li>
+<li><strong>Right:</strong> the same bytes as text.</li>
+</ul>
+<h2 id="the-save-file-field-by-field">The save file, field by field</h2>
+<p>Now read it:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Offset</th>
+<th>Bytes</th>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0x00</code></td>
+<td><code>53 41 56 45</code></td>
+<td>magic</td>
+<td>the letters <code>SAVE</code></td>
+</tr>
+<tr>
+<td><code>0x04</code></td>
+<td><code>64 00 00 00</code></td>
+<td>health</td>
+<td>100</td>
+</tr>
+<tr>
+<td><code>0x08</code></td>
+<td><code>E8 03 00 00</code></td>
+<td>gold</td>
+<td>1000, lowest byte first</td>
+</tr>
+<tr>
+<td><code>0x0C</code></td>
+<td><code>48 65 72 6F</code> ...</td>
+<td>name</td>
+<td><code>Hero</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>So the file is the structure, byte for byte. No labels in there. Only the values, in order.</p>
+<h2 id="changing-the-gold-byte-by-byte">Changing the gold byte by byte</h2>
+<p>The goal is 9999 gold. In hex that is <code>0x270F</code>. Stored little endian, lowest byte first, in four bytes: <code>0F 27 00 00</code>.</p>
+<ol>
+<li>Copy the file first. Always keep a backup.</li>
+<li>In the editor, click the byte at offset <code>0x08</code> and type over it: <code>E8</code> becomes <code>0F</code>, and <code>03</code> becomes <code>27</code>. ImHex shows changed bytes in red until you save.</li>
+<li>Save the file.</li>
+</ol>
+<p>Then run the game again without the word <code>new</code>, so it loads the file:</p>
+<div class="hl"><pre><span></span><code>&gt; copy save.dat save.bak
+        1 file(s) copied.
+
+(save.dat opened in ImHex 1.38.1; the bytes at offset 08 typed over: E8 03 -&gt; 0F 27; saved)
+
+&gt; savegame
+loaded save.dat (28 bytes)
+health  100
+gold    9999
+name    Hero
+</code></pre></div>
+
+<p>The program simply believes the bytes it finds.</p>
+<h2 id="type-over-never-insert">Type over, never insert</h2>
+<blockquote class="callout callout-watch-out">
+<p><strong>Watch out:</strong> Type over bytes, never insert them. The program expects the gold at offset <code>0x08</code>.</p>
+</blockquote>
+<p>In a copy of the file, a single <code>00</code> byte was inserted in front of the gold. Everything after it slid one place:</p>
+<div class="hl"><pre><span></span><code>(in a copy: one 00 byte inserted at offset 08, so the file is 29 bytes and everything after it slides)
+
+&gt; savegame
+loaded save.dat (28 bytes)
+health  100
+gold    256000
+name
+</code></pre></div>
+
+<p>The gold became 256000, and the name is gone.</p>
+<h3 id="what-real-save-files-add">What real save files add</h3>
+<p>Real games add obstacles:</p>
+<ul>
+<li><strong>Checksum:</strong> many store a number calculated from the whole file. Change one byte, and the game calls the save corrupted.</li>
+<li><strong>Compression</strong> or <strong>encryption:</strong> you see no readable text, only noise.</li>
+</ul>
+<h2 id="an-exe-is-a-file-too-mz-and-pe">An EXE is a file too: MZ and PE</h2>
+<p>The program is a file too. Open <code>savegame.exe</code> in the hex editor. The first two bytes are <code>4D 5A</code>: the letters <code>MZ</code>. Every EXE and every DLL on Windows starts with them. Just below is a message left over from DOS.</p>
+<p>The format is called PE: Portable Executable. Think of it as a table of contents. It tells Windows:</p>
+<ul>
+<li>which parts of the file to load</li>
+<li>where each part goes in memory</li>
+<li>where to start running</li>
+</ul>
+<p>At offset <code>0x3C</code>, the file says where its real header begins: <code>F8</code>. Go to offset <code>0xF8</code>, and there it is: <code>50 45</code>, the letters <code>PE</code>.</p>
+<h2 id="reading-the-headers-with-dumpbin">Reading the headers with dumpbin</h2>
+<p>Nobody reads those headers by hand. <code>dumpbin</code>, a tool that comes with Visual Studio, prints them. Here it is on the practice game, <code>ac_client.exe</code>, which is only read:</p>
+<div class="hl"><pre><span></span><code># shortened: real output of dumpbin /headers ac_client.exe, a few lines only
+FILE HEADER VALUES
+             14C machine (x86)
+               5 number of sections
+OPTIONAL HEADER VALUES
+           2E5F3 entry point (0042E5F3)
+          400000 image base (00400000 to 005B8FFF)
+</code></pre></div>
+
+<ul>
+<li><strong>Machine:</strong> x86, so a 32-bit program.</li>
+<li><strong>Five sections.</strong></li>
+<li><strong>Entry point:</strong> the address of the first instruction that will run.</li>
+<li><strong>Image base:</strong> <code>0x400000</code>.</li>
+</ul>
+<p>You have seen that number. In episode 2, Cheat Engine's memory map showed the game's module starting exactly at <code>0x00400000</code>. The image base is the address the file asks to be loaded at.</p>
+<h2 id="sections-and-the-memory-map">Sections and the memory map</h2>
+<p>Next, the section table. Each section has a virtual address: where it goes in memory.</p>
+<div class="hl"><pre><span></span><code># shortened: three of the five section headers from dumpbin /headers ac_client.exe
+SECTION HEADER #1
+   .text name
+    1000 virtual address (00401000 to 005247AD)
+     400 file pointer to raw data (00000400 to 00123BFF)
+         Execute Read
+
+SECTION HEADER #2
+  .rdata name
+  125000 virtual address (00525000 to 0056A1FB)
+         Read Only
+
+SECTION HEADER #3
+   .data name
+  16B000 virtual address (0056B000 to 005A49CB)
+         Read Write
+</code></pre></div>
+
+<p>Compare that with episode 2's memory map:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Section</th>
+<th>Holds</th>
+<th>In memory at</th>
+<th>Permissions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.text</code></td>
+<td>code</td>
+<td><code>0x00401000</code></td>
+<td>Execute + Read</td>
+</tr>
+<tr>
+<td><code>.rdata</code></td>
+<td>constants</td>
+<td><code>0x00525000</code></td>
+<td>Read only</td>
+</tr>
+<tr>
+<td><code>.data</code></td>
+<td>global variables</td>
+<td><code>0x0056B000</code></td>
+<td>Read + Write</td>
+</tr>
+</tbody>
+</table></div>
+<p>The memory map from episode 2 is this table, loaded into memory.</p>
+<p>And the pointer to the player, at <code>ac_client.exe+17E0A8</code>? <code>.data</code> runs from <code>0x16B000</code> to <code>0x1A49CB</code> past the base, so <code>0x17E0A8</code> falls inside <code>.data</code>. It is a global variable, exactly as episode 2 said.</p>
+<blockquote class="callout callout-watch-out">
+<p><strong>Watch out:</strong> A byte's position in the file is not its address in memory. In the file, <code>.text</code> begins at offset <code>0x400</code> (its file pointer to raw data). In memory it begins <code>0x1000</code> past the base, at <code>0x00401000</code>. Debuggers and patch tools convert between the two with the section table.</p>
+</blockquote>
+<h2 id="where-aslr-is-decided">Where ASLR is decided</h2>
+<p>One more line in the headers decides whether a module can move:</p>
+<div class="hl"><pre><span></span><code># shortened: dumpbin /headers ac_client.exe
+          400000 image base (00400000 to 005B8FFF)
+             103 characteristics
+                   Relocations stripped
+</code></pre></div>
+
+<div class="hl"><pre><span></span><code># shortened: dumpbin /headers savegame.exe
+       140000000 image base (0000000140000000 to 000000014002AFFF)
+            8160 DLL characteristics
+                   Dynamic base
+</code></pre></div>
+
+<ul>
+<li>The game says <strong>Relocations stripped</strong>. It cannot move: it always loads at <code>0x400000</code>.</li>
+<li>The practice program says <strong>Dynamic base</strong>. Windows may move it.</li>
+</ul>
+<p>That is the ASLR from episode 2, decided in the file: a flag in the header.</p>
+<h2 id="from-file-to-process">From file to process</h2>
+<p>What happens when you start an EXE?</p>
+<ol>
+<li>Windows creates a process: a private address space.</li>
+<li>It maps the sections of the file into it.</li>
+<li>It starts a thread at the entry point.</li>
+</ol>
+<p>The process is the container. The thread is what actually runs.</p>
+<p>This small program prints its own process:</p>
+<div class="hl"><pre><span></span><code><span class="c1">// Episode 4: the same EXE, once as a file on disk and once as a running process.</span>
+<span class="c1">// Prints where this program was loaded, the first bytes found there, and every module in the process.</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;cstdio&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;windows.h&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;psapi.h&gt;</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">auto</span><span class="w"> </span><span class="n">base</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="p">)</span><span class="n">GetModuleHandle</span><span class="p">(</span><span class="nb">nullptr</span><span class="p">);</span>
+
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">printf</span><span class="p">(</span><span class="s">"process id        %lu</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">GetCurrentProcessId</span><span class="p">());</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">printf</span><span class="p">(</span><span class="s">"thread id         %lu</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">GetCurrentThreadId</span><span class="p">());</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">printf</span><span class="p">(</span><span class="s">"loaded at         %012llX</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="p">)</span><span class="n">base</span><span class="p">);</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">printf</span><span class="p">(</span><span class="s">"first bytes there %02X %02X  </span><span class="se">\"</span><span class="s">%c%c</span><span class="se">\"\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">base</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="n">base</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span><span class="w"> </span><span class="n">base</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="n">base</span><span class="p">[</span><span class="mi">1</span><span class="p">]);</span>
+
+<span class="w">    </span><span class="n">HMODULE</span><span class="w"> </span><span class="n">mods</span><span class="p">[</span><span class="mi">256</span><span class="p">];</span>
+<span class="w">    </span><span class="n">DWORD</span><span class="w"> </span><span class="n">bytes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="n">K32EnumProcessModules</span><span class="p">(</span><span class="n">GetCurrentProcess</span><span class="p">(),</span><span class="w"> </span><span class="n">mods</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="w"> </span><span class="n">mods</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">bytes</span><span class="p">);</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">printf</span><span class="p">(</span><span class="s">"modules in this process:</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">unsigned</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">bytes</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">HMODULE</span><span class="p">);</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kt">char</span><span class="w"> </span><span class="n">name</span><span class="p">[</span><span class="n">MAX_PATH</span><span class="p">];</span>
+<span class="w">        </span><span class="n">GetModuleBaseNameA</span><span class="p">(</span><span class="n">GetCurrentProcess</span><span class="p">(),</span><span class="w"> </span><span class="n">mods</span><span class="p">[</span><span class="n">i</span><span class="p">],</span><span class="w"> </span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="w"> </span><span class="n">name</span><span class="p">);</span>
+<span class="w">        </span><span class="n">std</span><span class="o">::</span><span class="n">printf</span><span class="p">(</span><span class="s">"  %012llX  %s</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="p">)</span><span class="n">mods</span><span class="p">[</span><span class="n">i</span><span class="p">],</span><span class="w"> </span><span class="n">name</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<div class="hl"><pre><span></span><code>process id        47652
+thread id         36512
+loaded at         7FF7F5070000
+first bytes there 4D 5A  "MZ"
+modules in this process:
+  7FF7F5070000  loaded.exe
+  7FFD94360000  ntdll.dll
+  7FFD93AF0000  KERNEL32.DLL
+  7FFD919B0000  KERNELBASE.dll
+</code></pre></div>
+
+<p>A process ID, a thread ID, the address Windows loaded it at, and the first two bytes at that address, in memory: <code>4D 5A</code>, <code>MZ</code>. The EXE file is mapped into the process.</p>
+<p>And it is not alone. The same process holds other modules: system DLLs, which are PE files too. A module is a PE file loaded into a process. <code>KERNEL32.DLL</code> is there because the program asked for it.</p>
+<h2 id="the-import-table-and-the-windows-api">The import table and the Windows API</h2>
+<p>It asked in its import table: a list, inside the EXE, of the functions it needs from other files. The code called <code>fopen</code>, <code>fwrite</code> and <code>fread</code>. Underneath, those became <code>CreateFileW</code>, <code>WriteFile</code> and <code>ReadFile</code>, from kernel32:</p>
+<div class="hl"><pre><span></span><code># shortened: dumpbin /imports savegame.exe, 4 of 74 functions
+    KERNEL32.dll
+                         663 WriteFile
+                          A0 CloseHandle
+                         4AC ReadFile
+                          E9 CreateFileW
+</code></pre></div>
+
+<p>This is the Windows API. A program cannot touch the disk, the screen or the keyboard by itself. It asks Windows:</p>
+<ul>
+<li><code>kernel32.dll</code>: files, memory, processes</li>
+<li><code>user32.dll</code>: windows and input</li>
+</ul>
+<p>The game's import table is a quick summary of what it does (one example function per DLL; 13 DLLs in all):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>DLL</th>
+<th>Example import</th>
+<th>What for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>OPENGL32.dll</code></td>
+<td><code>glDrawElements</code></td>
+<td>how it draws</td>
+</tr>
+<tr>
+<td><code>OpenAL32.dll</code></td>
+<td><code>alSourcePlay</code></td>
+<td>sound</td>
+</tr>
+<tr>
+<td><code>SDL2.dll</code></td>
+<td><code>SDL_CreateWindow</code></td>
+<td>its window</td>
+</tr>
+<tr>
+<td><code>WS2_32.dll</code> (Winsock)</td>
+<td>imported by number</td>
+<td>the network</td>
+</tr>
+<tr>
+<td><code>KERNEL32.dll</code></td>
+<td><code>CreateFileW</code></td>
+<td>files, memory, processes</td>
+</tr>
+<tr>
+<td><code>USER32.dll</code></td>
+<td><code>MessageBoxA</code></td>
+<td>windows and input</td>
+</tr>
+</tbody>
+</table></div>
+<p>Cheat Engine is a program too. Its own import table:</p>
+<div class="hl"><pre><span></span><code># shortened: dumpbin /imports cheatengine-x86_64.exe, three kernel32.dll imports
+    kernel32.dll
+                           0 ReadProcessMemory
+                           0 OpenProcess
+                           0 WriteProcessMemory
+</code></pre></div>
+
+<p><code>OpenProcess</code>, <code>ReadProcessMemory</code>, <code>WriteProcessMemory</code>. Reading a game's memory is a request to Windows.</p>
+<h2 id="recap">Recap</h2>
+<ul>
+<li>A file is bytes at offsets.</li>
+<li>A save file is often just a structure, written to disk.</li>
+<li>An EXE is a PE file: its image base and its sections become the memory map.</li>
+<li>A program reaches Windows through its import table.</li>
+</ul>
+<h2 id="practice">Practice</h2>
+<ol>
+<li>Get <code>savegame.cpp</code> from the episode's <code>lab/</code> folder (link in the video description) and compile it.</li>
+<li>Run <code>savegame new</code> to write a fresh <code>save.dat</code>, and copy it to a backup.</li>
+<li>Open <code>save.dat</code> in a hex editor. Set the health to 255: which bytes, at which offset? Type over them.</li>
+<li>Change the name to your own: type over, up to 16 letters. Save the file.</li>
+<li>Run <code>savegame</code> to load it, and check that it prints health 255, gold 1000 and your name. Compare with the run in <code>savegame.out.txt</code> if something looks off.</li>
+</ol>
+      </section>
+
+      <section class="card practice" id="practice-files" aria-labelledby="pf-h">
+        <div class="card-head"><h2 id="pf-h">Practice files</h2><a class="link" href="https://github.com/strimpel1/gh-remake/tree/main/videos/ep04-inside-the-files/lab" target="_blank" rel="noopener">Open the lab folder on GitHub <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+        
+        <ul class="files"><li><a href="https://github.com/strimpel1/gh-remake/blob/main/videos/ep04-inside-the-files/lab/ac_client.headers.txt" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l5 5v13H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 3v5h5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="fname">ac_client.headers.txt</span><span class="fkind">Saved output</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="https://github.com/strimpel1/gh-remake/blob/main/videos/ep04-inside-the-files/lab/ac_client.imports.txt" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l5 5v13H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 3v5h5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="fname">ac_client.imports.txt</span><span class="fkind">Saved output</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="https://github.com/strimpel1/gh-remake/blob/main/videos/ep04-inside-the-files/lab/cheatengine.imports.txt" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l5 5v13H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 3v5h5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="fname">cheatengine.imports.txt</span><span class="fkind">Saved output</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="https://github.com/strimpel1/gh-remake/blob/main/videos/ep04-inside-the-files/lab/loaded.cpp" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l5 5v13H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 3v5h5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="fname">loaded.cpp</span><span class="fkind">C++ source</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="https://github.com/strimpel1/gh-remake/blob/main/videos/ep04-inside-the-files/lab/loaded.out.txt" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l5 5v13H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 3v5h5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="fname">loaded.out.txt</span><span class="fkind">Real output from the video</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="https://github.com/strimpel1/gh-remake/blob/main/videos/ep04-inside-the-files/lab/make_thumbnail.py" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l5 5v13H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 3v5h5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="fname">make_thumbnail.py</span><span class="fkind">Python script</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="https://github.com/strimpel1/gh-remake/blob/main/videos/ep04-inside-the-files/lab/savegame.cpp" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l5 5v13H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 3v5h5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="fname">savegame.cpp</span><span class="fkind">C++ source</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="https://github.com/strimpel1/gh-remake/blob/main/videos/ep04-inside-the-files/lab/savegame.headers.txt" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l5 5v13H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 3v5h5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="fname">savegame.headers.txt</span><span class="fkind">Saved output</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="https://github.com/strimpel1/gh-remake/blob/main/videos/ep04-inside-the-files/lab/savegame.imports.txt" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l5 5v13H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 3v5h5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="fname">savegame.imports.txt</span><span class="fkind">Saved output</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="https://github.com/strimpel1/gh-remake/blob/main/videos/ep04-inside-the-files/lab/savegame.out.txt" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l5 5v13H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 3v5h5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="fname">savegame.out.txt</span><span class="fkind">Real output from the video</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul>
+        <details class="source"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Read <b>savegame.cpp</b> here</span><span class="muted">52 lines</span></summary><div class="hl"><pre><span></span><span class="c1">// Episode 4 practice program: a tiny "game" that keeps its state in a save file.</span>
+<span class="c1">//</span>
+<span class="c1">//   savegame new     write a fresh save.dat (health 100, gold 1000, name Hero) and print it</span>
+<span class="c1">//   savegame         load save.dat and print what is in it</span>
+<span class="c1">//</span>
+<span class="c1">// Open save.dat in a hex editor between the two runs, change some bytes, and load it again.</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;cstdio&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;cstring&gt;</span>
+
+<span class="k">struct</span><span class="w"> </span><span class="nc">Save</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="n">magic</span><span class="p">[</span><span class="mi">4</span><span class="p">];</span><span class="w">    </span><span class="c1">// offset 00: the letters S A V E, so we can recognise our own file</span>
+<span class="w">    </span><span class="kt">int</span><span class="w">  </span><span class="n">health</span><span class="p">;</span><span class="w">      </span><span class="c1">// offset 04: 4 bytes, little endian</span>
+<span class="w">    </span><span class="kt">int</span><span class="w">  </span><span class="n">gold</span><span class="p">;</span><span class="w">        </span><span class="c1">// offset 08: 4 bytes, little endian</span>
+<span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="n">name</span><span class="p">[</span><span class="mi">16</span><span class="p">];</span><span class="w">    </span><span class="c1">// offset 0C: text, padded with zero bytes</span>
+<span class="p">};</span><span class="w">                    </span><span class="c1">// 28 bytes in total</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">show</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">Save</span><span class="o">&amp;</span><span class="w"> </span><span class="n">s</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">printf</span><span class="p">(</span><span class="s">"health  %d</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="n">health</span><span class="p">);</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">printf</span><span class="p">(</span><span class="s">"gold    %d</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="n">gold</span><span class="p">);</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">printf</span><span class="p">(</span><span class="s">"name    %.16s</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="n">name</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">argc</span><span class="p">,</span><span class="w"> </span><span class="kt">char</span><span class="o">**</span><span class="w"> </span><span class="n">argv</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">path</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"save.dat"</span><span class="p">;</span>
+<span class="w">    </span><span class="n">Save</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{};</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">argc</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">strcmp</span><span class="p">(</span><span class="n">argv</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span><span class="w"> </span><span class="s">"new"</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">std</span><span class="o">::</span><span class="n">memcpy</span><span class="p">(</span><span class="n">s</span><span class="p">.</span><span class="n">magic</span><span class="p">,</span><span class="w"> </span><span class="s">"SAVE"</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">);</span>
+<span class="w">        </span><span class="n">s</span><span class="p">.</span><span class="n">health</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">100</span><span class="p">;</span>
+<span class="w">        </span><span class="n">s</span><span class="p">.</span><span class="n">gold</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1000</span><span class="p">;</span>
+<span class="w">        </span><span class="n">std</span><span class="o">::</span><span class="n">strcpy</span><span class="p">(</span><span class="n">s</span><span class="p">.</span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="s">"Hero"</span><span class="p">);</span>
+<span class="w">        </span><span class="kt">FILE</span><span class="o">*</span><span class="w"> </span><span class="n">f</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">fopen</span><span class="p">(</span><span class="n">path</span><span class="p">,</span><span class="w"> </span><span class="s">"wb"</span><span class="p">);</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">f</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">printf</span><span class="p">(</span><span class="s">"cannot create %s</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">path</span><span class="p">);</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="n">std</span><span class="o">::</span><span class="n">fwrite</span><span class="p">(</span><span class="o">&amp;</span><span class="n">s</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="w"> </span><span class="n">s</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">f</span><span class="p">);</span>
+<span class="w">        </span><span class="n">std</span><span class="o">::</span><span class="n">fclose</span><span class="p">(</span><span class="n">f</span><span class="p">);</span>
+<span class="w">        </span><span class="n">std</span><span class="o">::</span><span class="n">printf</span><span class="p">(</span><span class="s">"wrote %s (%d bytes)</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">path</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="p">)</span><span class="k">sizeof</span><span class="w"> </span><span class="n">s</span><span class="p">);</span>
+<span class="w">        </span><span class="n">show</span><span class="p">(</span><span class="n">s</span><span class="p">);</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kt">FILE</span><span class="o">*</span><span class="w"> </span><span class="n">f</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">fopen</span><span class="p">(</span><span class="n">path</span><span class="p">,</span><span class="w"> </span><span class="s">"rb"</span><span class="p">);</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">f</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">printf</span><span class="p">(</span><span class="s">"no %s yet: run </span><span class="se">\"</span><span class="s">savegame new</span><span class="se">\"</span><span class="s"> first</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">path</span><span class="p">);</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="kt">size_t</span><span class="w"> </span><span class="n">got</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">fread</span><span class="p">(</span><span class="o">&amp;</span><span class="n">s</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="w"> </span><span class="n">s</span><span class="p">,</span><span class="w"> </span><span class="n">f</span><span class="p">);</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">fclose</span><span class="p">(</span><span class="n">f</span><span class="p">);</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">got</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="k">sizeof</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">memcmp</span><span class="p">(</span><span class="n">s</span><span class="p">.</span><span class="n">magic</span><span class="p">,</span><span class="w"> </span><span class="s">"SAVE"</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">)</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">std</span><span class="o">::</span><span class="n">printf</span><span class="p">(</span><span class="s">"%s is not a save file of this game</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">path</span><span class="p">);</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">printf</span><span class="p">(</span><span class="s">"loaded %s (%d bytes)</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">path</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="p">)</span><span class="n">got</span><span class="p">);</span>
+<span class="w">    </span><span class="n">show</span><span class="p">(</span><span class="n">s</span><span class="p">);</span>
+<span class="p">}</span>
+</pre></div>
+</details>
+      </section>
+
+      <section class="card tools" aria-labelledby="tools-h"><h2 id="tools-h">Tools in this episode</h2><ul class="tool-list"><li><a href="https://github.com/WerWolv/ImHex" target="_blank" rel="noopener"><b>ImHex</b><span>open-source hex editor</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="https://visualstudio.microsoft.com" target="_blank" rel="noopener"><b>dumpbin</b><span>part of the Visual Studio C++ tools (Community edition is free)</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="https://assault.cubers.net" target="_blank" rel="noopener"><b>AssaultCube 1.3.0.2</b><span>open-source shooter, offline (its EXE is only read, never changed)</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="https://github.com/cheat-engine/cheat-engine" target="_blank" rel="noopener"><b>Cheat Engine</b><span>open-source memory scanner (here we only read its import table)</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul></section>
+
+      <aside class="rule-note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.9-7.5-9.5V6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.5 12l2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><p><b>The one rule.</b> Everything in this series is practiced on open-source games, offline, against bots, and on programs we wrote ourselves. Never on online games, never against other players.</p></aside>
+
+      <nav class="pager" aria-label="Episodes"><a class="pager-card prev" href="../../episodes/03-read-one-line-of-assembly/index.html"><img src="../../assets/img/ep03-sm.webp" alt="" loading="lazy" width="640" height="360"><div><small>Previous</small><b>Episode 3: The One Line of Assembly That Takes Your Ammo</b></div></a><a class="pager-card next" href="../../episodes/05-your-first-memory-scan/index.html"><img src="../../assets/img/ep05-sm.webp" alt="" loading="lazy" width="640" height="360"><div><small>Next</small><b>Episode 5: How to Find a Value in a Game&#x27;s Memory with Cheat Engine</b></div></a></nav>
+    </article>
+
+    <aside class="ep-side-col">
+      <div class="side-sticky">
+        <button class="btn btn-done" type="button" data-done="4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Mark as complete</span></button>
+        <a class="btn btn-ghost btn-block" href="https://youtu.be/j3DGKXgWEdM" target="_blank" rel="noopener" data-ytlink><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 7.2a2.7 2.7 0 0 0-1.9-1.9C18 4.8 12 4.8 12 4.8s-6 0-7.7.5a2.7 2.7 0 0 0-1.9 1.9C2 8.9 2 12 2 12s0 3.1.4 4.8a2.7 2.7 0 0 0 1.9 1.9c1.7.5 7.7.5 7.7.5s6 0 7.7-.5a2.7 2.7 0 0 0 1.9-1.9c.4-1.7.4-4.8.4-4.8s0-3.1-.4-4.8z" fill="currentColor"/><path d="M10 15.2V8.8l5.2 3.2z" fill="#06191b"/></svg> Watch on YouTube</a>
+        <div class="side-box"><h3>Chapters</h3><ol class="chapters"><li><button type="button" data-seek="0"><span class="t">0:00</span><span>1000 gold becomes 9999</span></button></li><li><button type="button" data-seek="35"><span class="t">0:35</span><span>A tiny game and its save file</span></button></li><li><button type="button" data-seek="61"><span class="t">1:01</span><span>Reading a hex editor</span></button></li><li><button type="button" data-seek="88"><span class="t">1:28</span><span>The save file, field by field</span></button></li><li><button type="button" data-seek="124"><span class="t">2:04</span><span>Changing the gold byte by byte</span></button></li><li><button type="button" data-seek="167"><span class="t">2:47</span><span>Type over, never insert</span></button></li><li><button type="button" data-seek="187"><span class="t">3:07</span><span>Checksums, compression, encryption</span></button></li><li><button type="button" data-seek="203"><span class="t">3:23</span><span>An EXE is a file too: MZ and PE</span></button></li><li><button type="button" data-seek="251"><span class="t">4:11</span><span>Reading the headers with dumpbin</span></button></li><li><button type="button" data-seek="290"><span class="t">4:50</span><span>Sections and the memory map</span></button></li><li><button type="button" data-seek="338"><span class="t">5:38</span><span>File offset is not memory address</span></button></li><li><button type="button" data-seek="351"><span class="t">5:51</span><span>Where ASLR is decided</span></button></li><li><button type="button" data-seek="370"><span class="t">6:10</span><span>From file to process</span></button></li><li><button type="button" data-seek="419"><span class="t">6:59</span><span>The import table and the Windows API</span></button></li><li><button type="button" data-seek="486"><span class="t">8:06</span><span>Recap and practice</span></button></li></ol></div>
+        <div class="side-box"><h3>Notes</h3><ol class="toc"><li><a href="#1000-gold-becomes-9999">1000 gold becomes 9999</a></li><li><a href="#a-tiny-game-and-its-save-file">A tiny game and its save file</a></li><li><a href="#reading-a-hex-editor">Reading a hex editor</a></li><li><a href="#the-save-file-field-by-field">The save file, field by field</a></li><li><a href="#changing-the-gold-byte-by-byte">Changing the gold byte by byte</a></li><li><a href="#type-over-never-insert">Type over, never insert</a></li><li><a href="#an-exe-is-a-file-too-mz-and-pe">An EXE is a file too: MZ and PE</a></li><li><a href="#reading-the-headers-with-dumpbin">Reading the headers with dumpbin</a></li><li><a href="#sections-and-the-memory-map">Sections and the memory map</a></li><li><a href="#where-aslr-is-decided">Where ASLR is decided</a></li><li><a href="#from-file-to-process">From file to process</a></li><li><a href="#the-import-table-and-the-windows-api">The import table and the Windows API</a></li><li><a href="#recap">Recap</a></li><li><a href="#practice">Practice</a></li></ol></div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+</main>
+<footer class="footer">
+  <div class="wrap footer-in">
+    <div class="footer-brand">
+      <a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span class="brand-text"><b>Game Hacking</b><small>from Scratch</small></span></a>
+      <p>A video course by <a href="https://www.youtube.com/@PixelCode_Academy" target="_blank" rel="noopener">PixelCode Academy</a>. Practiced only on open-source games played offline and on programs written for the course.</p>
+    </div>
+    <div class="footer-cols">
+      <div><h4>Course</h4><a href="../../course/index.html">All episodes</a><a href="../../setup/index.html">Setup and tools</a><a href="../../index.html#rule">The one rule</a></div>
+      <div><h4>Watch</h4><a href="https://www.youtube.com/playlist?list=PLXykfKldGTDs" target="_blank" rel="noopener">YouTube playlist</a><a href="https://www.youtube.com/@PixelCode_Academy" target="_blank" rel="noopener">PixelCode Academy</a></div>
+      <div><h4>Code</h4><a href="https://github.com/strimpel1/gh-remake" target="_blank" rel="noopener">Practice programs on GitHub</a><a href="../../he/index.html" lang="he">שיעורים בעברית</a></div>
+    </div>
+  </div>
+  <div class="wrap footer-base"><span>© 2026 PixelCode Academy</span><span>For learning on your own machine. Never online games, never other players.</span></div>
+</footer>
+<div class="search" id="search" hidden>
+  <div class="search-panel" role="dialog" aria-modal="true" aria-label="Search episodes">
+    <div class="search-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><input type="search" placeholder="Search episodes, topics, Windows calls..." autocomplete="off" aria-label="Search"><kbd>Esc</kbd></div>
+    <ul class="search-results" role="listbox"></ul>
+  </div>
+</div>
+<script>window.GHROOT="../../";</script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/site.js" defer></script>
+</body>
+</html>

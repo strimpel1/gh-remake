@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Episode 3: The One Line of Assembly That Takes Your Ammo | Game Hacking from Scratch</title>
+<meta name="description" content="Every shot takes one round from your magazine, and one instruction in the game does it: dec [eax]. This episode finds that instruction in a real open-source game running offline, reads it part by part, and then follows a function call on the stack: where the arguments go, where the return address si">
+<link rel="canonical" href="https://strimpel1.github.io/gh-remake/episodes/03-read-one-line-of-assembly/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Episode 3: The One Line of Assembly That Takes Your Ammo | Game Hacking from Scratch">
+<meta property="og:description" content="Every shot takes one round from your magazine, and one instruction in the game does it: dec [eax]. This episode finds that instruction in a real open-source game running offline, reads it part by part, and then follows a function call on the stack: where the arguments go, where the return address si">
+<meta property="og:image" content="https://strimpel1.github.io/gh-remake/assets/img/ep03.webp">
+<meta property="og:url" content="https://strimpel1.github.io/gh-remake/episodes/03-read-one-line-of-assembly/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#06191b">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/Inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css">
+<link rel="stylesheet" href="../../assets/css/code.css">
+
+</head>
+<body class="episode">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar" id="top">
+  <div class="wrap topbar-in">
+    <a class="brand" href="../../index.html" aria-label="Game Hacking from Scratch, home">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span class="brand-text"><b>Game Hacking</b><small>from Scratch</small></span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="../../course/index.html">Course</a>
+      <a href="../../setup/index.html">Setup</a>
+      <a href="../../index.html#rule">The rule</a>
+      <a href="../../index.html#faq">FAQ</a>
+      <a href="https://www.youtube.com/playlist?list=PLXykfKldGTDs" target="_blank" rel="noopener">YouTube <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </nav>
+    <div class="top-actions">
+      <button class="search-btn" type="button" data-search aria-label="Search episodes"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Search</span><kbd>Ctrl K</kbd></button>
+      <a class="btn btn-sm btn-primary" href="../../course/index.html" data-continue>Start free</a>
+      <button class="menu-btn" type="button" aria-label="Menu" aria-controls="nav" aria-expanded="false" data-menu><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<section class="ep-hero">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a><span>/</span><a href="../../course/index.html">Course</a><span>/</span><a href="../../course/index.html#arc-1">Arc 1: Foundations</a></nav>
+    <div class="ep-eyebrow">Episode 3<span class="sep"></span>Foundations</div>
+    <h1>The One Line of Assembly That Takes Your Ammo</h1>
+    <p class="lead">Every shot takes one round from your magazine, and one instruction in the game does it: dec [eax]. This episode finds that instruction in a real open-source game running offline, reads it part by part, and then follows a function call on the stack: where the arguments go, where the return address sits, and how 32-bit and 64-bit code differ.</p>
+    <ul class="meta">
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>8:58</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span data-date="2026-12-03T16:00:00+02:00">Out Dec 3, 2026</span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>1 practice program</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l5 5v13H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 3v5h5" fill="none" stroke="currentColor" stroke-width="2"/></svg>5 lab files</li>
+    </ul>
+  </div>
+</section>
+
+<section class="ep-main">
+  <div class="wrap ep-grid">
+    <article class="ep-article">
+      <div class="player" data-player data-video="6zEAjFxPpbI" data-publish="2026-12-03T16:00:00+02:00">
+        <img src="../../assets/img/ep03.webp" alt="Episode 3 thumbnail" width="1280" height="720">
+        <button class="play" type="button" aria-label="Play episode 3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></button>
+        <div class="premiere-card"><div><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="2"/></svg><b>Premieres on YouTube</b><span data-premiere>Dec 3, 2026</span>
+        <small>Read the notes and build the practice program now.</small>
+        <a class="btn btn-sm btn-ghost" href="https://www.youtube.com/@PixelCode_Academy?sub_confirmation=1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 7.2a2.7 2.7 0 0 0-1.9-1.9C18 4.8 12 4.8 12 4.8s-6 0-7.7.5a2.7 2.7 0 0 0-1.9 1.9C2 8.9 2 12 2 12s0 3.1.4 4.8a2.7 2.7 0 0 0 1.9 1.9c1.7.5 7.7.5 7.7.5s6 0 7.7-.5a2.7 2.7 0 0 0 1.9-1.9c.4-1.7.4-4.8.4-4.8s0-3.1-.4-4.8z" fill="currentColor"/><path d="M10 15.2V8.8l5.2 3.2z" fill="#06191b"/></svg> Subscribe to get it</a></div></div>
+      </div>
+
+      <section class="card learn" aria-labelledby="learn-h">
+        <h2 id="learn-h">In this episode</h2>
+        <ul class="ticks two"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Assembly is machine code written as text: instruction, destination, source</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Registers, and why [register + offset] is a field of an object</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Cheat Engine: find out what writes to an address, and what reads it</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Reading real game code in the disassembler: address, bytes, text</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>cmp and conditional jumps: what an if looks like</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>The stack: push, pop, esp, call, ret and the return address</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Arguments in 32-bit code: cdecl in our own listing; thiscall in our listing and in the game</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>64-bit Windows: the first four arguments travel in rcx, rdx, r8, r9</span></li></ul>
+      </section>
+
+      <section class="notes prose" id="notes" aria-label="Lesson notes">
+        <div class="notes-head"><div class="eyebrow">Lesson notes</div><span class="muted">The same lesson as the video, in text.</span></div>
+        <h2 id="one-shot-one-instruction">One shot, one instruction</h2>
+<p>Every time you fire, the ammo number drops by one. Somewhere in the game's code, one instruction does that. In this lesson you find that instruction, and you read it.</p>
+<p>Episode 2 ended with this line:</p>
+<div class="hl"><pre><span></span><code><span class="nf">mov</span><span class="w">  </span><span class="p">[</span><span class="no">ebx</span><span class="err">+</span><span class="no">EC</span><span class="p">],</span><span class="w"> </span><span class="no">eax</span>
+</code></pre></div>
+
+<p>By the end of this lesson you will read lines like it straight out of a running game, and you will know where a function keeps its arguments.</p>
+<blockquote class="callout callout-note">
+<p><strong>Note:</strong> The series' one rule: everything is practiced on open-source games, offline, against bots, and on programs we wrote ourselves. Never on online games, never against other players. In this episode we only read code; nothing is changed.</p>
+</blockquote>
+<h2 id="machine-code-written-as-text">Machine code, written as text</h2>
+<p>A game on your disk is not C++ anymore. The compiler turned it into machine code: bytes that the processor runs. Assembly is those same bytes, written as text. The bytes <code>FF 08</code>, for example, are written as <code>dec [eax]</code>. One line is one instruction.</p>
+<h3 id="our-own-program-and-its-listing">Our own program and its listing</h3>
+<p>Start with code you wrote yourself. <code>calls.cpp</code> has a player with an id, health and ammo, and a function, <code>hit</code>, that subtracts damage from the health:</p>
+<div class="hl"><pre><span></span><code><span class="c1">// shortened: part of calls.cpp, the full file is in the lab folder</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">Player</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">id</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">health</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">ammo</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">hit</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">damage</span><span class="p">);</span>
+<span class="p">};</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">Player::hit</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">damage</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">health</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">health</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">damage</span><span class="p">;</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">health</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span>
+<span class="w">        </span><span class="n">std</span><span class="o">::</span><span class="n">puts</span><span class="p">(</span><span class="s">"dead"</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>Compile it with Microsoft's compiler as 32-bit code, like the game, and ask for a listing with <code>/FA</code>. For the 32-bit listing, run <code>cl</code> in the "x86 Native Tools Command Prompt for VS":</p>
+<div class="hl"><pre><span></span><code>cl /Od /FA calls.cpp
+</code></pre></div>
+
+<p>For that one line, <code>health = health - damage;</code>, the compiler wrote five instructions:</p>
+<div class="hl"><pre><span></span><code><span class="c1">; Line 22</span>
+<span class="w">    </span><span class="nf">mov</span><span class="w"> </span><span class="no">eax</span><span class="p">,</span><span class="w"> </span><span class="no">DWORD</span><span class="w"> </span><span class="no">PTR</span><span class="w"> </span><span class="no">_this$</span><span class="p">[</span><span class="no">ebp</span><span class="p">]</span>
+<span class="w">    </span><span class="nf">mov</span><span class="w"> </span><span class="no">ecx</span><span class="p">,</span><span class="w"> </span><span class="no">DWORD</span><span class="w"> </span><span class="no">PTR</span><span class="w"> </span><span class="p">[</span><span class="no">eax</span><span class="err">+</span><span class="mi">4</span><span class="p">]</span>
+<span class="w">    </span><span class="nf">sub</span><span class="w"> </span><span class="no">ecx</span><span class="p">,</span><span class="w"> </span><span class="no">DWORD</span><span class="w"> </span><span class="no">PTR</span><span class="w"> </span><span class="no">_damage$</span><span class="p">[</span><span class="no">ebp</span><span class="p">]</span>
+<span class="w">    </span><span class="nf">mov</span><span class="w"> </span><span class="no">edx</span><span class="p">,</span><span class="w"> </span><span class="no">DWORD</span><span class="w"> </span><span class="no">PTR</span><span class="w"> </span><span class="no">_this$</span><span class="p">[</span><span class="no">ebp</span><span class="p">]</span>
+<span class="w">    </span><span class="nf">mov</span><span class="w"> </span><span class="no">DWORD</span><span class="w"> </span><span class="no">PTR</span><span class="w"> </span><span class="p">[</span><span class="no">edx</span><span class="err">+</span><span class="mi">4</span><span class="p">],</span><span class="w"> </span><span class="no">ecx</span>
+</code></pre></div>
+
+<h2 id="registers-and-the-shape-of-a-line">Registers, and the shape of a line</h2>
+<p><code>eax</code>, <code>ecx</code>, <code>edx</code> are registers: small, very fast variables inside the processor itself. In 32-bit code each one holds four bytes. The eight you will meet are <code>eax</code>, <code>ebx</code>, <code>ecx</code>, <code>edx</code>, <code>esi</code>, <code>edi</code>, <code>ebp</code> and <code>esp</code>, plus <code>eip</code>: the address of the next instruction. The usual flow is memory, then register, then work, then memory again.</p>
+<p>Every line has the same shape: the instruction, then the destination, then the source. <code>mov</code> (said "move") copies the source into the destination, so the value moves right to left:</p>
+<div class="hl"><pre><span></span><code><span class="nf">mov</span><span class="w">   </span><span class="no">ecx</span><span class="p">,</span><span class="w"> </span><span class="no">DWORD</span><span class="w"> </span><span class="no">PTR</span><span class="w"> </span><span class="p">[</span><span class="no">eax</span><span class="err">+</span><span class="mi">4</span><span class="p">]</span>
+</code></pre></div>
+
+<p>Square brackets mean memory, like in episode 2. <code>eax</code> holds the address of the player, and <code>4</code> is the offset of health. So this line says: go to player + 4, and read the health into <code>ecx</code>. <code>DWORD PTR</code> means 4 bytes.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Offset</th>
+<th>Field</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>+0</code></td>
+<td>id</td>
+</tr>
+<tr>
+<td><code>+4</code></td>
+<td>health</td>
+</tr>
+<tr>
+<td><code>+8</code></td>
+<td>ammo</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>calls.exe</code> prints these offsets itself:</p>
+<div class="hl"><pre><span></span><code>sum 6  health 70
+offset of health: 4   offset of ammo: 8
+</code></pre></div>
+
+<p>Now read all five instructions of Line 22:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Instruction</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mov eax, DWORD PTR _this$[ebp]</code></td>
+<td><code>eax</code> = the player's address</td>
+</tr>
+<tr>
+<td><code>mov ecx, DWORD PTR [eax+4]</code></td>
+<td><code>ecx</code> = health</td>
+</tr>
+<tr>
+<td><code>sub ecx, DWORD PTR _damage$[ebp]</code></td>
+<td><code>ecx</code> = <code>ecx</code> - damage</td>
+</tr>
+<tr>
+<td><code>mov edx, DWORD PTR _this$[ebp]</code></td>
+<td><code>edx</code> = the player's address again</td>
+</tr>
+<tr>
+<td><code>mov DWORD PTR [edx+4], ecx</code></td>
+<td>health = <code>ecx</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Read, change, write. That is the pattern behind most of your stats.</p>
+<h2 id="live-what-writes-to-the-ammo">Live: what writes to the ammo</h2>
+<p>Now the real game. In Cheat Engine, point at the address of the magazine and choose <strong>Find out what writes to this address</strong>. The count shows how many times an instruction wrote there.</p>
+<p>When the recording starts, Cheat Engine has counted 12 shots. Firing the last two rounds takes the count to 14, and the game reloads straight away. Two more shots: 16. Every shot went through one single instruction. The second line in the list is the reload.</p>
+<p>Here it is:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Address</th>
+<th>Bytes</th>
+<th>Text</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0x004C73EF</code></td>
+<td><code>FF 08</code></td>
+<td><code>dec [eax]</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><code>dec</code> is short for decrement. So: take 1 from the number stored at the address in <code>eax</code>.</p>
+<p>Cheat Engine also saved the registers. <code>eax</code> held <code>0x00968288</code>. That is exactly the magazine in this run: the player's address <code>0x00968148</code> (in <code>edi</code>) plus <code>0x140</code>.</p>
+<h2 id="the-games-code-in-the-disassembler">The game's code in the disassembler</h2>
+<p>Open that address in Cheat Engine's Memory Viewer, its disassembler. It shows the same three columns: address, bytes, text. The address is <code>ac_client.exe+C73EF</code> = <code>0x004C73EF</code>, since the module starts at <code>0x00400000</code>.</p>
+<p>Look one line above <code>dec [eax]</code>:</p>
+<div class="hl"><pre><span></span><code><span class="nf">mov</span><span class="w">   </span><span class="no">eax</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="no">esi</span><span class="err">+</span><span class="mi">14</span><span class="p">]</span>
+<span class="nf">dec</span><span class="w">   </span><span class="p">[</span><span class="no">eax</span><span class="p">]</span>
+</code></pre></div>
+
+<p>That is where <code>eax</code> came from. Episode 2's chain said: the weapon, plus <code>0x14</code>, holds the address of the ammo. This is the game's own code walking that chain: read the pointer, then use it. <code>esi</code> is the weapon (<code>0x00958080</code> in this run), <code>[esi+14]</code> holds <code>0x00968288</code>, and <code>dec [eax]</code> takes one off the ammo.</p>
+<h2 id="what-reads-the-health-compare-and-jump">What reads the health: compare and jump</h2>
+<p>Same question for the health: what reads it? Cheat Engine's <strong>Find out what accesses this address</strong> lists two instructions, hundreds of times each. The first:</p>
+<div class="hl"><pre><span></span><code><span class="nf">mov</span><span class="w">   </span><span class="no">ecx</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="no">ebx</span><span class="err">+</span><span class="no">EC</span><span class="p">]</span>
+</code></pre></div>
+
+<p><code>ebx</code> is the player (<code>0x00968148</code>), and <code>EC</code> is the offset of health. The result: <code>ecx = 00000064</code>, which is 100.</p>
+<p>The next line is <code>cmp ecx, 19</code>: compare the health with <code>0x19</code>, which is 25. <code>cmp</code> changes nothing; it only sets flags. Then <code>jng</code>, jump if not greater, reads those flags. If health &lt;= 25, jump; otherwise keep going. That is what an <code>if</code> looks like in assembly.</p>
+<p>Your own program has the same pair for <code>if (health &lt;= 0) std::puts("dead");</code>:</p>
+<div class="hl"><pre><span></span><code><span class="c1">; Line 23</span>
+<span class="w">    </span><span class="nf">mov</span><span class="w"> </span><span class="no">eax</span><span class="p">,</span><span class="w"> </span><span class="no">DWORD</span><span class="w"> </span><span class="no">PTR</span><span class="w"> </span><span class="no">_this$</span><span class="p">[</span><span class="no">ebp</span><span class="p">]</span>
+<span class="w">    </span><span class="nf">cmp</span><span class="w"> </span><span class="no">DWORD</span><span class="w"> </span><span class="no">PTR</span><span class="w"> </span><span class="p">[</span><span class="no">eax</span><span class="err">+</span><span class="mi">4</span><span class="p">],</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">    </span><span class="nf">jg</span><span class="w">  </span><span class="no">SHORT</span><span class="w"> </span><span class="no">$LN2@hit</span>
+<span class="c1">; Line 24</span>
+<span class="w">    </span><span class="nf">push</span><span class="w">    </span><span class="no">OFFSET</span><span class="w"> </span><span class="no">$SG6774</span>
+<span class="w">    </span><span class="nf">call</span><span class="w">    </span><span class="no">_puts</span>
+<span class="w">    </span><span class="nf">add</span><span class="w"> </span><span class="no">esp</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span>
+<span class="nl">$LN2@hit:</span>
+</code></pre></div>
+
+<p>Compare health with 0, then <code>jg</code>, jump if greater, right over the call to <code>puts</code>. The jump is the opposite of the <code>if</code>: the compiler skips the block when the condition is false.</p>
+<p>And the line from episode 2 (an example line, not captured from the game)? Same parts, other direction. <code>mov [ebx+EC], eax</code> has <code>[ebx+EC]</code> as the destination, the field at <code>+EC</code>, and <code>eax</code> as the source, the new value. It is a write, and in this game <code>+EC</code> is health.</p>
+<h2 id="the-stack-call-and-ret">The stack, call and ret</h2>
+<p>Code needs scratch space in memory: the stack.</p>
+<ul>
+<li><code>push</code> puts a value on top.</li>
+<li><code>pop</code> takes the top value off.</li>
+<li><code>esp</code> always holds the address of the top.</li>
+</ul>
+<p>Watch it in the game. With a breakpoint just before two pushes (<code>push eax</code>, <code>push ecx</code>), firing freezes the game on that line, and Cheat Engine shows every register. <code>esp</code> is <code>0x001AFD3C</code>.</p>
+<p>Run to the call. Two pushes later, <code>esp</code> is <code>0x001AFD34</code>: 8 less. The stack grows downward: each push subtracts 4 from <code>esp</code>, then stores the value.</p>
+<p>Now the call itself. One instruction later you are inside the called function. <code>esp</code> dropped by four more, to <code>0x001AFD30</code>, and on top of the stack sits <code>0x004C73FE</code>: the line right after the call. That is the return address.</p>
+<ul>
+<li><code>call</code> pushes the return address, then jumps.</li>
+<li><code>ret</code> pops it, and jumps back.</li>
+</ul>
+<p>The pushes before the call are the function's arguments. In 32-bit code, arguments go on the stack, right above the return address. The game's stack at the same stop:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Address</th>
+<th>Value</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>001AFD30</code> (<code>esp</code>)</td>
+<td><code>004C73FE</code></td>
+<td>the return address</td>
+</tr>
+<tr>
+<td><code>001AFD34</code></td>
+<td><code>00000078</code></td>
+<td>argument: <code>push ecx</code></td>
+</tr>
+<tr>
+<td><code>001AFD38</code></td>
+<td><code>001AFD58</code></td>
+<td>argument: <code>push eax</code></td>
+</tr>
+<tr>
+<td><code>001AFD3C</code></td>
+<td><code>0007DEA4</code></td>
+<td>argument: <code>push ebx</code> (earlier)</td>
+</tr>
+</tbody>
+</table></div>
+<p>The called function ends with <code>ret 0C</code>: it removes all three arguments itself.</p>
+<h2 id="arguments-cdecl-and-thiscall">Arguments: cdecl and thiscall</h2>
+<p>Your own program shows it cleanly. <code>add3(1, 2, 3)</code>:</p>
+<div class="hl"><pre><span></span><code><span class="c1">; Line 29</span>
+<span class="w">    </span><span class="nf">push</span><span class="w">    </span><span class="mi">3</span>
+<span class="w">    </span><span class="nf">push</span><span class="w">    </span><span class="mi">2</span>
+<span class="w">    </span><span class="nf">push</span><span class="w">    </span><span class="mi">1</span>
+<span class="w">    </span><span class="nf">call</span><span class="w">    </span><span class="err">?</span><span class="no">add3@@YAHHHH@Z</span><span class="w">             </span><span class="c1">; add3</span>
+<span class="w">    </span><span class="nf">add</span><span class="w"> </span><span class="no">esp</span><span class="p">,</span><span class="w"> </span><span class="mi">12</span><span class="w">                 </span><span class="c1">; 0000000cH</span>
+<span class="w">    </span><span class="nf">mov</span><span class="w"> </span><span class="no">DWORD</span><span class="w"> </span><span class="no">PTR</span><span class="w"> </span><span class="no">_s$</span><span class="p">[</span><span class="no">ebp</span><span class="p">],</span><span class="w"> </span><span class="no">eax</span>
+</code></pre></div>
+
+<p>Last argument first. Then <code>add esp, 12</code>: the caller throws the 12 bytes of arguments away. That is <strong>cdecl</strong>: the caller cleans up the stack.</p>
+<p>Inside <code>add3</code>, <code>ebp</code> is a fixed anchor, and the listing names the arguments <code>_a$ = 8</code>, <code>_b$ = 12</code>, <code>_c$ = 16</code>. So they are read at <code>[ebp+8]</code>, <code>[ebp+12]</code> and <code>[ebp+16]</code>. The result is left in <code>eax</code>: that is how a function returns a value.</p>
+<p>Methods get one twist. For <code>p.hit(30)</code>:</p>
+<div class="hl"><pre><span></span><code><span class="c1">; Line 30</span>
+<span class="w">    </span><span class="nf">push</span><span class="w">    </span><span class="mi">30</span><span class="w">                  </span><span class="c1">; 0000001eH</span>
+<span class="w">    </span><span class="nf">lea</span><span class="w"> </span><span class="no">ecx</span><span class="p">,</span><span class="w"> </span><span class="no">DWORD</span><span class="w"> </span><span class="no">PTR</span><span class="w"> </span><span class="no">_p$</span><span class="p">[</span><span class="no">ebp</span><span class="p">]</span>
+<span class="w">    </span><span class="nf">call</span><span class="w">    </span><span class="err">?</span><span class="no">hit@Player@@QAEXH@Z</span><span class="w">            </span><span class="c1">; Player::hit</span>
+</code></pre></div>
+
+<p>The 30 is pushed, but the object's address goes into <code>ecx</code> (<code>lea</code> computes an address and reads nothing). And <code>hit</code> ends with <code>ret 4</code>: the function removes its own argument. That is <strong>thiscall</strong>.</p>
+<div class="hl"><pre><span></span><code><span class="c1">; Line 25</span>
+<span class="w">    </span><span class="nf">mov</span><span class="w"> </span><span class="no">esp</span><span class="p">,</span><span class="w"> </span><span class="no">ebp</span>
+<span class="w">    </span><span class="nf">pop</span><span class="w"> </span><span class="no">ebp</span>
+<span class="w">    </span><span class="nf">ret</span><span class="w"> </span><span class="mi">4</span>
+</code></pre></div>
+
+<p>Now the game again. Two pushes, then <code>mov ecx, esi</code>, then <code>call</code>: arguments on the stack, the object in <code>ecx</code>. This function ends with <code>ret 4</code> too.</p>
+<blockquote class="callout callout-note">
+<p><strong>Note:</strong> <code>ecx</code> loaded right before a call usually means: an object.</p>
+</blockquote>
+<p>At the top of the function, it pushes <code>ebx</code>, <code>esi</code> and <code>edi</code> to save them, and pops them back before it returns. In between: <code>mov esi, ecx</code>. So <code>esi</code> = <code>ecx</code> = the weapon. That is why <code>esi</code> was the weapon all along.</p>
+<h2 id="64-bit-windows">64-bit Windows</h2>
+<p>Build the same program as 64-bit, and the rules change. Register names start with <code>r</code> and hold eight bytes. The first four arguments skip the stack: <code>rcx</code>, <code>rdx</code>, <code>r8</code>, <code>r9</code>. From <code>calls.asm</code>, the 64-bit listing:</p>
+<div class="hl"><pre><span></span><code><span class="c1">; Line 29</span>
+<span class="w">    </span><span class="nf">mov</span><span class="w"> </span><span class="no">r8d</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span>
+<span class="w">    </span><span class="nf">mov</span><span class="w"> </span><span class="no">edx</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span>
+<span class="w">    </span><span class="nf">mov</span><span class="w"> </span><span class="no">ecx</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">    </span><span class="nf">call</span><span class="w">    </span><span class="err">?</span><span class="no">add3@@YAHHHH@Z</span><span class="w">             </span><span class="c1">; add3</span>
+<span class="w">    </span><span class="nf">mov</span><span class="w"> </span><span class="no">DWORD</span><span class="w"> </span><span class="no">PTR</span><span class="w"> </span><span class="no">s$</span><span class="p">[</span><span class="no">rsp</span><span class="p">],</span><span class="w"> </span><span class="no">eax</span>
+<span class="c1">; Line 30</span>
+<span class="w">    </span><span class="nf">mov</span><span class="w"> </span><span class="no">edx</span><span class="p">,</span><span class="w"> </span><span class="mi">30</span>
+<span class="w">    </span><span class="nf">lea</span><span class="w"> </span><span class="no">rcx</span><span class="p">,</span><span class="w"> </span><span class="no">QWORD</span><span class="w"> </span><span class="no">PTR</span><span class="w"> </span><span class="no">p$</span><span class="p">[</span><span class="no">rsp</span><span class="p">]</span>
+<span class="w">    </span><span class="nf">call</span><span class="w">    </span><span class="err">?</span><span class="no">hit@Player@@QEAAXH@Z</span><span class="w">           </span><span class="c1">; Player::hit</span>
+</code></pre></div>
+
+<p>No pushes: the arguments ride in registers. <code>ecx</code>, <code>edx</code> and <code>r8d</code> are the lower four bytes of <code>rcx</code>, <code>rdx</code> and <code>r8</code>.</p>
+<p>So there are two worlds:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>32-bit (AssaultCube)</th>
+<th>64-bit Windows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Arguments</td>
+<td>the stack</td>
+<td><code>rcx</code>, <code>rdx</code>, <code>r8</code>, <code>r9</code></td>
+</tr>
+<tr>
+<td>Object</td>
+<td><code>ecx</code></td>
+<td><code>rcx</code> (argument 1)</td>
+</tr>
+<tr>
+<td>Result</td>
+<td><code>eax</code></td>
+<td><code>rax</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Always check which world you are in. First question: 32 or 64?</p>
+<h2 id="recap">Recap</h2>
+<ul>
+<li>One line: instruction, destination, source.</li>
+<li>Brackets mean memory, so <code>[register + offset]</code> is a field of an object.</li>
+<li><code>cmp</code> plus a jump is an <code>if</code>.</li>
+<li>The stack holds return addresses, and 32-bit arguments.</li>
+<li>A method's object is in <code>ecx</code> (64-bit: <code>rcx</code>).</li>
+<li>In this episode nothing was changed. You only read. Changing code comes in episode 7.</li>
+</ul>
+<h2 id="practice">Practice</h2>
+<ol>
+<li>Get <code>calls.cpp</code> from the episode's <code>lab/</code> folder (link in the video description).</li>
+<li>Open the "x86 Native Tools Command Prompt for VS" and run <code>cl /Od /FA calls.cpp</code>. This builds <code>calls.exe</code> and writes the listing <code>calls.asm</code>. In the 64-bit prompt you get a listing like the 64-bit part above instead.</li>
+<li>In <code>calls.asm</code>, find the instruction that writes the health. Check it against the five instructions of Line 22 above, or against the lab's 32-bit listing <code>calls32.asm</code>.</li>
+<li>Add an <code>int</code> field above <code>health</code> in <code>struct Player</code>, and predict the new offset of <code>health</code>.</li>
+<li>Recompile and run <code>calls.exe</code>. The last line it prints, <code>offset of health: ...</code>, is your answer key.</li>
+</ol>
+<blockquote class="callout callout-watch-out">
+<p><strong>Watch out:</strong> With the extra field, the three numbers in <code>Player p = {7, 100, 20};</code> land one field earlier: the new field gets 100, health gets 20 and ammo gets 0. So the program prints <code>dead</code> and <code>sum 6  health -10</code> before the offsets. That is correct, not a bug. Add a fourth number, for example <code>{7, 0, 100, 20}</code>, if you want health to be 100 again.</p>
+</blockquote>
+      </section>
+
+      <section class="card practice" id="practice-files" aria-labelledby="pf-h">
+        <div class="card-head"><h2 id="pf-h">Practice files</h2><a class="link" href="https://github.com/strimpel1/gh-remake/tree/main/videos/ep03-read-one-line-of-assembly/lab" target="_blank" rel="noopener">Open the lab folder on GitHub <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+        <p class="practice-task">Compile calls.cpp with /FA, find the instruction that writes the health in calls.asm, then add a field and predict the new offset. The video reads the 32-bit listing: run cl in the &quot;x86 Native Tools Command Prompt for VS&quot;. In the 64-bit prompt the listing looks like the 64-bit part of the video instead.</p>
+        <ul class="files"><li><a href="https://github.com/strimpel1/gh-remake/blob/main/videos/ep03-read-one-line-of-assembly/lab/build_both.bat" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l5 5v13H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 3v5h5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="fname">build_both.bat</span><span class="fkind">Build script</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="https://github.com/strimpel1/gh-remake/blob/main/videos/ep03-read-one-line-of-assembly/lab/calls.asm" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l5 5v13H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 3v5h5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="fname">calls.asm</span><span class="fkind">Compiler assembly listing</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="https://github.com/strimpel1/gh-remake/blob/main/videos/ep03-read-one-line-of-assembly/lab/calls.cpp" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l5 5v13H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 3v5h5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="fname">calls.cpp</span><span class="fkind">C++ source</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="https://github.com/strimpel1/gh-remake/blob/main/videos/ep03-read-one-line-of-assembly/lab/calls.out.txt" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l5 5v13H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 3v5h5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="fname">calls.out.txt</span><span class="fkind">Real output from the video</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="https://github.com/strimpel1/gh-remake/blob/main/videos/ep03-read-one-line-of-assembly/lab/calls32.asm" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l5 5v13H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 3v5h5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="fname">calls32.asm</span><span class="fkind">Compiler assembly listing</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul>
+        <details class="source"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Read <b>calls.cpp</b> here</span><span class="muted">47 lines</span></summary><div class="hl"><pre><span></span><span class="c1">// Episode 3 practice program: a few lines of C++ to read back as assembly.</span>
+<span class="c1">//</span>
+<span class="c1">//   cl /Od /FA calls.cpp      builds calls.exe and writes the listing calls.asm</span>
+<span class="c1">// (Which prompt to run it in, and a note on the practice task: at the end of this file.)</span>
+<span class="c1">// Open calls.asm next to this file and find each line of C++ in it.</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;cstddef&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;cstdio&gt;</span>
+
+<span class="k">struct</span><span class="w"> </span><span class="nc">Player</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">id</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">health</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">ammo</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">hit</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">damage</span><span class="p">);</span>
+<span class="p">};</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">add3</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">b</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">c</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">sum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">c</span><span class="p">;</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">sum</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">Player::hit</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">damage</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">health</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">health</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">damage</span><span class="p">;</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">health</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span>
+<span class="w">        </span><span class="n">std</span><span class="o">::</span><span class="n">puts</span><span class="p">(</span><span class="s">"dead"</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Player</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">7</span><span class="p">,</span><span class="w"> </span><span class="mi">100</span><span class="p">,</span><span class="w"> </span><span class="mi">20</span><span class="p">};</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">add3</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">);</span>
+<span class="w">    </span><span class="n">p</span><span class="p">.</span><span class="n">hit</span><span class="p">(</span><span class="mi">30</span><span class="p">);</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">printf</span><span class="p">(</span><span class="s">"sum %d  health %d</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">s</span><span class="p">,</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">health</span><span class="p">);</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">printf</span><span class="p">(</span><span class="s">"offset of health: %X   offset of ammo: %X</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span>
+<span class="w">                </span><span class="p">(</span><span class="kt">unsigned</span><span class="p">)</span><span class="n">offsetof</span><span class="p">(</span><span class="n">Player</span><span class="p">,</span><span class="w"> </span><span class="n">health</span><span class="p">),</span><span class="w"> </span><span class="p">(</span><span class="kt">unsigned</span><span class="p">)</span><span class="n">offsetof</span><span class="p">(</span><span class="n">Player</span><span class="p">,</span><span class="w"> </span><span class="n">ammo</span><span class="p">));</span>
+<span class="p">}</span>
+
+<span class="c1">// Notes (kept down here so the line numbers in the listing stay the same as in the video).</span>
+<span class="c1">//</span>
+<span class="c1">// Which prompt: the video reads the 32-bit listing. Run cl in the "x86 Native Tools Command Prompt</span>
+<span class="c1">// for VS" to get it. In the 64-bit (x64) prompt the same command writes a listing like the 64-bit</span>
+<span class="c1">// part of the video: arguments in rcx, rdx and r8 instead of pushes.</span>
+<span class="c1">//</span>
+<span class="c1">// Practice (add an int field above health): the three numbers in  Player p = {7, 100, 20};  then</span>
+<span class="c1">// land one field earlier: the new field gets 100, health gets 20 and ammo gets 0. So the program</span>
+<span class="c1">// prints "dead" and "sum 6  health -10" before the offsets. That is correct, not a bug. Add a</span>
+<span class="c1">// fourth number, for example {7, 0, 100, 20}, if you want health to be 100 again. Either way the</span>
+<span class="c1">// last line, "offset of health: ...", is your answer key.</span>
+</pre></div>
+</details>
+      </section>
+
+      <section class="card tools" aria-labelledby="tools-h"><h2 id="tools-h">Tools in this episode</h2><ul class="tool-list"><li><a href="https://assault.cubers.net" target="_blank" rel="noopener"><b>AssaultCube 1.3.0.2</b><span>open-source shooter, offline</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="https://github.com/cheat-engine/cheat-engine" target="_blank" rel="noopener"><b>Cheat Engine</b><span>open-source memory scanner and debugger</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="https://visualstudio.microsoft.com/vs/community/" target="_blank" rel="noopener"><b>Microsoft C++ compiler (cl) from Visual Studio Community</b><span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul></section>
+
+      <aside class="rule-note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.9-7.5-9.5V6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.5 12l2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><p><b>The one rule.</b> Everything in this series is practiced on open-source games, offline, against bots, and on programs we wrote ourselves. Never on online games, never against other players. In this episode we only read code; nothing is changed.</p></aside>
+
+      <nav class="pager" aria-label="Episodes"><a class="pager-card prev" href="../../episodes/02-why-the-address-changes/index.html"><img src="../../assets/img/ep02-sm.webp" alt="" loading="lazy" width="640" height="360"><div><small>Previous</small><b>Episode 2: Why the Health Address Changes Every Restart</b></div></a><a class="pager-card next" href="../../episodes/04-inside-the-files/index.html"><img src="../../assets/img/ep04-sm.webp" alt="" loading="lazy" width="640" height="360"><div><small>Next</small><b>Episode 4: 9999 Gold With a Hex Editor, and What Is Inside an EXE</b></div></a></nav>
+    </article>
+
+    <aside class="ep-side-col">
+      <div class="side-sticky">
+        <button class="btn btn-done" type="button" data-done="3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Mark as complete</span></button>
+        <a class="btn btn-ghost btn-block" href="https://youtu.be/6zEAjFxPpbI" target="_blank" rel="noopener" data-ytlink><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 7.2a2.7 2.7 0 0 0-1.9-1.9C18 4.8 12 4.8 12 4.8s-6 0-7.7.5a2.7 2.7 0 0 0-1.9 1.9C2 8.9 2 12 2 12s0 3.1.4 4.8a2.7 2.7 0 0 0 1.9 1.9c1.7.5 7.7.5 7.7.5s6 0 7.7-.5a2.7 2.7 0 0 0 1.9-1.9c.4-1.7.4-4.8.4-4.8s0-3.1-.4-4.8z" fill="currentColor"/><path d="M10 15.2V8.8l5.2 3.2z" fill="#06191b"/></svg> Watch on YouTube</a>
+        <div class="side-box"><h3>Chapters</h3><ol class="chapters"><li><button type="button" data-seek="0"><span class="t">0:00</span><span>One shot, one instruction</span></button></li><li><button type="button" data-seek="29"><span class="t">0:29</span><span>Machine code written as text</span></button></li><li><button type="button" data-seek="42"><span class="t">0:42</span><span>Our own program and its listing</span></button></li><li><button type="button" data-seek="69"><span class="t">1:09</span><span>Registers</span></button></li><li><button type="button" data-seek="85"><span class="t">1:25</span><span>Instruction, destination, source</span></button></li><li><button type="button" data-seek="98"><span class="t">1:38</span><span>Brackets mean memory</span></button></li><li><button type="button" data-seek="127"><span class="t">2:07</span><span>Live: what writes to the ammo</span></button></li><li><button type="button" data-seek="158"><span class="t">2:38</span><span>Reading dec [eax]</span></button></li><li><button type="button" data-seek="195"><span class="t">3:15</span><span>The game&#x27;s code in the disassembler</span></button></li><li><button type="button" data-seek="228"><span class="t">3:48</span><span>What reads the health</span></button></li><li><button type="button" data-seek="245"><span class="t">4:05</span><span>Compare and jump</span></button></li><li><button type="button" data-seek="289"><span class="t">4:49</span><span>The stack</span></button></li><li><button type="button" data-seek="305"><span class="t">5:05</span><span>A breakpoint in the game</span></button></li><li><button type="button" data-seek="336"><span class="t">5:36</span><span>Call, ret and the return address</span></button></li><li><button type="button" data-seek="367"><span class="t">6:07</span><span>Arguments on the stack: cdecl</span></button></li><li><button type="button" data-seek="399"><span class="t">6:39</span><span>Methods: thiscall</span></button></li><li><button type="button" data-seek="450"><span class="t">7:30</span><span>64-bit Windows</span></button></li><li><button type="button" data-seek="484"><span class="t">8:04</span><span>Recap and practice</span></button></li></ol></div>
+        <div class="side-box"><h3>Notes</h3><ol class="toc"><li><a href="#one-shot-one-instruction">One shot, one instruction</a></li><li><a href="#machine-code-written-as-text">Machine code, written as text</a></li><li><a href="#registers-and-the-shape-of-a-line">Registers, and the shape of a line</a></li><li><a href="#live-what-writes-to-the-ammo">Live: what writes to the ammo</a></li><li><a href="#the-games-code-in-the-disassembler">The game&#x27;s code in the disassembler</a></li><li><a href="#what-reads-the-health-compare-and-jump">What reads the health: compare and jump</a></li><li><a href="#the-stack-call-and-ret">The stack, call and ret</a></li><li><a href="#arguments-cdecl-and-thiscall">Arguments: cdecl and thiscall</a></li><li><a href="#64-bit-windows">64-bit Windows</a></li><li><a href="#recap">Recap</a></li><li><a href="#practice">Practice</a></li></ol></div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+</main>
+<footer class="footer">
+  <div class="wrap footer-in">
+    <div class="footer-brand">
+      <a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span class="brand-text"><b>Game Hacking</b><small>from Scratch</small></span></a>
+      <p>A video course by <a href="https://www.youtube.com/@PixelCode_Academy" target="_blank" rel="noopener">PixelCode Academy</a>. Practiced only on open-source games played offline and on programs written for the course.</p>
+    </div>
+    <div class="footer-cols">
+      <div><h4>Course</h4><a href="../../course/index.html">All episodes</a><a href="../../setup/index.html">Setup and tools</a><a href="../../index.html#rule">The one rule</a></div>
+      <div><h4>Watch</h4><a href="https://www.youtube.com/playlist?list=PLXykfKldGTDs" target="_blank" rel="noopener">YouTube playlist</a><a href="https://www.youtube.com/@PixelCode_Academy" target="_blank" rel="noopener">PixelCode Academy</a></div>
+      <div><h4>Code</h4><a href="https://github.com/strimpel1/gh-remake" target="_blank" rel="noopener">Practice programs on GitHub</a><a href="../../he/index.html" lang="he">שיעורים בעברית</a></div>
+    </div>
+  </div>
+  <div class="wrap footer-base"><span>© 2026 PixelCode Academy</span><span>For learning on your own machine. Never online games, never other players.</span></div>
+</footer>
+<div class="search" id="search" hidden>
+  <div class="search-panel" role="dialog" aria-modal="true" aria-label="Search episodes">
+    <div class="search-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><input type="search" placeholder="Search episodes, topics, Windows calls..." autocomplete="off" aria-label="Search"><kbd>Esc</kbd></div>
+    <ul class="search-results" role="listbox"></ul>
+  </div>
+</div>
+<script>window.GHROOT="../../";</script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/site.js" defer></script>
+</body>
+</html>

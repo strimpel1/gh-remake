@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://strimpel1.github.io/gh-remake/sitemap.xml

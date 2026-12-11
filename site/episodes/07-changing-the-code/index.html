@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Episode 7: Stop Freezing Values: Change the Game&#x27;s Code Instead | Game Hacking from Scratch</title>
+<meta name="description" content="Until now we changed values. This episode changes the instruction that writes them. In a real open-source game running offline, two bytes of code (FF 08, dec [eax]) become 90 90, and the ammo counter stops dropping with nothing frozen. Then the same change is rebuilt as a Cheat Engine script with a ">
+<link rel="canonical" href="https://strimpel1.github.io/gh-remake/episodes/07-changing-the-code/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Episode 7: Stop Freezing Values: Change the Game&#x27;s Code Instead | Game Hacking from Scratch">
+<meta property="og:description" content="Until now we changed values. This episode changes the instruction that writes them. In a real open-source game running offline, two bytes of code (FF 08, dec [eax]) become 90 90, and the ammo counter stops dropping with nothing frozen. Then the same change is rebuilt as a Cheat Engine script with a ">
+<meta property="og:image" content="https://strimpel1.github.io/gh-remake/assets/img/ep07.webp">
+<meta property="og:url" content="https://strimpel1.github.io/gh-remake/episodes/07-changing-the-code/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#06191b">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/Inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css">
+<link rel="stylesheet" href="../../assets/css/code.css">
+
+</head>
+<body class="episode">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar" id="top">
+  <div class="wrap topbar-in">
+    <a class="brand" href="../../index.html" aria-label="Game Hacking from Scratch, home">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span class="brand-text"><b>Game Hacking</b><small>from Scratch</small></span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="../../course/index.html">Course</a>
+      <a href="../../setup/index.html">Setup</a>
+      <a href="../../index.html#rule">The rule</a>
+      <a href="../../index.html#faq">FAQ</a>
+      <a href="https://www.youtube.com/playlist?list=PLXykfKldGTDs" target="_blank" rel="noopener">YouTube <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </nav>
+    <div class="top-actions">
+      <button class="search-btn" type="button" data-search aria-label="Search episodes"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Search</span><kbd>Ctrl K</kbd></button>
+      <a class="btn btn-sm btn-primary" href="../../course/index.html" data-continue>Start free</a>
+      <button class="menu-btn" type="button" aria-label="Menu" aria-controls="nav" aria-expanded="false" data-menu><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<section class="ep-hero">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a><span>/</span><a href="../../course/index.html">Course</a><span>/</span><a href="../../course/index.html#arc-2">Arc 2: Cheat Engine</a></nav>
+    <div class="ep-eyebrow">Episode 7<span class="sep"></span>Cheat Engine</div>
+    <h1>Stop Freezing Values: Change the Game&#x27;s Code Instead</h1>
+    <p class="lead">Until now we changed values. This episode changes the instruction that writes them. In a real open-source game running offline, two bytes of code (FF 08, dec [eax]) become 90 90, and the ammo counter stops dropping with nothing frozen. Then the same change is rebuilt as a Cheat Engine script with a checkbox: a five-byte jump into new memory and back, with the original bytes restored when you untick it. Finally, a match with bots shows why that first script is wrong: the same instruction runs for every player, so the script learns to check who is firing.</p>
+    <ul class="meta">
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>9:10</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span data-date="2026-12-31T16:00:00+02:00">Premieres Dec 31, 2026</span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>1 practice program</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l5 5v13H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 3v5h5" fill="none" stroke="currentColor" stroke-width="2"/></svg>2 lab files</li>
+    </ul>
+  </div>
+</section>
+
+<section class="ep-main">
+  <div class="wrap ep-grid">
+    <article class="ep-article">
+      <div class="player" data-player data-video="nQDSDzy_E7M" data-publish="2026-12-31T16:00:00+02:00">
+        <img src="../../assets/img/ep07.webp" alt="Episode 7 thumbnail" width="1280" height="720">
+        <button class="play" type="button" aria-label="Play episode 7"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></button>
+        <div class="premiere-card"><div><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="2"/></svg><b>Premieres on YouTube</b><span data-premiere>Dec 31, 2026</span>
+        <small>Read the notes and build the practice program now.</small>
+        <a class="btn btn-sm btn-ghost" href="https://www.youtube.com/@PixelCode_Academy?sub_confirmation=1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 7.2a2.7 2.7 0 0 0-1.9-1.9C18 4.8 12 4.8 12 4.8s-6 0-7.7.5a2.7 2.7 0 0 0-1.9 1.9C2 8.9 2 12 2 12s0 3.1.4 4.8a2.7 2.7 0 0 0 1.9 1.9c1.7.5 7.7.5 7.7.5s6 0 7.7-.5a2.7 2.7 0 0 0 1.9-1.9c.4-1.7.4-4.8.4-4.8s0-3.1-.4-4.8z" fill="currentColor"/><path d="M10 15.2V8.8l5.2 3.2z" fill="#06191b"/></svg> Subscribe to get it</a></div></div>
+      </div>
+
+      <section class="card learn" aria-labelledby="learn-h">
+        <h2 id="learn-h">In this episode</h2>
+        <ul class="ticks two"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Freezing a value against changing the code that writes it</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>NOP (90): replacing an instruction with nothing, in exactly the same number of bytes</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Replace with code that does nothing, and restoring the original bytes from the code list</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Auto Assemble and the Code injection template, read line by line: ENABLE, DISABLE, alloc, label, db, dealloc</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Why the hook is a five-byte jump, and why a neighbouring instruction moves into the new memory</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Adding the script to the cheat table and switching it on and off</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Shared code: one instruction, thirteen addresses, in a match with seven bots</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Show register states, and a compare and jump so only your own player is affected</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Dissect data/structures: the player object field by field</span></li></ul>
+      </section>
+
+      <section class="notes prose" id="notes" aria-label="Lesson notes">
+        <div class="notes-head"><div class="eyebrow">Lesson notes</div><span class="muted">The same lesson as the video, in text.</span></div>
+        <h2 id="change-the-instruction-not-the-value">Change the instruction, not the value</h2>
+<p>You fire, and the counter stays at 20. Nothing is frozen, and no value is being written back. Two bytes of the game's own code were changed, and it forgot how to take a round.</p>
+<p>Episodes 5 and 6 changed values. This episode leaves the value alone and changes the instruction that writes it, in three steps:</p>
+<ol>
+<li>Replace it with nothing: the bluntest tool there is.</li>
+<li>A script with a switch.</li>
+<li>A script that knows who is firing.</li>
+</ol>
+<blockquote class="callout callout-note">
+<p><strong>Note:</strong> The one rule of the series: practice on open-source games, offline, against bots, and on programs we wrote ourselves. Never on online games, never against other players. Every change here is made in the memory of your own running process and is gone when the game closes; no file of the game is modified.</p>
+</blockquote>
+<p>You have met this line. In episode 3 you found the instruction that takes a round when you fire. In the <strong>Memory Viewer</strong> it sits at <code>ac_client.exe+C73EF</code> (<code>004C73EF</code>): two bytes, <code>FF 08</code>, which is <code>dec [eax]</code>. Back then, you only read it.</p>
+<h2 id="freeze-the-value-or-change-the-code">Freeze the value, or change the code?</h2>
+<p>A freeze means Cheat Engine writes the old number back, on a timer, while the game keeps subtracting. Two programs, fighting over four bytes: two writers, one value.</p>
+<p>Change the instruction, and the subtraction never happens. Nobody writes at all.</p>
+<h2 id="nop-the-instruction-that-does-nothing">NOP: the instruction that does nothing</h2>
+<p>The simplest change is an instruction that does nothing: <code>nop</code>, no operation. It is one byte: <code>90</code>.</p>
+<p>Our instruction is two bytes, so it takes two of them:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Before</th>
+<th>After</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>FF 08</code> (<code>dec [eax]</code>)</td>
+<td><code>90 90</code> (<code>nop</code>, <code>nop</code>)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Never one or three. Same size in, same size out: every byte after it must stay where it was.</p>
+<ol>
+<li>In the <strong>Memory Viewer</strong>, right click the line and choose <strong>Replace with code that does nothing</strong>.</li>
+<li>Cheat Engine asks for a name, because it keeps the original bytes in a list, so you can put them back.</li>
+</ol>
+<p>The same address, before and after: <code>FF 08</code> is gone, and <code>90 90</code> stands where the decrement used to be.</p>
+<p>Now fire. Five clicks, and the magazine stays at 20. The game still fires and still draws the flash. It just skips the one step that costs a round.</p>
+<h3 id="restoring-the-original-bytes">Restoring the original bytes</h3>
+<ol>
+<li>Open <strong>Advanced Options</strong>, at the bottom of the main window. It holds that code list.</li>
+<li>Right click the entry: <strong>Restore with original code</strong>. <code>FF 08</code> is back.</li>
+</ol>
+<p>The game charges you again. A few test shots already took it to 16. Now 14, then 12, then 10.</p>
+<blockquote class="callout callout-note">
+<p><strong>Note:</strong> This lives in the running process only. Close the game, and it is gone. The file on disk is untouched.</p>
+</blockquote>
+<h2 id="auto-assemble-and-its-template">Auto Assemble and its template</h2>
+<p>A NOP is blunt:</p>
+<ul>
+<li>it can only delete,</li>
+<li>it cannot decide,</li>
+<li>and you redo it by hand on every start.</li>
+</ul>
+<p>For a change with a switch, and room for logic, Cheat Engine has a small language: <strong>Auto Assemble</strong>. Scripts in it are assembly, plus a few commands.</p>
+<ol>
+<li>With the line selected: <strong>Tools</strong>, <strong>Auto Assemble</strong>.</li>
+<li>In its <strong>Template</strong> menu, pick <strong>Cheat Table framework code</strong>, then <strong>Code injection</strong>.</li>
+<li>It asks where the jump should go, and offers your line. The address is already filled in.</li>
+</ol>
+<p>And it writes this (Cheat Engine's own template, not edited yet):</p>
+<div class="hl"><pre><span></span><code><span class="err">[</span><span class="nf">ENABLE</span><span class="p">]</span>
+<span class="c1">//code from here to '[DISABLE]' will be used to enable the cheat</span>
+<span class="nf">alloc</span><span class="p">(</span><span class="no">newmem</span><span class="p">,</span><span class="mi">2048</span><span class="p">)</span>
+<span class="nf">label</span><span class="p">(</span><span class="no">returnhere</span><span class="p">)</span>
+<span class="nf">label</span><span class="p">(</span><span class="no">originalcode</span><span class="p">)</span>
+<span class="nf">label</span><span class="p">(</span><span class="no">exit</span><span class="p">)</span>
+
+<span class="nl">newmem:</span><span class="w"> </span><span class="c1">//this is allocated memory, you have read,write,execute access</span>
+<span class="c1">//place your code here</span>
+
+<span class="nl">originalcode:</span>
+<span class="nf">dec</span><span class="w"> </span><span class="p">[</span><span class="no">eax</span><span class="p">]</span>
+<span class="nf">lea</span><span class="w"> </span><span class="no">eax</span><span class="p">,[</span><span class="no">esp</span><span class="err">+</span><span class="mi">1</span><span class="no">C</span><span class="p">]</span>
+
+<span class="nl">exit:</span>
+<span class="nf">jmp</span><span class="w"> </span><span class="no">returnhere</span>
+
+<span class="nf">ac_client.exe</span><span class="err">+</span><span class="no">C73EF</span><span class="p">:</span>
+<span class="nf">jmp</span><span class="w"> </span><span class="no">newmem</span>
+<span class="nf">nop</span>
+<span class="nl">returnhere:</span>
+
+
+
+
+<span class="err">[</span><span class="nf">DISABLE</span><span class="p">]</span>
+<span class="c1">//code from here till the end of the code will be used to disable the cheat</span>
+<span class="nf">dealloc</span><span class="p">(</span><span class="no">newmem</span><span class="p">)</span>
+<span class="nf">ac_client.exe</span><span class="err">+</span><span class="no">C73EF</span><span class="p">:</span>
+<span class="nf">db</span><span class="w"> </span><span class="no">FF</span><span class="w"> </span><span class="mi">08</span><span class="w"> </span><span class="mi">8</span><span class="no">D</span><span class="w"> </span><span class="mi">44</span><span class="w"> </span><span class="mi">24</span><span class="w"> </span><span class="mi">1</span><span class="no">C</span>
+<span class="c1">//dec [eax]</span>
+<span class="c1">//lea eax,[esp+1C]</span>
+</code></pre></div>
+
+<h2 id="reading-the-template">Reading the template</h2>
+<p>It looks like a lot, but it has two halves:</p>
+<ul>
+<li><code>[ENABLE]</code> runs when you tick the script.</li>
+<li><code>[DISABLE]</code> runs when you untick it.</li>
+</ul>
+<p><strong>The top half.</strong> <code>alloc(newmem,2048)</code> asks for 2048 bytes of new memory inside the game's process, named <code>newmem</code>. Your code will live there. <code>label(...)</code> only declares names, so that jumps can point at them.</p>
+<p><strong>The hook.</strong> At your address, the script writes <code>jmp newmem</code>. A jump like this needs five bytes: <code>E9</code>, then four bytes of distance to <code>newmem</code>. In this run the real bytes were <code>E9 0C 8C 5B 00</code>. But <code>dec [eax]</code> has only two bytes.</p>
+<p>So the jump also runs over the next instruction, a four-byte <code>lea</code>:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Original</th>
+<th>Bytes</th>
+<th>Script on</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>dec [eax]</code></td>
+<td><code>FF 08</code></td>
+<td><code>jmp newmem</code> (5 bytes)</td>
+</tr>
+<tr>
+<td><code>lea eax,[esp+1C]</code></td>
+<td><code>8D 44 24 1C</code></td>
+<td><code>nop</code> (1 byte)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Six bytes: five for the jump, one NOP. That is why the template copied both instructions into the new memory. They run there, then <code>jmp returnhere</code> goes back into the game. A detour: out, through the new memory, and back.</p>
+<p><strong>The bottom half</strong> undoes it. <code>db</code> writes raw bytes, as they are: the original six, starting <code>FF 08</code>. <code>dealloc(newmem)</code> hands the memory back. Off must mean exactly as before.</p>
+<h2 id="script-version-1-and-its-switch">Script version 1, and its switch</h2>
+<p>Now the change. The template's comments are removed, and one line is deleted from the copy: <code>dec [eax]</code>. A note marks where it was. That is the whole cheat: a detour that forgets to subtract.</p>
+<div class="hl"><pre><span></span><code><span class="err">[</span><span class="nf">ENABLE</span><span class="p">]</span>
+<span class="nf">alloc</span><span class="p">(</span><span class="no">newmem</span><span class="p">,</span><span class="mi">2048</span><span class="p">)</span>
+<span class="nf">label</span><span class="p">(</span><span class="no">returnhere</span><span class="p">)</span>
+<span class="nf">label</span><span class="p">(</span><span class="no">originalcode</span><span class="p">)</span>
+<span class="nf">label</span><span class="p">(</span><span class="no">exit</span><span class="p">)</span>
+
+<span class="nl">newmem:</span>
+<span class="w">  </span><span class="c1">// dec [eax] is not copied here</span>
+
+<span class="nl">originalcode:</span>
+<span class="w">  </span><span class="nf">lea</span><span class="w"> </span><span class="no">eax</span><span class="p">,[</span><span class="no">esp</span><span class="err">+</span><span class="mi">1</span><span class="no">C</span><span class="p">]</span>
+
+<span class="nl">exit:</span>
+<span class="w">  </span><span class="nf">jmp</span><span class="w"> </span><span class="no">returnhere</span>
+
+<span class="nf">ac_client.exe</span><span class="err">+</span><span class="no">C73EF</span><span class="p">:</span>
+<span class="w">  </span><span class="nf">jmp</span><span class="w"> </span><span class="no">newmem</span>
+<span class="w">  </span><span class="nf">nop</span>
+<span class="nl">returnhere:</span>
+
+<span class="err">[</span><span class="nf">DISABLE</span><span class="p">]</span>
+<span class="nf">dealloc</span><span class="p">(</span><span class="no">newmem</span><span class="p">)</span>
+<span class="nf">ac_client.exe</span><span class="err">+</span><span class="no">C73EF</span><span class="p">:</span>
+<span class="w">  </span><span class="nf">db</span><span class="w"> </span><span class="no">FF</span><span class="w"> </span><span class="mi">08</span><span class="w"> </span><span class="mi">8</span><span class="no">D</span><span class="w"> </span><span class="mi">44</span><span class="w"> </span><span class="mi">24</span><span class="w"> </span><span class="mi">1</span><span class="no">C</span>
+</code></pre></div>
+
+<p>In the Auto Assemble window: <strong>File</strong>, <strong>Assign to current cheat table</strong>. The script becomes a row in the table, with its own checkbox. Like any row, it can have a hotkey.</p>
+<p>Watch the table, the disassembler and the game.</p>
+<ul>
+<li><strong>Tick the box.</strong> In the disassembler, your line turns into a jump. Fire: 18, and it stays 18. The jump goes to <code>00A80000</code>: the new memory.</li>
+<li><strong>Untick it.</strong> The jump is gone, <code>dec</code> is back, and the new memory is freed. Fire again: 16, then 13, then 11, then 9.</li>
+</ul>
+<p>A switch, instead of a patch.</p>
+<h2 id="shared-code-one-instruction-thirteen-addresses">Shared code: one instruction, thirteen addresses</h2>
+<p>One problem is left, and you cannot see it on an empty map. So: same game, new match, this time with seven bots. Four on your team, three against. Offline: bots only, no other players.</p>
+<p>On the original instruction, ask Cheat Engine: <strong>Find out what addresses this instruction accesses</strong>. Fire, and wait. Thirteen addresses. One is your magazine, <code>008D6C48</code>. The other twelve are not yours.</p>
+<p>The game has one firing function, and it runs the same instructions for whoever fires. That is shared code. So version 1 gave free ammo to the bots too. Measured with it on: one bot fired four rounds, and its magazine stayed at 20.</p>
+<h3 id="who-is-firing-the-registers">Who is firing? The registers</h3>
+<p>Right click an address: <strong>Show register states</strong>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Address</th>
+<th><code>EDI</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>your magazine, <code>008D6C48</code></td>
+<td><code>008D6B08</code></td>
+</tr>
+<tr>
+<td>a bot's, <code>0B6879F0</code></td>
+<td><code>0B6878B8</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><code>EDI</code> is the player who owns the gun.</p>
+<p>And you know which player is you: the player pointer from episodes 2 and 6, <code>ac_client.exe+17E0A8</code>. In this run it holds <code>008D6B08</code>. The same number. Equal: it is you. Not equal: someone else.</p>
+<h2 id="script-version-2-compare-then-jump">Script version 2: compare, then jump</h2>
+<p>Three new lines in <code>newmem</code>:</p>
+<ul>
+<li><code>cmp</code> compares <code>EDI</code> with the value at the player pointer.</li>
+<li><code>je</code>, jump if equal: if it is you, skip past the decrement.</li>
+<li>Anyone else falls through to <code>dec</code>, and pays.</li>
+</ul>
+<p>Compare, then jump: the <code>if</code> from episode 3.</p>
+<div class="hl"><pre><span></span><code><span class="err">[</span><span class="nf">ENABLE</span><span class="p">]</span>
+<span class="nf">alloc</span><span class="p">(</span><span class="no">newmem</span><span class="p">,</span><span class="mi">2048</span><span class="p">)</span>
+<span class="nf">label</span><span class="p">(</span><span class="no">returnhere</span><span class="p">)</span>
+<span class="nf">label</span><span class="p">(</span><span class="no">originalcode</span><span class="p">)</span>
+<span class="nf">label</span><span class="p">(</span><span class="no">exit</span><span class="p">)</span>
+
+<span class="nl">newmem:</span>
+<span class="w">  </span><span class="nf">cmp</span><span class="w"> </span><span class="no">edi</span><span class="p">,[</span><span class="no">ac_client.exe</span><span class="err">+</span><span class="mi">17</span><span class="no">E0A8</span><span class="p">]</span>
+<span class="w">  </span><span class="nf">je</span><span class="w"> </span><span class="no">originalcode</span>
+<span class="w">  </span><span class="nf">dec</span><span class="w"> </span><span class="p">[</span><span class="no">eax</span><span class="p">]</span>
+
+<span class="nl">originalcode:</span>
+<span class="w">  </span><span class="nf">lea</span><span class="w"> </span><span class="no">eax</span><span class="p">,[</span><span class="no">esp</span><span class="err">+</span><span class="mi">1</span><span class="no">C</span><span class="p">]</span>
+
+<span class="nl">exit:</span>
+<span class="w">  </span><span class="nf">jmp</span><span class="w"> </span><span class="no">returnhere</span>
+
+<span class="nf">ac_client.exe</span><span class="err">+</span><span class="no">C73EF</span><span class="p">:</span>
+<span class="w">  </span><span class="nf">jmp</span><span class="w"> </span><span class="no">newmem</span>
+<span class="w">  </span><span class="nf">nop</span>
+<span class="nl">returnhere:</span>
+
+<span class="err">[</span><span class="nf">DISABLE</span><span class="p">]</span>
+<span class="nf">dealloc</span><span class="p">(</span><span class="no">newmem</span><span class="p">)</span>
+<span class="nf">ac_client.exe</span><span class="err">+</span><span class="no">C73EF</span><span class="p">:</span>
+<span class="w">  </span><span class="nf">db</span><span class="w"> </span><span class="no">FF</span><span class="w"> </span><span class="mi">08</span><span class="w"> </span><span class="mi">8</span><span class="no">D</span><span class="w"> </span><span class="mi">44</span><span class="w"> </span><span class="mi">24</span><span class="w"> </span><span class="mi">1</span><span class="no">C</span>
+</code></pre></div>
+
+<p>The proof: ask the same question about the <code>dec</code> inside your new memory, fire five more times, and wait. Seven addresses went through it. Yours is not one of them, and your magazine has not moved from 10. Only your shots are free.</p>
+<blockquote class="callout callout-watch-out">
+<p><strong>Watch out:</strong> Injected code must leave things as it found them. Push a register before you borrow it, and pop it after (<code>push ecx</code> ... <code>pop ecx</code>). <code>cmp</code> changes the flags; <code>pushfd</code> / <code>popfd</code> are for when later code reads them. Here, the instructions after our spot are <code>lea</code>, <code>push</code>, <code>push</code>, <code>mov</code>, <code>call</code>, and none of them reads the flags, so <code>cmp</code> is safe.</p>
+</blockquote>
+<h2 id="dissect-datastructures-and-the-one-weakness">Dissect data/structures, and the one weakness</h2>
+<p>Instead of remembering "player <code>+EC</code>" and "player <code>+140</code>":</p>
+<ol>
+<li><strong>Tools</strong>, <strong>Dissect data/structures</strong>.</li>
+<li>Give it the player's address, <code>008D6B08</code>.</li>
+<li>Define a new structure. Cheat Engine guesses a type for every field: offset, guessed type, address and value. Guesses, not facts.</li>
+</ol>
+<p>Scroll down, and there they are:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Offset</th>
+<th>Value</th>
+<th>Name (typed by hand)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>+EC</code></td>
+<td>100</td>
+<td>health</td>
+</tr>
+<tr>
+<td><code>+140</code></td>
+<td>18 at that moment</td>
+<td>magazine</td>
+</tr>
+</tbody>
+</table></div>
+<p>The names are yours; the offsets are the ones from episodes 2 and 3.</p>
+<p>The script has one weakness: it names an address. <code>ac_client.exe+C73EF</code> is right for this exact build. After an update, the code can move, and the jump would land on the wrong bytes. An address is a promise only for one build.</p>
+<h2 id="recap">Recap</h2>
+<ul>
+<li>A NOP (<code>90</code>) replaces an instruction with nothing, in the same number of bytes.</li>
+<li>A script does <code>jmp newmem</code>, runs the displaced instructions, and jumps back.</li>
+<li><code>[ENABLE]</code> sets it up; <code>[DISABLE]</code> restores every byte.</li>
+<li>Code is shared, so compare a register, then jump, before you act.</li>
+<li>All of it happens in memory only, on your own offline game.</li>
+</ul>
+<h2 id="practice">Practice</h2>
+<p>Use <code>patchme.cpp</code> (in the episode's <code>lab/</code> folder, linked in the description). You and two bots fire through one function, <code>fire()</code>. Keys: <code>F</code> everyone fires one round, <code>R</code> everyone reloads, <code>Q</code> quit.</p>
+<ol>
+<li>Compile and run it (MSVC):</li>
+</ol>
+<p><code>bat
+   cl /Od /EHsc patchme.cpp
+   patchme.exe</code></p>
+<p>Its first screen, from <code>patchme.out.txt</code>:</p>
+<p>```text
+     PATCH ME           pointer to your player: patchme.exe+25B50</p>
+<div class="hl"><pre><span></span><code> you    ammo 20   shots fired 0   
+ bot 1  ammo 30   shots fired 0   
+ bot 2  ammo 25   shots fired 0
+
+ F fire   R reload   Q quit
+</code></pre></div>
+
+<p>```</p>
+<ol start="2">
+<li>Find your ammo with an exact value scan, then <strong>Find out what writes to this address</strong> and press <code>F</code>.</li>
+<li>Show that instruction in the disassembler and <strong>Replace with code that does nothing</strong>. Press <code>F</code>: nobody loses ammo any more, the bots included.</li>
+<li>Restore the original code from the code list.</li>
+<li><strong>Tools</strong>, <strong>Auto Assemble</strong>, <strong>Template</strong>, <strong>Cheat Table framework code</strong>, then <strong>Template</strong>, <strong>Code injection</strong>. In <code>newmem</code>, compare the register that holds the player with the pointer printed on the first line of the screen, and skip the write only when they are equal.</li>
+<li>Check against the answer key: with your script ticked, <code>F</code> leaves "you" where it is while both bots keep counting down.</li>
+</ol>
+      </section>
+
+      <section class="card practice" id="practice-files" aria-labelledby="pf-h">
+        <div class="card-head"><h2 id="pf-h">Practice files</h2><a class="link" href="https://github.com/strimpel1/gh-remake/tree/main/videos/ep07-changing-the-code/lab" target="_blank" rel="noopener">Open the lab folder on GitHub <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+        
+        <ul class="files"><li><a href="https://github.com/strimpel1/gh-remake/blob/main/videos/ep07-changing-the-code/lab/patchme.cpp" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l5 5v13H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 3v5h5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="fname">patchme.cpp</span><span class="fkind">C++ source</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="https://github.com/strimpel1/gh-remake/blob/main/videos/ep07-changing-the-code/lab/patchme.out.txt" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l5 5v13H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 3v5h5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="fname">patchme.out.txt</span><span class="fkind">Real output from the video</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul>
+        <details class="source"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Read <b>patchme.cpp</b> here</span><span class="muted">86 lines</span></summary><div class="hl"><pre><span></span><span class="c1">// patchme.cpp: a tiny console "match" to practise changing code on. Yours, offline, nothing to break.</span>
+<span class="c1">// Game Hacking from Scratch, episode 7.   Build (MSVC):  cl /Od /EHsc patchme.cpp     Run:  patchme.exe</span>
+<span class="c1">//</span>
+<span class="c1">//   F  everyone fires one round: you and both bots, all through the same function fire()</span>
+<span class="c1">//   R  everyone reloads</span>
+<span class="c1">//   Q  quit</span>
+<span class="c1">//</span>
+<span class="c1">// Your tasks, with Cheat Engine attached to patchme.exe:</span>
+<span class="c1">//   1. Find your ammo (an exact value scan), then "Find out what writes to this address" and press F.</span>
+<span class="c1">//   2. Show that instruction in the disassembler and "Replace with code that does nothing". Press F:</span>
+<span class="c1">//      nobody loses ammo any more, the bots included. Restore the original code from the code list.</span>
+<span class="c1">//   3. Tools &gt; Auto Assemble, Template &gt; Cheat Table framework code, Template &gt; Code injection.</span>
+<span class="c1">//      In newmem, compare the register that holds the player with the pointer printed on the first</span>
+<span class="c1">//      line of the screen, and skip the write only when they are equal.</span>
+<span class="c1">//   Answer key: with your script ticked, F leaves "you" where it is while both bots keep counting down.</span>
+<span class="c1">//</span>
+<span class="c1">// "patchme.exe demo" plays a fixed sequence of keys and prints every screen (that is patchme.out.txt).</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;conio.h&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;cstdio&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;cstring&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;windows.h&gt;</span>
+
+<span class="k">struct</span><span class="w"> </span><span class="nc">Player</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">id</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">health</span><span class="p">;</span>
+<span class="w">    </span><span class="k">volatile</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">ammo</span><span class="p">;</span><span class="w">     </span><span class="c1">// volatile = always read it from memory again, so an outside change shows up</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">shots</span><span class="p">;</span>
+<span class="p">};</span>
+
+<span class="n">Player</span><span class="o">*</span><span class="w"> </span><span class="n">local_player</span><span class="p">;</span><span class="w">      </span><span class="c1">// a global that points at YOUR player, like the game's player pointer</span>
+
+<span class="c1">// One function for every player. It does not know, or care, who p is.</span>
+<span class="kr">__declspec</span><span class="p">(</span><span class="n">noinline</span><span class="p">)</span><span class="w"> </span><span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">fire</span><span class="p">(</span><span class="n">Player</span><span class="o">*</span><span class="w"> </span><span class="n">p</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">p</span><span class="o">-&gt;</span><span class="n">ammo</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="p">;</span>
+<span class="w">    </span><span class="n">p</span><span class="o">-&gt;</span><span class="n">ammo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">p</span><span class="o">-&gt;</span><span class="n">ammo</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w">          </span><span class="c1">// the write you are looking for</span>
+<span class="w">    </span><span class="n">p</span><span class="o">-&gt;</span><span class="n">shots</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">p</span><span class="o">-&gt;</span><span class="n">shots</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">draw</span><span class="p">(</span><span class="n">Player</span><span class="o">**</span><span class="w"> </span><span class="n">all</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">home</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">home</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">COORD</span><span class="w"> </span><span class="n">top</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">};</span>
+<span class="w">        </span><span class="n">SetConsoleCursorPosition</span><span class="p">(</span><span class="n">GetStdHandle</span><span class="p">(</span><span class="n">STD_OUTPUT_HANDLE</span><span class="p">),</span><span class="w"> </span><span class="n">top</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">off</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="p">)((</span><span class="kt">char</span><span class="o">*</span><span class="p">)</span><span class="o">&amp;</span><span class="n">local_player</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="p">(</span><span class="kt">char</span><span class="o">*</span><span class="p">)</span><span class="n">GetModuleHandleA</span><span class="p">(</span><span class="nb">nullptr</span><span class="p">));</span>
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"  PATCH ME           pointer to your player: patchme.exe+%llX</span><span class="se">\n\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">off</span><span class="p">);</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">n</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span>
+<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"  %-6s ammo %-4d shots fired %-4d</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">all</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">local_player</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s">"you"</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s">"bot 1"</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s">"bot 2"</span><span class="p">),</span>
+<span class="w">               </span><span class="n">all</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">-&gt;</span><span class="n">ammo</span><span class="p">,</span><span class="w"> </span><span class="n">all</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">-&gt;</span><span class="n">shots</span><span class="p">);</span>
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"</span><span class="se">\n</span><span class="s">  F fire   R reload   Q quit</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="k">static</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">key</span><span class="p">(</span><span class="n">Player</span><span class="o">**</span><span class="w"> </span><span class="n">all</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">c</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">switch</span><span class="w"> </span><span class="p">(</span><span class="n">c</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="sc">'f'</span><span class="p">:</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">n</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="n">fire</span><span class="p">(</span><span class="n">all</span><span class="p">[</span><span class="n">i</span><span class="p">]);</span><span class="w"> </span><span class="k">break</span><span class="p">;</span>
+<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="sc">'r'</span><span class="p">:</span><span class="w"> </span><span class="n">all</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">-&gt;</span><span class="n">ammo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">20</span><span class="p">;</span><span class="w"> </span><span class="n">all</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">-&gt;</span><span class="n">ammo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">30</span><span class="p">;</span><span class="w"> </span><span class="n">all</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">-&gt;</span><span class="n">ammo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">25</span><span class="p">;</span><span class="w"> </span><span class="k">break</span><span class="p">;</span>
+<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="sc">'q'</span><span class="p">:</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="nb">false</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="n">main</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">argc</span><span class="p">,</span><span class="w"> </span><span class="kt">char</span><span class="o">**</span><span class="w"> </span><span class="n">argv</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// on the heap: new addresses on every run</span>
+<span class="w">    </span><span class="n">Player</span><span class="o">*</span><span class="w"> </span><span class="n">all</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="k">new</span><span class="w"> </span><span class="n">Player</span><span class="p">{</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">100</span><span class="p">,</span><span class="w"> </span><span class="mi">20</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">},</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Player</span><span class="p">{</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">100</span><span class="p">,</span><span class="w"> </span><span class="mi">30</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">},</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Player</span><span class="p">{</span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">100</span><span class="p">,</span><span class="w"> </span><span class="mi">25</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">}};</span>
+<span class="w">    </span><span class="n">local_player</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">all</span><span class="p">[</span><span class="mi">0</span><span class="p">];</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">argc</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">strcmp</span><span class="p">(</span><span class="n">argv</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span><span class="w"> </span><span class="s">"demo"</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">keys</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"fffr"</span><span class="p">;</span>
+<span class="w">        </span><span class="n">draw</span><span class="p">(</span><span class="n">all</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="nb">false</span><span class="p">);</span>
+<span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">keys</span><span class="p">;</span><span class="w"> </span><span class="o">*</span><span class="n">k</span><span class="p">;</span><span class="w"> </span><span class="n">k</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">printf</span><span class="p">(</span><span class="s">"</span><span class="se">\n</span><span class="s">&gt; %c</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="o">*</span><span class="n">k</span><span class="p">);</span>
+<span class="w">            </span><span class="n">key</span><span class="p">(</span><span class="n">all</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="o">*</span><span class="n">k</span><span class="p">);</span>
+<span class="w">            </span><span class="n">draw</span><span class="p">(</span><span class="n">all</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="nb">false</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="n">system</span><span class="p">(</span><span class="s">"cls"</span><span class="p">);</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(;;)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">draw</span><span class="p">(</span><span class="n">all</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="nb">true</span><span class="p">);</span>
+<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_getch</span><span class="p">();</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">c</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="sc">'A'</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="sc">'Z'</span><span class="p">)</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mi">32</span><span class="p">;</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">key</span><span class="p">(</span><span class="n">all</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="p">))</span><span class="w"> </span><span class="k">break</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</details>
+      </section>
+
+      <section class="card tools" aria-labelledby="tools-h"><h2 id="tools-h">Tools in this episode</h2><ul class="tool-list"><li><a href="https://assault.cubers.net" target="_blank" rel="noopener"><b>AssaultCube 1.3.0.2</b><span>open-source shooter, single player with bots, offline</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="https://github.com/cheat-engine/cheat-engine" target="_blank" rel="noopener"><b>Cheat Engine 7.7</b><span>open-source memory scanner, disassembler and auto assembler</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul></section>
+
+      <aside class="rule-note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.9-7.5-9.5V6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.5 12l2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><p><b>The one rule.</b> Everything in this series is practiced on open-source games, offline, against bots, and on programs we wrote ourselves. Never on online games, never against other players. Every change in this episode is made in the memory of our own running process and is gone when the game closes; no file of the game is modified.</p></aside>
+
+      <nav class="pager" aria-label="Episodes"><a class="pager-card prev" href="../../episodes/06-finding-the-pointer/index.html"><img src="../../assets/img/ep06-sm.webp" alt="" loading="lazy" width="640" height="360"><div><small>Previous</small><b>Episode 6: How to Find a Pointer in a Game You Have Never Seen</b></div></a><a class="pager-card next" href="../../episodes/08-scripts-that-survive-an-update/index.html"><img src="../../assets/img/ep08-sm.webp" alt="" loading="lazy" width="640" height="360"><div><small>Next</small><b>Episode 8: Why Your Cheat Engine Script Breaks After an Update</b></div></a></nav>
+    </article>
+
+    <aside class="ep-side-col">
+      <div class="side-sticky">
+        <button class="btn btn-done" type="button" data-done="7"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Mark as complete</span></button>
+        <a class="btn btn-ghost btn-block" href="https://youtu.be/nQDSDzy_E7M" target="_blank" rel="noopener" data-ytlink><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 7.2a2.7 2.7 0 0 0-1.9-1.9C18 4.8 12 4.8 12 4.8s-6 0-7.7.5a2.7 2.7 0 0 0-1.9 1.9C2 8.9 2 12 2 12s0 3.1.4 4.8a2.7 2.7 0 0 0 1.9 1.9c1.7.5 7.7.5 7.7.5s6 0 7.7-.5a2.7 2.7 0 0 0 1.9-1.9c.4-1.7.4-4.8.4-4.8s0-3.1-.4-4.8z" fill="currentColor"/><path d="M10 15.2V8.8l5.2 3.2z" fill="#06191b"/></svg> Watch on YouTube</a>
+        <div class="side-box"><h3>Chapters</h3><ol class="chapters"><li><button type="button" data-seek="0"><span class="t">0:00</span><span>Firing, and the counter stays at twenty</span></button></li><li><button type="button" data-seek="35"><span class="t">0:35</span><span>The instruction that takes a round</span></button></li><li><button type="button" data-seek="51"><span class="t">0:51</span><span>Freeze the value, or change the code?</span></button></li><li><button type="button" data-seek="67"><span class="t">1:07</span><span>NOP: the instruction that does nothing</span></button></li><li><button type="button" data-seek="85"><span class="t">1:25</span><span>Replace with code that does nothing</span></button></li><li><button type="button" data-seek="122"><span class="t">2:02</span><span>Restoring the original bytes</span></button></li><li><button type="button" data-seek="152"><span class="t">2:32</span><span>What a NOP cannot do</span></button></li><li><button type="button" data-seek="167"><span class="t">2:47</span><span>Auto Assemble and its template</span></button></li><li><button type="button" data-seek="193"><span class="t">3:13</span><span>alloc and label</span></button></li><li><button type="button" data-seek="206"><span class="t">3:26</span><span>The five-byte jump</span></button></li><li><button type="button" data-seek="240"><span class="t">4:00</span><span>DISABLE: leave no trace</span></button></li><li><button type="button" data-seek="254"><span class="t">4:14</span><span>Script version 1</span></button></li><li><button type="button" data-seek="282"><span class="t">4:42</span><span>Switching it on and off</span></button></li><li><button type="button" data-seek="316"><span class="t">5:16</span><span>A match with bots</span></button></li><li><button type="button" data-seek="329"><span class="t">5:29</span><span>One instruction, thirteen addresses</span></button></li><li><button type="button" data-seek="344"><span class="t">5:44</span><span>Shared code</span></button></li><li><button type="button" data-seek="362"><span class="t">6:02</span><span>Who is firing? The registers</span></button></li><li><button type="button" data-seek="395"><span class="t">6:35</span><span>Script version 2: compare, then jump</span></button></li><li><button type="button" data-seek="416"><span class="t">6:56</span><span>The proof</span></button></li><li><button type="button" data-seek="431"><span class="t">7:11</span><span>Registers and flags in injected code</span></button></li><li><button type="button" data-seek="445"><span class="t">7:25</span><span>Dissect data/structures</span></button></li><li><button type="button" data-seek="475"><span class="t">7:55</span><span>The script&#x27;s one weakness</span></button></li><li><button type="button" data-seek="491"><span class="t">8:11</span><span>Recap</span></button></li><li><button type="button" data-seek="508"><span class="t">8:28</span><span>Practice</span></button></li><li><button type="button" data-seek="527"><span class="t">8:47</span><span>Next: Scripts That Survive an Update</span></button></li></ol></div>
+        <div class="side-box"><h3>Notes</h3><ol class="toc"><li><a href="#change-the-instruction-not-the-value">Change the instruction, not the value</a></li><li><a href="#freeze-the-value-or-change-the-code">Freeze the value, or change the code?</a></li><li><a href="#nop-the-instruction-that-does-nothing">NOP: the instruction that does nothing</a></li><li><a href="#auto-assemble-and-its-template">Auto Assemble and its template</a></li><li><a href="#reading-the-template">Reading the template</a></li><li><a href="#script-version-1-and-its-switch">Script version 1, and its switch</a></li><li><a href="#shared-code-one-instruction-thirteen-addresses">Shared code: one instruction, thirteen addresses</a></li><li><a href="#script-version-2-compare-then-jump">Script version 2: compare, then jump</a></li><li><a href="#dissect-datastructures-and-the-one-weakness">Dissect data/structures, and the one weakness</a></li><li><a href="#recap">Recap</a></li><li><a href="#practice">Practice</a></li></ol></div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+</main>
+<footer class="footer">
+  <div class="wrap footer-in">
+    <div class="footer-brand">
+      <a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span class="brand-text"><b>Game Hacking</b><small>from Scratch</small></span></a>
+      <p>A video course by <a href="https://www.youtube.com/@PixelCode_Academy" target="_blank" rel="noopener">PixelCode Academy</a>. Practiced only on open-source games played offline and on programs written for the course.</p>
+    </div>
+    <div class="footer-cols">
+      <div><h4>Course</h4><a href="../../course/index.html">All episodes</a><a href="../../setup/index.html">Setup and tools</a><a href="../../index.html#rule">The one rule</a></div>
+      <div><h4>Watch</h4><a href="https://www.youtube.com/playlist?list=PLXykfKldGTDs" target="_blank" rel="noopener">YouTube playlist</a><a href="https://www.youtube.com/@PixelCode_Academy" target="_blank" rel="noopener">PixelCode Academy</a></div>
+      <div><h4>Code</h4><a href="https://github.com/strimpel1/gh-remake" target="_blank" rel="noopener">Practice programs on GitHub</a><a href="../../he/index.html" lang="he">שיעורים בעברית</a></div>
+    </div>
+  </div>
+  <div class="wrap footer-base"><span>© 2026 PixelCode Academy</span><span>For learning on your own machine. Never online games, never other players.</span></div>
+</footer>
+<div class="search" id="search" hidden>
+  <div class="search-panel" role="dialog" aria-modal="true" aria-label="Search episodes">
+    <div class="search-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><input type="search" placeholder="Search episodes, topics, Windows calls..." autocomplete="off" aria-label="Search"><kbd>Esc</kbd></div>
+    <ul class="search-results" role="listbox"></ul>
+  </div>
+</div>
+<script>window.GHROOT="../../";</script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/site.js" defer></script>
+</body>
+</html>

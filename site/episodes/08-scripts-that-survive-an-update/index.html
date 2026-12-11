@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Episode 8: Why Your Cheat Engine Script Breaks After an Update | Game Hacking from Scratch</title>
+<meta name="description" content="A Cheat Engine script tied to an address is tied to one build of the program. Here a practice program gets an update, the old script writes its no-ops over the wrong instruction, and the program dies with an illegal instruction. The fix is a signature: an array of bytes that finds the code by what i">
+<link rel="canonical" href="https://strimpel1.github.io/gh-remake/episodes/08-scripts-that-survive-an-update/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Episode 8: Why Your Cheat Engine Script Breaks After an Update | Game Hacking from Scratch">
+<meta property="og:description" content="A Cheat Engine script tied to an address is tied to one build of the program. Here a practice program gets an update, the old script writes its no-ops over the wrong instruction, and the program dies with an illegal instruction. The fix is a signature: an array of bytes that finds the code by what i">
+<meta property="og:image" content="https://strimpel1.github.io/gh-remake/assets/img/ep08.webp">
+<meta property="og:url" content="https://strimpel1.github.io/gh-remake/episodes/08-scripts-that-survive-an-update/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#06191b">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/Inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css">
+<link rel="stylesheet" href="../../assets/css/code.css">
+
+</head>
+<body class="episode">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar" id="top">
+  <div class="wrap topbar-in">
+    <a class="brand" href="../../index.html" aria-label="Game Hacking from Scratch, home">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span class="brand-text"><b>Game Hacking</b><small>from Scratch</small></span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="../../course/index.html">Course</a>
+      <a href="../../setup/index.html">Setup</a>
+      <a href="../../index.html#rule">The rule</a>
+      <a href="../../index.html#faq">FAQ</a>
+      <a href="https://www.youtube.com/playlist?list=PLXykfKldGTDs" target="_blank" rel="noopener">YouTube <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </nav>
+    <div class="top-actions">
+      <button class="search-btn" type="button" data-search aria-label="Search episodes"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Search</span><kbd>Ctrl K</kbd></button>
+      <a class="btn btn-sm btn-primary" href="../../course/index.html" data-continue>Start free</a>
+      <button class="menu-btn" type="button" aria-label="Menu" aria-controls="nav" aria-expanded="false" data-menu><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<section class="ep-hero">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a><span>/</span><a href="../../course/index.html">Course</a><span>/</span><a href="../../course/index.html#arc-2">Arc 2: Cheat Engine</a></nav>
+    <div class="ep-eyebrow">Episode 8<span class="sep"></span>Cheat Engine</div>
+    <h1>Why Your Cheat Engine Script Breaks After an Update</h1>
+    <p class="lead">A Cheat Engine script tied to an address is tied to one build of the program. Here a practice program gets an update, the old script writes its no-ops over the wrong instruction, and the program dies with an illegal instruction. The fix is a signature: an array of bytes that finds the code by what it looks like, with wildcards on the bytes that change when the program is rebuilt. Before that, floats: the instructions that load, multiply and store them, in a real open-source game running offline and in our own program, where a damage multiplier is hiding in plain sight. At the end, episode 7&#x27;s ammo script for the game is rewritten to find its code by a signature.</p>
+    <ul class="meta">
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>9:16</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span data-date="2027-01-07T16:00:00+02:00">Premieres Jan 7, 2027</span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>1 practice program</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l5 5v13H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 3v5h5" fill="none" stroke="currentColor" stroke-width="2"/></svg>7 lab files</li>
+    </ul>
+  </div>
+</section>
+
+<section class="ep-main">
+  <div class="wrap ep-grid">
+    <article class="ep-article">
+      <div class="player" data-player data-video="esARS-FM5jg" data-publish="2027-01-07T16:00:00+02:00">
+        <img src="../../assets/img/ep08.webp" alt="Episode 8 thumbnail" width="1280" height="720">
+        <button class="play" type="button" aria-label="Play episode 8"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></button>
+        <div class="premiere-card"><div><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="2"/></svg><b>Premieres on YouTube</b><span data-premiere>Jan 7, 2027</span>
+        <small>Read the notes and build the practice program now.</small>
+        <a class="btn btn-sm btn-ghost" href="https://www.youtube.com/@PixelCode_Academy?sub_confirmation=1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 7.2a2.7 2.7 0 0 0-1.9-1.9C18 4.8 12 4.8 12 4.8s-6 0-7.7.5a2.7 2.7 0 0 0-1.9 1.9C2 8.9 2 12 2 12s0 3.1.4 4.8a2.7 2.7 0 0 0 1.9 1.9c1.7.5 7.7.5 7.7.5s6 0 7.7-.5a2.7 2.7 0 0 0 1.9-1.9c.4-1.7.4-4.8.4-4.8s0-3.1-.4-4.8z" fill="currentColor"/><path d="M10 15.2V8.8l5.2 3.2z" fill="#06191b"/></svg> Subscribe to get it</a></div></div>
+      </div>
+
+      <section class="card learn" aria-labelledby="learn-h">
+        <h2 id="learn-h">In this episode</h2>
+        <ul class="ticks two"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Floats in code: XMM registers, movss, mulss, addss and subss, and the older FPU family (fld, fstp)</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>What writes to the player&#x27;s position in AssaultCube: load, calculate, store</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Finding a damage multiplier in the code and halving the damage with it</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Why a script for a fixed address breaks when the program is rebuilt, and what the crash looks like</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Array of byte scans in Cheat Engine, and why Writable must not be ticked for code</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Wildcards (??): which bytes change in a rebuild (call and jump targets, addresses of globals) and which do not</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>How long a signature must be: add bytes until exactly one result is left</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>aobscanmodule and registersymbol: one script that works in both builds</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Cheat Engine&#x27;s AOB Injection template, and what to check in the signature it picks</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Episode 7&#x27;s ammo script for AssaultCube, found by a signature</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>What a signature cannot survive, and what to do then</span></li></ul>
+      </section>
+
+      <section class="notes prose" id="notes" aria-label="Lesson notes">
+        <div class="notes-head"><div class="eyebrow">Lesson notes</div><span class="muted">The same lesson as the video, in text.</span></div>
+        <h2 id="the-script-worked-yesterday">The script worked yesterday</h2>
+<p>This script worked yesterday. Today you tick it, take one hit, press one more key, and the program is dead: exit code <code>-1073741795</code>, which is <code>C000001D</code>, illegal instruction. The script did not change. The program was rebuilt.</p>
+<p>A script tied to an address is tied to one build. In this episode you tie it to the code itself, with a signature: an array of bytes. Then an update does not break it. But first: floats.</p>
+<blockquote class="callout callout-note">
+<p><strong>Note:</strong> The one rule of the series: practice on open-source games, offline, and on programs we wrote ourselves. Never on online games, never against other players. Every change here is made in the memory of your own running process and is gone when the program closes; no file of the game is modified. All addresses, offsets and bytes are hexadecimal.</p>
+</blockquote>
+<h2 id="floats-have-their-own-instructions">Floats have their own instructions</h2>
+<p>Code does not touch a float with <code>mov</code>, <code>add</code> and <code>sub</code>. Floats get their own registers, <code>xmm0</code>, <code>xmm1</code> and up, and their own instructions:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Whole numbers</th>
+<th>Floats</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mov</code></td>
+<td><code>movss</code>: copy one float</td>
+</tr>
+<tr>
+<td><code>add</code></td>
+<td><code>addss</code></td>
+</tr>
+<tr>
+<td><code>sub</code></td>
+<td><code>subss</code></td>
+</tr>
+<tr>
+<td><code>imul</code></td>
+<td><code>mulss</code>: multiply</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>ss</code> stands for scalar single: one float, four bytes.</p>
+<h3 id="in-the-real-game-what-writes-to-the-position">In the real game: what writes to the position?</h3>
+<p>In AssaultCube (offline), ask Cheat Engine <strong>Find out what writes to this address</strong> for the player's X position, and walk forward. Ten instructions. The fourth:</p>
+<div class="hl"><pre><span></span><code><span class="nf">movss</span><span class="w"> </span><span class="p">[</span><span class="no">edx</span><span class="err">+</span><span class="mi">04</span><span class="p">],</span><span class="no">xmm0</span>
+</code></pre></div>
+
+<p>Store one float at <code>edx+4</code>. <code>EDX</code> is the player (<code>00877B20</code> in that run), so <code>+4</code> is X.</p>
+<p>In the disassembler, three lines do the work: <code>mulss</code> multiplies, <code>addss</code> adds the old position, <code>movss</code> stores the result. Then the same three lines for Y (<code>+08</code>) and for Z (<code>+0C</code>). Load, calculate, store: the same shape as integer code.</p>
+<h3 id="the-older-family-the-fpu">The older family: the FPU</h3>
+<p>Older 32-bit games also use an older family, <code>fld</code> (load a float), <code>fmul</code> (multiply) and <code>fstp</code> (store it), on a small stack of floats instead of named registers. AssaultCube has a few hundred of those, next to thousands of the new kind: about 240 <code>fld</code> against about 8,200 <code>movss</code>, counted by a script with a linear disassembly (<code>ac_float_counts.txt</code> in the lab folder).</p>
+<h2 id="findmeexe-a-multiplier-in-plain-sight">findme.exe: a multiplier in plain sight</h2>
+<p>For exact numbers, the episode uses its practice program, Find Me (<code>findme.cpp</code>). Health starts at 100, and every press of <code>H</code> is a hit of 25. But the source has one more factor: damage times armor. Armor is a multiplier, and it starts at 1.</p>
+<div class="hl"><pre><span></span><code><span class="c1">// findme.cpp (shortened)</span>
+<span class="k">volatile</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">armor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.0f</span><span class="p">;</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">hit</span><span class="p">(</span><span class="n">Player</span><span class="o">*</span><span class="w"> </span><span class="n">p</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">damage</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">p</span><span class="o">-&gt;</span><span class="n">health</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">p</span><span class="o">-&gt;</span><span class="n">health</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">damage</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">armor</span><span class="p">;</span>
+<span class="w">    </span><span class="n">hits_taken</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hits_taken</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>Same steps as episode 6: find the health as a <strong>Float</strong>, <strong>Find out what writes to this address</strong>, and press <code>H</code>. One instruction:</p>
+<div class="hl"><pre><span></span><code><span class="nf">movss</span><span class="w"> </span><span class="p">[</span><span class="no">rax</span><span class="err">+</span><span class="mi">04</span><span class="p">],</span><span class="no">xmm0</span>
+</code></pre></div>
+
+<p><code>RAX</code> (the 64-bit <code>EAX</code>) is the player, and the health is at offset <code>+4</code>.</p>
+<p>The whole function, <code>hit()</code>, in the <strong>Memory Viewer</strong>:</p>
+<ol>
+<li><code>movss</code>: load a float from a fixed address, <code>findme.exe+25000</code>. Cheat Engine shows its value: <code>1.0</code>.</li>
+<li><code>mulss</code>: multiply the damage by it.</li>
+<li>Load the health.</li>
+<li><code>subss</code>: subtract.</li>
+<li><code>movss</code>: store.</li>
+</ol>
+<p>So that address is the multiplier. Add it to the list as a <strong>Float</strong>. A hit: 100 down to 75. Change the multiplier to <code>0.5</code> and take another hit: 62.5. Half the damage: <code>25 × 0.5 = 12.5</code> per hit.</p>
+<h2 id="a-script-for-one-fixed-address">A script for one fixed address</h2>
+<p>Now a script, the way episode 7 wrote them. <code>[ENABLE]</code> writes four bytes of <code>90</code> (four no-ops) over the <code>subss</code> at <code>findme.exe+102A</code>. <code>[DISABLE]</code> writes the original bytes back. <code>db</code> means "put these bytes here".</p>
+<div class="hl"><pre><span></span><code><span class="err">[</span><span class="nf">ENABLE</span><span class="p">]</span>
+<span class="nf">findme.exe</span><span class="err">+</span><span class="mi">102</span><span class="no">A</span><span class="p">:</span>
+<span class="w">  </span><span class="nf">db</span><span class="w"> </span><span class="mi">90</span><span class="w"> </span><span class="mi">90</span><span class="w"> </span><span class="mi">90</span><span class="w"> </span><span class="mi">90</span>
+
+<span class="err">[</span><span class="nf">DISABLE</span><span class="p">]</span>
+<span class="nf">findme.exe</span><span class="err">+</span><span class="mi">102</span><span class="no">A</span><span class="p">:</span>
+<span class="w">  </span><span class="nf">db</span><span class="w"> </span><span class="no">F3</span><span class="w"> </span><span class="mi">0</span><span class="no">F</span><span class="w"> </span><span class="mi">5</span><span class="no">C</span><span class="w"> </span><span class="no">C8</span>
+</code></pre></div>
+
+<p>In build 1 it works. (Health is 50 at this point: one more hit at 0.5, then the multiplier was set back to 1.) Tick it and take two hits: the counter says 4, then 5, and the health stays at 50. Untick it, and the next hit costs 25 again.</p>
+<h2 id="the-update-breaks-the-script">The update breaks the script</h2>
+<p>Then the program gets an update. Build 2 has one new function, <code>rest()</code>, and one new key for it, <code>E</code>. Nothing about taking a hit was touched: <code>hit()</code> itself did not change by one character.</p>
+<div class="hl"><pre><span></span><code><span class="c1">// findme.cpp, only in build 2 (shortened)</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">rest</span><span class="p">(</span><span class="n">Player</span><span class="o">*</span><span class="w"> </span><span class="n">p</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">amount</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">p</span><span class="o">-&gt;</span><span class="n">health</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">p</span><span class="o">-&gt;</span><span class="n">health</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">amount</span><span class="p">;</span>
+<span class="w">    </span><span class="p">...</span><span class="w">            </span><span class="c1">// never above 100</span>
+<span class="p">}</span>
+
+<span class="c1">// unchanged:</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">hit</span><span class="p">(</span><span class="n">Player</span><span class="o">*</span><span class="w"> </span><span class="n">p</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">damage</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="p">...</span>
+</code></pre></div>
+
+<p>Now the same address in both builds:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th><code>findme.exe+102A</code> holds</th>
+<th>The <code>subss</code> of <code>hit()</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>build 1</td>
+<td>the <code>subss</code></td>
+<td><code>+102A</code></td>
+</tr>
+<tr>
+<td>build 2</td>
+<td>a <code>movss</code>, part of <code>rest()</code></td>
+<td><code>+108A</code> (<code>102A + 60</code>)</td>
+</tr>
+</tbody>
+</table></div>
+<p>The <code>subss</code> moved <code>0x60</code> bytes down.</p>
+<p>The old script ticks without a complaint and writes its four no-ops over the wrong instruction. That one, <code>F3 0F 10 40 04</code>, was five bytes long. Its last byte is left behind, and what follows is nonsense.</p>
+<p>It does not even do its job: a hit still costs 25. Then press <code>E</code> to rest, and the program walks into the nonsense and dies: illegal instruction.</p>
+<blockquote class="callout callout-watch-out">
+<p><strong>Watch out:</strong> A wrong address does not fail politely. It damages other code.</p>
+</blockquote>
+<h2 id="the-address-moved-the-bytes-did-not">The address moved, the bytes did not</h2>
+<p>Look at the bytes in build 1 and build 2: <code>F3 0F 5C C8</code> in both. The address moved. The bytes did not. So do not remember where the code is. Remember what it looks like.</p>
+<p>Cheat Engine can search for that:</p>
+<ol>
+<li><strong>Value Type</strong>: <strong>Array of byte</strong>.</li>
+<li><strong>Writable</strong> must not be ticked: code is not writable memory.</li>
+<li>Start / Stop: the module <code>findme.exe</code>.</li>
+<li>Type the instruction and the lines after it, 23 bytes, and scan.</li>
+</ol>
+<div class="hl"><pre><span></span><code>F3 0F 5C C8 0F 28 C1 48 8B 44 24 08 F3 0F 11 40 04 8B 05 2F 4B 02 00
+</code></pre></div>
+
+<p>Build 1: <strong>Found: 1</strong>, at <code>findme.exe+102A</code>.</p>
+<p>The same scan in build 2: <strong>Found: 0</strong>. Compare the builds. The difference is inside the last instruction. It reads a global counter, and its last four bytes are the distance from the instruction to the counter:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Build</th>
+<th>Last four bytes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>2F 4B 02 00</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>CF 4A 02 00</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>The code moved; the counter did not. So the distance changed: <code>24B2F - 24ACF = 60</code>, exactly how far the code moved.</p>
+<h2 id="wildcards-and-how-long-a-signature-should-be">Wildcards, and how long a signature should be</h2>
+<p>Those four bytes become wildcards: <code>??</code> means any byte.</p>
+<div class="hl"><pre><span></span><code>F3 0F 5C C8 0F 28 C1 48 8B 44 24 08 F3 0F 11 40 04 8B 05 ?? ?? ?? ??
+</code></pre></div>
+
+<p>Build 2: <strong>Found: 1</strong>, at <code>+108A</code>. Build 1: <strong>Found: 1</strong>, at <code>+102A</code>. One signature, both builds.</p>
+<p>Which bytes need a wildcard?</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>What</th>
+<th>Example</th>
+<th>In a rebuild</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>the target of a <code>call</code> or long <code>jmp</code></td>
+<td><code>E8 ?? ?? ?? ??</code></td>
+<td>wildcard</td>
+</tr>
+<tr>
+<td>the address of a global</td>
+<td><code>8B 05 ?? ?? ?? ??</code></td>
+<td>wildcard</td>
+</tr>
+<tr>
+<td>the opcode itself</td>
+<td><code>F3 0F 5C</code></td>
+<td>keep</td>
+</tr>
+<tr>
+<td>a small offset inside a structure, like <code>+4</code></td>
+<td><code>... 40 04</code></td>
+<td>keep, usually (until the structure itself changes)</td>
+</tr>
+</tbody>
+</table></div>
+<p>How long should it be? Try only the four bytes of the instruction itself, <code>F3 0F 5C C8</code>: <strong>Found: 2</strong>. <code>+102A</code> is <code>hit()</code>; <code>+107A</code> is <code>sprint()</code>, which subtracts the same way. Add neighbouring bytes until exactly one result is left in the module.</p>
+<h2 id="aobscanmodule-and-registersymbol">aobscanmodule and registersymbol</h2>
+<p>Now the script. One new line:</p>
+<ul>
+<li><code>aobscanmodule(HIT,findme.exe,...)</code>: search the module <code>findme.exe</code> for these bytes, and call the place <code>HIT</code>.</li>
+<li><code>registersymbol(HIT)</code> keeps that name, so the <code>[DISABLE]</code> part finds the place again. <code>unregistersymbol</code> forgets the name again.</li>
+<li>Where the fixed address stood, it now says <code>HIT:</code>.</li>
+</ul>
+<div class="hl"><pre><span></span><code><span class="err">[</span><span class="nf">ENABLE</span><span class="p">]</span>
+<span class="nf">aobscanmodule</span><span class="p">(</span><span class="no">HIT</span><span class="p">,</span><span class="no">findme.exe</span><span class="p">,</span><span class="no">F3</span><span class="w"> </span><span class="mi">0</span><span class="no">F</span><span class="w"> </span><span class="mi">5</span><span class="no">C</span><span class="w"> </span><span class="no">C8</span><span class="w"> </span><span class="mi">0</span><span class="no">F</span><span class="w"> </span><span class="mi">28</span><span class="w"> </span><span class="no">C1</span><span class="w"> </span><span class="mi">48</span><span class="w"> </span><span class="mi">8</span><span class="no">B</span><span class="w"> </span><span class="mi">44</span><span class="w"> </span><span class="mi">24</span><span class="w"> </span><span class="mi">08</span><span class="w"> </span><span class="no">F3</span><span class="w"> </span><span class="mi">0</span><span class="no">F</span><span class="w"> </span><span class="mi">11</span><span class="w"> </span><span class="mi">40</span><span class="w"> </span><span class="mi">04</span><span class="w"> </span><span class="mi">8</span><span class="no">B</span><span class="w"> </span><span class="mi">05</span><span class="w"> </span><span class="err">??</span><span class="w"> </span><span class="err">??</span><span class="w"> </span><span class="err">??</span><span class="w"> </span><span class="err">??</span><span class="p">)</span>
+<span class="nf">registersymbol</span><span class="p">(</span><span class="no">HIT</span><span class="p">)</span>
+
+<span class="nl">HIT:</span>
+<span class="w">  </span><span class="nf">db</span><span class="w"> </span><span class="mi">90</span><span class="w"> </span><span class="mi">90</span><span class="w"> </span><span class="mi">90</span><span class="w"> </span><span class="mi">90</span>
+
+<span class="err">[</span><span class="nf">DISABLE</span><span class="p">]</span>
+<span class="nl">HIT:</span>
+<span class="w">  </span><span class="nf">db</span><span class="w"> </span><span class="no">F3</span><span class="w"> </span><span class="mi">0</span><span class="no">F</span><span class="w"> </span><span class="mi">5</span><span class="no">C</span><span class="w"> </span><span class="no">C8</span>
+
+<span class="nf">unregistersymbol</span><span class="p">(</span><span class="no">HIT</span><span class="p">)</span>
+</code></pre></div>
+
+<p>Build 2, a fresh run, one hit before ticking (100 to 75). Ticked: two hits, the counter moves on to 2, then 3, and the health stays at 75. Unticked: 50. And the very same script works in build 1.</p>
+<h3 id="the-aob-injection-template">The AOB Injection template</h3>
+<p>Cheat Engine can write this for you: <strong>Template</strong>, <strong>AOB Injection</strong>. It chooses a signature by itself (17 bytes for <code>findme.exe+102A</code>). Always:</p>
+<ol>
+<li>Read the signature it chose.</li>
+<li>If it holds an address, put <code>??</code> there.</li>
+<li>Scan to check it is still exactly one result.</li>
+</ol>
+<h2 id="episode-7s-script-by-signature">Episode 7's script, by signature</h2>
+<p>Back to AssaultCube, and the line from episode 3: <code>dec [eax]</code> at <code>ac_client.exe+C73EF</code>. Two bytes, <code>FF 08</code>. As a signature, that is hopeless: <strong>Found: 53</strong>.</p>
+<p>Add the next instruction, the <code>lea</code>: <code>FF 08 8D 44 24 1C</code>. Six bytes. <strong>Found: 1</strong>, at <code>ac_client.exe+C73EF</code>. Found by its bytes, not by its address.</p>
+<p>Episode 7's cheat as a signature script takes a few more bytes, up to the <code>call</code> (<code>E8</code>), whose target is four wildcards. <code>[ENABLE]</code> writes two no-ops over <code>FF 08</code>; <code>[DISABLE]</code> writes <code>FF 08</code> back.</p>
+<div class="hl"><pre><span></span><code><span class="err">[</span><span class="nf">ENABLE</span><span class="p">]</span>
+<span class="nf">aobscanmodule</span><span class="p">(</span><span class="no">AMMO</span><span class="p">,</span><span class="no">ac_client.exe</span><span class="p">,</span><span class="no">FF</span><span class="w"> </span><span class="mi">08</span><span class="w"> </span><span class="mi">8</span><span class="no">D</span><span class="w"> </span><span class="mi">44</span><span class="w"> </span><span class="mi">24</span><span class="w"> </span><span class="mi">1</span><span class="no">C</span><span class="w"> </span><span class="mi">50</span><span class="w"> </span><span class="mi">51</span><span class="w"> </span><span class="mi">8</span><span class="no">B</span><span class="w"> </span><span class="no">CE</span><span class="w"> </span><span class="no">E8</span><span class="w"> </span><span class="err">??</span><span class="w"> </span><span class="err">??</span><span class="w"> </span><span class="err">??</span><span class="w"> </span><span class="err">??</span><span class="p">)</span>
+<span class="nf">registersymbol</span><span class="p">(</span><span class="no">AMMO</span><span class="p">)</span>
+
+<span class="nl">AMMO:</span>
+<span class="w">  </span><span class="nf">db</span><span class="w"> </span><span class="mi">90</span><span class="w"> </span><span class="mi">90</span>
+
+<span class="err">[</span><span class="nf">DISABLE</span><span class="p">]</span>
+<span class="nl">AMMO:</span>
+<span class="w">  </span><span class="nf">db</span><span class="w"> </span><span class="no">FF</span><span class="w"> </span><span class="mi">08</span>
+
+<span class="nf">unregistersymbol</span><span class="p">(</span><span class="no">AMMO</span><span class="p">)</span>
+</code></pre></div>
+
+<p>Ticked: fire, keep firing, and the magazine stays at 18; the script found <code>+C73EF</code> by itself. Unticked: <code>FF 08</code> is back, and every shot costs a round again. If the game is ever rebuilt, this script has a good chance of still working.</p>
+<h3 id="when-the-code-itself-changes">When the code itself changes</h3>
+<p>A signature does not survive everything. If an update changes the instructions themselves, the scan finds nothing, and Cheat Engine says so. No match means no write, so nothing gets damaged. Then you find the code again:</p>
+<ol>
+<li>Scan for the value (episode 5).</li>
+<li>Find out what writes to it (episode 6).</li>
+<li>Take a new signature (episode 7 and this one).</li>
+</ol>
+<p>If several scripts for one object broke together, its structure probably grew.</p>
+<h2 id="recap">Recap</h2>
+<p>This closes the Cheat Engine track:</p>
+<ul>
+<li>Episode 5: scan memory for a value.</li>
+<li>Episode 6: follow the code to a pointer that survives a restart, and save it in a cheat table with hotkeys.</li>
+<li>Episode 7: change the instruction itself, and wrap that change in a script with enable and disable.</li>
+<li>Episode 8: find the code by a signature, so the script survives an update.</li>
+</ul>
+<h2 id="practice">Practice</h2>
+<p>Use <code>findme.cpp</code> and <code>build_both.bat</code> (the episode's <code>lab/</code> folder, linked in the description). Keys: <code>H</code> take a hit, <code>S</code> sprint, <code>E</code> rest (build 2 only), <code>Q</code> quit.</p>
+<ol>
+<li>Build both versions: <code>build_both.bat</code> makes <code>build1\findme.exe</code> and <code>build2\findme.exe</code>. If <code>cl</code> is not on the PATH, open "x64 Native Tools Command Prompt for VS" first.</li>
+</ol>
+<p><code>bat
+   build_both.bat</code></p>
+<ol start="2">
+<li>Attach Cheat Engine to each build in turn.</li>
+<li>Write a signature that finds the <code>subss</code> of <code>sprint()</code>: <strong>Array of byte</strong>, <strong>Writable</strong> unticked.</li>
+<li>It must give exactly one result, in both builds.</li>
+<li>Check it: run each build with the word <code>answer</code>. Your one result must be the address it prints:</li>
+</ol>
+<p>```text</p>
+<blockquote>
+<p>build1\findme.exe answer
+   build 1
+   the subss of hit():    findme.exe+102A
+   the subss of sprint(): findme.exe+107A
+build2\findme.exe answer
+   build 2
+   the subss of hit():    findme.exe+108A
+   the subss of sprint(): findme.exe+10DA
+   ```</p>
+</blockquote>
+      </section>
+
+      <section class="card practice" id="practice-files" aria-labelledby="pf-h">
+        <div class="card-head"><h2 id="pf-h">Practice files</h2><a class="link" href="https://github.com/strimpel1/gh-remake/tree/main/videos/ep08-scripts-that-survive-an-update/lab" target="_blank" rel="noopener">Open the lab folder on GitHub <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+        
+        <ul class="files"><li><a href="https://github.com/strimpel1/gh-remake/blob/main/videos/ep08-scripts-that-survive-an-update/lab/ac_float_counts.txt" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l5 5v13H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 3v5h5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="fname">ac_float_counts.txt</span><span class="fkind">Saved output</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="https://github.com/strimpel1/gh-remake/blob/main/videos/ep08-scripts-that-survive-an-update/lab/build_both.bat" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l5 5v13H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 3v5h5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="fname">build_both.bat</span><span class="fkind">Build script</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="https://github.com/strimpel1/gh-remake/blob/main/videos/ep08-scripts-that-survive-an-update/lab/findme.cpp" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l5 5v13H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 3v5h5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="fname">findme.cpp</span><span class="fkind">C++ source</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="https://github.com/strimpel1/gh-remake/blob/main/videos/ep08-scripts-that-survive-an-update/lab/findme_build1.answer.txt" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l5 5v13H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 3v5h5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="fname">findme_build1.answer.txt</span><span class="fkind">Saved output</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="https://github.com/strimpel1/gh-remake/blob/main/videos/ep08-scripts-that-survive-an-update/lab/findme_build1.out.txt" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l5 5v13H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 3v5h5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="fname">findme_build1.out.txt</span><span class="fkind">Real output from the video</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="https://github.com/strimpel1/gh-remake/blob/main/videos/ep08-scripts-that-survive-an-update/lab/findme_build2.answer.txt" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l5 5v13H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 3v5h5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="fname">findme_build2.answer.txt</span><span class="fkind">Saved output</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="https://github.com/strimpel1/gh-remake/blob/main/videos/ep08-scripts-that-survive-an-update/lab/findme_build2.out.txt" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l5 5v13H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 3v5h5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="fname">findme_build2.out.txt</span><span class="fkind">Real output from the video</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul>
+        <details class="source"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Read <b>findme.cpp</b> here</span><span class="muted">129 lines</span></summary><div class="hl"><pre><span></span><span class="c1">// findme.cpp: one tiny console "game", built twice, to practise signatures on. Yours, offline, nothing to break.</span>
+<span class="c1">// Game Hacking from Scratch, episode 8.</span>
+<span class="c1">//</span>
+<span class="c1">//   Build both versions (MSVC, 64-bit):   build_both.bat</span>
+<span class="c1">//       build1\findme.exe    the game as it shipped</span>
+<span class="c1">//       build2\findme.exe    the same game after an "update": one new function (rest) and one new key</span>
+<span class="c1">//   Run:  build1\findme.exe      or      build2\findme.exe</span>
+<span class="c1">//</span>
+<span class="c1">//   H  take a hit       health = health - damage * armor      (damage is 25, armor starts at 1.0)</span>
+<span class="c1">//   S  sprint           energy = energy - cost * effort       (cost is 10, effort starts at 1.0)</span>
+<span class="c1">//   E  rest             only in build 2: health goes up by 5</span>
+<span class="c1">//   Q  quit</span>
+<span class="c1">//</span>
+<span class="c1">// Your tasks, with Cheat Engine attached to findme.exe:</span>
+<span class="c1">//   1. Find the health (Float). "Find out what writes to this address", press H. In the disassembler, the line</span>
+<span class="c1">//      with mulss shows where the multiplier lives. Add that address as a Float and set it to 0.5: a hit costs 12.5.</span>
+<span class="c1">//   2. Note the address of the subss line in build 1, then look at the same address in build 2. Different code.</span>
+<span class="c1">//   3. Write an array of bytes that finds the subss of hit() in BOTH builds, exactly once (Value Type: Array of</span>
+<span class="c1">//      byte, Writable unticked). Then do the same for the subss of sprint().</span>
+<span class="c1">//   Answer key: "findme.exe answer" prints where both instructions really are in that build. Your scan must return</span>
+<span class="c1">//   one result, and its address must be the one printed.</span>
+<span class="c1">//</span>
+<span class="c1">// "findme.exe demo" plays a fixed sequence of keys and prints every screen (that is findme_build1.out.txt and</span>
+<span class="c1">// findme_build2.out.txt).</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;conio.h&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;cstdio&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;cstring&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;windows.h&gt;</span>
+
+<span class="cp">#ifndef BUILD</span>
+<span class="cp">#define BUILD 1</span>
+<span class="cp">#endif</span>
+
+<span class="k">struct</span><span class="w"> </span><span class="nc">Player</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w">   </span><span class="n">id</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">health</span><span class="p">;</span><span class="w">      </span><span class="c1">// offset 4</span>
+<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">energy</span><span class="p">;</span><span class="w">      </span><span class="c1">// offset 8</span>
+<span class="p">};</span>
+
+<span class="c1">// volatile = always read the value from memory again, so a change made from outside shows up.</span>
+<span class="k">volatile</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">armor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.0f</span><span class="p">;</span><span class="w">       </span><span class="c1">// the multiplier of every hit</span>
+<span class="k">volatile</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">effort</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.0f</span><span class="p">;</span><span class="w">      </span><span class="c1">// the multiplier of every sprint</span>
+<span class="k">volatile</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">hits_taken</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="k">volatile</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">sprints</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+
+<span class="cp">#if BUILD == 2</span>
+<span class="c1">// The "update": one new function. It sits in front of hit(), so everything after it moves.</span>
+<span class="kr">__declspec</span><span class="p">(</span><span class="n">noinline</span><span class="p">)</span><span class="w"> </span><span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">rest</span><span class="p">(</span><span class="n">Player</span><span class="o">*</span><span class="w"> </span><span class="n">p</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">amount</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">p</span><span class="o">-&gt;</span><span class="n">health</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">p</span><span class="o">-&gt;</span><span class="n">health</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">amount</span><span class="p">;</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">p</span><span class="o">-&gt;</span><span class="n">health</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">100.0f</span><span class="p">)</span><span class="w"> </span><span class="n">p</span><span class="o">-&gt;</span><span class="n">health</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">100.0f</span><span class="p">;</span>
+<span class="p">}</span>
+<span class="cp">#endif</span>
+
+<span class="kr">__declspec</span><span class="p">(</span><span class="n">noinline</span><span class="p">)</span><span class="w"> </span><span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">hit</span><span class="p">(</span><span class="n">Player</span><span class="o">*</span><span class="w"> </span><span class="n">p</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">damage</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">p</span><span class="o">-&gt;</span><span class="n">health</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">p</span><span class="o">-&gt;</span><span class="n">health</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">damage</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">armor</span><span class="p">;</span><span class="w">       </span><span class="c1">// the line this episode is about</span>
+<span class="w">    </span><span class="n">hits_taken</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hits_taken</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="kr">__declspec</span><span class="p">(</span><span class="n">noinline</span><span class="p">)</span><span class="w"> </span><span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">sprint</span><span class="p">(</span><span class="n">Player</span><span class="o">*</span><span class="w"> </span><span class="n">p</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">cost</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">p</span><span class="o">-&gt;</span><span class="n">energy</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">p</span><span class="o">-&gt;</span><span class="n">energy</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">cost</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">effort</span><span class="p">;</span>
+<span class="w">    </span><span class="n">sprints</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sprints</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">draw</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">Player</span><span class="o">*</span><span class="w"> </span><span class="n">p</span><span class="p">,</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">home</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">home</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">COORD</span><span class="w"> </span><span class="n">top</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">};</span>
+<span class="w">        </span><span class="n">SetConsoleCursorPosition</span><span class="p">(</span><span class="n">GetStdHandle</span><span class="p">(</span><span class="n">STD_OUTPUT_HANDLE</span><span class="p">),</span><span class="w"> </span><span class="n">top</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"  FIND ME            build %d</span><span class="se">\n\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">BUILD</span><span class="p">);</span>
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"  health   %-10.2f hits taken %-6d</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">p</span><span class="o">-&gt;</span><span class="n">health</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="p">)</span><span class="n">hits_taken</span><span class="p">);</span>
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"  energy   %-10.2f sprints    %-6d</span><span class="se">\n\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">p</span><span class="o">-&gt;</span><span class="n">energy</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="p">)</span><span class="n">sprints</span><span class="p">);</span>
+<span class="cp">#if BUILD == 2</span>
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"  H hit (25)   S sprint (10)   E rest   Q quit</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
+<span class="cp">#else</span>
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"  H hit (25)   S sprint (10)   Q quit</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
+<span class="cp">#endif</span>
+<span class="p">}</span>
+
+<span class="k">static</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">key</span><span class="p">(</span><span class="n">Player</span><span class="o">*</span><span class="w"> </span><span class="n">p</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">c</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">switch</span><span class="w"> </span><span class="p">(</span><span class="n">c</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="sc">'h'</span><span class="p">:</span><span class="w"> </span><span class="n">hit</span><span class="p">(</span><span class="n">p</span><span class="p">,</span><span class="w"> </span><span class="mf">25.0f</span><span class="p">);</span><span class="w"> </span><span class="k">break</span><span class="p">;</span>
+<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="sc">'s'</span><span class="p">:</span><span class="w"> </span><span class="n">sprint</span><span class="p">(</span><span class="n">p</span><span class="p">,</span><span class="w"> </span><span class="mf">10.0f</span><span class="p">);</span><span class="w"> </span><span class="k">break</span><span class="p">;</span>
+<span class="cp">#if BUILD == 2</span>
+<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="sc">'e'</span><span class="p">:</span><span class="w"> </span><span class="n">rest</span><span class="p">(</span><span class="n">p</span><span class="p">,</span><span class="w"> </span><span class="mf">5.0f</span><span class="p">);</span><span class="w"> </span><span class="k">break</span><span class="p">;</span>
+<span class="cp">#endif</span>
+<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="sc">'q'</span><span class="p">:</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="nb">false</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="c1">// The answer key: where is the first subss (F3 0F 5C) inside a function, as module+offset?</span>
+<span class="k">static</span><span class="w"> </span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">subss_in</span><span class="p">(</span><span class="kt">void</span><span class="w"> </span><span class="p">(</span><span class="o">*</span><span class="n">fn</span><span class="p">)(</span><span class="n">Player</span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="p">)</span><span class="n">fn</span><span class="p">;</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">200</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">c</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mh">0xF3</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">c</span><span class="p">[</span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mh">0x0F</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">c</span><span class="p">[</span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">2</span><span class="p">]</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mh">0x5C</span><span class="p">)</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="p">(</span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="p">)(</span><span class="n">c</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="p">)</span><span class="n">GetModuleHandleA</span><span class="p">(</span><span class="nb">nullptr</span><span class="p">));</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="n">main</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">argc</span><span class="p">,</span><span class="w"> </span><span class="kt">char</span><span class="o">**</span><span class="w"> </span><span class="n">argv</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Player</span><span class="o">*</span><span class="w"> </span><span class="n">player</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Player</span><span class="p">{</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mf">100.0f</span><span class="p">,</span><span class="w"> </span><span class="mf">100.0f</span><span class="p">};</span><span class="w">     </span><span class="c1">// on the heap: a new address on every run</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">argc</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">strcmp</span><span class="p">(</span><span class="n">argv</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span><span class="w"> </span><span class="s">"answer"</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"build %d</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">BUILD</span><span class="p">);</span>
+<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"the subss of hit():    findme.exe+%llX</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">subss_in</span><span class="p">(</span><span class="n">hit</span><span class="p">));</span>
+<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"the subss of sprint(): findme.exe+%llX</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">subss_in</span><span class="p">(</span><span class="n">sprint</span><span class="p">));</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">argc</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">strcmp</span><span class="p">(</span><span class="n">argv</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span><span class="w"> </span><span class="s">"demo"</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">draw</span><span class="p">(</span><span class="n">player</span><span class="p">,</span><span class="w"> </span><span class="nb">false</span><span class="p">);</span>
+<span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">BUILD</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s">"hhse"</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s">"hhs"</span><span class="p">;</span><span class="w"> </span><span class="o">*</span><span class="n">k</span><span class="p">;</span><span class="w"> </span><span class="n">k</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">printf</span><span class="p">(</span><span class="s">"--- key %c</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="o">*</span><span class="n">k</span><span class="p">);</span>
+<span class="w">            </span><span class="n">key</span><span class="p">(</span><span class="n">player</span><span class="p">,</span><span class="w"> </span><span class="o">*</span><span class="n">k</span><span class="p">);</span>
+<span class="w">            </span><span class="n">draw</span><span class="p">(</span><span class="n">player</span><span class="p">,</span><span class="w"> </span><span class="nb">false</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="n">SetConsoleTitleA</span><span class="p">(</span><span class="s">"Find Me"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">system</span><span class="p">(</span><span class="s">"mode con: cols=52 lines=8"</span><span class="p">);</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(;;)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">draw</span><span class="p">(</span><span class="n">player</span><span class="p">,</span><span class="w"> </span><span class="nb">true</span><span class="p">);</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">_kbhit</span><span class="p">()</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="o">!</span><span class="n">key</span><span class="p">(</span><span class="n">player</span><span class="p">,</span><span class="w"> </span><span class="n">_getch</span><span class="p">()</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="mh">0x20</span><span class="p">))</span><span class="w"> </span><span class="k">break</span><span class="p">;</span>
+<span class="w">        </span><span class="n">Sleep</span><span class="p">(</span><span class="mi">100</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">delete</span><span class="w"> </span><span class="n">player</span><span class="p">;</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</details>
+      </section>
+
+      <section class="card tools" aria-labelledby="tools-h"><h2 id="tools-h">Tools in this episode</h2><ul class="tool-list"><li><a href="https://assault.cubers.net" target="_blank" rel="noopener"><b>AssaultCube 1.3.0.2</b><span>open-source shooter, single player, offline</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="https://github.com/cheat-engine/cheat-engine" target="_blank" rel="noopener"><b>Cheat Engine 7.7</b><span>open-source memory scanner, disassembler and auto assembler</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul></section>
+
+      <aside class="rule-note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.9-7.5-9.5V6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.5 12l2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><p><b>The one rule.</b> Everything in this series is practiced on open-source games, offline, and on programs we wrote ourselves. Never on online games, never against other players. Every change in this episode is made in the memory of our own running process and is gone when the program closes; no file of the game is modified.</p></aside>
+
+      <nav class="pager" aria-label="Episodes"><a class="pager-card prev" href="../../episodes/07-changing-the-code/index.html"><img src="../../assets/img/ep07-sm.webp" alt="" loading="lazy" width="640" height="360"><div><small>Previous</small><b>Episode 7: Stop Freezing Values: Change the Game&#x27;s Code Instead</b></div></a><a class="pager-card next" href="../../episodes/09-your-own-trainer/index.html"><img src="../../assets/img/ep09-sm.webp" alt="" loading="lazy" width="640" height="360"><div><small>Next</small><b>Episode 9: Read a Game&#x27;s Memory From Your Own C++ Program</b></div></a></nav>
+    </article>
+
+    <aside class="ep-side-col">
+      <div class="side-sticky">
+        <button class="btn btn-done" type="button" data-done="8"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Mark as complete</span></button>
+        <a class="btn btn-ghost btn-block" href="https://youtu.be/esARS-FM5jg" target="_blank" rel="noopener" data-ytlink><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 7.2a2.7 2.7 0 0 0-1.9-1.9C18 4.8 12 4.8 12 4.8s-6 0-7.7.5a2.7 2.7 0 0 0-1.9 1.9C2 8.9 2 12 2 12s0 3.1.4 4.8a2.7 2.7 0 0 0 1.9 1.9c1.7.5 7.7.5 7.7.5s6 0 7.7-.5a2.7 2.7 0 0 0 1.9-1.9c.4-1.7.4-4.8.4-4.8s0-3.1-.4-4.8z" fill="currentColor"/><path d="M10 15.2V8.8l5.2 3.2z" fill="#06191b"/></svg> Watch on YouTube</a>
+        <div class="side-box"><h3>Chapters</h3><ol class="chapters"><li><button type="button" data-seek="0"><span class="t">0:00</span><span>The script worked yesterday</span></button></li><li><button type="button" data-seek="13"><span class="t">0:13</span><span>Find the code by its bytes, not its address</span></button></li><li><button type="button" data-seek="38"><span class="t">0:38</span><span>Floats have their own instructions</span></button></li><li><button type="button" data-seek="57"><span class="t">0:57</span><span>What writes to the player&#x27;s position?</span></button></li><li><button type="button" data-seek="75"><span class="t">1:15</span><span>Load, calculate, store</span></button></li><li><button type="button" data-seek="94"><span class="t">1:34</span><span>The older family: the FPU</span></button></li><li><button type="button" data-seek="107"><span class="t">1:47</span><span>findme.exe, the practice program</span></button></li><li><button type="button" data-seek="124"><span class="t">2:04</span><span>What writes to the health?</span></button></li><li><button type="button" data-seek="141"><span class="t">2:21</span><span>The multiplier inside hit()</span></button></li><li><button type="button" data-seek="161"><span class="t">2:41</span><span>Half the damage</span></button></li><li><button type="button" data-seek="179"><span class="t">2:59</span><span>A script for one fixed address</span></button></li><li><button type="button" data-seek="194"><span class="t">3:14</span><span>Build 1: the script works</span></button></li><li><button type="button" data-seek="205"><span class="t">3:25</span><span>The update: build 2</span></button></li><li><button type="button" data-seek="215"><span class="t">3:35</span><span>The same address, a different instruction</span></button></li><li><button type="button" data-seek="235"><span class="t">3:55</span><span>Four no-ops in the wrong place</span></button></li><li><button type="button" data-seek="250"><span class="t">4:10</span><span>Illegal instruction</span></button></li><li><button type="button" data-seek="263"><span class="t">4:23</span><span>The address moved, the bytes did not</span></button></li><li><button type="button" data-seek="280"><span class="t">4:40</span><span>Array of byte scan</span></button></li><li><button type="button" data-seek="299"><span class="t">4:59</span><span>Build 2: found zero. What changed?</span></button></li><li><button type="button" data-seek="319"><span class="t">5:19</span><span>Wildcards: ?? is any byte</span></button></li><li><button type="button" data-seek="338"><span class="t">5:38</span><span>Which bytes change in a rebuild?</span></button></li><li><button type="button" data-seek="353"><span class="t">5:53</span><span>How long should a signature be?</span></button></li><li><button type="button" data-seek="369"><span class="t">6:09</span><span>aobscanmodule and registersymbol</span></button></li><li><button type="button" data-seek="388"><span class="t">6:28</span><span>One script, both builds</span></button></li><li><button type="button" data-seek="402"><span class="t">6:42</span><span>The AOB Injection template</span></button></li><li><button type="button" data-seek="417"><span class="t">6:57</span><span>AssaultCube: two bytes are not enough</span></button></li><li><button type="button" data-seek="434"><span class="t">7:14</span><span>Six bytes, exactly one result</span></button></li><li><button type="button" data-seek="446"><span class="t">7:26</span><span>Episode 7&#x27;s script, by signature</span></button></li><li><button type="button" data-seek="462"><span class="t">7:42</span><span>Ticked and unticked</span></button></li><li><button type="button" data-seek="479"><span class="t">7:59</span><span>When the code itself changes</span></button></li><li><button type="button" data-seek="496"><span class="t">8:16</span><span>Recap: the Cheat Engine track</span></button></li><li><button type="button" data-seek="513"><span class="t">8:33</span><span>Practice</span></button></li><li><button type="button" data-seek="531"><span class="t">8:51</span><span>Next: your own trainer in C++</span></button></li></ol></div>
+        <div class="side-box"><h3>Notes</h3><ol class="toc"><li><a href="#the-script-worked-yesterday">The script worked yesterday</a></li><li><a href="#floats-have-their-own-instructions">Floats have their own instructions</a></li><li><a href="#findmeexe-a-multiplier-in-plain-sight">findme.exe: a multiplier in plain sight</a></li><li><a href="#a-script-for-one-fixed-address">A script for one fixed address</a></li><li><a href="#the-update-breaks-the-script">The update breaks the script</a></li><li><a href="#the-address-moved-the-bytes-did-not">The address moved, the bytes did not</a></li><li><a href="#wildcards-and-how-long-a-signature-should-be">Wildcards, and how long a signature should be</a></li><li><a href="#aobscanmodule-and-registersymbol">aobscanmodule and registersymbol</a></li><li><a href="#episode-7s-script-by-signature">Episode 7&#x27;s script, by signature</a></li><li><a href="#recap">Recap</a></li><li><a href="#practice">Practice</a></li></ol></div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+</main>
+<footer class="footer">
+  <div class="wrap footer-in">
+    <div class="footer-brand">
+      <a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span class="brand-text"><b>Game Hacking</b><small>from Scratch</small></span></a>
+      <p>A video course by <a href="https://www.youtube.com/@PixelCode_Academy" target="_blank" rel="noopener">PixelCode Academy</a>. Practiced only on open-source games played offline and on programs written for the course.</p>
+    </div>
+    <div class="footer-cols">
+      <div><h4>Course</h4><a href="../../course/index.html">All episodes</a><a href="../../setup/index.html">Setup and tools</a><a href="../../index.html#rule">The one rule</a></div>
+      <div><h4>Watch</h4><a href="https://www.youtube.com/playlist?list=PLXykfKldGTDs" target="_blank" rel="noopener">YouTube playlist</a><a href="https://www.youtube.com/@PixelCode_Academy" target="_blank" rel="noopener">PixelCode Academy</a></div>
+      <div><h4>Code</h4><a href="https://github.com/strimpel1/gh-remake" target="_blank" rel="noopener">Practice programs on GitHub</a><a href="../../he/index.html" lang="he">שיעורים בעברית</a></div>
+    </div>
+  </div>
+  <div class="wrap footer-base"><span>© 2026 PixelCode Academy</span><span>For learning on your own machine. Never online games, never other players.</span></div>
+</footer>
+<div class="search" id="search" hidden>
+  <div class="search-panel" role="dialog" aria-modal="true" aria-label="Search episodes">
+    <div class="search-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><input type="search" placeholder="Search episodes, topics, Windows calls..." autocomplete="off" aria-label="Search"><kbd>Esc</kbd></div>
+    <ul class="search-results" role="listbox"></ul>
+  </div>
+</div>
+<script>window.GHROOT="../../";</script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/site.js" defer></script>
+</body>
+</html>

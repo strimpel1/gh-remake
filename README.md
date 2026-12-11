@@ -2,7 +2,7 @@
 
 A game-hacking and reverse-engineering curriculum, rebuilt as two things:
 
-- **`site/`**: a Hebrew lesson site. Open `site/index.html`. Lessons are written in `site/_source/<track>/*.md` and built with `python site/_source/build.py`.
+- **`site/`**: the course website, https://strimpel1.github.io/gh-remake/ . Built from the episodes themselves (`YOUTUBE.md`, `SCRIPT.md`, `lab/`, thumbnails) plus the written notes in `site/_course/notes/epNN.md`: `python site/_course/build_site.py` (needs `pip install markdown pygments pillow`). Settings, including an optional paid offer, are in `site/_course/site.json`. The older Hebrew lessons are under `site/he/` (`python site/_source/build.py`).
 - **`videos/`**: short English explainer videos, one folder per lesson. Finished files are in `videos/<name>/renders/*.mp4`.
 - **`videos/ep*/`**: *Game Hacking from Scratch*, the long YouTube series (8-10 minutes an episode). Each episode merges two lessons and is built around real captures: an open-source game running offline, Cheat Engine attached to it, and the output of small C++ programs. Renders go to the channel, not the repo.
 - **`lab/`**: the capture workflow for those episodes (see `lab/README.md`).
@@ -11,7 +11,7 @@ A game-hacking and reverse-engineering curriculum, rebuilt as two things:
 
 ## Watch
 
-The Hebrew site is published at https://strimpel1.github.io/gh-remake/ and each lesson page plays its video.
+The course site is published at https://strimpel1.github.io/gh-remake/ (each episode page plays its YouTube video once it is public). The Hebrew lessons are at https://strimpel1.github.io/gh-remake/he/ .
 
 | Video | File |
 |---|---|

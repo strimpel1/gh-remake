@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Episode 9: Read a Game&#x27;s Memory From Your Own C++ Program | Game Hacking from Scratch</title>
+<meta name="description" content="No Cheat Engine this time: a small C++ program of our own finds a game, opens it and reads its health and ammo live, with four Windows calls. First on a practice program, Target, that prints its own addresses, so every number the reader prints can be checked. Then on a real open-source game running ">
+<link rel="canonical" href="https://strimpel1.github.io/gh-remake/episodes/09-your-own-trainer/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Episode 9: Read a Game&#x27;s Memory From Your Own C++ Program | Game Hacking from Scratch">
+<meta property="og:description" content="No Cheat Engine this time: a small C++ program of our own finds a game, opens it and reads its health and ammo live, with four Windows calls. First on a practice program, Target, that prints its own addresses, so every number the reader prints can be checked. Then on a real open-source game running ">
+<meta property="og:image" content="https://strimpel1.github.io/gh-remake/assets/img/ep09.webp">
+<meta property="og:url" content="https://strimpel1.github.io/gh-remake/episodes/09-your-own-trainer/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#06191b">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/Inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css">
+<link rel="stylesheet" href="../../assets/css/code.css">
+
+</head>
+<body class="episode">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar" id="top">
+  <div class="wrap topbar-in">
+    <a class="brand" href="../../index.html" aria-label="Game Hacking from Scratch, home">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span class="brand-text"><b>Game Hacking</b><small>from Scratch</small></span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="../../course/index.html">Course</a>
+      <a href="../../setup/index.html">Setup</a>
+      <a href="../../index.html#rule">The rule</a>
+      <a href="../../index.html#faq">FAQ</a>
+      <a href="https://www.youtube.com/playlist?list=PLXykfKldGTDs" target="_blank" rel="noopener">YouTube <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </nav>
+    <div class="top-actions">
+      <button class="search-btn" type="button" data-search aria-label="Search episodes"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Search</span><kbd>Ctrl K</kbd></button>
+      <a class="btn btn-sm btn-primary" href="../../course/index.html" data-continue>Start free</a>
+      <button class="menu-btn" type="button" aria-label="Menu" aria-controls="nav" aria-expanded="false" data-menu><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<section class="ep-hero">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a><span>/</span><a href="../../course/index.html">Course</a><span>/</span><a href="../../course/index.html#arc-3">Arc 3: Your Own Trainer</a></nav>
+    <div class="ep-eyebrow">Episode 9<span class="sep"></span>Your Own Trainer</div>
+    <h1>Read a Game&#x27;s Memory From Your Own C++ Program</h1>
+    <p class="lead">No Cheat Engine this time: a small C++ program of our own finds a game, opens it and reads its health and ammo live, with four Windows calls. First on a practice program, Target, that prints its own addresses, so every number the reader prints can be checked. Then on a real open-source game running offline, through the pointer chain from episode 6, one read per pair of brackets. On the way, the classic mistake of a 64-bit program reading a 32-bit game: an 8-byte variable for a 4-byte pointer, the garbage address it builds, and what GetLastError says about it.</p>
+    <ul class="meta">
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>8:56</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span data-date="2027-01-14T16:00:00+02:00">Premieres Jan 14, 2027</span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>3 practice programs</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l5 5v13H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 3v5h5" fill="none" stroke="currentColor" stroke-width="2"/></svg>7 lab files</li>
+    </ul>
+  </div>
+</section>
+
+<section class="ep-main">
+  <div class="wrap ep-grid">
+    <article class="ep-article">
+      <div class="player" data-player data-video="ZQiMmZAuN6Q" data-publish="2027-01-14T16:00:00+02:00">
+        <img src="../../assets/img/ep09.webp" alt="Episode 9 thumbnail" width="1280" height="720">
+        <button class="play" type="button" aria-label="Play episode 9"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></button>
+        <div class="premiere-card"><div><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="2"/></svg><b>Premieres on YouTube</b><span data-premiere>Jan 14, 2027</span>
+        <small>Read the notes and build the practice program now.</small>
+        <a class="btn btn-sm btn-ghost" href="https://www.youtube.com/@PixelCode_Academy?sub_confirmation=1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 7.2a2.7 2.7 0 0 0-1.9-1.9C18 4.8 12 4.8 12 4.8s-6 0-7.7.5a2.7 2.7 0 0 0-1.9 1.9C2 8.9 2 12 2 12s0 3.1.4 4.8a2.7 2.7 0 0 0 1.9 1.9c1.7.5 7.7.5 7.7.5s6 0 7.7-.5a2.7 2.7 0 0 0 1.9-1.9c.4-1.7.4-4.8.4-4.8s0-3.1-.4-4.8z" fill="currentColor"/><path d="M10 15.2V8.8l5.2 3.2z" fill="#06191b"/></svg> Subscribe to get it</a></div></div>
+      </div>
+
+      <section class="card learn" aria-labelledby="learn-h">
+        <h2 id="learn-h">In this episode</h2>
+        <ul class="ticks two"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>The four jobs behind every memory reader: find the process, open it, find its base, read</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>CreateToolhelp32Snapshot, Process32FirstW and Process32NextW: finding a process by its file name and keeping its process ID</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>OpenProcess with one right, PROCESS_VM_READ, and running as the normal user</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Module32FirstW and modBaseAddr: where the EXE is loaded, and why TH32CS_SNAPMODULE32 is needed when a 64-bit program looks at a 32-bit game</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Base plus offset: the same program at a different base after a rebuild</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>ReadProcessMemory: handle, address, variable, size</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>A static pointer to a heap player, read from another program and checked against the target&#x27;s own screen</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>The 8-byte pointer mistake in a 32-bit game, the garbage address it builds, and the fix: uint32_t</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>GetLastError and FormatMessage: error 998 and error 299, in Windows&#x27; own words</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>The pointer chain [[[ac_client.exe+17E0A8]+364]+14] evaluated by hand, then read live while playing</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>The errors you will meet: the game not running, the wrong name (window title versus file name), the game closing</span></li></ul>
+      </section>
+
+      <section class="notes prose" id="notes" aria-label="Lesson notes">
+        <div class="notes-head"><div class="eyebrow">Lesson notes</div><span class="muted">The same lesson as the video, in text.</span></div>
+        <h2 id="your-own-program-instead-of-cheat-engine">Your own program instead of Cheat Engine</h2>
+<p>Until now, Cheat Engine read the game for you. In this episode you write a small C++ program that does it: it finds AssaultCube (running offline), reads the magazine straight out of the game's memory, and prints the new count every time you fire.</p>
+<p>Before Cheat Engine showed you a single value, it did four jobs. Each one is a Windows call, or a pair of calls:</p>
+<ol>
+<li>Find the game in the list of running processes.</li>
+<li>Open it.</li>
+<li>Find where the game's EXE sits in memory.</li>
+<li>Read.</li>
+</ol>
+<blockquote class="callout callout-note">
+<p><strong>Note:</strong> All addresses and offsets in these notes are hexadecimal, as in the episode: <code>player+10</code> means 0x10 bytes past the player.</p>
+<p><strong>Note:</strong> The series' one rule: everything is practiced on open-source games, offline, and on programs we wrote ourselves. Never on online games, never against other players. The reader in this episode only reads: it opens the game with <code>PROCESS_VM_READ</code> and cannot change a byte of it.</p>
+</blockquote>
+<h2 id="two-targets-target-first-then-the-game">Two targets: Target first, then the game</h2>
+<p>You do everything twice. First on a practice program, Target (<code>target.cpp</code>), where nothing is hidden because it prints its own addresses. Then on the game.</p>
+<p>Target has the same shape as the game: a player on the heap, and one static pointer to it, <code>g_player</code>.</p>
+<div class="hl"><pre><span></span><code><span class="k">struct</span><span class="w"> </span><span class="nc">Player</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="n">name</span><span class="p">[</span><span class="mi">16</span><span class="p">];</span><span class="w">   </span><span class="c1">// +00</span>
+<span class="w">    </span><span class="kt">int</span><span class="w">  </span><span class="n">health</span><span class="p">;</span><span class="w">     </span><span class="c1">// +10</span>
+<span class="w">    </span><span class="kt">int</span><span class="w">  </span><span class="n">ammo</span><span class="p">;</span><span class="w">       </span><span class="c1">// +14</span>
+<span class="w">    </span><span class="kt">int</span><span class="w">  </span><span class="n">coins</span><span class="p">;</span><span class="w">      </span><span class="c1">// +18</span>
+<span class="p">};</span>
+
+<span class="c1">// The static pointer: it lives inside target.exe, at the same offset on every run.</span>
+<span class="c1">// The player it points to is on the heap: a new address on every run.</span>
+<span class="n">Player</span><span class="o">*</span><span class="w"> </span><span class="n">g_player</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">nullptr</span><span class="p">;</span>
+</code></pre></div>
+
+<p>Target prints where <code>g_player</code> is (<code>target.exe+25B80</code>) and what it holds: the player's address, 8 bytes.</p>
+<h2 id="job-1-find-the-process-by-its-name">Job 1: find the process by its name</h2>
+<p><code>CreateToolhelp32Snapshot</code> takes a snapshot of every running process. <code>Process32FirstW</code> gives the first entry, <code>Process32NextW</code> the next one, until the list runs out.</p>
+<p>Each entry carries <code>szExeFile</code>, the file name, and the process ID. You compare the name, ignoring upper and lower case (<code>_wcsicmp</code>). When it matches, you keep the process ID (<code>th32ProcessID</code>) and stop.</p>
+<div class="hl"><pre><span></span><code><span class="c1">// 1. Find the process by its file name: walk a snapshot of every running process.</span>
+<span class="n">DWORD</span><span class="w"> </span><span class="nf">find_pid</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">wchar_t</span><span class="o">*</span><span class="w"> </span><span class="n">exe</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">HANDLE</span><span class="w"> </span><span class="n">snap</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">CreateToolhelp32Snapshot</span><span class="p">(</span><span class="n">TH32CS_SNAPPROCESS</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
+<span class="w">    </span><span class="n">PROCESSENTRY32W</span><span class="w"> </span><span class="n">pe</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{};</span>
+<span class="w">    </span><span class="n">pe</span><span class="p">.</span><span class="n">dwSize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">pe</span><span class="p">);</span>
+<span class="w">    </span><span class="n">DWORD</span><span class="w"> </span><span class="n">pid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">Process32FirstW</span><span class="p">(</span><span class="n">snap</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">pe</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">do</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">_wcsicmp</span><span class="p">(</span><span class="n">pe</span><span class="p">.</span><span class="n">szExeFile</span><span class="p">,</span><span class="w"> </span><span class="n">exe</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">pid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pe</span><span class="p">.</span><span class="n">th32ProcessID</span><span class="p">;</span><span class="w"> </span><span class="k">break</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">Process32NextW</span><span class="p">(</span><span class="n">snap</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">pe</span><span class="p">));</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">CloseHandle</span><span class="p">(</span><span class="n">snap</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">pid</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<h2 id="job-2-open-it-with-one-right">Job 2: open it, with one right</h2>
+<p><code>OpenProcess</code> takes the process ID and returns a handle: your ticket into that process. Every later call takes it. The first argument says what the ticket allows. The reader asks for one right, <code>PROCESS_VM_READ</code>: read memory, nothing else.</p>
+<div class="hl"><pre><span></span><code><span class="n">HANDLE</span><span class="w"> </span><span class="n">h</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">OpenProcess</span><span class="p">(</span><span class="n">PROCESS_VM_READ</span><span class="p">,</span><span class="w"> </span><span class="n">FALSE</span><span class="p">,</span><span class="w"> </span><span class="n">pid</span><span class="p">);</span><span class="w">               </span><span class="c1">// 2. open it: read memory, nothing else</span>
+</code></pre></div>
+
+<p>Ask only for what you use. A handle that can only read cannot change a byte of the game, even by mistake. Writing needs other rights (<code>PROCESS_VM_WRITE</code>), which come in the next episode. And the reader runs as the normal user, not as administrator, like Cheat Engine in this series.</p>
+<h2 id="job-3-where-is-the-exe-loaded">Job 3: where is the EXE loaded?</h2>
+<p>A second snapshot, this time of the modules inside one process: its EXE and every DLL it loaded. <code>Module32FirstW</code>, <code>Module32NextW</code>, compare the module's name, and keep <code>modBaseAddr</code>, the base address.</p>
+<div class="hl"><pre><span></span><code><span class="kt">uintptr_t</span><span class="w"> </span><span class="nf">module_base</span><span class="p">(</span><span class="n">DWORD</span><span class="w"> </span><span class="n">pid</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">wchar_t</span><span class="o">*</span><span class="w"> </span><span class="n">name</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">HANDLE</span><span class="w"> </span><span class="n">snap</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">CreateToolhelp32Snapshot</span><span class="p">(</span><span class="n">TH32CS_SNAPMODULE</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">TH32CS_SNAPMODULE32</span><span class="p">,</span><span class="w"> </span><span class="n">pid</span><span class="p">);</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">snap</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">INVALID_HANDLE_VALUE</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="n">MODULEENTRY32W</span><span class="w"> </span><span class="n">me</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{};</span>
+<span class="w">    </span><span class="n">me</span><span class="p">.</span><span class="n">dwSize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">me</span><span class="p">);</span>
+<span class="w">    </span><span class="kt">uintptr_t</span><span class="w"> </span><span class="n">base</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">Module32FirstW</span><span class="p">(</span><span class="n">snap</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">me</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">do</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">_wcsicmp</span><span class="p">(</span><span class="n">me</span><span class="p">.</span><span class="n">szModule</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">base</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">uintptr_t</span><span class="p">)</span><span class="n">me</span><span class="p">.</span><span class="n">modBaseAddr</span><span class="p">;</span><span class="w"> </span><span class="k">break</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">Module32NextW</span><span class="p">(</span><span class="n">snap</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">me</span><span class="p">));</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">CloseHandle</span><span class="p">(</span><span class="n">snap</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">base</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>Notice the two flags. The reader is 64-bit; the game is 32-bit. <code>modules.exe</code>, a small test in the lab folder, lists the game's modules both ways:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Flags</th>
+<th>Modules seen</th>
+<th><code>SDL2.dll</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>TH32CS_SNAPMODULE</code></td>
+<td>7</td>
+<td>missing</td>
+</tr>
+<tr>
+<td><code>TH32CS_SNAPMODULE \| TH32CS_SNAPMODULE32</code></td>
+<td>95</td>
+<td>listed</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>SDL2.dll</code> is a DLL the game loaded. (The lab output notes that the counts can differ a little between runs.)</p>
+<p>Why look the base up at all? An offset only means something next to a base, and Windows can load a program at a different base. The same Target was loaded at <code>0x7FF711E90000</code> in the capture run and at <code>0x7FF61C5C0000</code> after a rebuild; <code>+25B80</code> was the same in both. AssaultCube has no dynamic base (episode 4): it always sits at <code>0x400000</code>. The reader asks every time.</p>
+<h2 id="job-4-readprocessmemory-on-target">Job 4: ReadProcessMemory, on Target</h2>
+<p><code>ReadProcessMemory</code> takes the handle, an address in the other process, a variable in yours, and a size in bytes. It copies those bytes across. If it cannot, it returns false, and then you ask why.</p>
+<div class="hl"><pre><span></span><code><span class="c1">// 4. Copy n bytes from an address in the other process into our own variable.</span>
+<span class="kt">bool</span><span class="w"> </span><span class="nf">read</span><span class="p">(</span><span class="n">HANDLE</span><span class="w"> </span><span class="n">h</span><span class="p">,</span><span class="w"> </span><span class="kt">uintptr_t</span><span class="w"> </span><span class="n">addr</span><span class="p">,</span><span class="w"> </span><span class="kt">void</span><span class="o">*</span><span class="w"> </span><span class="n">out</span><span class="p">,</span><span class="w"> </span><span class="kt">size_t</span><span class="w"> </span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ReadProcessMemory</span><span class="p">(</span><span class="n">h</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="n">LPCVOID</span><span class="p">)</span><span class="n">addr</span><span class="p">,</span><span class="w"> </span><span class="n">out</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="nb">nullptr</span><span class="p">))</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span>
+<span class="w">    </span><span class="n">fail</span><span class="p">(</span><span class="s">"ReadProcessMemory"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"  (%zu bytes at %llX)</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="p">)</span><span class="n">addr</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="nb">false</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>For Target: read 8 bytes at base <code>+25B80</code>, which is the player. Then 4 bytes at <code>player+10</code>, the health, and at <code>player+14</code>, the ammo. Ten times a second, printing a line whenever something changed.</p>
+<p>Start Target, then the reader with the name <code>target.exe</code>. Process ID 40608, the same as Target says. The same base, the same player, health 100, ammo 30. Press H in Target and the reader prints 90 a moment later; F twice, and it prints 29, 28:</p>
+<div class="hl"><pre><span></span><code>lab&gt; reader.exe target.exe
+1. target.exe: process id 40608
+2. opened with PROCESS_VM_READ
+3. target.exe is loaded at 7FF711E90000
+[target.exe+25B80] = 00000135E794EFB0
+  health 100   ammo  30
+  health  90   ammo  30
+  health  90   ammo  29
+  health  90   ammo  28
+</code></pre></div>
+
+<p>The player is read into a <code>uintptr_t</code>. Target is a 64-bit program, so its pointers are 8 bytes. The reader is 64-bit too, and <code>uintptr_t</code> is 8 bytes. Same size, so it fits.</p>
+<h2 id="the-same-code-pointed-at-the-game-the-8-byte-mistake">The same code, pointed at the game: the 8-byte mistake</h2>
+<p>Now copy the target's code, change the name to <code>ac_client.exe</code>, and the offsets to the ones from episode 6: the player at <code>ac_client.exe+17E0A8</code>, the health at <code>player+EC</code>, and the magazine through the weapon. And leave <code>uintptr_t</code> as it was. (<code>build.bat</code> builds this version on purpose as <code>reader_mistake.exe</code>.)</p>
+<div class="hl"><pre><span></span><code>lab&gt; reader_mistake.exe ac_client.exe
+1. ac_client.exe: process id 32092
+2. opened with PROCESS_VM_READ
+3. ac_client.exe is loaded at 400000
+[ac_client.exe+17E0A8] = 00000000007F6208
+[player+364]           = 007E5140007E5140
+ReadProcessMemory failed: error 998
+  Invalid access to memory location.
+  (8 bytes at 7E5140007E5154)
+</code></pre></div>
+
+<p>The first line looks right: the player, <code>0x7F6208</code>, with zeros in front. The second does not: <code>7E5140</code> twice in a row. And the next read fails.</p>
+<p>AssaultCube is 32-bit: its pointers are 4 bytes. An 8-byte variable takes the pointer and the 4 bytes after it. After the player pointer, those happen to be zero, so the first read looked right by luck. After the weapon pointer, the next 4 bytes hold the weapon again. Glued together, they make an address that does not exist.</p>
+<p>So <code>ReadProcessMemory</code> returned false. <code>GetLastError</code> says why, as a number: <code>998</code>. <code>FormatMessage</code> turns that number into Windows' own words: invalid access to memory location.</p>
+<p>The fix is one word: <code>uint32_t</code>, 4 bytes, exactly the size of the game's pointers. The target keeps its <code>uintptr_t</code>, because its pointers really are 8 bytes.</p>
+<div class="hl"><pre><span></span><code><span class="c1">// AssaultCube is a 32-bit game: every pointer in it is 4 bytes.</span>
+<span class="cp">#ifdef MISTAKE</span>
+<span class="k">typedef</span><span class="w"> </span><span class="kt">uintptr_t</span><span class="w"> </span><span class="n">gameptr</span><span class="p">;</span><span class="w">     </span><span class="c1">// the mistake: 8 bytes. A copy of the target's code, unchanged</span>
+<span class="cp">#else</span>
+<span class="k">typedef</span><span class="w"> </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">gameptr</span><span class="p">;</span><span class="w">      </span><span class="c1">// right: 4 bytes, the size of the game's own pointers</span>
+<span class="cp">#endif</span>
+</code></pre></div>
+
+<h2 id="the-pointer-chain-read-live">The pointer chain, read live</h2>
+<p>Run the fixed reader. The player is <code>007F6208</code>, now in eight digits, 4 bytes. Then the weapon and the magazine's address. Health 100, magazine 20, exactly what the game shows.</p>
+<div class="hl"><pre><span></span><code>[ac_client.exe+17E0A8] = 007F6208
+[player+364]           = 007E5140
+[weapon+14]            = 007F6348
+  health 100   magazine  20
+</code></pre></div>
+
+<p>The chain <code>[[[ac_client.exe+17E0A8]+364]+14]</code> has three pairs of brackets: three reads, from the inside out.</p>
+<ol>
+<li><code>0x400000 + 0x17E0A8</code> holds the player.</li>
+<li><code>player+364</code> holds the weapon.</li>
+<li><code>weapon+14</code> holds where the magazine is.</li>
+<li>One last read there: 20.</li>
+</ol>
+<p>Now play. Every round you fire, the reader prints the new count a moment after the game. When the magazine is empty, the game reloads and the reader shows 20 again. Nothing hit the player in this run, so the health stays at 100.</p>
+<h2 id="the-errors-you-will-meet">The errors you will meet</h2>
+<ul>
+<li><strong>The game is not running yet.</strong> No process has that name: <code>ac_client.exe is not running</code>.</li>
+<li><strong>The name is wrong.</strong> AssaultCube is the window's title, but the file is <code>ac_client.exe</code>. The snapshot compares file names: the names in Task Manager's Details tab. <code>reader.exe AssaultCube.exe</code> finds nothing.</li>
+<li><strong>The game closes under the reader.</strong> The next read fails: error <code>299</code>, only part of a <code>ReadProcessMemory</code> or <code>WriteProcessMemory</code> request was completed. The reader prints the reason and stops.</li>
+</ul>
+<h2 id="recap">Recap</h2>
+<ul>
+<li>Find the process in a snapshot.</li>
+<li>Open it with only the rights you use.</li>
+<li>Find the module's base.</li>
+<li>Read, one pair of brackets at a time, into variables the size of the game's pointers.</li>
+<li>When a call fails, ask <code>GetLastError</code>.</li>
+</ul>
+<h2 id="practice">Practice</h2>
+<ol>
+<li>Build the lab programs with <code>build.bat</code> (MSVC, 64-bit). It builds <code>target.exe</code>, <code>reader.exe</code>, <code>reader_mistake.exe</code> and <code>modules.exe</code>.</li>
+<li>Start <code>target.exe</code>, then run <code>reader.exe target.exe</code> in a second console. Every number must match Target's own screen: process ID, base, player, health and ammo. (If your build of Target prints another <code>g_player</code> offset than <code>+25B80</code>, pass it as a second argument.)</li>
+<li>Change <code>reader.cpp</code> so the reader also prints the coins at <code>player+18</code>. Target's screen shows the coins and their address, so you can check your answer.</li>
+<li>In the game, make the reader print the reserve ammo at <code>player+11C</code>. The HUD shows 40.</li>
+</ol>
+      </section>
+
+      <section class="card practice" id="practice-files" aria-labelledby="pf-h">
+        <div class="card-head"><h2 id="pf-h">Practice files</h2><a class="link" href="https://github.com/strimpel1/gh-remake/tree/main/videos/ep09-your-own-trainer/lab" target="_blank" rel="noopener">Open the lab folder on GitHub <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+        <p class="practice-task">Build the lab programs with build.bat (MSVC, 64-bit), start target.exe, then run &quot;reader.exe target.exe&quot;: every number must match Target&#x27;s own screen. Then make the reader print the coins at player+18 (Target shows the right answer), and in the game, the reserve ammo at player+11C (the HUD shows it).</p>
+        <ul class="files"><li><a href="https://github.com/strimpel1/gh-remake/blob/main/videos/ep09-your-own-trainer/lab/build.bat" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l5 5v13H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 3v5h5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="fname">build.bat</span><span class="fkind">Build script</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="https://github.com/strimpel1/gh-remake/blob/main/videos/ep09-your-own-trainer/lab/modules.cpp" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l5 5v13H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 3v5h5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="fname">modules.cpp</span><span class="fkind">C++ source</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="https://github.com/strimpel1/gh-remake/blob/main/videos/ep09-your-own-trainer/lab/modules.out.txt" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l5 5v13H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 3v5h5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="fname">modules.out.txt</span><span class="fkind">Real output from the video</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="https://github.com/strimpel1/gh-remake/blob/main/videos/ep09-your-own-trainer/lab/reader.cpp" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l5 5v13H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 3v5h5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="fname">reader.cpp</span><span class="fkind">C++ source</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="https://github.com/strimpel1/gh-remake/blob/main/videos/ep09-your-own-trainer/lab/reader.out.txt" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l5 5v13H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 3v5h5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="fname">reader.out.txt</span><span class="fkind">Real output from the video</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="https://github.com/strimpel1/gh-remake/blob/main/videos/ep09-your-own-trainer/lab/target.cpp" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l5 5v13H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 3v5h5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="fname">target.cpp</span><span class="fkind">C++ source</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="https://github.com/strimpel1/gh-remake/blob/main/videos/ep09-your-own-trainer/lab/target.out.txt" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l5 5v13H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 3v5h5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="fname">target.out.txt</span><span class="fkind">Real output from the video</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul>
+        <details class="source"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Read <b>reader.cpp</b> here</span><span class="muted">152 lines</span></summary><div class="hl"><pre><span></span><span class="c1">// reader.cpp: read another program's memory from your own program, with four Windows calls.</span>
+<span class="c1">// Game Hacking from Scratch, episode 9. It only reads: it never writes a byte.</span>
+<span class="c1">//</span>
+<span class="c1">//   Build (MSVC, 64-bit):   build.bat        (also builds reader_mistake.exe: the 8-byte pointer mistake, on purpose)</span>
+<span class="c1">//</span>
+<span class="c1">//   reader.exe target.exe [offset]   the practice target. offset: the "g_player is at target.exe+..." it prints</span>
+<span class="c1">//                                    (only needed if your build of target.exe prints another one than mine)</span>
+<span class="c1">//   reader.exe ac_client.exe         AssaultCube 1.3.0.2, single player, offline. A 32-bit game: 4-byte pointers.</span>
+<span class="c1">//</span>
+<span class="c1">// It prints a line whenever a value changes. Ctrl+C quits.</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;windows.h&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;tlhelp32.h&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;cstdint&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;cstdio&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;cwchar&gt;</span>
+
+<span class="k">const</span><span class="w"> </span><span class="kt">uintptr_t</span><span class="w"> </span><span class="n">TARGET_OFFSET</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x25B80</span><span class="p">;</span><span class="w">   </span><span class="c1">// from target.exe's own screen: "g_player is at target.exe+..."</span>
+
+<span class="c1">// 1. Find the process by its file name: walk a snapshot of every running process.</span>
+<span class="n">DWORD</span><span class="w"> </span><span class="nf">find_pid</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">wchar_t</span><span class="o">*</span><span class="w"> </span><span class="n">exe</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">HANDLE</span><span class="w"> </span><span class="n">snap</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">CreateToolhelp32Snapshot</span><span class="p">(</span><span class="n">TH32CS_SNAPPROCESS</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
+<span class="w">    </span><span class="n">PROCESSENTRY32W</span><span class="w"> </span><span class="n">pe</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{};</span>
+<span class="w">    </span><span class="n">pe</span><span class="p">.</span><span class="n">dwSize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">pe</span><span class="p">);</span>
+<span class="w">    </span><span class="n">DWORD</span><span class="w"> </span><span class="n">pid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">Process32FirstW</span><span class="p">(</span><span class="n">snap</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">pe</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">do</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">_wcsicmp</span><span class="p">(</span><span class="n">pe</span><span class="p">.</span><span class="n">szExeFile</span><span class="p">,</span><span class="w"> </span><span class="n">exe</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">pid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pe</span><span class="p">.</span><span class="n">th32ProcessID</span><span class="p">;</span><span class="w"> </span><span class="k">break</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">Process32NextW</span><span class="p">(</span><span class="n">snap</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">pe</span><span class="p">));</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">CloseHandle</span><span class="p">(</span><span class="n">snap</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">pid</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="c1">// 3. Find where a module (here: the .exe itself) is loaded in that process.</span>
+<span class="c1">//    SNAPMODULE32 as well: our reader is 64-bit, the game is 32-bit.</span>
+<span class="kt">uintptr_t</span><span class="w"> </span><span class="nf">module_base</span><span class="p">(</span><span class="n">DWORD</span><span class="w"> </span><span class="n">pid</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">wchar_t</span><span class="o">*</span><span class="w"> </span><span class="n">name</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">HANDLE</span><span class="w"> </span><span class="n">snap</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">CreateToolhelp32Snapshot</span><span class="p">(</span><span class="n">TH32CS_SNAPMODULE</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">TH32CS_SNAPMODULE32</span><span class="p">,</span><span class="w"> </span><span class="n">pid</span><span class="p">);</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">snap</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">INVALID_HANDLE_VALUE</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="n">MODULEENTRY32W</span><span class="w"> </span><span class="n">me</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{};</span>
+<span class="w">    </span><span class="n">me</span><span class="p">.</span><span class="n">dwSize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">me</span><span class="p">);</span>
+<span class="w">    </span><span class="kt">uintptr_t</span><span class="w"> </span><span class="n">base</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">Module32FirstW</span><span class="p">(</span><span class="n">snap</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">me</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">do</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">_wcsicmp</span><span class="p">(</span><span class="n">me</span><span class="p">.</span><span class="n">szModule</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">base</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">uintptr_t</span><span class="p">)</span><span class="n">me</span><span class="p">.</span><span class="n">modBaseAddr</span><span class="p">;</span><span class="w"> </span><span class="k">break</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">Module32NextW</span><span class="p">(</span><span class="n">snap</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">me</span><span class="p">));</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">CloseHandle</span><span class="p">(</span><span class="n">snap</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">base</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="c1">// What went wrong: GetLastError's number, and Windows' own words for it.</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">fail</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">what</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">DWORD</span><span class="w"> </span><span class="n">err</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">GetLastError</span><span class="p">();</span>
+<span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="n">text</span><span class="p">[</span><span class="mi">256</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">""</span><span class="p">;</span>
+<span class="w">    </span><span class="n">FormatMessageA</span><span class="p">(</span><span class="n">FORMAT_MESSAGE_FROM_SYSTEM</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">FORMAT_MESSAGE_IGNORE_INSERTS</span><span class="p">,</span><span class="w"> </span><span class="nb">nullptr</span><span class="p">,</span><span class="w"> </span><span class="n">err</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">text</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">text</span><span class="p">),</span><span class="w"> </span><span class="nb">nullptr</span><span class="p">);</span>
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"%s failed: error %lu</span><span class="se">\n</span><span class="s">  %s"</span><span class="p">,</span><span class="w"> </span><span class="n">what</span><span class="p">,</span><span class="w"> </span><span class="n">err</span><span class="p">,</span><span class="w"> </span><span class="n">text</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="c1">// 4. Copy n bytes from an address in the other process into our own variable.</span>
+<span class="kt">bool</span><span class="w"> </span><span class="nf">read</span><span class="p">(</span><span class="n">HANDLE</span><span class="w"> </span><span class="n">h</span><span class="p">,</span><span class="w"> </span><span class="kt">uintptr_t</span><span class="w"> </span><span class="n">addr</span><span class="p">,</span><span class="w"> </span><span class="kt">void</span><span class="o">*</span><span class="w"> </span><span class="n">out</span><span class="p">,</span><span class="w"> </span><span class="kt">size_t</span><span class="w"> </span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ReadProcessMemory</span><span class="p">(</span><span class="n">h</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="n">LPCVOID</span><span class="p">)</span><span class="n">addr</span><span class="p">,</span><span class="w"> </span><span class="n">out</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="nb">nullptr</span><span class="p">))</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span>
+<span class="w">    </span><span class="n">fail</span><span class="p">(</span><span class="s">"ReadProcessMemory"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"  (%zu bytes at %llX)</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="p">)</span><span class="n">addr</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="nb">false</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="c1">// The practice target is a 64-bit program: its pointers are 8 bytes, like our uintptr_t.</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">watch_target</span><span class="p">(</span><span class="n">HANDLE</span><span class="w"> </span><span class="n">h</span><span class="p">,</span><span class="w"> </span><span class="kt">uintptr_t</span><span class="w"> </span><span class="n">base</span><span class="p">,</span><span class="w"> </span><span class="kt">uintptr_t</span><span class="w"> </span><span class="n">offset</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">last_health</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">-1</span><span class="p">,</span><span class="w"> </span><span class="n">last_ammo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">-1</span><span class="p">;</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;;</span><span class="w"> </span><span class="n">n</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kt">uintptr_t</span><span class="w"> </span><span class="n">player</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w">                                          </span><span class="c1">// 8 bytes</span>
+<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">health</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">ammo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">read</span><span class="p">(</span><span class="n">h</span><span class="p">,</span><span class="w"> </span><span class="n">base</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">offset</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">player</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">player</span><span class="p">)))</span><span class="w"> </span><span class="k">return</span><span class="p">;</span><span class="w">  </span><span class="c1">// [target.exe+offset] = the player</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">read</span><span class="p">(</span><span class="n">h</span><span class="p">,</span><span class="w"> </span><span class="n">player</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mh">0x10</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">health</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">health</span><span class="p">)))</span><span class="w"> </span><span class="k">return</span><span class="p">;</span><span class="w">  </span><span class="c1">// health at player+10</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">read</span><span class="p">(</span><span class="n">h</span><span class="p">,</span><span class="w"> </span><span class="n">player</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mh">0x14</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">ammo</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">ammo</span><span class="p">)))</span><span class="w"> </span><span class="k">return</span><span class="p">;</span><span class="w">      </span><span class="c1">// ammo at player+14</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="n">printf</span><span class="p">(</span><span class="s">"[target.exe+%llX] = %016llX</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="p">)</span><span class="n">offset</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="p">)</span><span class="n">player</span><span class="p">);</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">health</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">last_health</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">ammo</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">last_ammo</span><span class="p">)</span><span class="w"> </span><span class="n">printf</span><span class="p">(</span><span class="s">"  health %3d   ammo %3d</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">health</span><span class="p">,</span><span class="w"> </span><span class="n">ammo</span><span class="p">);</span>
+<span class="w">        </span><span class="n">last_health</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">health</span><span class="p">;</span>
+<span class="w">        </span><span class="n">last_ammo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ammo</span><span class="p">;</span>
+<span class="w">        </span><span class="n">Sleep</span><span class="p">(</span><span class="mi">100</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="c1">// AssaultCube is a 32-bit game: every pointer in it is 4 bytes.</span>
+<span class="cp">#ifdef MISTAKE</span>
+<span class="k">typedef</span><span class="w"> </span><span class="kt">uintptr_t</span><span class="w"> </span><span class="n">gameptr</span><span class="p">;</span><span class="w">     </span><span class="c1">// the mistake: 8 bytes. A copy of the target's code, unchanged</span>
+<span class="cp">#else</span>
+<span class="k">typedef</span><span class="w"> </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">gameptr</span><span class="p">;</span><span class="w">      </span><span class="c1">// right: 4 bytes, the size of the game's own pointers</span>
+<span class="cp">#endif</span>
+
+<span class="c1">// Print one step of the chain, as many hex digits as the variable has bytes (2 per byte).</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">show</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">label</span><span class="p">,</span><span class="w"> </span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">value</span><span class="p">,</span><span class="w"> </span><span class="kt">size_t</span><span class="w"> </span><span class="n">size</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"%-22s = %0*llX</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">label</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="p">)</span><span class="n">size</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="n">value</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">watch_game</span><span class="p">(</span><span class="n">HANDLE</span><span class="w"> </span><span class="n">h</span><span class="p">,</span><span class="w"> </span><span class="kt">uintptr_t</span><span class="w"> </span><span class="n">base</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">last_health</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">-1</span><span class="p">,</span><span class="w"> </span><span class="n">last_mag</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">-1</span><span class="p">;</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;;</span><span class="w"> </span><span class="n">n</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">gameptr</span><span class="w"> </span><span class="n">player</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">weapon</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">mag_at</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">health</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">mag</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">read</span><span class="p">(</span><span class="n">h</span><span class="p">,</span><span class="w"> </span><span class="n">base</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mh">0x17E0A8</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">player</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">player</span><span class="p">)))</span><span class="w"> </span><span class="k">return</span><span class="p">;</span><span class="w">  </span><span class="c1">// [ac_client.exe+17E0A8] = the player</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="n">show</span><span class="p">(</span><span class="s">"[ac_client.exe+17E0A8]"</span><span class="p">,</span><span class="w"> </span><span class="n">player</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">player</span><span class="p">));</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">read</span><span class="p">(</span><span class="n">h</span><span class="p">,</span><span class="w"> </span><span class="n">player</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mh">0xEC</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">health</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">health</span><span class="p">)))</span><span class="w"> </span><span class="k">return</span><span class="p">;</span><span class="w">    </span><span class="c1">// health at player+EC</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">read</span><span class="p">(</span><span class="n">h</span><span class="p">,</span><span class="w"> </span><span class="n">player</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mh">0x364</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">weapon</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">weapon</span><span class="p">)))</span><span class="w"> </span><span class="k">return</span><span class="p">;</span><span class="w">   </span><span class="c1">// [player+364] = the weapon in your hands</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="n">show</span><span class="p">(</span><span class="s">"[player+364]"</span><span class="p">,</span><span class="w"> </span><span class="n">weapon</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">weapon</span><span class="p">));</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">read</span><span class="p">(</span><span class="n">h</span><span class="p">,</span><span class="w"> </span><span class="n">weapon</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mh">0x14</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">mag_at</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">mag_at</span><span class="p">)))</span><span class="w"> </span><span class="k">return</span><span class="p">;</span><span class="w">    </span><span class="c1">// [weapon+14] = the magazine's address</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="n">show</span><span class="p">(</span><span class="s">"[weapon+14]"</span><span class="p">,</span><span class="w"> </span><span class="n">mag_at</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">mag_at</span><span class="p">));</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">read</span><span class="p">(</span><span class="n">h</span><span class="p">,</span><span class="w"> </span><span class="n">mag_at</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">mag</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">mag</span><span class="p">)))</span><span class="w"> </span><span class="k">return</span><span class="p">;</span><span class="w">                 </span><span class="c1">// the magazine itself</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">health</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">last_health</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">mag</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">last_mag</span><span class="p">)</span><span class="w"> </span><span class="n">printf</span><span class="p">(</span><span class="s">"  health %3d   magazine %3d</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">health</span><span class="p">,</span><span class="w"> </span><span class="n">mag</span><span class="p">);</span>
+<span class="w">        </span><span class="n">last_health</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">health</span><span class="p">;</span>
+<span class="w">        </span><span class="n">last_mag</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mag</span><span class="p">;</span>
+<span class="w">        </span><span class="n">Sleep</span><span class="p">(</span><span class="mi">100</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">wmain</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">argc</span><span class="p">,</span><span class="w"> </span><span class="kt">wchar_t</span><span class="o">**</span><span class="w"> </span><span class="n">argv</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">setvbuf</span><span class="p">(</span><span class="n">stdout</span><span class="p">,</span><span class="w"> </span><span class="nb">nullptr</span><span class="p">,</span><span class="w"> </span><span class="n">_IONBF</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">argc</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"usage: reader.exe target.exe [offset]   or   reader.exe ac_client.exe</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">wchar_t</span><span class="o">*</span><span class="w"> </span><span class="n">exe</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">argv</span><span class="p">[</span><span class="mi">1</span><span class="p">];</span>
+
+<span class="w">    </span><span class="n">DWORD</span><span class="w"> </span><span class="n">pid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">find_pid</span><span class="p">(</span><span class="n">exe</span><span class="p">);</span><span class="w">                                          </span><span class="c1">// 1. find it</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">pid</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"%ls is not running</span><span class="se">\n</span><span class="s">  (no process has that file name)</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">exe</span><span class="p">);</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"1. %ls: process id %lu</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">exe</span><span class="p">,</span><span class="w"> </span><span class="n">pid</span><span class="p">);</span>
+
+<span class="w">    </span><span class="n">HANDLE</span><span class="w"> </span><span class="n">h</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">OpenProcess</span><span class="p">(</span><span class="n">PROCESS_VM_READ</span><span class="p">,</span><span class="w"> </span><span class="n">FALSE</span><span class="p">,</span><span class="w"> </span><span class="n">pid</span><span class="p">);</span><span class="w">               </span><span class="c1">// 2. open it: read memory, nothing else</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">h</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nb">nullptr</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">fail</span><span class="p">(</span><span class="s">"OpenProcess"</span><span class="p">);</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"2. opened with PROCESS_VM_READ</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
+
+<span class="w">    </span><span class="kt">uintptr_t</span><span class="w"> </span><span class="n">base</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">module_base</span><span class="p">(</span><span class="n">pid</span><span class="p">,</span><span class="w"> </span><span class="n">exe</span><span class="p">);</span><span class="w">                            </span><span class="c1">// 3. where it is loaded</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">base</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"%ls is not in the module list of process %lu</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">exe</span><span class="p">,</span><span class="w"> </span><span class="n">pid</span><span class="p">);</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"3. %ls is loaded at %llX</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">exe</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="p">)</span><span class="n">base</span><span class="p">);</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">_wcsicmp</span><span class="p">(</span><span class="n">exe</span><span class="p">,</span><span class="w"> </span><span class="sa">L</span><span class="s">"target.exe"</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w">                             </span><span class="c1">// 4. read</span>
+<span class="w">        </span><span class="n">watch_target</span><span class="p">(</span><span class="n">h</span><span class="p">,</span><span class="w"> </span><span class="n">base</span><span class="p">,</span><span class="w"> </span><span class="n">argc</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="p">(</span><span class="kt">uintptr_t</span><span class="p">)</span><span class="n">wcstoull</span><span class="p">(</span><span class="n">argv</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span><span class="w"> </span><span class="nb">nullptr</span><span class="p">,</span><span class="w"> </span><span class="mi">16</span><span class="p">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">TARGET_OFFSET</span><span class="p">);</span>
+<span class="w">    </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">_wcsicmp</span><span class="p">(</span><span class="n">exe</span><span class="p">,</span><span class="w"> </span><span class="sa">L</span><span class="s">"ac_client.exe"</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span>
+<span class="w">        </span><span class="n">watch_game</span><span class="p">(</span><span class="n">h</span><span class="p">,</span><span class="w"> </span><span class="n">base</span><span class="p">);</span>
+<span class="w">    </span><span class="n">CloseHandle</span><span class="p">(</span><span class="n">h</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</details>
+      </section>
+
+      <section class="card tools" aria-labelledby="tools-h"><h2 id="tools-h">Tools in this episode</h2><ul class="tool-list"><li><a href="https://assault.cubers.net" target="_blank" rel="noopener"><b>AssaultCube 1.3.0.2</b><span>open-source shooter, single player, offline</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="https://visualstudio.microsoft.com" target="_blank" rel="noopener"><b>Visual Studio Community</b><span>for the MSVC C++ compiler (cl) that build.bat uses</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul></section>
+
+      <aside class="rule-note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.9-7.5-9.5V6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.5 12l2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><p><b>The one rule.</b> Everything in this series is practiced on open-source games, offline, and on programs we wrote ourselves. Never on online games, never against other players. The reader in this episode only reads: it opens the game with PROCESS_VM_READ and cannot change a byte of it.</p></aside>
+
+      <nav class="pager" aria-label="Episodes"><a class="pager-card prev" href="../../episodes/08-scripts-that-survive-an-update/index.html"><img src="../../assets/img/ep08-sm.webp" alt="" loading="lazy" width="640" height="360"><div><small>Previous</small><b>Episode 8: Why Your Cheat Engine Script Breaks After an Update</b></div></a><a class="pager-card next" href="../../episodes/10-write-it-back/index.html"><img src="../../assets/img/ep10-sm.webp" alt="" loading="lazy" width="640" height="360"><div><small>Next</small><b>Episode 10: Infinite Ammo From Your Own C++ Program: WriteProcessMemory</b></div></a></nav>
+    </article>
+
+    <aside class="ep-side-col">
+      <div class="side-sticky">
+        <button class="btn btn-done" type="button" data-done="9"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Mark as complete</span></button>
+        <a class="btn btn-ghost btn-block" href="https://youtu.be/ZQiMmZAuN6Q" target="_blank" rel="noopener" data-ytlink><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 7.2a2.7 2.7 0 0 0-1.9-1.9C18 4.8 12 4.8 12 4.8s-6 0-7.7.5a2.7 2.7 0 0 0-1.9 1.9C2 8.9 2 12 2 12s0 3.1.4 4.8a2.7 2.7 0 0 0 1.9 1.9c1.7.5 7.7.5 7.7.5s6 0 7.7-.5a2.7 2.7 0 0 0 1.9-1.9c.4-1.7.4-4.8.4-4.8s0-3.1-.4-4.8z" fill="currentColor"/><path d="M10 15.2V8.8l5.2 3.2z" fill="#06191b"/></svg> Watch on YouTube</a>
+        <div class="side-box"><h3>Chapters</h3><ol class="chapters"><li><button type="button" data-seek="0"><span class="t">0:00</span><span>My own program, reading the game</span></button></li><li><button type="button" data-seek="16"><span class="t">0:16</span><span>No Cheat Engine this time</span></button></li><li><button type="button" data-seek="39"><span class="t">0:39</span><span>Four jobs, four Windows calls</span></button></li><li><button type="button" data-seek="56"><span class="t">0:56</span><span>Two targets: a practice program and the game</span></button></li><li><button type="button" data-seek="68"><span class="t">1:08</span><span>Target: a static pointer to a heap player</span></button></li><li><button type="button" data-seek="86"><span class="t">1:26</span><span>1. Find the process: CreateToolhelp32Snapshot</span></button></li><li><button type="button" data-seek="105"><span class="t">1:45</span><span>Compare the file name, keep the process ID</span></button></li><li><button type="button" data-seek="119"><span class="t">1:59</span><span>2. OpenProcess with PROCESS_VM_READ</span></button></li><li><button type="button" data-seek="138"><span class="t">2:18</span><span>Least access, not elevated</span></button></li><li><button type="button" data-seek="156"><span class="t">2:36</span><span>3. Where is it loaded? Module32FirstW</span></button></li><li><button type="button" data-seek="177"><span class="t">2:57</span><span>Why TH32CS_SNAPMODULE32?</span></button></li><li><button type="button" data-seek="197"><span class="t">3:17</span><span>Base + offset</span></button></li><li><button type="button" data-seek="216"><span class="t">3:36</span><span>4. ReadProcessMemory</span></button></li><li><button type="button" data-seek="231"><span class="t">3:51</span><span>Reading the target</span></button></li><li><button type="button" data-seek="250"><span class="t">4:10</span><span>Every number matches</span></button></li><li><button type="button" data-seek="266"><span class="t">4:26</span><span>Two programs, one memory</span></button></li><li><button type="button" data-seek="280"><span class="t">4:40</span><span>The target&#x27;s pointer: 8 bytes</span></button></li><li><button type="button" data-seek="297"><span class="t">4:57</span><span>The same code, pointed at the game</span></button></li><li><button type="button" data-seek="317"><span class="t">5:17</span><span>The 8-byte pointer mistake</span></button></li><li><button type="button" data-seek="333"><span class="t">5:33</span><span>4 bytes of pointer + 4 bytes of whatever is next</span></button></li><li><button type="button" data-seek="356"><span class="t">5:56</span><span>GetLastError: error 998</span></button></li><li><button type="button" data-seek="371"><span class="t">6:11</span><span>The fix: uint32_t</span></button></li><li><button type="button" data-seek="385"><span class="t">6:25</span><span>Health 100, magazine 20</span></button></li><li><button type="button" data-seek="400"><span class="t">6:40</span><span>The pointer chain, read by hand</span></button></li><li><button type="button" data-seek="425"><span class="t">7:05</span><span>Live, while I play</span></button></li><li><button type="button" data-seek="441"><span class="t">7:21</span><span>Not running? Wrong name?</span></button></li><li><button type="button" data-seek="461"><span class="t">7:41</span><span>The game closed: error 299</span></button></li><li><button type="button" data-seek="473"><span class="t">7:53</span><span>Recap</span></button></li><li><button type="button" data-seek="491"><span class="t">8:11</span><span>Practice</span></button></li><li><button type="button" data-seek="514"><span class="t">8:34</span><span>Next: WriteProcessMemory</span></button></li></ol></div>
+        <div class="side-box"><h3>Notes</h3><ol class="toc"><li><a href="#your-own-program-instead-of-cheat-engine">Your own program instead of Cheat Engine</a></li><li><a href="#two-targets-target-first-then-the-game">Two targets: Target first, then the game</a></li><li><a href="#job-1-find-the-process-by-its-name">Job 1: find the process by its name</a></li><li><a href="#job-2-open-it-with-one-right">Job 2: open it, with one right</a></li><li><a href="#job-3-where-is-the-exe-loaded">Job 3: where is the EXE loaded?</a></li><li><a href="#job-4-readprocessmemory-on-target">Job 4: ReadProcessMemory, on Target</a></li><li><a href="#the-same-code-pointed-at-the-game-the-8-byte-mistake">The same code, pointed at the game: the 8-byte mistake</a></li><li><a href="#the-pointer-chain-read-live">The pointer chain, read live</a></li><li><a href="#the-errors-you-will-meet">The errors you will meet</a></li><li><a href="#recap">Recap</a></li><li><a href="#practice">Practice</a></li></ol></div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+</main>
+<footer class="footer">
+  <div class="wrap footer-in">
+    <div class="footer-brand">
+      <a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span class="brand-text"><b>Game Hacking</b><small>from Scratch</small></span></a>
+      <p>A video course by <a href="https://www.youtube.com/@PixelCode_Academy" target="_blank" rel="noopener">PixelCode Academy</a>. Practiced only on open-source games played offline and on programs written for the course.</p>
+    </div>
+    <div class="footer-cols">
+      <div><h4>Course</h4><a href="../../course/index.html">All episodes</a><a href="../../setup/index.html">Setup and tools</a><a href="../../index.html#rule">The one rule</a></div>
+      <div><h4>Watch</h4><a href="https://www.youtube.com/playlist?list=PLXykfKldGTDs" target="_blank" rel="noopener">YouTube playlist</a><a href="https://www.youtube.com/@PixelCode_Academy" target="_blank" rel="noopener">PixelCode Academy</a></div>
+      <div><h4>Code</h4><a href="https://github.com/strimpel1/gh-remake" target="_blank" rel="noopener">Practice programs on GitHub</a><a href="../../he/index.html" lang="he">שיעורים בעברית</a></div>
+    </div>
+  </div>
+  <div class="wrap footer-base"><span>© 2026 PixelCode Academy</span><span>For learning on your own machine. Never online games, never other players.</span></div>
+</footer>
+<div class="search" id="search" hidden>
+  <div class="search-panel" role="dialog" aria-modal="true" aria-label="Search episodes">
+    <div class="search-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><input type="search" placeholder="Search episodes, topics, Windows calls..." autocomplete="off" aria-label="Search"><kbd>Esc</kbd></div>
+    <ul class="search-results" role="listbox"></ul>
+  </div>
+</div>
+<script>window.GHROOT="../../";</script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/site.js" defer></script>
+</body>
+</html>

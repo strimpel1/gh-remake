@@ -1,0 +1,17 @@
+{
+  "base_url": "https://strimpel1.github.io/gh-remake/",
+  "channel_url": "https://www.youtube.com/@PixelCode_Academy",
+  "playlist_url": "https://www.youtube.com/playlist?list=PLXykfKldGTDs",
+  "offer": null,
+  "_offer_example": {
+    "eyebrow": "Course pass",
+    "name": "Game Hacking from Scratch: Course Pass",
+    "pitch": "Say in one sentence what the buyer gets that the free videos do not.",
+    "includes": ["List only what you really deliver", "One item per line"],
+    "price": "$0",
+    "price_note": "one-time payment",
+    "url": "https://your-checkout-link",
+    "cta": "Get the course pass",
+    "fine": "Refund terms, delivery details."
+  }
+}

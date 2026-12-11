@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Episode 6: How to Find a Pointer in a Game You Have Never Seen | Game Hacking from Scratch</title>
+<meta name="description" content="The address a memory scan finds is dead after one restart. This episode finds the pointer that survives: by hand, by following the game&#x27;s own code with Cheat Engine&#x27;s &quot;Find out what writes to this address&quot;, and automatically, with a pointer scan. Then it saves the result in a cheat table and puts it">
+<link rel="canonical" href="https://strimpel1.github.io/gh-remake/episodes/06-finding-the-pointer/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Episode 6: How to Find a Pointer in a Game You Have Never Seen | Game Hacking from Scratch">
+<meta property="og:description" content="The address a memory scan finds is dead after one restart. This episode finds the pointer that survives: by hand, by following the game&#x27;s own code with Cheat Engine&#x27;s &quot;Find out what writes to this address&quot;, and automatically, with a pointer scan. Then it saves the result in a cheat table and puts it">
+<meta property="og:image" content="https://strimpel1.github.io/gh-remake/assets/img/ep06.webp">
+<meta property="og:url" content="https://strimpel1.github.io/gh-remake/episodes/06-finding-the-pointer/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#06191b">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/Inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css">
+<link rel="stylesheet" href="../../assets/css/code.css">
+
+</head>
+<body class="episode">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar" id="top">
+  <div class="wrap topbar-in">
+    <a class="brand" href="../../index.html" aria-label="Game Hacking from Scratch, home">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span class="brand-text"><b>Game Hacking</b><small>from Scratch</small></span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="../../course/index.html">Course</a>
+      <a href="../../setup/index.html">Setup</a>
+      <a href="../../index.html#rule">The rule</a>
+      <a href="../../index.html#faq">FAQ</a>
+      <a href="https://www.youtube.com/playlist?list=PLXykfKldGTDs" target="_blank" rel="noopener">YouTube <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </nav>
+    <div class="top-actions">
+      <button class="search-btn" type="button" data-search aria-label="Search episodes"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Search</span><kbd>Ctrl K</kbd></button>
+      <a class="btn btn-sm btn-primary" href="../../course/index.html" data-continue>Start free</a>
+      <button class="menu-btn" type="button" aria-label="Menu" aria-controls="nav" aria-expanded="false" data-menu><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<section class="ep-hero">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a><span>/</span><a href="../../course/index.html">Course</a><span>/</span><a href="../../course/index.html#arc-2">Arc 2: Cheat Engine</a></nav>
+    <div class="ep-eyebrow">Episode 6<span class="sep"></span>Cheat Engine</div>
+    <h1>How to Find a Pointer in a Game You Have Never Seen</h1>
+    <p class="lead">The address a memory scan finds is dead after one restart. This episode finds the pointer that survives: by hand, by following the game&#x27;s own code with Cheat Engine&#x27;s &quot;Find out what writes to this address&quot;, and automatically, with a pointer scan. Then it saves the result in a cheat table and puts it on a hotkey. Everything is shown on a real open-source game running offline, over three restarts.</p>
+    <ul class="meta">
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>8:58</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span data-date="2026-12-24T16:00:00+02:00">Premieres Dec 24, 2026</span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>1 practice program</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l5 5v13H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 3v5h5" fill="none" stroke="currentColor" stroke-width="2"/></svg>3 lab files</li>
+    </ul>
+  </div>
+</section>
+
+<section class="ep-main">
+  <div class="wrap ep-grid">
+    <article class="ep-article">
+      <div class="player" data-player data-video="aNz5JxenS6s" data-publish="2026-12-24T16:00:00+02:00">
+        <img src="../../assets/img/ep06.webp" alt="Episode 6 thumbnail" width="1280" height="720">
+        <button class="play" type="button" aria-label="Play episode 6"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></button>
+        <div class="premiere-card"><div><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="2"/></svg><b>Premieres on YouTube</b><span data-premiere>Dec 24, 2026</span>
+        <small>Read the notes and build the practice program now.</small>
+        <a class="btn btn-sm btn-ghost" href="https://www.youtube.com/@PixelCode_Academy?sub_confirmation=1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 7.2a2.7 2.7 0 0 0-1.9-1.9C18 4.8 12 4.8 12 4.8s-6 0-7.7.5a2.7 2.7 0 0 0-1.9 1.9C2 8.9 2 12 2 12s0 3.1.4 4.8a2.7 2.7 0 0 0 1.9 1.9c1.7.5 7.7.5 7.7.5s6 0 7.7-.5a2.7 2.7 0 0 0 1.9-1.9c.4-1.7.4-4.8.4-4.8s0-3.1-.4-4.8z" fill="currentColor"/><path d="M10 15.2V8.8l5.2 3.2z" fill="#06191b"/></svg> Subscribe to get it</a></div></div>
+      </div>
+
+      <section class="card learn" aria-labelledby="learn-h">
+        <h2 id="learn-h">In this episode</h2>
+        <ul class="ticks two"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Find out what writes to / accesses an address, and what More information tells you</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Reading the offset and the register out of one instruction</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Scanning for an address in hex to find who points at it</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Green addresses: what &quot;static&quot; means in Cheat Engine</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Add Address Manually with Pointer: base at the bottom, offsets bottom-up</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Pointer scan and Rescan memory: from 4196 paths to 392 after one restart</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Manual or automatic: when to use which</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Cheat tables: names, headers, the .CT file as plain XML, loading it in a new run</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Hotkeys: one key that sets the ammo back to 20</span></li></ul>
+      </section>
+
+      <section class="notes prose" id="notes" aria-label="Lesson notes">
+        <div class="notes-head"><div class="eyebrow">Lesson notes</div><span class="muted">The same lesson as the video, in text.</span></div>
+        <h2 id="the-address-that-dies">The address that dies</h2>
+<p>A memory scan, like the one in episode 5, ends with one address that holds your ammo: <code>009A63F8</code>, 20 rounds.</p>
+<p>Close the game and start it again. The same address now says 65537. The game says 20. The address is dead.</p>
+<p>Episode 2 explained why, and showed you the pointer that fixes it: <code>[ac_client.exe+17E0A8] + 140</code>. In this episode you find such a pointer yourself, in a game you have never seen.</p>
+<blockquote class="callout callout-note">
+<p><strong>Note:</strong> All addresses and offsets here are hexadecimal, as Cheat Engine shows them. The practice target is AssaultCube, open source, single player, offline. The one rule of the series: practice on open-source games, offline and single player, and on programs we wrote ourselves. Never on online games, never against other players.</p>
+</blockquote>
+<h2 id="let-the-games-code-show-the-way">Let the game's code show the way</h2>
+<p>The game's own code knows the way to the ammo. Every time you fire, some instruction writes the new number. Catch that instruction, and you see where it got the address.</p>
+<ol>
+<li>In Cheat Engine, right click the address and choose <strong>Find out what writes to this address</strong>. Cheat Engine attaches its debugger to the game, your own offline process, and opens an empty window.</li>
+<li>Fire. One line appears, and its counter climbs with every burst: 2, 4, 6, 8. This is the instruction that takes a round out of your magazine.</li>
+<li>Click <strong>More information</strong>.</li>
+</ol>
+<p>The line itself says: subtract one at the address in <code>EAX</code>, your ammo address. Nothing new. But look one line up:</p>
+<div class="hl"><pre><span></span><code><span class="err">004</span><span class="nf">C73EC</span><span class="w"> </span><span class="p">-</span><span class="w"> </span><span class="no">mov</span><span class="w"> </span><span class="no">eax</span><span class="p">,[</span><span class="no">esi</span><span class="err">+</span><span class="mi">14</span><span class="p">]</span>
+<span class="err">004</span><span class="nf">C73EF</span><span class="w"> </span><span class="p">-</span><span class="w"> </span><span class="no">dec</span><span class="w"> </span><span class="p">[</span><span class="no">eax</span><span class="p">]</span>
+</code></pre></div>
+
+<p>Move into <code>EAX</code> what is stored at <code>ESI+14</code>. The game fetched your address from memory.</p>
+<p>Cheat Engine also shows what was in <code>ESI</code> at that moment: <code>00994BA8</code>. So an object starts there, and at offset <code>+14</code> it keeps a pointer to your ammo. Episode 2 gave it a name: the weapon.</p>
+<h2 id="scan-for-the-address-itself">Scan for the address itself</h2>
+<p>The question moves up one level: who holds the weapon's address? A pointer is just a number, so you can scan for it.</p>
+<ol>
+<li><strong>New Scan</strong>.</li>
+<li>Tick <strong>Hex</strong>.</li>
+<li>Value type <strong>4 Bytes</strong>.</li>
+<li>Type the address, <code>00994BA8</code>, and scan. Eight results.</li>
+</ol>
+<p>All eight are black. Cheat Engine colors addresses:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Color</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>green</td>
+<td>static: inside a module, at the same offset on every run</td>
+</tr>
+<tr>
+<td>black</td>
+<td>heap or stack: it will move</td>
+</tr>
+</tbody>
+</table></div>
+<p>You are not at the bottom yet.</p>
+<h2 id="one-level-up-what-accesses-it">One level up: what accesses it</h2>
+<p>So climb again. Seven of the eight sit close together, right next to your ammo address (<code>009A63F8</code>; these are <code>009A66..</code>). Probably one object.</p>
+<ol>
+<li>Double click one of them to add it to the list.</li>
+<li>This time choose <strong>Find out what accesses this address</strong>.</li>
+</ol>
+<p>No need to fire. The window fills at once, because the game reads this value on every frame. Fifteen instructions, and every one of them has the same offset in its brackets: <code>+364</code>.</p>
+<p><strong>More information</strong> on the first one:</p>
+<div class="hl"><pre><span></span><code><span class="err">0047</span><span class="nf">DFBF</span><span class="w"> </span><span class="p">-</span><span class="w"> </span><span class="no">mov</span><span class="w"> </span><span class="no">ebx</span><span class="p">,[</span><span class="no">esi</span><span class="err">+</span><span class="mi">00000364</span><span class="p">]</span>
+</code></pre></div>
+
+<p>Move into <code>EBX</code> what is stored at <code>ESI+364</code>. And <code>ESI</code> is <code>009A62B8</code>. It holds the weapon, and the ammo sits right inside it. This is the player.</p>
+<h2 id="the-green-static-address">The green, static address</h2>
+<p>Third scan: who holds the player's address? Scan for <code>009A62B8</code> the same way. Forty-one results.</p>
+<ul>
+<li>The red ones are leftovers on the stack, already overwritten.</li>
+<li>In the middle of the list: three green addresses.</li>
+</ul>
+<p>The first one is <code>ac_client.exe+17E0A8</code>: the same static pointer episode 2 handed you. This time you found it yourself.</p>
+<p>Here is the whole path, as the game walks it in this run:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Address</th>
+<th>Holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>static pointer</td>
+<td><code>ac_client.exe+17E0A8</code></td>
+<td><code>009A62B8</code>, the player</td>
+</tr>
+<tr>
+<td>player <code>+364</code></td>
+<td></td>
+<td><code>00994BA8</code>, the weapon</td>
+</tr>
+<tr>
+<td>weapon <code>+14</code></td>
+<td></td>
+<td><code>009A63F8</code>, the address of the ammo</td>
+</tr>
+<tr>
+<td>one last read</td>
+<td><code>009A63F8</code></td>
+<td>12, what the shots left in the magazine</td>
+</tr>
+</tbody>
+</table></div>
+<p>Read, add, read, add, read.</p>
+<h2 id="add-address-manually-pointer">Add Address Manually: Pointer</h2>
+<p>Now tell Cheat Engine.</p>
+<ol>
+<li>Click <strong>Add Address Manually</strong> and tick <strong>Pointer</strong>.</li>
+<li>The base goes in the bottom box: the module name in quotes, plus the offset: <code>"ac_client.exe"+17E0A8</code>.</li>
+<li>Then the offsets, from the bottom up: <code>364</code>, <code>14</code>, and <code>0</code>. The last one is <code>0</code> because the ammo sits exactly where the last pointer lands.</li>
+</ol>
+<p>On the right, Cheat Engine walks the chain while you type: the player, the weapon, and on the top line <code>009A63F8</code>, your ammo address, holding 12.</p>
+<p>Now the test. Close the game and start it again:</p>
+<ul>
+<li>The old plain address: garbage.</li>
+<li>The pointer row (marked <code>P-&gt;</code>, this address came from a pointer) lands on a different address, <code>008D5638</code>, and shows 20. Exactly what the game says.</li>
+</ul>
+<p>The pointer survived the restart.</p>
+<h2 id="the-automatic-way-pointer-scan">The automatic way: Pointer scan</h2>
+<p>That was the manual way. The automatic one:</p>
+<ol>
+<li>Right click the row: <strong>Pointer scan for this address</strong>. It searches for every chain of pointers that ends at your ammo.</li>
+<li>Two settings matter. <strong>Max level</strong>: how many pointers in a row (the episode uses 5). And the <strong>Maximum offset</strong>.</li>
+</ol>
+<p>A few seconds later: 4196 paths. Every one of them lands on the ammo right now, and most of them only by accident.</p>
+<p>The filter is a restart:</p>
+<ol>
+<li>Start the game again and find the ammo's new address.</li>
+<li>Choose <strong>Rescan memory</strong>. Every path that no longer lands there is thrown out: 4196 becomes 392.</li>
+<li>Repeat until the list is short.</li>
+</ol>
+<p>Then choose: few offsets, small offsets, and a base inside the game's own module. The first row is your static pointer with a single offset: <code>[ac_client.exe+17E0A8] + 140</code>. The player holds the ammo itself, and the weapon only points back at it. Both paths are correct.</p>
+<h3 id="manual-or-automatic">Manual or automatic?</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>Pointer scan</th>
+<th>By hand</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>speed</td>
+<td>fast</td>
+<td>slower</td>
+</tr>
+<tr>
+<td>what you get</td>
+<td>guesses, until restarts prove them</td>
+<td>the path the code really takes; you learn the objects on the way</td>
+</tr>
+</tbody>
+</table></div>
+<p>Start manual. Scan when you are stuck.</p>
+<h2 id="cheat-tables-and-the-ct-file">Cheat tables and the .CT file</h2>
+<p>Now keep the work:</p>
+<ul>
+<li>Double click a description to name a row.</li>
+<li>Right click, <strong>Create Header</strong>, to group rows.</li>
+<li>Once you have one pointer into an object, its neighbours are cheap. Copy the row and change only the last offset.</li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Same base, last offset</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>+140</code></td>
+<td>ammo</td>
+</tr>
+<tr>
+<td><code>+EC</code></td>
+<td>health</td>
+</tr>
+<tr>
+<td><code>+11C</code></td>
+<td>reserve ammo</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>Ctrl+S</code> saves the list as a cheat table: a <code>.CT</code> file. It is plain XML text. Here is the ammo entry with its description, its base and its offset:</p>
+<div class="hl"><pre><span></span><code>&lt;CheatEntry&gt;
+  &lt;ID&gt;4&lt;/ID&gt;
+  &lt;Description&gt;"ammo"&lt;/Description&gt;
+  &lt;VariableType&gt;4 Bytes&lt;/VariableType&gt;
+  &lt;Address&gt;"ac_client.exe"+17E0A8&lt;/Address&gt;
+  &lt;Offsets&gt;
+    &lt;Offset&gt;140&lt;/Offset&gt;
+  &lt;/Offsets&gt;
+  ... the hotkey ...
+&lt;/CheatEntry&gt;
+</code></pre></div>
+
+<p>Nothing magic. (One entry of the real file, with the hotkey part left out.)</p>
+<p>Run 3: a new game process, and Cheat Engine opened again with the saved table. Every pointer row is alive: 20, 100, 40. Only the top row is garbage: the plain address kept from run 1.</p>
+<blockquote class="callout callout-note">
+<p><strong>Note:</strong> Only pointer rows survive a restart.</p>
+</blockquote>
+<h2 id="hotkeys">Hotkeys</h2>
+<p>One last piece:</p>
+<ol>
+<li>Right click the ammo row, <strong>Set hotkeys</strong>, <strong>Create hotkey</strong>.</li>
+<li>Press the key you want. The episode uses one on the numeric keypad (numeric 1).</li>
+<li>Pick what it does: toggle freeze, set a value, increase or decrease. Here: set value to 20.</li>
+</ol>
+<p>Back in the game: fire, 14, 12, 10. One tap on the keypad, and the magazine is back at 20. Fire again, and both ammo rows follow the game. Cheat Engine wrote that 20 through the pointer.</p>
+<p>One thing has not changed: the game still subtracts a round on every shot. You only write a number back.</p>
+<h2 id="recap">Recap</h2>
+<ul>
+<li><strong>Find out what writes to this address</strong>: read the offset and the register.</li>
+<li>Scan for the register's value, in hex.</li>
+<li>Repeat until an address is green.</li>
+<li>Add a pointer: base at the bottom, offsets bottom up.</li>
+<li>Save the table, and give it a hotkey.</li>
+</ul>
+<h2 id="practice">Practice</h2>
+<p>Use <code>vault.cpp</code> (in the episode's <code>lab/</code> folder, linked in the description). Keys: <code>s</code> spend 7 coins, <code>t</code> tell the truth, <code>q</code> quit.</p>
+<ol>
+<li>Compile and run it (MSVC):</li>
+</ol>
+<p><code>bat
+   cl /EHsc vault.cpp
+   vault.exe</code></p>
+<ol start="2">
+<li>Find the coins with a normal scan: <strong>4 Bytes</strong>, press <code>s</code> to spend, <strong>Next Scan</strong>.</li>
+<li><strong>Find out what writes to this address</strong>, spend once, and read the offset and the register.</li>
+<li>Scan for the register's value with <strong>Hex</strong> ticked and <strong>8 Bytes</strong>: this program is 64-bit. Pick the green result, <code>vault.exe+</code> something.</li>
+<li><strong>Add Address Manually</strong>, <strong>Pointer</strong>: that green address, plus the offset.</li>
+<li>Save the table, close <code>vault.exe</code>, start it again, and load the table. Still the coins?</li>
+<li>Press <code>t</code> at any step. The program prints the module base, <code>&amp;g_player</code>, the player on the heap, <code>&amp;player-&gt;coins</code>, and the line <code>pointer to save:</code>. Your pointer must match it.</li>
+</ol>
+<p><code>vault.out.txt</code> holds three real runs: the player's heap address is different every time, and the pointer line is the same in all three.</p>
+      </section>
+
+      <section class="card practice" id="practice-files" aria-labelledby="pf-h">
+        <div class="card-head"><h2 id="pf-h">Practice files</h2><a class="link" href="https://github.com/strimpel1/gh-remake/tree/main/videos/ep06-finding-the-pointer/lab" target="_blank" rel="noopener">Open the lab folder on GitHub <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+        
+        <ul class="files"><li><a href="https://github.com/strimpel1/gh-remake/blob/main/videos/ep06-finding-the-pointer/lab/vault.cpp" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l5 5v13H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 3v5h5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="fname">vault.cpp</span><span class="fkind">C++ source</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="https://github.com/strimpel1/gh-remake/blob/main/videos/ep06-finding-the-pointer/lab/vault.obj" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l5 5v13H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 3v5h5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="fname">vault.obj</span><span class="fkind">Object file</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="https://github.com/strimpel1/gh-remake/blob/main/videos/ep06-finding-the-pointer/lab/vault.out.txt" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l5 5v13H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 3v5h5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="fname">vault.out.txt</span><span class="fkind">Real output from the video</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul>
+        <details class="source"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Read <b>vault.cpp</b> here</span><span class="muted">65 lines</span></summary><div class="hl"><pre><span></span><span class="c1">// vault.cpp - practice target for "Game Hacking from Scratch" episode 6: Finding the Pointer.</span>
+<span class="c1">//</span>
+<span class="c1">// The coins live in a Player object on the heap, so their address is different on every run.</span>
+<span class="c1">// The program reaches them through one global pointer, g_player, which sits at a fixed offset</span>
+<span class="c1">// inside vault.exe. Your job, with Cheat Engine:</span>
+<span class="c1">//   1. find the coins with a normal scan (4 Bytes; press s to spend, Next Scan)</span>
+<span class="c1">//   2. "Find out what writes to this address", spend once, read the offset and the register</span>
+<span class="c1">//   3. scan for the register's value (Hex ticked, 8 Bytes: this is a 64-bit program)</span>
+<span class="c1">//      and pick the green result, vault.exe+something</span>
+<span class="c1">//   4. Add Address Manually, Pointer: that green address, plus the offset</span>
+<span class="c1">//   5. save the table, close vault.exe, start it again, load the table: still the coins?</span>
+<span class="c1">// Press t at any time and the program tells you the truth, so you can check every step.</span>
+<span class="c1">//</span>
+<span class="c1">// Build (MSVC):  cl /EHsc vault.cpp        Run: vault.exe</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;windows.h&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;cstdio&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;cstdlib&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;ctime&gt;</span>
+
+<span class="k">struct</span><span class="w"> </span><span class="nc">Player</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="n">name</span><span class="p">[</span><span class="mi">16</span><span class="p">];</span><span class="w">   </span><span class="c1">// +0x00</span>
+<span class="w">    </span><span class="kt">int</span><span class="w">  </span><span class="n">health</span><span class="p">;</span><span class="w">     </span><span class="c1">// +0x10</span>
+<span class="w">    </span><span class="kt">int</span><span class="w">  </span><span class="n">coins</span><span class="p">;</span><span class="w">      </span><span class="c1">// +0x14</span>
+<span class="w">    </span><span class="kt">int</span><span class="w">  </span><span class="n">keys</span><span class="p">;</span><span class="w">       </span><span class="c1">// +0x18</span>
+<span class="p">};</span>
+
+<span class="n">Player</span><span class="o">*</span><span class="w"> </span><span class="n">g_player</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">nullptr</span><span class="p">;</span><span class="w">      </span><span class="c1">// the static pointer: lives inside vault.exe</span>
+
+<span class="kr">__declspec</span><span class="p">(</span><span class="n">noinline</span><span class="p">)</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">spend</span><span class="p">(</span><span class="n">Player</span><span class="o">*</span><span class="w"> </span><span class="n">p</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">price</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">p</span><span class="o">-&gt;</span><span class="n">coins</span><span class="w"> </span><span class="o">-=</span><span class="w"> </span><span class="n">price</span><span class="p">;</span><span class="w">           </span><span class="c1">// the instruction "Find out what writes" will show you</span>
+<span class="p">}</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="n">truth</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">base</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="p">)</span><span class="n">GetModuleHandleA</span><span class="p">(</span><span class="nb">nullptr</span><span class="p">);</span>
+<span class="w">    </span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">gp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="p">)</span><span class="o">&amp;</span><span class="n">g_player</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">pl</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="p">)</span><span class="n">g_player</span><span class="p">;</span>
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"  module base     %012llX</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">base</span><span class="p">);</span>
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"  &amp;g_player       %012llX  = vault.exe+%llX</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">gp</span><span class="p">,</span><span class="w"> </span><span class="n">gp</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">base</span><span class="p">);</span>
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"  player (heap)   %012llX</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">pl</span><span class="p">);</span>
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"  &amp;player-&gt;coins  %012llX  = player+%llX</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="p">)</span><span class="o">&amp;</span><span class="n">g_player</span><span class="o">-&gt;</span><span class="n">coins</span><span class="p">,</span>
+<span class="w">           </span><span class="p">(</span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="p">)</span><span class="o">&amp;</span><span class="n">g_player</span><span class="o">-&gt;</span><span class="n">coins</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">pl</span><span class="p">);</span>
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"  pointer to save: [vault.exe+%llX]+%llX</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">gp</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">base</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="p">)</span><span class="o">&amp;</span><span class="n">g_player</span><span class="o">-&gt;</span><span class="n">coins</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">pl</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="n">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">SetConsoleTitleA</span><span class="p">(</span><span class="s">"Vault"</span><span class="p">);</span>
+<span class="w">    </span><span class="c1">// a few allocations of a size that depends on the clock, so the heap layout differs between runs</span>
+<span class="w">    </span><span class="n">srand</span><span class="p">((</span><span class="kt">unsigned</span><span class="p">)</span><span class="n">time</span><span class="p">(</span><span class="nb">nullptr</span><span class="p">)</span><span class="w"> </span><span class="o">^</span><span class="w"> </span><span class="n">GetCurrentProcessId</span><span class="p">());</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">8</span><span class="p">;</span><span class="w"> </span><span class="o">++</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="n">malloc</span><span class="p">(</span><span class="mi">64</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">rand</span><span class="p">()</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="mi">4096</span><span class="p">);</span>
+<span class="w">    </span><span class="n">g_player</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Player</span><span class="p">{</span><span class="s">"hero"</span><span class="p">,</span><span class="w"> </span><span class="mi">100</span><span class="p">,</span><span class="w"> </span><span class="mi">500</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">};</span>
+
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"=== Vault: practice target for episode 6 ===</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"[s] spend 7 coins   [t] tell the truth   [q] quit</span><span class="se">\n\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(;;)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"coins: %d</span><span class="se">\n</span><span class="s">&gt; "</span><span class="p">,</span><span class="w"> </span><span class="n">g_player</span><span class="o">-&gt;</span><span class="n">coins</span><span class="p">);</span>
+<span class="w">        </span><span class="n">fflush</span><span class="p">(</span><span class="n">stdout</span><span class="p">);</span>
+<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">getchar</span><span class="p">();</span>
+<span class="w">        </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">c</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="sc">'\n'</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="sc">'\r'</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="sc">' '</span><span class="p">)</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">getchar</span><span class="p">();</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">c</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">EOF</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="sc">'q'</span><span class="p">)</span><span class="w"> </span><span class="k">break</span><span class="p">;</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">c</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="sc">'s'</span><span class="p">)</span><span class="w"> </span><span class="n">spend</span><span class="p">(</span><span class="n">g_player</span><span class="p">,</span><span class="w"> </span><span class="mi">7</span><span class="p">);</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">c</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="sc">'t'</span><span class="p">)</span><span class="w"> </span><span class="n">truth</span><span class="p">();</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</details>
+      </section>
+
+      <section class="card tools" aria-labelledby="tools-h"><h2 id="tools-h">Tools in this episode</h2><ul class="tool-list"><li><a href="https://assault.cubers.net" target="_blank" rel="noopener"><b>AssaultCube 1.3.0.2</b><span>open-source shooter, offline</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="https://github.com/cheat-engine/cheat-engine" target="_blank" rel="noopener"><b>Cheat Engine</b><span>open-source memory scanner</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><div><b>A C++ compiler for the practice program (MSVC in the episode)</b><span></span></div></li></ul></section>
+
+      <aside class="rule-note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.9-7.5-9.5V6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.5 12l2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><p><b>The one rule.</b> Everything in this series is practiced on open-source games, offline and single player, and on programs we wrote ourselves. Never on online games, never against other players.</p></aside>
+
+      <nav class="pager" aria-label="Episodes"><a class="pager-card prev" href="../../episodes/05-your-first-memory-scan/index.html"><img src="../../assets/img/ep05-sm.webp" alt="" loading="lazy" width="640" height="360"><div><small>Previous</small><b>Episode 5: How to Find a Value in a Game&#x27;s Memory with Cheat Engine</b></div></a><a class="pager-card next" href="../../episodes/07-changing-the-code/index.html"><img src="../../assets/img/ep07-sm.webp" alt="" loading="lazy" width="640" height="360"><div><small>Next</small><b>Episode 7: Stop Freezing Values: Change the Game&#x27;s Code Instead</b></div></a></nav>
+    </article>
+
+    <aside class="ep-side-col">
+      <div class="side-sticky">
+        <button class="btn btn-done" type="button" data-done="6"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Mark as complete</span></button>
+        <a class="btn btn-ghost btn-block" href="https://youtu.be/aNz5JxenS6s" target="_blank" rel="noopener" data-ytlink><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 7.2a2.7 2.7 0 0 0-1.9-1.9C18 4.8 12 4.8 12 4.8s-6 0-7.7.5a2.7 2.7 0 0 0-1.9 1.9C2 8.9 2 12 2 12s0 3.1.4 4.8a2.7 2.7 0 0 0 1.9 1.9c1.7.5 7.7.5 7.7.5s6 0 7.7-.5a2.7 2.7 0 0 0 1.9-1.9c.4-1.7.4-4.8.4-4.8s0-3.1-.4-4.8z" fill="currentColor"/><path d="M10 15.2V8.8l5.2 3.2z" fill="#06191b"/></svg> Watch on YouTube</a>
+        <div class="side-box"><h3>Chapters</h3><ol class="chapters"><li><button type="button" data-seek="0"><span class="t">0:00</span><span>The address that dies</span></button></li><li><button type="button" data-seek="44"><span class="t">0:44</span><span>Let the game&#x27;s code show the way</span></button></li><li><button type="button" data-seek="57"><span class="t">0:57</span><span>Find out what writes to this address</span></button></li><li><button type="button" data-seek="84"><span class="t">1:24</span><span>More information: one line up</span></button></li><li><button type="button" data-seek="122"><span class="t">2:02</span><span>Scan for the address itself</span></button></li><li><button type="button" data-seek="152"><span class="t">2:32</span><span>One level up: what accesses it</span></button></li><li><button type="button" data-seek="200"><span class="t">3:20</span><span>The green, static address</span></button></li><li><button type="button" data-seek="228"><span class="t">3:48</span><span>The whole chain</span></button></li><li><button type="button" data-seek="244"><span class="t">4:04</span><span>Add Address Manually: Pointer</span></button></li><li><button type="button" data-seek="281"><span class="t">4:41</span><span>The test: restart the game</span></button></li><li><button type="button" data-seek="299"><span class="t">4:59</span><span>The automatic way: Pointer scan</span></button></li><li><button type="button" data-seek="332"><span class="t">5:32</span><span>Rescan memory after a restart</span></button></li><li><button type="button" data-seek="371"><span class="t">6:11</span><span>Manual or automatic?</span></button></li><li><button type="button" data-seek="386"><span class="t">6:26</span><span>Cheat tables and the .CT file</span></button></li><li><button type="button" data-seek="424"><span class="t">7:04</span><span>Loading the table in a new run</span></button></li><li><button type="button" data-seek="442"><span class="t">7:22</span><span>Hotkeys</span></button></li><li><button type="button" data-seek="480"><span class="t">8:00</span><span>Recap and practice</span></button></li><li><button type="button" data-seek="521"><span class="t">8:41</span><span>Next: Changing the Code</span></button></li></ol></div>
+        <div class="side-box"><h3>Notes</h3><ol class="toc"><li><a href="#the-address-that-dies">The address that dies</a></li><li><a href="#let-the-games-code-show-the-way">Let the game&#x27;s code show the way</a></li><li><a href="#scan-for-the-address-itself">Scan for the address itself</a></li><li><a href="#one-level-up-what-accesses-it">One level up: what accesses it</a></li><li><a href="#the-green-static-address">The green, static address</a></li><li><a href="#add-address-manually-pointer">Add Address Manually: Pointer</a></li><li><a href="#the-automatic-way-pointer-scan">The automatic way: Pointer scan</a></li><li><a href="#cheat-tables-and-the-ct-file">Cheat tables and the .CT file</a></li><li><a href="#hotkeys">Hotkeys</a></li><li><a href="#recap">Recap</a></li><li><a href="#practice">Practice</a></li></ol></div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+</main>
+<footer class="footer">
+  <div class="wrap footer-in">
+    <div class="footer-brand">
+      <a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span class="brand-text"><b>Game Hacking</b><small>from Scratch</small></span></a>
+      <p>A video course by <a href="https://www.youtube.com/@PixelCode_Academy" target="_blank" rel="noopener">PixelCode Academy</a>. Practiced only on open-source games played offline and on programs written for the course.</p>
+    </div>
+    <div class="footer-cols">
+      <div><h4>Course</h4><a href="../../course/index.html">All episodes</a><a href="../../setup/index.html">Setup and tools</a><a href="../../index.html#rule">The one rule</a></div>
+      <div><h4>Watch</h4><a href="https://www.youtube.com/playlist?list=PLXykfKldGTDs" target="_blank" rel="noopener">YouTube playlist</a><a href="https://www.youtube.com/@PixelCode_Academy" target="_blank" rel="noopener">PixelCode Academy</a></div>
+      <div><h4>Code</h4><a href="https://github.com/strimpel1/gh-remake" target="_blank" rel="noopener">Practice programs on GitHub</a><a href="../../he/index.html" lang="he">שיעורים בעברית</a></div>
+    </div>
+  </div>
+  <div class="wrap footer-base"><span>© 2026 PixelCode Academy</span><span>For learning on your own machine. Never online games, never other players.</span></div>
+</footer>
+<div class="search" id="search" hidden>
+  <div class="search-panel" role="dialog" aria-modal="true" aria-label="Search episodes">
+    <div class="search-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><input type="search" placeholder="Search episodes, topics, Windows calls..." autocomplete="off" aria-label="Search"><kbd>Esc</kbd></div>
+    <ul class="search-results" role="listbox"></ul>
+  </div>
+</div>
+<script>window.GHROOT="../../";</script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/site.js" defer></script>
+</body>
+</html>

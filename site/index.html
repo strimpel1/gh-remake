@@ -1,42 +1,287 @@
-<!doctype html>
-<html lang="he" dir="rtl">
+<!DOCTYPE html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Game Hacking בעברית</title>
-<link rel="stylesheet" href="assets/style.css">
-<script>
-(function(){var r=document.documentElement,k='gh-he-theme';
-try{var s=localStorage.getItem(k);if(s)r.setAttribute('data-theme',s);}catch(e){}
-window.toggleTheme=function(){var d=r.getAttribute('data-theme');
-if(!d){d=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}
-var n=d==='dark'?'light':'dark';r.setAttribute('data-theme',n);
-try{localStorage.setItem(k,n);}catch(e){}};
-addEventListener('scroll',function(){var p=document.querySelector('.progress');if(!p)return;
-var h=document.documentElement;var m=h.scrollHeight-h.clientHeight;
-p.style.width=(m>0?(h.scrollTop/m*100):0)+'%';},{passive:true});})();
-</script>
-</head>
-<body>
-<div class="progress"></div>
-<header class="topbar">
-  <a class="home" href="index.html">🎮 Game Hacking בעברית</a>
-  <span class="crumb"></span>
-  <span class="spacer"></span>
-  <span class="badge">לתרגול על משחקי offline בלבד</span>
-  <button class="theme-btn" onclick="toggleTheme()" title="מצב בהיר / כהה" aria-label="מצב בהיר או כהה">◐</button>
-</header>
-<div class="layout single">
-<main>
-<section class="hero"><div class="kicker">קורס בעברית</div>
-<h1>Game Hacking בעברית</h1>
-<div class="chips"><span class="chip"><b>16</b> מסלולים</span><span class="chip"><b>17</b> שיעורים עד כה</span></div></section>
-<div class="notice"><p><strong>מה יש כאן.</strong> שיעורים מקוריים בעברית על Reverse Engineering ו-Game Hacking, מסודרים לפי סדר לימוד: מיסודות הזיכרון ועד Kernel וניתוח Malware. מונחים מקצועיים נשארים באנגלית, עם הסבר בפעם הראשונה שהם מופיעים.</p>
-<p><strong>לתרגול על משחקי offline בלבד.</strong> מתרגלים על משחקי single-player, על משחקי קוד פתוח כמו AssaultCube מול בוטים, ועל תוכנות שכתבתם בעצמכם. לא על משחקים מקוונים ולא נגד שחקנים אחרים.</p></div>
-<div class="modules"><div class="module"><div class="module-head"><span class="module-num">00</span><span class="module-title">מתחילים כאן</span><span class="module-state">1 שיעורים · 4 יחידות מקור</span></div><ul class="lessons"><li><a href="00-start-here/01-roadmap-and-lab.html">שיעור 0.1 — מפת הדרכים וסביבת העבודה</a></li></ul></div><div class="module"><div class="module-head"><span class="module-num">01</span><span class="module-title">יסודות: מספרים, זיכרון ו-Assembly</span><span class="module-state">8 שיעורים · 25 יחידות מקור</span></div><ul class="lessons"><li><a href="01-foundations/01-number-bases.html">שיעור 1.1 — בסיסי ספירה: בינארי, עשרוני והקסדצימלי</a></li><li><a href="01-foundations/02-data-types-in-memory.html">שיעור 1.2 — טיפוסי נתונים: איך ערכים נראים בזיכרון</a></li><li><a href="01-foundations/03-virtual-memory.html">שיעור 1.3 — Virtual Memory: מפת הזיכרון של תהליך</a></li><li><a href="01-foundations/04-pointers-and-pointer-chains.html">שיעור 1.4 — Pointers ושרשראות של Pointers</a></li><li><a href="01-foundations/05-reading-assembly.html">שיעור 1.5 — לקרוא Assembly: המינימום שצריך</a></li><li><a href="01-foundations/06-hex-editing-files.html">שיעור 1.6 — Hex Editing: לערוך קבצים בית אחרי בית</a></li><li><a href="01-foundations/07-stack-and-calling-conventions.html">שיעור 1.7 — ה-Stack ו-Calling Conventions</a></li><li><a href="01-foundations/08-pe-processes-and-winapi.html">שיעור 1.8 — קובץ PE, תהליכים ו-Windows API</a></li></ul></div><div class="module"><div class="module-head"><span class="module-num">02</span><span class="module-title">סריקת זיכרון עם Cheat Engine</span><span class="module-state">8 שיעורים · 35 יחידות מקור</span></div><ul class="lessons"><li><a href="02-cheat-engine/01-first-scan.html">שיעור 2.1 — Cheat Engine: התקנה וסריקה ראשונה</a></li><li><a href="02-cheat-engine/02-scan-types-and-unknown-values.html">שיעור 2.2 — סוגי סריקה וערכים לא ידועים</a></li><li><a href="02-cheat-engine/03-finding-pointers.html">שיעור 2.3 — למצוא Pointers: כתובת ששורדת הפעלה מחדש</a></li><li><a href="02-cheat-engine/04-cheat-tables-and-hotkeys.html">שיעור 2.4 — Cheat Tables, מקשי קיצור וארגון העבודה</a></li><li><a href="02-cheat-engine/05-code-injection-and-scripts.html">שיעור 2.5 — Code Injection וסקריפטים ב-Auto Assembler</a></li><li><a href="02-cheat-engine/06-shared-code-and-structures.html">שיעור 2.6 — Shared Code ומבני נתונים: מי נמצא ב-register</a></li><li><a href="02-cheat-engine/07-floats-and-multipliers.html">שיעור 2.7 — Floats, XMM ומכפילים</a></li><li><a href="02-cheat-engine/08-aob-and-updating-scripts.html">שיעור 2.8 — AOB: סקריפטים ששורדים עדכון משחק</a></li></ul></div><div class="module empty"><div class="module-head"><span class="module-num">03</span><span class="module-title">כלי Reverse Engineering</span><span class="module-state">בקרוב · 16 יחידות מקור</span></div></div><div class="module empty"><div class="module-head"><span class="module-num">04</span><span class="module-title">External Trainers</span><span class="module-state">בקרוב · 9 יחידות מקור</span></div></div><div class="module empty"><div class="module-head"><span class="module-num">05</span><span class="module-title">DLL Injection ו-Shellcode</span><span class="module-state">בקרוב · 11 יחידות מקור</span></div></div><div class="module empty"><div class="module-head"><span class="module-num">06</span><span class="module-title">Hooking, Pattern Scanning וקריאה לפונקציות</span><span class="module-state">בקרוב · 12 יחידות מקור</span></div></div><div class="module empty"><div class="module-head"><span class="module-num">07</span><span class="module-title">Rendering: ESP, Overlays ותפריטים</span><span class="module-state">בקרוב · 23 יחידות מקור</span></div></div><div class="module empty"><div class="module-head"><span class="module-num">08</span><span class="module-title">בניית יכולות על משחקי תרגול</span><span class="module-state">בקרוב · 26 יחידות מקור</span></div></div><div class="module empty"><div class="module-head"><span class="module-num">09</span><span class="module-title">מנועים ופלטפורמות</span><span class="module-state">בקרוב · 11 יחידות מקור</span></div></div><div class="module empty"><div class="module-head"><span class="module-num">10</span><span class="module-title">Kernel</span><span class="module-state">בקרוב · 5 יחידות מקור</span></div></div><div class="module empty"><div class="module-head"><span class="module-num">11</span><span class="module-title">איך Anti-Cheat ו-Anti-Debug עובדים</span><span class="module-state">בקרוב · 9 יחידות מקור</span></div></div><div class="module empty"><div class="module-head"><span class="module-num">12</span><span class="module-title">CrackMes, KeyGens ו-Unpacking</span><span class="module-state">בקרוב · 10 יחידות מקור</span></div></div><div class="module empty"><div class="module-head"><span class="module-num">13</span><span class="module-title">Malware Analysis</span><span class="module-state">בקרוב · 43 יחידות מקור</span></div></div><div class="module empty"><div class="module-head"><span class="module-num">14</span><span class="module-title">Exploit Development</span><span class="module-state">בקרוב · 17 יחידות מקור</span></div></div><div class="module empty"><div class="module-head"><span class="module-num">15</span><span class="module-title">Pentest ו-CTF</span><span class="module-state">בקרוב · 18 יחידות מקור</span></div></div></div>
-<footer class="foot">Game Hacking בעברית · שיעורים מקוריים · לתרגול על משחקי offline בלבד</footer>
-</main>
+<title>Game Hacking from Scratch</title>
+<meta name="description" content="A free video course: from the bytes behind a health bar to your own C++ trainer. Cheat Engine, the Windows API and assembly, on an open-source game played offline.">
+<link rel="canonical" href="https://strimpel1.github.io/gh-remake/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Game Hacking from Scratch">
+<meta property="og:description" content="A free video course: from the bytes behind a health bar to your own C++ trainer. Cheat Engine, the Windows API and assembly, on an open-source game played offline.">
+<meta property="og:image" content="https://strimpel1.github.io/gh-remake/assets/img/og.jpg">
+<meta property="og:url" content="https://strimpel1.github.io/gh-remake/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#06191b">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/Inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/code.css">
 
+</head>
+<body class="home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar" id="top">
+  <div class="wrap topbar-in">
+    <a class="brand" href="index.html" aria-label="Game Hacking from Scratch, home">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span class="brand-text"><b>Game Hacking</b><small>from Scratch</small></span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="course/index.html">Course</a>
+      <a href="setup/index.html">Setup</a>
+      <a href="index.html#rule">The rule</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="https://www.youtube.com/playlist?list=PLXykfKldGTDs" target="_blank" rel="noopener">YouTube <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </nav>
+    <div class="top-actions">
+      <button class="search-btn" type="button" data-search aria-label="Search episodes"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Search</span><kbd>Ctrl K</kbd></button>
+      <a class="btn btn-sm btn-primary" href="course/index.html" data-continue>Start free</a>
+      <button class="menu-btn" type="button" aria-label="Menu" aria-controls="nav" aria-expanded="false" data-menu><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<section class="hero">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <div class="eyebrow"><span class="dot"></span>Free video course · C++ · Windows</div>
+      <h1>Game Hacking<br><span class="accent">from Scratch</span></h1>
+      <p class="lead">From the four bytes behind a health bar to your own C++ trainer. Real tools on a real open-source game, played offline, with every number on screen taken from a real run.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary btn-lg" href="episodes/01-bytes-behind-the-health-bar/index.html" data-continue>Start Episode 1 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="btn btn-ghost btn-lg" href="course/index.html">See all 14 episodes</a>
+      </div>
+      <dl class="stats">
+        <div><dt>Episodes</dt><dd>12</dd></div>
+        <div><dt>Of video</dt><dd>1h 46m</dd></div>
+        <div><dt>Practice programs</dt><dd>19</dd></div>
+        <div><dt>Online games</dt><dd>0</dd></div>
+      </dl>
+    </div>
+    <div class="hero-art" aria-hidden="false">
+      <div class="stack"><a class="stack-card s0" href="episodes/12-a-trainer-worth-keeping/index.html" aria-label="Episode 12: Build a Real Trainer: Hotkeys, Toggles and a Clean Exit"><img src="assets/img/ep12.webp" alt="" width="1280" height="720"></a><a class="stack-card s1" href="episodes/05-your-first-memory-scan/index.html" aria-label="Episode 5: How to Find a Value in a Game&#x27;s Memory with Cheat Engine"><img src="assets/img/ep05.webp" alt="" width="1280" height="720"></a><a class="stack-card s2" href="episodes/01-bytes-behind-the-health-bar/index.html" aria-label="Episode 1: What 100 Health Really Looks Like in Memory"><img src="assets/img/ep01.webp" alt="" width="1280" height="720"></a></div>
+      <div class="hex-card" aria-label="A memory viewer line from episode 1">
+        <div class="hex-top"><i></i><i></i><i></i><span>health = 100</span></div>
+        <code><b>64</b> 00 00 00</code>
+        <small>little endian · 4 bytes · int</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section how">
+  <div class="wrap">
+    <div class="section-head"><div class="eyebrow">How every episode works</div><h2>Watch it. Read it. Build it.</h2></div>
+    <div class="steps">
+      <article class="step"><div class="step-n">01</div><h3>Watch</h3><p>A continuous 8 to 10 minute episode. The tool attached to the game, the program running next to it, nothing faked.</p></article>
+      <article class="step"><div class="step-n">02</div><h3>Read</h3><p>Written notes for every episode: the same lesson in text, with the exact addresses, bytes and code, so you can work at your own speed.</p></article>
+      <article class="step"><div class="step-n">03</div><h3>Build</h3><p>A small practice program per episode, on GitHub, with its real output from the video. Compile it and check your answer.</p></article>
+      <article class="step"><div class="step-n">04</div><h3>Track</h3><p>Mark episodes complete and pick up where you left off. Your progress stays in your browser.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="section curriculum" id="curriculum">
+  <div class="wrap">
+    <div class="section-head"><div class="eyebrow">Curriculum</div><h2>Four arcs, one skill at a time</h2>
+    <p class="lead">Each episode assumes only what the earlier ones taught. Start at the top.</p></div>
+    <div class="progress-line" data-progress hidden><div class="bar"><i></i></div><span></span><a class="btn btn-sm btn-primary" href="#" data-continue>Continue</a></div>
+    <section class="arc" id="arc-1">
+  <header class="arc-head">
+    <div class="arc-num">Arc 1</div>
+    <div><h2>Foundations <span class="arc-tag">Bytes, memory and assembly</span></h2><p>How a game keeps its numbers: bits, bytes and data types, virtual memory and pointers, one line of assembly, and what is inside an EXE.</p></div>
+    <div class="arc-meta">4 episodes · 33 min</div>
+  </header>
+  <ol class="ep-list"><li class="ep-row" data-ep="1">
+  <a class="ep-thumb" href="episodes/01-bytes-behind-the-health-bar/index.html" tabindex="-1" aria-hidden="true"><img src="assets/img/ep01-sm.webp" alt="" loading="lazy" width="640" height="360"><span class="dur">8:10</span></a>
+  <div class="ep-body"><div class="ep-kicker">Episode 1<span class="done-mark" aria-label="completed"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Done</span></div>
+  <h3><a href="episodes/01-bytes-behind-the-health-bar/index.html">What 100 Health Really Looks Like in Memory</a></h3>
+  <p class="muted">Your health bar says 100. The game&#x27;s memory says 64 00 00 00. This episode teaches you to read that line: bits, bytes, hex, data types, little endian and floats, shown on a real...</p></div>
+  <div class="ep-side"><span class="badge badge-live" data-status data-publish="2026-11-19T16:00:00+02:00"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>Watch</span></div>
+</li>
+<li class="ep-row" data-ep="2">
+  <a class="ep-thumb" href="episodes/02-why-the-address-changes/index.html" tabindex="-1" aria-hidden="true"><img src="assets/img/ep02-sm.webp" alt="" loading="lazy" width="640" height="360"><span class="dur">7:10</span></a>
+  <div class="ep-body"><div class="ep-kicker">Episode 2<span class="done-mark" aria-label="completed"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Done</span></div>
+  <h3><a href="episodes/02-why-the-address-changes/index.html">Why the Health Address Changes Every Restart</a></h3>
+  <p class="muted">You find the health address, restart the game, and it holds garbage. Nothing broke: the player moved. This episode shows the real memory map of a running game, why the heap moves...</p></div>
+  <div class="ep-side"><span class="badge badge-live" data-status data-publish="2026-11-26T16:00:00+02:00"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>Watch</span></div>
+</li>
+<li class="ep-row" data-ep="3">
+  <a class="ep-thumb" href="episodes/03-read-one-line-of-assembly/index.html" tabindex="-1" aria-hidden="true"><img src="assets/img/ep03-sm.webp" alt="" loading="lazy" width="640" height="360"><span class="dur">8:58</span></a>
+  <div class="ep-body"><div class="ep-kicker">Episode 3<span class="done-mark" aria-label="completed"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Done</span></div>
+  <h3><a href="episodes/03-read-one-line-of-assembly/index.html">The One Line of Assembly That Takes Your Ammo</a></h3>
+  <p class="muted">Every shot takes one round from your magazine, and one instruction in the game does it: dec [eax]. This episode finds that instruction in a real open-source game running offline,...</p></div>
+  <div class="ep-side"><span class="badge badge-live" data-status data-publish="2026-12-03T16:00:00+02:00"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>Watch</span></div>
+</li>
+<li class="ep-row" data-ep="4">
+  <a class="ep-thumb" href="episodes/04-inside-the-files/index.html" tabindex="-1" aria-hidden="true"><img src="assets/img/ep04-sm.webp" alt="" loading="lazy" width="640" height="360"><span class="dur">8:55</span></a>
+  <div class="ep-body"><div class="ep-kicker">Episode 4<span class="done-mark" aria-label="completed"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Done</span></div>
+  <h3><a href="episodes/04-inside-the-files/index.html">9999 Gold With a Hex Editor, and What Is Inside an EXE</a></h3>
+  <p class="muted">A file on disk is just bytes, the same bytes we have been reading in memory. First we write a tiny game that keeps its state in a 28-byte save file, open that file in a hex editor...</p></div>
+  <div class="ep-side"><span class="badge badge-live" data-status data-publish="2026-12-10T16:00:00+02:00"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>Watch</span></div>
+</li></ol>
+</section>
+<section class="arc" id="arc-2">
+  <header class="arc-head">
+    <div class="arc-num">Arc 2</div>
+    <div><h2>Cheat Engine <span class="arc-tag">Scan, point, patch</span></h2><p>Find a value in a running game, follow it to a pointer that survives a restart, change the game&#x27;s code instead of its values, and write scripts that survive an update.</p></div>
+    <div class="arc-meta">4 episodes · 36 min</div>
+  </header>
+  <ol class="ep-list"><li class="ep-row" data-ep="5">
+  <a class="ep-thumb" href="episodes/05-your-first-memory-scan/index.html" tabindex="-1" aria-hidden="true"><img src="assets/img/ep05-sm.webp" alt="" loading="lazy" width="640" height="360"><span class="dur">9:01</span></a>
+  <div class="ep-body"><div class="ep-kicker">Episode 5<span class="done-mark" aria-label="completed"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Done</span></div>
+  <h3><a href="episodes/05-your-first-memory-scan/index.html">How to Find a Value in a Game&#x27;s Memory with Cheat Engine</a></h3>
+  <p class="muted">Until now every address in this series was handed to you. This is the episode where you find one yourself. A first scan for the ammo counter returns 2,253 addresses; one scan...</p></div>
+  <div class="ep-side"><span class="badge badge-premiere" data-status data-publish="2026-12-17T16:00:00+02:00">Premieres Dec 17, 2026</span></div>
+</li>
+<li class="ep-row" data-ep="6">
+  <a class="ep-thumb" href="episodes/06-finding-the-pointer/index.html" tabindex="-1" aria-hidden="true"><img src="assets/img/ep06-sm.webp" alt="" loading="lazy" width="640" height="360"><span class="dur">8:58</span></a>
+  <div class="ep-body"><div class="ep-kicker">Episode 6<span class="done-mark" aria-label="completed"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Done</span></div>
+  <h3><a href="episodes/06-finding-the-pointer/index.html">How to Find a Pointer in a Game You Have Never Seen</a></h3>
+  <p class="muted">The address a memory scan finds is dead after one restart. This episode finds the pointer that survives: by hand, by following the game&#x27;s own code with Cheat Engine&#x27;s &quot;Find out...</p></div>
+  <div class="ep-side"><span class="badge badge-premiere" data-status data-publish="2026-12-24T16:00:00+02:00">Premieres Dec 24, 2026</span></div>
+</li>
+<li class="ep-row" data-ep="7">
+  <a class="ep-thumb" href="episodes/07-changing-the-code/index.html" tabindex="-1" aria-hidden="true"><img src="assets/img/ep07-sm.webp" alt="" loading="lazy" width="640" height="360"><span class="dur">9:10</span></a>
+  <div class="ep-body"><div class="ep-kicker">Episode 7<span class="done-mark" aria-label="completed"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Done</span></div>
+  <h3><a href="episodes/07-changing-the-code/index.html">Stop Freezing Values: Change the Game&#x27;s Code Instead</a></h3>
+  <p class="muted">Until now we changed values. This episode changes the instruction that writes them. In a real open-source game running offline, two bytes of code (FF 08, dec [eax]) become 90 90,...</p></div>
+  <div class="ep-side"><span class="badge badge-premiere" data-status data-publish="2026-12-31T16:00:00+02:00">Premieres Dec 31, 2026</span></div>
+</li>
+<li class="ep-row" data-ep="8">
+  <a class="ep-thumb" href="episodes/08-scripts-that-survive-an-update/index.html" tabindex="-1" aria-hidden="true"><img src="assets/img/ep08-sm.webp" alt="" loading="lazy" width="640" height="360"><span class="dur">9:16</span></a>
+  <div class="ep-body"><div class="ep-kicker">Episode 8<span class="done-mark" aria-label="completed"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Done</span></div>
+  <h3><a href="episodes/08-scripts-that-survive-an-update/index.html">Why Your Cheat Engine Script Breaks After an Update</a></h3>
+  <p class="muted">A Cheat Engine script tied to an address is tied to one build of the program. Here a practice program gets an update, the old script writes its no-ops over the wrong instruction,...</p></div>
+  <div class="ep-side"><span class="badge badge-premiere" data-status data-publish="2027-01-07T16:00:00+02:00">Premieres Jan 7, 2027</span></div>
+</li></ol>
+</section>
+<section class="arc" id="arc-3">
+  <header class="arc-head">
+    <div class="arc-num">Arc 3</div>
+    <div><h2>Your Own Trainer <span class="arc-tag">C++ and the Windows API</span></h2><p>Everything Cheat Engine did for us, written in C++: read and write another program&#x27;s memory, scan for code by its bytes, and build a trainer that is safe to leave running.</p></div>
+    <div class="arc-meta">4 episodes · 36 min</div>
+  </header>
+  <ol class="ep-list"><li class="ep-row" data-ep="9">
+  <a class="ep-thumb" href="episodes/09-your-own-trainer/index.html" tabindex="-1" aria-hidden="true"><img src="assets/img/ep09-sm.webp" alt="" loading="lazy" width="640" height="360"><span class="dur">8:56</span></a>
+  <div class="ep-body"><div class="ep-kicker">Episode 9<span class="done-mark" aria-label="completed"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Done</span></div>
+  <h3><a href="episodes/09-your-own-trainer/index.html">Read a Game&#x27;s Memory From Your Own C++ Program</a></h3>
+  <p class="muted">No Cheat Engine this time: a small C++ program of our own finds a game, opens it and reads its health and ammo live, with four Windows calls. First on a practice program, Target,...</p></div>
+  <div class="ep-side"><span class="badge badge-premiere" data-status data-publish="2027-01-14T16:00:00+02:00">Premieres Jan 14, 2027</span></div>
+</li>
+<li class="ep-row" data-ep="10">
+  <a class="ep-thumb" href="episodes/10-write-it-back/index.html" tabindex="-1" aria-hidden="true"><img src="assets/img/ep10-sm.webp" alt="" loading="lazy" width="640" height="360"><span class="dur">9:02</span></a>
+  <div class="ep-body"><div class="ep-kicker">Episode 10<span class="done-mark" aria-label="completed"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Done</span></div>
+  <h3><a href="episodes/10-write-it-back/index.html">Infinite Ammo From Your Own C++ Program: WriteProcessMemory</a></h3>
+  <p class="muted">Last time our own C++ program could only read a game. Today it writes, in the two ways Cheat Engine showed us in episodes 5 and 7: first by freezing the value, writing the...</p></div>
+  <div class="ep-side"><span class="badge badge-premiere" data-status data-publish="2027-01-21T16:00:00+02:00">Premieres Jan 21, 2027</span></div>
+</li>
+<li class="ep-row" data-ep="11">
+  <a class="ep-thumb" href="episodes/11-signature-scan-in-cpp/index.html" tabindex="-1" aria-hidden="true"><img src="assets/img/ep11-sm.webp" alt="" loading="lazy" width="640" height="360"><span class="dur">9:18</span></a>
+  <div class="ep-body"><div class="ep-kicker">Episode 11<span class="done-mark" aria-label="completed"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Done</span></div>
+  <h3><a href="episodes/11-signature-scan-in-cpp/index.html">Find Code by Its Bytes From Your Own Program</a></h3>
+  <p class="muted">Last time our C++ trainer patched the game at an address we typed in, and an update can move that address. Today the trainer finds the code itself, by its bytes: episode 8&#x27;s...</p></div>
+  <div class="ep-side"><span class="badge badge-premiere" data-status data-publish="2027-01-28T16:00:00+02:00">Premieres Jan 28, 2027</span></div>
+</li>
+<li class="ep-row" data-ep="12">
+  <a class="ep-thumb" href="episodes/12-a-trainer-worth-keeping/index.html" tabindex="-1" aria-hidden="true"><img src="assets/img/ep12-sm.webp" alt="" loading="lazy" width="640" height="360"><span class="dur">9:23</span></a>
+  <div class="ep-body"><div class="ep-kicker">Episode 12<span class="done-mark" aria-label="completed"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Done</span></div>
+  <h3><a href="episodes/12-a-trainer-worth-keeping/index.html">Build a Real Trainer: Hotkeys, Toggles and a Clean Exit</a></h3>
+  <p class="muted">The trainers of episodes 10 and 11 put the game&#x27;s bytes back only on End: close the window with the X, and the patch stays in the game. Today the C++ trainer gets a structure that...</p></div>
+  <div class="ep-side"><span class="badge badge-premiere" data-status data-publish="2027-02-04T16:00:00+02:00">Premieres Feb 4, 2027</span></div>
+</li>
+<li class="ep-row is-soon">
+  <div class="ep-thumb ep-thumb-soon"><span>#13</span></div>
+  <div class="ep-body"><div class="ep-kicker">Episode 13</div><h3>The Same Trainer in Python: Same Four Windows Calls</h3>
+  <p class="muted">In production.</p></div>
+  <div class="ep-side"><span class="badge badge-soon">Coming soon</span></div>
+</li>
+<li class="ep-row is-soon">
+  <div class="ep-thumb ep-thumb-soon"><span>#14</span></div>
+  <div class="ep-body"><div class="ep-kicker">Episode 14</div><h3>Read Every Player in the Match: the Entity List</h3>
+  <p class="muted">In production.</p></div>
+  <div class="ep-side"><span class="badge badge-soon">Coming soon</span></div>
+</li></ol>
+</section>
+<section class="arc" id="arc-4">
+  <header class="arc-head">
+    <div class="arc-num">Arc 4</div>
+    <div><h2>Reverse Engineering Tools <span class="arc-tag">Planned next</span></h2><p>Debuggers, disassemblers and rebuilding a game&#x27;s classes, on our own programs and the same open-source game. In production.</p></div>
+    <div class="arc-meta">In production</div>
+  </header>
+  <p class="arc-empty">Episodes are being made. <a href="https://www.youtube.com/@PixelCode_Academy?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a> to get them first.</p>
+</section>
+  </div>
+</section>
+
+<section class="section rule" id="rule">
+  <div class="wrap rule-in">
+    <div class="rule-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.9-7.5-9.5V6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.5 12l2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div>
+      <div class="eyebrow">The one rule of the course</div>
+      <h2>Offline. Open source. Your own programs.</h2>
+      <p class="lead">Everything in this course is practiced on open-source games, played offline, and on programs written for the course. Never on online games, never against other players, nothing about getting past an anti-cheat. Episode 1 says it out loud; every episode after it shows it by example.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section learn-grid">
+  <div class="wrap">
+    <div class="section-head"><div class="eyebrow">What you need</div><h2>A Windows PC and free tools</h2></div>
+    <div class="need">
+      <div class="need-card"><h3>Tools used in the course</h3><ul class="chips"><li>AssaultCube 1.3.0.2</li><li>Cheat Engine</li><li>Visual Studio Community</li><li>ImHex</li></ul><a class="link" href="setup/index.html">Setup guide with links <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+      <div class="need-card"><h3>What you should know</h3><p>Nothing about hacking. Episode 1 starts from bits and bytes, and the early episodes come with small ready-to-compile practice programs. From episode 9 on, the course writes a C++ trainer step by step; if C++ is new to you, the channel has a full C++ course to start with.</p><a class="link" href="https://www.youtube.com/@PixelCode_Academy" target="_blank" rel="noopener">PixelCode Academy on YouTube <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+    </div>
+  </div>
+</section>
+
+<section class="band cta-band" id="get"><div class="wrap cta-in">
+  <div><div class="eyebrow">Free on YouTube</div><h2>Every episode, free. New ones every Thursday.</h2>
+  <p class="lead">Watch on YouTube, read the notes here, build the practice programs from GitHub. Subscribe so the next episode finds you.</p></div>
+  <div class="cta-actions"><a class="btn btn-primary btn-lg" href="course/index.html" data-continue>Start Episode 1 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  <a class="btn btn-ghost btn-lg" href="https://www.youtube.com/@PixelCode_Academy?sub_confirmation=1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 7.2a2.7 2.7 0 0 0-1.9-1.9C18 4.8 12 4.8 12 4.8s-6 0-7.7.5a2.7 2.7 0 0 0-1.9 1.9C2 8.9 2 12 2 12s0 3.1.4 4.8a2.7 2.7 0 0 0 1.9 1.9c1.7.5 7.7.5 7.7.5s6 0 7.7-.5a2.7 2.7 0 0 0 1.9-1.9c.4-1.7.4-4.8.4-4.8s0-3.1-.4-4.8z" fill="currentColor"/><path d="M10 15.2V8.8l5.2 3.2z" fill="#06191b"/></svg> Subscribe</a></div></div></section>
+
+<section class="section faq" id="faq">
+  <div class="wrap faq-in">
+    <div class="section-head"><div class="eyebrow">FAQ</div><h2>Questions</h2></div>
+    <div class="faq-list">
+      <details><summary>Is it really free?</summary><p>Yes. Every episode is on YouTube, the written notes are on this site, and the practice programs are on GitHub.</p></details>
+      <details><summary>Will this get me banned from a game?</summary><p>The course never touches an online game. Everything runs on an open-source game played offline, against bots or alone, and on small programs written for the course.</p></details>
+      <details><summary>What game do you use?</summary><p>AssaultCube 1.3.0.2, an open-source shooter, played offline. Episodes also use practice programs of our own, where every address is printed so you can check your work.</p></details>
+      <details><summary>Do I need to know C++?</summary><p>Not to start. In the first two arcs you compile and run small practice programs that are already written. Arc 3 writes a trainer in C++ step by step; the channel's C++ course covers the language itself.</p></details>
+      <details><summary>Why do some episodes say "Premieres"?</summary><p>A new episode goes public on YouTube every Thursday. The written notes and practice files are here before that, so you can read ahead.</p></details>
+      <details><summary>Where is my progress saved?</summary><p>In your browser's local storage, on this device only. Nothing is sent anywhere.</p></details>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="footer">
+  <div class="wrap footer-in">
+    <div class="footer-brand">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span class="brand-text"><b>Game Hacking</b><small>from Scratch</small></span></a>
+      <p>A video course by <a href="https://www.youtube.com/@PixelCode_Academy" target="_blank" rel="noopener">PixelCode Academy</a>. Practiced only on open-source games played offline and on programs written for the course.</p>
+    </div>
+    <div class="footer-cols">
+      <div><h4>Course</h4><a href="course/index.html">All episodes</a><a href="setup/index.html">Setup and tools</a><a href="index.html#rule">The one rule</a></div>
+      <div><h4>Watch</h4><a href="https://www.youtube.com/playlist?list=PLXykfKldGTDs" target="_blank" rel="noopener">YouTube playlist</a><a href="https://www.youtube.com/@PixelCode_Academy" target="_blank" rel="noopener">PixelCode Academy</a></div>
+      <div><h4>Code</h4><a href="https://github.com/strimpel1/gh-remake" target="_blank" rel="noopener">Practice programs on GitHub</a><a href="he/index.html" lang="he">שיעורים בעברית</a></div>
+    </div>
+  </div>
+  <div class="wrap footer-base"><span>© 2026 PixelCode Academy</span><span>For learning on your own machine. Never online games, never other players.</span></div>
+</footer>
+<div class="search" id="search" hidden>
+  <div class="search-panel" role="dialog" aria-modal="true" aria-label="Search episodes">
+    <div class="search-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><input type="search" placeholder="Search episodes, topics, Windows calls..." autocomplete="off" aria-label="Search"><kbd>Esc</kbd></div>
+    <ul class="search-results" role="listbox"></ul>
+  </div>
 </div>
+<script>window.GHROOT="";</script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/site.js" defer></script>
 </body>
 </html>

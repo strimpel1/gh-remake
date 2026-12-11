@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Episode 5: How to Find a Value in a Game&#x27;s Memory with Cheat Engine | Game Hacking from Scratch</title>
+<meta name="description" content="Until now every address in this series was handed to you. This is the episode where you find one yourself. A first scan for the ammo counter returns 2,253 addresses; one scan later there are 2, and writing to each tells you which one the game uses. Then the harder case: a health bar with no number a">
+<link rel="canonical" href="https://strimpel1.github.io/gh-remake/episodes/05-your-first-memory-scan/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Episode 5: How to Find a Value in a Game&#x27;s Memory with Cheat Engine | Game Hacking from Scratch">
+<meta property="og:description" content="Until now every address in this series was handed to you. This is the episode where you find one yourself. A first scan for the ammo counter returns 2,253 addresses; one scan later there are 2, and writing to each tells you which one the game uses. Then the harder case: a health bar with no number a">
+<meta property="og:image" content="https://strimpel1.github.io/gh-remake/assets/img/ep05.webp">
+<meta property="og:url" content="https://strimpel1.github.io/gh-remake/episodes/05-your-first-memory-scan/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#06191b">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/Inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css">
+<link rel="stylesheet" href="../../assets/css/code.css">
+
+</head>
+<body class="episode">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar" id="top">
+  <div class="wrap topbar-in">
+    <a class="brand" href="../../index.html" aria-label="Game Hacking from Scratch, home">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span class="brand-text"><b>Game Hacking</b><small>from Scratch</small></span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="../../course/index.html">Course</a>
+      <a href="../../setup/index.html">Setup</a>
+      <a href="../../index.html#rule">The rule</a>
+      <a href="../../index.html#faq">FAQ</a>
+      <a href="https://www.youtube.com/playlist?list=PLXykfKldGTDs" target="_blank" rel="noopener">YouTube <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </nav>
+    <div class="top-actions">
+      <button class="search-btn" type="button" data-search aria-label="Search episodes"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Search</span><kbd>Ctrl K</kbd></button>
+      <a class="btn btn-sm btn-primary" href="../../course/index.html" data-continue>Start free</a>
+      <button class="menu-btn" type="button" aria-label="Menu" aria-controls="nav" aria-expanded="false" data-menu><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<section class="ep-hero">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a><span>/</span><a href="../../course/index.html">Course</a><span>/</span><a href="../../course/index.html#arc-2">Arc 2: Cheat Engine</a></nav>
+    <div class="ep-eyebrow">Episode 5<span class="sep"></span>Cheat Engine</div>
+    <h1>How to Find a Value in a Game&#x27;s Memory with Cheat Engine</h1>
+    <p class="lead">Until now every address in this series was handed to you. This is the episode where you find one yourself. A first scan for the ammo counter returns 2,253 addresses; one scan later there are 2, and writing to each tells you which one the game uses. Then the harder case: a health bar with no number at all, found with an unknown initial value scan. Everything is done for real in Cheat Engine, on an open-source game running offline and on a small practice program you can compile yourself.</p>
+    <ul class="meta">
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>9:01</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span data-date="2026-12-17T16:00:00+02:00">Premieres Dec 17, 2026</span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>1 practice program</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l5 5v13H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 3v5h5" fill="none" stroke="currentColor" stroke-width="2"/></svg>2 lab files</li>
+    </ul>
+  </div>
+</section>
+
+<section class="ep-main">
+  <div class="wrap ep-grid">
+    <article class="ep-article">
+      <div class="player" data-player data-video="8_N3iewS548" data-publish="2026-12-17T16:00:00+02:00">
+        <img src="../../assets/img/ep05.webp" alt="Episode 5 thumbnail" width="1280" height="720">
+        <button class="play" type="button" aria-label="Play episode 5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></button>
+        <div class="premiere-card"><div><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="2"/></svg><b>Premieres on YouTube</b><span data-premiere>Dec 17, 2026</span>
+        <small>Read the notes and build the practice program now.</small>
+        <a class="btn btn-sm btn-ghost" href="https://www.youtube.com/@PixelCode_Academy?sub_confirmation=1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 7.2a2.7 2.7 0 0 0-1.9-1.9C18 4.8 12 4.8 12 4.8s-6 0-7.7.5a2.7 2.7 0 0 0-1.9 1.9C2 8.9 2 12 2 12s0 3.1.4 4.8a2.7 2.7 0 0 0 1.9 1.9c1.7.5 7.7.5 7.7.5s6 0 7.7-.5a2.7 2.7 0 0 0 1.9-1.9c.4-1.7.4-4.8.4-4.8s0-3.1-.4-4.8z" fill="currentColor"/><path d="M10 15.2V8.8l5.2 3.2z" fill="#06191b"/></svg> Subscribe to get it</a></div></div>
+      </div>
+
+      <section class="card learn" aria-labelledby="learn-h">
+        <h2 id="learn-h">In this episode</h2>
+        <ul class="ticks two"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Attaching Cheat Engine to a process, and what the three parts of its window are for</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>First Scan and Next Scan: 2,253 results, then 2</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Telling the address the game uses from one it does not, by writing to each</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Changing a value and freezing it, and what a freeze really does</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Unknown initial value, then Decreased, Unchanged and Increased: finding a bar with no number</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Why a scan finds nothing: 4 Bytes against Float, and Value between</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Why the address you found is gone after a restart</span></li></ul>
+      </section>
+
+      <section class="notes prose" id="notes" aria-label="Lesson notes">
+        <div class="notes-head"><div class="eyebrow">Lesson notes</div><span class="muted">The same lesson as the video, in text.</span></div>
+        <h2 id="2253-answers-is-not-an-answer">2,253 answers is not an answer</h2>
+<p>The game says 20 rounds in the magazine. You ask Cheat Engine where in the game's memory the number 20 is, and it answers: in 2,253 places.</p>
+<p>Two thousand answers is not an answer. In this episode you cut that list down to a single address, change the number inside it, and watch the game obey.</p>
+<p>Until now, the series showed you values at addresses that were already known. Here you find them yourself. The tools:</p>
+<ul>
+<li>AssaultCube: open source, single player, offline.</li>
+<li>Cheat Engine: a free memory scanner.</li>
+</ul>
+<blockquote class="callout callout-note">
+<p><strong>Note:</strong> The one rule of the series: everything is practiced on open-source games, offline, and on programs we wrote ourselves. Never on online games, never against other players.</p>
+</blockquote>
+<h2 id="attach-and-the-three-parts-of-the-window">Attach, and the three parts of the window</h2>
+<p>Step one is to tell Cheat Engine which program to look at:</p>
+<ol>
+<li>Click the little computer icon.</li>
+<li>Pick the game's process from the list, and press <strong>Open</strong>.</li>
+<li>The process name appears at the top: <code>ac_client.exe</code>. You are attached.</li>
+</ol>
+<p>Cheat Engine works on one process at a time, so everything you scan is this game's own memory.</p>
+<p>The window has three parts:</p>
+<ul>
+<li><strong>On the right, the question:</strong> a value, a scan type and a value type.</li>
+<li><strong>On the left, the answers:</strong> every address that matched.</li>
+<li><strong>At the bottom, the address list:</strong> the ones you decide to keep.</li>
+</ul>
+<h2 id="first-scan-then-next-scan">First Scan, then Next Scan</h2>
+<p>The value type stays on <strong>4 Bytes</strong>. Episode 1 explained why: a whole number like ammo is almost always stored that way. The scan type stays on <strong>Exact Value</strong>.</p>
+<p>Type <code>20</code> and press <strong>First Scan</strong>. Cheat Engine reads all the memory this game can write to, and keeps every address that holds 20 right now: 2,253 of them. Twenty is an ordinary number. It can be a menu row, a color, a timer.</p>
+<p>So change the value in the game. Fire a few rounds: 20 becomes 14. The real ammo address now holds 14. Almost all of the others still hold 20.</p>
+<p>Now the key move. Type <code>14</code> and press <strong>Next Scan</strong>. Next Scan only looks at the addresses already in the list, and keeps the ones that hold 14 now. From 2,253 down to 2.</p>
+<p>That is the whole trick of memory scanning:</p>
+<ol>
+<li>Scan.</li>
+<li>Change the value in the game.</li>
+<li>Scan again.</li>
+</ol>
+<p>Every round throws out the addresses that did not follow the game.</p>
+<p>One more round: fire again, 10 left, <strong>Next Scan</strong> for <code>10</code>. Still two addresses. Both have followed the counter twice, so this list will not get any shorter.</p>
+<blockquote class="callout callout-watch-out">
+<p><strong>Watch out:</strong> After the first scan, the <strong>First Scan</strong> button is called <strong>New Scan</strong>. Press it by mistake and the whole list is gone. Filtering is always <strong>Next Scan</strong>.</p>
+</blockquote>
+<h2 id="which-address-is-real-write-to-it">Which address is real? Write to it</h2>
+<p>Double click each of the two results, and it drops into the address list at the bottom. Both hold 10 right now:</p>
+<ul>
+<li><code>00819370</code></li>
+<li><code>182C606C</code></li>
+</ul>
+<p>Remember the first one.</p>
+<p>To find out which one is the real magazine, write to each of them and see which one the game follows. In the address list, double click the value, type <code>99</code>, and press <strong>OK</strong>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>You write 99 to</th>
+<th>Cheat Engine shows</th>
+<th>The game shows</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>the second address, <code>182C606C</code></td>
+<td>99</td>
+<td>10</td>
+<td>not the number the game shows</td>
+</tr>
+<tr>
+<td>the first address, <code>00819370</code></td>
+<td>99</td>
+<td>99</td>
+<td>the real one</td>
+</tr>
+</tbody>
+</table></div>
+<p>And it is not just a picture. Fire, and the game counts down from your number: 99, 97, 95. The second address counted down too: the game still writes to it.</p>
+<h2 id="freezing-a-value-and-what-a-freeze-really-does">Freezing a value, and what a freeze really does</h2>
+<p>The address list can do one more thing. Tick the box in the <strong>Active</strong> column and keep firing. The counter flickers, but it returns to 95. Cheat Engine has frozen the value: it writes 95 back, again and again, several times a second.</p>
+<p>A freeze does not stop the game's code. The game still subtracts; Cheat Engine only puts the old number back afterwards. The second address shows it: the game kept subtracting there, down to 87.</p>
+<p>The real fix is to change the code. That is episode 7.</p>
+<h2 id="a-bar-with-no-number-scan-for-a-behavior">A bar with no number: scan for a behavior</h2>
+<p>All of that worked because you knew the number. A health bar has no number at all. AssaultCube prints its health, so for this part the episode uses a tiny practice program written for it: Scan Me (<code>scanme.cpp</code>). Gold is a number. Health is only a bar, with nothing to type into the value box.</p>
+<p>This is what the scan type list is for. You do not search for a value. You search for a behavior:</p>
+<ul>
+<li><strong>Increased</strong>, <strong>Decreased</strong>, <strong>Changed</strong>, <strong>Unchanged</strong></li>
+<li>when you only know a limit: <strong>Bigger than</strong>, <strong>Smaller than</strong> or <strong>Value between</strong></li>
+</ul>
+<p>The steps, as done in the episode:</p>
+<ol>
+<li><strong>New Scan.</strong> Value type: <strong>Float</strong>, because a bar is often stored as a fraction. Scan type: <strong>Unknown initial value</strong>. Press <strong>First Scan</strong>. Cheat Engine simply remembers everything: 59,392 candidates.</li>
+<li>Press <code>H</code> and take a hit. The bar gets shorter. Pick <strong>Decreased value</strong>, press <strong>Next Scan</strong>. Everything that did not go down is thrown out: 7 left.</li>
+<li>Now the step most beginners skip: do nothing. Pick <strong>Unchanged value</strong>, press <strong>Next Scan</strong>. In a busy game this round removes the most: timers, animations, anything that changes by itself. Here, all 7 survive.</li>
+<li>Press <code>R</code> to rest. The bar grows. <strong>Increased value</strong>, <strong>Next Scan</strong>. One address left, and its value is <code>92.5</code>. That is the number the bar was hiding.</li>
+</ol>
+<p>Then the same test as before: add it to the list and write <code>50</code>. The bar drops to exactly half. Health is a float from 0 to 100, and you found it without ever seeing a number.</p>
+<blockquote class="callout callout-note">
+<p><strong>Note:</strong> If the Float scan finds nothing useful, repeat it with <strong>4 Bytes</strong>.</p>
+</blockquote>
+<p>Two rules for unknown values:</p>
+<ol>
+<li>After every change, run one round of <strong>Unchanged</strong>.</li>
+<li>Do not assume a direction. Some games count the damage you took, so a hit makes the value go up. If <strong>Decreased</strong> empties the list, start over with <strong>Changed value</strong>.</li>
+</ol>
+<h2 id="when-a-scan-finds-nothing">When a scan finds nothing</h2>
+<p>The other way a scan fails: Scan Me shows energy, 87. Scan for <code>87</code> as <strong>4 Bytes</strong> with <strong>Exact Value</strong>, use some energy (<code>E</code>), and scan for <code>84</code>. Found: 0. The list is empty.</p>
+<p>The value is there. You asked with the wrong type. The program keeps energy as a float and prints only the whole part. Read as 4 Bytes, the same bytes are a completely different number:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>on screen</td>
+<td><code>84</code></td>
+</tr>
+<tr>
+<td>in memory (Float)</td>
+<td><code>84.0399...</code></td>
+</tr>
+<tr>
+<td>the same bytes read as 4 Bytes</td>
+<td><code>1118311546</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>So set the value type to <strong>Float</strong>. A float is rarely a round number, so the scan type is <strong>Value between</strong>:</p>
+<ol>
+<li>Scan between <code>84</code> and <code>85</code>: one result.</li>
+<li>Use some energy again, and scan between <code>80</code> and <code>81</code>.</li>
+<li>The result in the address list holds about 80.74 (<code>80.73999023</code>).</li>
+</ol>
+<h3 id="which-type-to-try-first">Which type to try first</h3>
+<p>When a scan finds nothing, change the type: <strong>4 Bytes</strong> first, then <strong>Float</strong>, then the rest (<strong>2 Bytes</strong>, <strong>Byte</strong>, <strong>Double</strong>).</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>What it is</th>
+<th>Usually stored as</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>money, ammo</td>
+<td>4 Bytes</td>
+</tr>
+<tr>
+<td>positions, timers</td>
+<td>Float</td>
+</tr>
+<tr>
+<td>a yes / no flag</td>
+<td>often a single Byte</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="after-a-restart">After a restart</h2>
+<p>Now the bad news. Restart the game and attach Cheat Engine again. The game says 20. The saved address <code>00819370</code> shows 95, only because the freeze left it there. The magazine now lives somewhere else: <code>00846288</code> in this run.</p>
+<p>The address you found dies with every restart, exactly as episode 2 promised.</p>
+<h2 id="recap">Recap</h2>
+<ul>
+<li>Pick the type, press <strong>First Scan</strong>.</li>
+<li>Change the value in the game, press <strong>Next Scan</strong>, and repeat.</li>
+<li>Test what is left by writing to it.</li>
+<li>No number? Start from <strong>Unknown initial value</strong>, then filter by behavior.</li>
+<li>Nothing found? Change the type.</li>
+</ul>
+<h2 id="practice">Practice</h2>
+<p>Use the practice program <code>scanme.cpp</code> (in the episode's <code>lab/</code> folder, linked in the description). The keys: <code>G</code> earn gold, <code>H</code> take a hit, <code>R</code> rest, <code>E</code> use energy, <code>Q</code> quit.</p>
+<ol>
+<li>Compile and run it (MSVC):</li>
+</ol>
+<p><code>bat
+   cl /EHsc scanme.cpp
+   scanme.exe</code></p>
+<ol start="2">
+<li>Attach Cheat Engine to <code>scanme.exe</code>.</li>
+<li>Find the gold with an exact value scan (<code>G</code> adds 7). You end with two addresses: write to each, and find the display copy that snaps straight back.</li>
+<li>Find the health behind the bar: <strong>Float</strong>, <strong>Unknown initial value</strong>, then <strong>Decreased</strong> / <strong>Unchanged</strong> / <strong>Increased</strong> with <code>H</code> and <code>R</code>.</li>
+<li>Set the health to exactly half: <code>50</code>.</li>
+<li>Then restart Scan Me. Do your addresses still work?</li>
+</ol>
+<p><code>scanme.exe demo</code> plays a fixed set of keys and prints every screen; its real output is in <code>scanme.out.txt</code>. It ends with the values in memory:</p>
+<div class="hl"><pre><span></span><code>--- in memory: gold 264, health 92.50, energy 84.04
+</code></pre></div>
+      </section>
+
+      <section class="card practice" id="practice-files" aria-labelledby="pf-h">
+        <div class="card-head"><h2 id="pf-h">Practice files</h2><a class="link" href="https://github.com/strimpel1/gh-remake/tree/main/videos/ep05-your-first-memory-scan/lab" target="_blank" rel="noopener">Open the lab folder on GitHub <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+        
+        <ul class="files"><li><a href="https://github.com/strimpel1/gh-remake/blob/main/videos/ep05-your-first-memory-scan/lab/scanme.cpp" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l5 5v13H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 3v5h5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="fname">scanme.cpp</span><span class="fkind">C++ source</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="https://github.com/strimpel1/gh-remake/blob/main/videos/ep05-your-first-memory-scan/lab/scanme.out.txt" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l5 5v13H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 3v5h5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="fname">scanme.out.txt</span><span class="fkind">Real output from the video</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul>
+        <details class="source"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Read <b>scanme.cpp</b> here</span><span class="muted">84 lines</span></summary><div class="hl"><pre><span></span><span class="c1">// scanme.cpp: a tiny console "game" to practise memory scanning on. Yours, offline, nothing to break.</span>
+<span class="c1">// Game Hacking from Scratch, episode 5.   Build (MSVC):  cl /EHsc scanme.cpp     Run:  scanme.exe</span>
+<span class="c1">//</span>
+<span class="c1">//   G  earn gold        the number is on screen: scan for it as an exact value</span>
+<span class="c1">//   H  take a hit       health is only a bar: scan for it as an unknown value</span>
+<span class="c1">//   R  rest             health goes back up a little</span>
+<span class="c1">//   E  use energy       the screen shows 87, but memory holds a float like 87.34</span>
+<span class="c1">//   Q  quit</span>
+<span class="c1">//</span>
+<span class="c1">// "scanme.exe demo" plays a fixed sequence of keys and prints every screen (that is scanme.out.txt).</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;conio.h&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;cstdio&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;cstdlib&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;cstring&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;windows.h&gt;</span>
+
+<span class="c1">// volatile = always read the value from memory again, so a change made from outside shows up.</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">Player</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">volatile</span><span class="w"> </span><span class="kt">int</span><span class="w">   </span><span class="n">gold</span><span class="p">;</span><span class="w">      </span><span class="c1">// 4 Bytes</span>
+<span class="w">    </span><span class="k">volatile</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">health</span><span class="p">;</span><span class="w">    </span><span class="c1">// Float, 0 to 100, drawn as a bar with no number</span>
+<span class="w">    </span><span class="k">volatile</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">energy</span><span class="p">;</span><span class="w">    </span><span class="c1">// Float, printed without its fraction</span>
+<span class="p">};</span>
+
+<span class="k">struct</span><span class="w"> </span><span class="nc">Hud</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">volatile</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">shown_gold</span><span class="p">;</span><span class="w">  </span><span class="c1">// a display copy: refreshed from player-&gt;gold ten times a second</span>
+<span class="p">};</span>
+
+<span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">draw</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">Player</span><span class="o">*</span><span class="w"> </span><span class="n">p</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">Hud</span><span class="o">*</span><span class="w"> </span><span class="n">h</span><span class="p">,</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">home</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">home</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">COORD</span><span class="w"> </span><span class="n">top</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">};</span>
+<span class="w">        </span><span class="n">SetConsoleCursorPosition</span><span class="p">(</span><span class="n">GetStdHandle</span><span class="p">(</span><span class="n">STD_OUTPUT_HANDLE</span><span class="p">),</span><span class="w"> </span><span class="n">top</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="n">bar</span><span class="p">[</span><span class="mi">21</span><span class="p">];</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">full</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="p">)(</span><span class="n">p</span><span class="o">-&gt;</span><span class="n">health</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">5.0f</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">0.5f</span><span class="p">);</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">full</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="n">full</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">full</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">20</span><span class="p">)</span><span class="w"> </span><span class="n">full</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">20</span><span class="p">;</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">20</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="n">bar</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">full</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="sc">'#'</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="sc">'.'</span><span class="p">;</span>
+<span class="w">    </span><span class="n">bar</span><span class="p">[</span><span class="mi">20</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"  SCAN ME            a practice target</span><span class="se">\n\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"  gold     %-10d</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">h</span><span class="o">-&gt;</span><span class="n">shown_gold</span><span class="p">);</span>
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"  health   [%s]</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">bar</span><span class="p">);</span>
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"  energy   %-10d</span><span class="se">\n\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="p">)</span><span class="n">p</span><span class="o">-&gt;</span><span class="n">energy</span><span class="p">);</span>
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"  G gold   H hit   R rest   E energy   Q quit</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="k">static</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="nf">key</span><span class="p">(</span><span class="n">Player</span><span class="o">*</span><span class="w"> </span><span class="n">p</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">c</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">switch</span><span class="w"> </span><span class="p">(</span><span class="n">c</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="sc">'g'</span><span class="p">:</span><span class="w"> </span><span class="n">p</span><span class="o">-&gt;</span><span class="n">gold</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">p</span><span class="o">-&gt;</span><span class="n">gold</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">7</span><span class="p">;</span><span class="w"> </span><span class="k">break</span><span class="p">;</span>
+<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="sc">'h'</span><span class="p">:</span><span class="w"> </span><span class="n">p</span><span class="o">-&gt;</span><span class="n">health</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">p</span><span class="o">-&gt;</span><span class="n">health</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mf">12.5f</span><span class="p">;</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">p</span><span class="o">-&gt;</span><span class="n">health</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="n">p</span><span class="o">-&gt;</span><span class="n">health</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="k">break</span><span class="p">;</span>
+<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="sc">'r'</span><span class="p">:</span><span class="w"> </span><span class="n">p</span><span class="o">-&gt;</span><span class="n">health</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">p</span><span class="o">-&gt;</span><span class="n">health</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">5.0f</span><span class="p">;</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">p</span><span class="o">-&gt;</span><span class="n">health</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">100</span><span class="p">)</span><span class="w"> </span><span class="n">p</span><span class="o">-&gt;</span><span class="n">health</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">100</span><span class="p">;</span><span class="w"> </span><span class="k">break</span><span class="p">;</span>
+<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="sc">'e'</span><span class="p">:</span><span class="w"> </span><span class="n">p</span><span class="o">-&gt;</span><span class="n">energy</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">p</span><span class="o">-&gt;</span><span class="n">energy</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mf">3.3f</span><span class="p">;</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">p</span><span class="o">-&gt;</span><span class="n">energy</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="n">p</span><span class="o">-&gt;</span><span class="n">energy</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="k">break</span><span class="p">;</span>
+<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="sc">'q'</span><span class="p">:</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="nb">false</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">argc</span><span class="p">,</span><span class="w"> </span><span class="kt">char</span><span class="o">**</span><span class="w"> </span><span class="n">argv</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Player</span><span class="o">*</span><span class="w"> </span><span class="n">player</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Player</span><span class="p">{</span><span class="mi">250</span><span class="p">,</span><span class="w"> </span><span class="mf">100.0f</span><span class="p">,</span><span class="w"> </span><span class="mf">87.34f</span><span class="p">};</span><span class="w">   </span><span class="c1">// on the heap: a new address on every run</span>
+<span class="w">    </span><span class="n">Hud</span><span class="o">*</span><span class="w"> </span><span class="n">hud</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Hud</span><span class="p">{</span><span class="n">player</span><span class="o">-&gt;</span><span class="n">gold</span><span class="p">};</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">argc</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">strcmp</span><span class="p">(</span><span class="n">argv</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span><span class="w"> </span><span class="s">"demo"</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">" ggher"</span><span class="p">;</span><span class="w"> </span><span class="o">*</span><span class="n">k</span><span class="p">;</span><span class="w"> </span><span class="n">k</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">key</span><span class="p">(</span><span class="n">player</span><span class="p">,</span><span class="w"> </span><span class="o">*</span><span class="n">k</span><span class="p">);</span>
+<span class="w">            </span><span class="n">hud</span><span class="o">-&gt;</span><span class="n">shown_gold</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">player</span><span class="o">-&gt;</span><span class="n">gold</span><span class="p">;</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">*</span><span class="n">k</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="sc">' '</span><span class="p">)</span><span class="w"> </span><span class="n">printf</span><span class="p">(</span><span class="s">"--- key %c</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="o">*</span><span class="n">k</span><span class="p">);</span>
+<span class="w">            </span><span class="n">draw</span><span class="p">(</span><span class="n">player</span><span class="p">,</span><span class="w"> </span><span class="n">hud</span><span class="p">,</span><span class="w"> </span><span class="nb">false</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"--- in memory: gold %d, health %.2f, energy %.2f</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="p">)</span><span class="n">player</span><span class="o">-&gt;</span><span class="n">gold</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="kt">float</span><span class="p">)</span><span class="n">player</span><span class="o">-&gt;</span><span class="n">health</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="kt">float</span><span class="p">)</span><span class="n">player</span><span class="o">-&gt;</span><span class="n">energy</span><span class="p">);</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="n">SetConsoleTitleA</span><span class="p">(</span><span class="s">"Scan Me"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">system</span><span class="p">(</span><span class="s">"mode con: cols=54 lines=9"</span><span class="p">);</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(;;)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">hud</span><span class="o">-&gt;</span><span class="n">shown_gold</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">player</span><span class="o">-&gt;</span><span class="n">gold</span><span class="p">;</span><span class="w">                 </span><span class="c1">// the copy follows the real value, ten times a second</span>
+<span class="w">        </span><span class="n">draw</span><span class="p">(</span><span class="n">player</span><span class="p">,</span><span class="w"> </span><span class="n">hud</span><span class="p">,</span><span class="w"> </span><span class="nb">true</span><span class="p">);</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">_kbhit</span><span class="p">()</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="o">!</span><span class="n">key</span><span class="p">(</span><span class="n">player</span><span class="p">,</span><span class="w"> </span><span class="n">_getch</span><span class="p">()</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="mh">0x20</span><span class="p">))</span><span class="w"> </span><span class="k">break</span><span class="p">;</span>
+<span class="w">        </span><span class="n">Sleep</span><span class="p">(</span><span class="mi">100</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">delete</span><span class="w"> </span><span class="n">hud</span><span class="p">;</span>
+<span class="w">    </span><span class="k">delete</span><span class="w"> </span><span class="n">player</span><span class="p">;</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</details>
+      </section>
+
+      <section class="card tools" aria-labelledby="tools-h"><h2 id="tools-h">Tools in this episode</h2><ul class="tool-list"><li><a href="https://assault.cubers.net" target="_blank" rel="noopener"><b>AssaultCube 1.3.0.2</b><span>open-source shooter, single player, offline</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="https://github.com/cheat-engine/cheat-engine" target="_blank" rel="noopener"><b>Cheat Engine 7.7</b><span>open-source memory scanner</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul></section>
+
+      <aside class="rule-note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.9-7.5-9.5V6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.5 12l2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><p><b>The one rule.</b> Everything in this series is practiced on open-source games, offline, and on programs we wrote ourselves. Never on online games, never against other players.</p></aside>
+
+      <nav class="pager" aria-label="Episodes"><a class="pager-card prev" href="../../episodes/04-inside-the-files/index.html"><img src="../../assets/img/ep04-sm.webp" alt="" loading="lazy" width="640" height="360"><div><small>Previous</small><b>Episode 4: 9999 Gold With a Hex Editor, and What Is Inside an EXE</b></div></a><a class="pager-card next" href="../../episodes/06-finding-the-pointer/index.html"><img src="../../assets/img/ep06-sm.webp" alt="" loading="lazy" width="640" height="360"><div><small>Next</small><b>Episode 6: How to Find a Pointer in a Game You Have Never Seen</b></div></a></nav>
+    </article>
+
+    <aside class="ep-side-col">
+      <div class="side-sticky">
+        <button class="btn btn-done" type="button" data-done="5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Mark as complete</span></button>
+        <a class="btn btn-ghost btn-block" href="https://youtu.be/8_N3iewS548" target="_blank" rel="noopener" data-ytlink><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 7.2a2.7 2.7 0 0 0-1.9-1.9C18 4.8 12 4.8 12 4.8s-6 0-7.7.5a2.7 2.7 0 0 0-1.9 1.9C2 8.9 2 12 2 12s0 3.1.4 4.8a2.7 2.7 0 0 0 1.9 1.9c1.7.5 7.7.5 7.7.5s6 0 7.7-.5a2.7 2.7 0 0 0 1.9-1.9c.4-1.7.4-4.8.4-4.8s0-3.1-.4-4.8z" fill="currentColor"/><path d="M10 15.2V8.8l5.2 3.2z" fill="#06191b"/></svg> Watch on YouTube</a>
+        <div class="side-box"><h3>Chapters</h3><ol class="chapters"><li><button type="button" data-seek="0"><span class="t">0:00</span><span>2,253 places hold the number 20</span></button></li><li><button type="button" data-seek="32"><span class="t">0:32</span><span>The setup</span></button></li><li><button type="button" data-seek="47"><span class="t">0:47</span><span>Attach to the game</span></button></li><li><button type="button" data-seek="61"><span class="t">1:01</span><span>The three parts of the window</span></button></li><li><button type="button" data-seek="91"><span class="t">1:31</span><span>First Scan</span></button></li><li><button type="button" data-seek="110"><span class="t">1:50</span><span>Change the value, then Next Scan</span></button></li><li><button type="button" data-seek="164"><span class="t">2:44</span><span>New Scan is not Next Scan</span></button></li><li><button type="button" data-seek="176"><span class="t">2:56</span><span>The address list</span></button></li><li><button type="button" data-seek="189"><span class="t">3:09</span><span>Which address is real? Write to it</span></button></li><li><button type="button" data-seek="231"><span class="t">3:51</span><span>Freezing a value</span></button></li><li><button type="button" data-seek="269"><span class="t">4:29</span><span>A bar with no number</span></button></li><li><button type="button" data-seek="308"><span class="t">5:08</span><span>Unknown initial value</span></button></li><li><button type="button" data-seek="384"><span class="t">6:24</span><span>Two rules for unknown values</span></button></li><li><button type="button" data-seek="401"><span class="t">6:41</span><span>When a scan finds nothing</span></button></li><li><button type="button" data-seek="454"><span class="t">7:34</span><span>Which type to try first</span></button></li><li><button type="button" data-seek="471"><span class="t">7:51</span><span>After a restart</span></button></li><li><button type="button" data-seek="491"><span class="t">8:11</span><span>Recap</span></button></li><li><button type="button" data-seek="508"><span class="t">8:28</span><span>Practice</span></button></li></ol></div>
+        <div class="side-box"><h3>Notes</h3><ol class="toc"><li><a href="#2253-answers-is-not-an-answer">2,253 answers is not an answer</a></li><li><a href="#attach-and-the-three-parts-of-the-window">Attach, and the three parts of the window</a></li><li><a href="#first-scan-then-next-scan">First Scan, then Next Scan</a></li><li><a href="#which-address-is-real-write-to-it">Which address is real? Write to it</a></li><li><a href="#freezing-a-value-and-what-a-freeze-really-does">Freezing a value, and what a freeze really does</a></li><li><a href="#a-bar-with-no-number-scan-for-a-behavior">A bar with no number: scan for a behavior</a></li><li><a href="#when-a-scan-finds-nothing">When a scan finds nothing</a></li><li><a href="#after-a-restart">After a restart</a></li><li><a href="#recap">Recap</a></li><li><a href="#practice">Practice</a></li></ol></div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+</main>
+<footer class="footer">
+  <div class="wrap footer-in">
+    <div class="footer-brand">
+      <a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span class="brand-text"><b>Game Hacking</b><small>from Scratch</small></span></a>
+      <p>A video course by <a href="https://www.youtube.com/@PixelCode_Academy" target="_blank" rel="noopener">PixelCode Academy</a>. Practiced only on open-source games played offline and on programs written for the course.</p>
+    </div>
+    <div class="footer-cols">
+      <div><h4>Course</h4><a href="../../course/index.html">All episodes</a><a href="../../setup/index.html">Setup and tools</a><a href="../../index.html#rule">The one rule</a></div>
+      <div><h4>Watch</h4><a href="https://www.youtube.com/playlist?list=PLXykfKldGTDs" target="_blank" rel="noopener">YouTube playlist</a><a href="https://www.youtube.com/@PixelCode_Academy" target="_blank" rel="noopener">PixelCode Academy</a></div>
+      <div><h4>Code</h4><a href="https://github.com/strimpel1/gh-remake" target="_blank" rel="noopener">Practice programs on GitHub</a><a href="../../he/index.html" lang="he">שיעורים בעברית</a></div>
+    </div>
+  </div>
+  <div class="wrap footer-base"><span>© 2026 PixelCode Academy</span><span>For learning on your own machine. Never online games, never other players.</span></div>
+</footer>
+<div class="search" id="search" hidden>
+  <div class="search-panel" role="dialog" aria-modal="true" aria-label="Search episodes">
+    <div class="search-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><input type="search" placeholder="Search episodes, topics, Windows calls..." autocomplete="off" aria-label="Search"><kbd>Esc</kbd></div>
+    <ul class="search-results" role="listbox"></ul>
+  </div>
+</div>
+<script>window.GHROOT="../../";</script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/site.js" defer></script>
+</body>
+</html>

@@ -11,7 +11,8 @@ import sys
 from pathlib import Path
 
 SRC = Path(__file__).resolve().parent
-OUT = SRC.parent
+OUT = SRC.parent / "he"          # the Hebrew notes live under /he/ since the English course site took the root
+SITE_ROOT = SRC.parent
 
 MODULES = [
     ("start", "00-start-here", "מתחילים כאן"),
@@ -49,13 +50,13 @@ VIDEOS = {
 def lesson_video(md_path):
     """Copy the lesson's newest render to site/videos/ and return its player card, or ''."""
     name = VIDEOS.get(f"{md_path.parent.name}/{md_path.stem}")
-    renders = sorted((OUT.parent / "videos" / name / "renders").glob("*.mp4")) if name else []
+    renders = sorted((SITE_ROOT.parent / "videos" / name / "renders").glob("*.mp4")) if name else []
     if not renders:
         return ""
-    (OUT / "videos").mkdir(exist_ok=True)
-    shutil.copyfile(renders[-1], OUT / "videos" / f"{name}.mp4")
+    (SITE_ROOT / "videos").mkdir(exist_ok=True)
+    shutil.copyfile(renders[-1], SITE_ROOT / "videos" / f"{name}.mp4")
     return (f'<section class="card"><h2>סרטון השיעור (באנגלית)</h2>'
-            f'<video controls preload="metadata" src="../videos/{name}.mp4" '
+            f'<video controls preload="metadata" src="../../videos/{name}.mp4" '
             f'style="display:block;width:100%;border-radius:10px;background:#000"></video></section>')
 
 
