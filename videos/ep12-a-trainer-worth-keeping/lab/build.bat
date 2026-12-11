@@ -10,6 +10,7 @@ where cl >nul 2>nul || call "C:\Program Files\Microsoft Visual Studio\18\Communi
 cl /nologo /Od /EHsc target.cpp
 cl /nologo /Od /EHsc /std:c++17 trainer.cpp
 cl /nologo /Od /EHsc peek.cpp
-cl /nologo /Od /EHsc /Fotrainer_ep10.obj /Fetrainer_ep10.exe ..\..\ep10-write-it-back\lab\trainer.cpp
+rem trainer_ep10.exe needs episode 10's folder next to this one (the whole repository); without it, it is skipped.
+if exist ..\..\ep10-write-it-back\lab\trainer.cpp cl /nologo /Od /EHsc /Fotrainer_ep10.obj /Fetrainer_ep10.exe ..\..\ep10-write-it-back\lab\trainer.cpp
 del /q *.obj 2>nul
 endlocal

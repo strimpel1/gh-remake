@@ -34,7 +34,7 @@
   </style>
   <div id="root" data-composition-id="plan" data-width="1920" data-height="1080">
     <div id="s9-stage" class="clip s9-stage" data-start="0" data-duration="25.0">
-      <div id="s9-t" class="s9-h" style="left: 80px; top: 40px; font-size: 72px">destructors always run</div>
+      <div id="s9-t" class="s9-h" style="left: 80px; top: 40px; font-size: 64px">leaving a scope runs the destructor</div>
       <div id="s9-d" class="s9-term" style="left: 80px; top: 160px; width: 1000px; font-size: 28px"><div id="s9-d-l0" style="height: 42px; line-height: 42px">{</div><div id="s9-d-l1" style="height: 42px; line-height: 42px">    Patch p(...);   <span class="dimc">// constructor: save the bytes</span></div><div id="s9-d-l2" style="height: 42px; line-height: 42px">    ...</div><div id="s9-d-l3" style="height: 42px; line-height: 42px">    if (done) return;</div><div id="s9-d-l4" style="height: 42px; line-height: 42px">}                   <span class="dimc">// ~Patch(): bytes back</span></div></div>
       <div id="s9-g" class="s9-tag" style="left: 80px; top: 470px; font-size: 28px">a sketch, not the trainer's file</div>
       <div id="s9-a" class="s9-card soft" style="left: 1160px; top: 160px; width: 680px; height: 100px; line-height: 84px; font-size: 40px">the closing brace</div>

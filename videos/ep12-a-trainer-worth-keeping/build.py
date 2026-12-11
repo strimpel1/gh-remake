@@ -96,13 +96,24 @@ def ring(s, id, px, py, pw, ph):
     """A highlight around source pixels (px, py, pw, ph) of a shot or clip, in the gap around console rows."""
     x, y = s.pos(px, py)
     w, h = round(pw * s.s), round(ph * s.s)
-    return (f'      <div id="{id}" class="{{p}}-mark" style="left: {x - 6}px; top: {y - 2}px; width: {w + 12}px; '
+    # the 8 px border sits 2 px outside the text on each side, so it never touches a glyph of the row
+    return (f'      <div id="{id}" class="{{p}}-mark" style="left: {x - 10}px; top: {y - 2}px; width: {w + 20}px; '
             f'height: {h + 8}px"></div>' + chr(10))
 
 
 def cm(s, id, row, c0, n):
     """A highlight on a console screenshot: row of the source image, first column, number of columns."""
     return ring(s, id, M + 16 * c0, 36 * row, 16 * n, 36)
+
+
+def cmt(s, id, row, text):
+    """A highlight around a whole console row of a screenshot, given its text (leading spaces = the first column)."""
+    return cm(s, id, row, len(text) - len(text.lstrip(" ")), len(text.strip()))
+
+
+def wmt(s, id, row, text):
+    """A highlight around a whole console row of a window clip, given its text."""
+    return wm(s, id, row, len(text) - len(text.lstrip(" ")), len(text.strip()))
 
 
 def wm(s, id, row, c0, n, rows=1):
@@ -245,7 +256,7 @@ scenes = [
           + tag("@p-b", 30, 760, "AssaultCube 1.3.0.2, offline, single player", 28)
           + txt("@p-e", 30, 840, "the HUD, bottom left: the magazine", "m", fs=30, color=DIMC)
           + tag("@p-c", 1040, 722, "peek.exe: reads the bytes, changes nothing", 24)
-          + wm(cold_k, "@p-m1", 10, 0, 30) + wm(cold_p, "@p-m2", 1, 0, 38)
+          + wmt(cold_k, "@p-m1", 10, "F8 NOP: ON, +C73EF reads 90 90") + wmt(cold_p, "@p-m2", 1, "ac_client.exe+C73EF: FF 08 8D 44 24 1C")
           + paused("cold", 30, 910)[0],
           js=f"""
     wipe("#@p-t", 0.3, 0.5); land("#@p-a", 0.6); land("#@p-b", 0.8); land("#@p-c", 1.0);
@@ -285,14 +296,14 @@ scenes = [
 """),
 
     # ------------------------------------------------------------------ the problem
-    Scene("problem", "First the problem, on episode ten's practice target, with episode ten's trainer, unchanged. F eight: "
-                     "plus one zero zero D reads nine zero nine zero. I close the trainer's window with the X. Target still "
-                     "reads nine zero nine zero, and nothing will ever put those bytes back.",
+    Scene("problem", "The problem: episode ten's trainer, unchanged, on its practice target. F eight: plus one zero zero D "
+                     "reads nine zero nine zero. I close the trainer's window with the X. Target still reads nine zero nine "
+                     "zero, and nothing will ever put those bytes back.",
           media=ep10_m, early=False,
           body=txt("@p-t", 80, 40, "episode 10's trainer, closed", "h", fs=66)
           + tag("@p-g1", 40, 820, "target.exe, episode 10's practice target", 28)
           + tag("@p-g2", 870, 830, "trainer_ep10.exe target.exe: episode 10's code", 28)
-          + wm(ep10_k, "@p-m1", 8, 0, 33) + tline(ep10_t, 11, 30, 5)
+          + wmt(ep10_k, "@p-m1", 8, "F8: target.exe+100D FF C8 -> 90 90") + tline(ep10_t, 11, 30, 5)
           + paused("tep10", 40, 900)[0],
           js=f"""
     wipe("#@p-t", 0.3, 0.5); land("#@p-g1", 0.5); land("#@p-g2", 0.7);
@@ -331,7 +342,7 @@ scenes = [
           + txt("@p-l1", 80, 200, "signature", "m", fs=36) + cells("@p-x", 340, 170, SIG, size=120, gap=14, on=(0, 1))
           + txt("@p-l2", 80, 360, "in Target", "m", fs=36) + cells("@p-y", 340, 330, NOW, size=120, gap=14, on=(0, 1))
           + nf_start.html() + tag("@p-g", 80, 700, "trainer.exe target.exe, on the same target.exe (process 27488)", 28)
-          + cm(nf_start, "@p-m1", 7, 0, 38) + cm(nf_start, "@p-m2", 8, 2, 43),
+          + cmt(nf_start, "@p-m1", 7, "F8 NOP: signature found 0 times, not 1") + cmt(nf_start, "@p-m2", 8, "  switched off: FF C8 48 8B 4C 24 08 89 41 14"),
           js="""
     wipe("#@p-t", 0.3, 0.5);
     blurIn("#@p-l1", 0.6); each(".c-@p-x", 0.7, 0.06);
@@ -347,11 +358,13 @@ scenes = [
           body=txt("@p-t", 80, 40, "one cheat off, the rest on", "h", fs=66)
           + tag("@p-g1", 40, 820, "target.exe, still patched (process 27488)", 28)
           + tag("@p-g2", 870, 830, "trainer.exe target.exe", 28)
-          + wm(nf_k, "@p-m1", 10, 0, 29) + wm(nf_k, "@p-m2", 11, 0, 28) + tline(nf_t, 6, 10, 3)
+          + tag("@p-g3", 870, 900, "ended with End: the red X is only the mouse resting on it", 24)
+          + wmt(nf_k, "@p-m1", 10, "F8 NOP: not found, stays off") + wmt(nf_k, "@p-m2", 11, "F6 health: ON, holding 100") + tline(nf_t, 6, 10, 3)
           + paused("tnf", 40, 900)[0],
           js="""
     wipe("#@p-t", 0.3, 0.5); land("#@p-g1", 0.5); land("#@p-g2", 0.7);
     land("#@p-m1", <<stays>>, 1.1); land("#@p-m2", <<freezes>>, 1.1); land("#@p-tm6", <<twice>>, 1.1);
+    land("#@p-g3", <<lets>>);
 """ + paused("tnf", 40, 900)[1]),
 
     Scene("notfound", "In code: scan, and keep the result only if there is exactly one. Otherwise the toggle is marked "
@@ -374,7 +387,7 @@ scenes = [
                   "brace, on a return, on a break. This is called R A I I. Three pieces use it: a Process that owns the "
                   "handle, a Patch that puts its bytes back in its destructor, and a handler for the X, so closing the "
                   "window ends the trainer through those destructors.",
-          body=txt("@p-t", 80, 40, "destructors always run", "h", fs=72)
+          body=txt("@p-t", 80, 40, "leaving a scope runs the destructor", "h", fs=64)
           + term("@p-d", 80, 160, 1000, ["{", "    Patch p(...);   " + dimc("// constructor: save the bytes"),
                                          "    ...", "    if (done) return;", "}                   " + dimc("// ~Patch(): bytes back")],
                  fs=28, lh=1.5)
@@ -452,7 +465,7 @@ scenes = [
 """),
 
     Scene("patch", "The Patch. Its constructor reads the bytes there now, before anything is written. Its destructor is one "
-                   "line: off. And copying is deleted, so two Patches never fight over one place.",
+                   "line: off. And copying is deleted, so a Patch is never copied into two that both put the bytes back.",
           body=txt("@p-t", 80, 40, "class Patch: remembers, restores", "h", fs=64)
           + C_PATCH.html()
           + C_PATCH.mark("@p-m1", 5, "p.read_bytes(at, original, n);") + C_PATCH.mark("@p-m2", 7, "~Patch() { off(); }")
@@ -555,7 +568,7 @@ scenes = [
           + C_STATUS.mark("@p-m2", 8, 'printf("\\r%-59s", s.c_str());')
           + tag("@p-g", 1240, 60, "lab/trainer.cpp, lines 297 to 306", 28)
           + st_line.html() + tag("@p-g2", 1100, 700, "trainer.exe target.exe, before any key", 28)
-          + cm(st_line, "@p-m3", 9, 0, 52),
+          + cmt(st_line, "@p-m3", 9, "F6 health: off  F7 ammo: off  F8 NOP: off  End: quit"),
           js="""
     wipe("#@p-t", 0.3, 0.5);
     land("#@p-o", 0.3, 1.02, 0.4); land("#@p-g", 0.9);
@@ -564,14 +577,15 @@ scenes = [
 """),
 
     # ------------------------------------------------------------------ proof on the target
-    Scene("tmain1", "Now the proof. A fresh Target, and today's trainer: F eight is found at plus one zero zero D. F seven freezes "
-                    "ammo at thirty. I press F twice: ammo stays at thirty. F seven again: off. F eight: plus one zero zero D reads "
-                    "nine zero nine zero.",
+    Scene("tmain1", "Now the proof. A fresh Target, and today's trainer: F eight is found. F seven freezes ammo at thirty. I "
+                    "press F twice: ammo stays at thirty. F seven again: off. F eight: plus one zero zero D reads nine zero "
+                    "nine zero.",
           media=m1_m, early=False,
           body=txt("@p-t", 80, 40, "a fresh target", "h", fs=66)
           + tag("@p-g1", 40, 820, "target.exe, a new process (36744)", 28)
           + tag("@p-g2", 870, 830, "trainer.exe target.exe", 28)
-          + wm(m1_k, "@p-m0", 7, 0, 30) + wm(m1_k, "@p-m1", 9, 0, 24) + wm(m1_k, "@p-m2", 10, 0, 12) + wm(m1_k, "@p-m3", 11, 0, 30)
+          + wmt(m1_k, "@p-m0", 7, "F8 NOP: found at +100D, saved FF C8") + wmt(m1_k, "@p-m1", 9, "F7 ammo: ON, holding 30")
+          + wmt(m1_k, "@p-m2", 10, "F7 ammo: off") + wmt(m1_k, "@p-m3", 11, "F8 NOP: ON, +100D reads 90 90")
           + tline(m1_t, 7, 10, 3) + tline(m1_t, 11, 30, 5)
           + paused("tmain1", 40, 900)[0],
           js="""
@@ -599,8 +613,9 @@ scenes = [
                    "outside: F F C eight.",
           body=txt("@p-t", 80, 40, "the log, and a second opinion", "h", fs=64)
           + log_s.html() + tag("@p-g", 1000, 160, "a new console, after the X", 28)
-          + cm(log_s, "@p-m1", 12, 0, 21) + cm(log_s, "@p-m2", 13, 2, 41) + cm(log_s, "@p-m3", 14, 0, 18)
-          + cm(log_s, "@p-m4", 16, 0, 31) + cm(log_s, "@p-m5", 17, 0, 22),
+          + cmt(log_s, "@p-m1", 12, "the window is closing") + cmt(log_s, "@p-m2", 13, "  +100D: original bytes back, reads FF C8")
+          + cmt(log_s, "@p-m3", 14, "handle closed. Bye.")
+          + cmt(log_s, "@p-m4", 16, "lab> peek.exe target.exe 100D 2") + cmt(log_s, "@p-m5", 17, "target.exe+100D: FF C8"),
           js="""
     wipe("#@p-t", 0.3, 0.5);
     land("#@p-k", 0.3, 1.02, 0.4); land("#@p-g", 0.9);
@@ -612,7 +627,8 @@ scenes = [
                    "console stays open, so it is all on screen.",
           body=txt("@p-t", 80, 40, "Ctrl+C: the same handler", "h", fs=66)
           + ctrlc_s.html() + tag("@p-g", 80, 700, "trainer.exe target.exe (36744), F8, then Ctrl+C", 28)
-          + cm(ctrlc_s, "@p-m1", 9, 0, 29) + cm(ctrlc_s, "@p-m2", 10, 0, 6) + cm(ctrlc_s, "@p-m3", 11, 2, 41),
+          + cmt(ctrlc_s, "@p-m1", 9, "F8 NOP: ON, +100D reads 90 90") + cmt(ctrlc_s, "@p-m2", 10, "Ctrl+C")
+          + cmt(ctrlc_s, "@p-m3", 11, "  +100D: original bytes back, reads FF C8"),
           js="""
     wipe("#@p-t", 0.3, 0.5);
     land("#@p-k", 0.3, 1.02, 0.4); land("#@p-g", 0.9);
@@ -623,7 +639,8 @@ scenes = [
                     "finds nothing to put back: a code patch lives only in the game's memory.",
           body=txt("@p-t", 80, 40, "the game quits first", "h", fs=66)
           + qfirst_s.html() + tag("@p-g", 80, 700, "trainer.exe target.exe (36744), F8, then Q in Target", 28)
-          + cm(qfirst_s, "@p-m1", 9, 0, 29) + cm(qfirst_s, "@p-m2", 10, 0, 21) + cm(qfirst_s, "@p-m3", 11, 2, 49),
+          + cmt(qfirst_s, "@p-m1", 9, "F8 NOP: ON, +100D reads 90 90") + cmt(qfirst_s, "@p-m2", 10, "target.exe has closed")
+          + cmt(qfirst_s, "@p-m3", 11, "  +100D: the process has ended, nothing to put back"),
           js="""
     wipe("#@p-t", 0.3, 0.5);
     land("#@p-k", 0.3, 1.02, 0.4); land("#@p-g", 0.9);
@@ -636,7 +653,7 @@ scenes = [
                     " E F.",
           body=txt("@p-t", 80, 40, "the game: the same trainer", "h", fs=66)
           + gstart_s.html() + tag("@p-g", 80, 480, "trainer.exe ac_client.exe (process 22800)", 28)
-          + cm(gstart_s, "@p-m1", 5, 0, 50) + cm(gstart_s, "@p-m2", 6, 0, 33)
+          + cmt(gstart_s, "@p-m1", 5, "F7 ammo: freeze [[[ac_client.exe+17E0A8]+364]+14]") + cmt(gstart_s, "@p-m2", 6, "F8 NOP: found at +C73EF, saved FF 08")
           + C_TABLE.html()
           + tag("@p-g2", 80, 760, "lab/trainer.cpp, lines 53 and 54: no code address, a chain and a signature", 28),
           js="""
@@ -652,7 +669,7 @@ scenes = [
           body=txt("@p-t", 30, 30, "F7: the freeze", "h", fs=66)
           + tag("@p-b", 30, 760, "the HUD, bottom left: the magazine", 28)
           + tag("@p-a", 1040, 60, "trainer.exe ac_client.exe", 28)
-          + wm(gf_k, "@p-m1", 8, 0, 24) + wm(gf_k, "@p-m2", 9, 0, 12)
+          + wmt(gf_k, "@p-m1", 8, "F7 ammo: ON, holding 20") + wmt(gf_k, "@p-m2", 9, "F7 ammo: off")
           + paused("gfreeze", 660, 760)[0],
           js="""
     wipe("#@p-t", 0.3, 0.5); land("#@p-a", 0.6); land("#@p-b", 0.8);
@@ -665,7 +682,7 @@ scenes = [
           body=txt("@p-t", 30, 30, "F8: the patch", "h", fs=66)
           + tag("@p-b", 30, 760, "the HUD, bottom left: the magazine", 28)
           + tag("@p-a", 1040, 60, "trainer.exe ac_client.exe", 28)
-          + wm(gp_k, "@p-m1", 10, 0, 31)
+          + wmt(gp_k, "@p-m1", 10, "F8 NOP: ON, +C73EF reads 90 90")
           + paused("gpatch", 660, 760)[0],
           js="""
     wipe("#@p-t", 0.3, 0.5); land("#@p-a", 0.6); land("#@p-b", 0.8);
@@ -680,7 +697,7 @@ scenes = [
           + tag("@p-a", 1040, 60, "trainer.exe ac_client.exe", 28)
           + tag("@p-c", 1040, 722, "peek.exe ac_client.exe C73EF 6", 24)
           + tag("@p-b", 30, 760, "the HUD, bottom left: the magazine", 28)
-          + wm(gc_p, "@p-m1", 1, 0, 38)
+          + wmt(gc_p, "@p-m1", 1, "ac_client.exe+C73EF: FF 08 8D 44 24 1C")
           + term("@p-d", 1040, 220, 850, [esc("the window is closing"), esc("  +C73EF: original bytes back, reads FF 08"),
                                           esc("handle closed. Bye.")], fs=26, lh=1.45)
           + tag("@p-g9", 1040, 150, "trainer.log, this game run", 28)

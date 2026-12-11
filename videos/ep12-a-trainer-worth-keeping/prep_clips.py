@@ -35,9 +35,9 @@ CLOSE_RAW = {"t_ep10": 7.85, "t_main": 19.15, "g_main": 24.65}
 # name: (raw file, (start, end), {window: rect}, [(raw time, hold seconds), ...])
 CUTS = {
     "cold": ("g_main", (16.4, 37.0), {"game": GAME, "con": GCON, "peek": PEEK}, [(16.7, 2.0), (18.5, 2.4)]),
-    "tep10": ("t_ep10", (2.4, 11.0), {"tgt": TGT, "con": TCON}, [(3.3, 6.0), (6.0, 4.0)]),
+    "tep10": ("t_ep10", (2.4, 11.0), {"tgt": TGT, "con": TCON}, [(3.3, 5.2), (6.0, 3.7)]),
     "tnf": ("t_nf", (2.4, 15.6), {"tgt": TGT, "con": TCON}, [(5.7, 2.4), (11.0, 0.5)]),
-    "tmain1": ("t_main", (2.4, 16.4), {"tgt": TGT, "con": TCON}, [(3.4, 7.0), (8.5, 0.8)]),
+    "tmain1": ("t_main", (2.4, 16.4), {"tgt": TGT, "con": TCON}, [(3.4, 5.1), (8.5, 0.8)]),
     "tmain2": ("t_main", (16.4, 26.4), {"tgt": TGT, "con": TCON}, [(22.0, 1.6)]),
     "gfreeze": ("g_main", (9.2, 15.8), {"game": GAME, "con": GCON}, [(11.2, 1.5), (14.6, 6.5)]),
     "gpatch": ("g_main", (16.0, 22.4), {"game": GAME, "con": GCON}, [(18.5, 6.3)]),

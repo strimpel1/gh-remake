@@ -33,7 +33,7 @@
     .s13-media { position: absolute; inset: 0; }
   </style>
   <div id="root" data-composition-id="patch" data-width="1920" data-height="1080">
-    <div id="s13-stage" class="clip s13-stage" data-start="0" data-duration="14.8">
+    <div id="s13-stage" class="clip s13-stage" data-start="0" data-duration="15.3">
       <div id="s13-t" class="s13-h" style="left: 80px; top: 40px; font-size: 64px">class Patch: remembers, restores</div>
       <div id="s13-o" class="s13-term" style="left: 80px; top: 150px; width: 1760px; font-size: 27px"><div id="s13-o-l0" style="height: 38px; line-height: 38px">class Patch {</div><div id="s13-o-l1" style="height: 38px; line-height: 38px">public:</div><div id="s13-o-l2" style="height: 38px; line-height: 38px">    Patch(const Process&amp; p, uintptr_t at, uintptr_t base, const BYTE* bytes, size_t n)</div><div id="s13-o-l3" style="height: 38px; line-height: 38px">        : p(p), at(at), base(base), n(n) {</div><div id="s13-o-l4" style="height: 38px; line-height: 38px">        memcpy(want, bytes, n);</div><div id="s13-o-l5" style="height: 38px; line-height: 38px">        p.read_bytes(at, original, n);  <span class="dimc">// remember what the code looks like now</span></div><div id="s13-o-l6" style="height: 38px; line-height: 38px">    }</div><div id="s13-o-l7" style="height: 38px; line-height: 38px">    ~Patch() { off(); }  <span class="dimc">// however run() is left, this puts the bytes back</span></div><div id="s13-o-l8" style="height: 38px; line-height: 38px">    Patch(const Patch&amp;) = delete;</div><div id="s13-o-l9" style="height: 38px; line-height: 38px">    Patch&amp; operator=(const Patch&amp;) = delete;</div></div>
       <div id="s13-m1" class="s13-mark" style="left: 246px; top: 370px; width: 498px; height: 46px"></div>
@@ -58,9 +58,9 @@
 
     wipe("#s13-t", 0.3, 0.5);
     land("#s13-o", 0.3, 1.02, 0.4); land("#s13-g", 0.9);
-    land("#s13-m1", 2.38, 1.05); land("#s13-m2", 7.83, 1.05); land("#s13-m3", 8.96, 1.05);
+    land("#s13-m1", 2.33, 1.05); land("#s13-m2", 8.06, 1.05); land("#s13-m3", 9.15, 1.05);
 
-    blurOut("#s13-stage", 14.5, 0.25);
+    blurOut("#s13-stage", 15.0, 0.25);
     window.__timelines["patch"] = tl;
   </script>
 </template>

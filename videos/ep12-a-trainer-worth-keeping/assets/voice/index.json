@@ -19,8 +19,8 @@
   },
   {
    "id": "04",
-   "duration": 20.68,
-   "text": "First the problem, on episode ten's practice target, with episode ten's trainer, unchanged. F eight: plus one zero zero D reads nine zero nine zero. I close the trainer's window with the X. Target still reads nine zero nine zero, and nothing will ever put those bytes back."
+   "duration": 19.658,
+   "text": "The problem: episode ten's trainer, unchanged, on its practice target. F eight: plus one zero zero D reads nine zero nine zero. I close the trainer's window with the X. Target still reads nine zero nine zero, and nothing will ever put those bytes back."
   },
   {
    "id": "05",
@@ -64,8 +64,8 @@
   },
   {
    "id": "13",
-   "duration": 13.688,
-   "text": "The Patch. Its constructor reads the bytes there now, before anything is written. Its destructor is one line: off. And copying is deleted, so two Patches never fight over one place."
+   "duration": 14.234,
+   "text": "The Patch. Its constructor reads the bytes there now, before anything is written. Its destructor is one line: off. And copying is deleted, so a Patch is never copied into two that both put the bytes back."
   },
   {
    "id": "14",
@@ -99,8 +99,8 @@
   },
   {
    "id": "20",
-   "duration": 22.161,
-   "text": "Now the proof. A fresh Target, and today's trainer: F eight is found at plus one zero zero D. F seven freezes ammo at thirty. I press F twice: ammo stays at thirty. F seven again: off. F eight: plus one zero zero D reads nine zero nine zero."
+   "duration": 20.154,
+   "text": "Now the proof. A fresh Target, and today's trainer: F eight is found. F seven freezes ammo at thirty. I press F twice: ammo stays at thirty. F seven again: off. F eight: plus one zero zero D reads nine zero nine zero."
   },
   {
    "id": "21",

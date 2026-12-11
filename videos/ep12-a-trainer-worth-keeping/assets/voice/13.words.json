@@ -1,50 +1,50 @@
 {
- "key": "bdb9fdf9761f2590c89162fef0758c0b50130c38",
- "text": "The Patch. Its constructor reads the bytes there now, before anything is written. Its destructor is one line: off. And copying is deleted, so two Patches never fight over one place.",
+ "key": "197e6a85f40a60d0cf92186d057f7ff5832f32f4",
+ "text": "The Patch. Its constructor reads the bytes there now, before anything is written. Its destructor is one line: off. And copying is deleted, so a Patch is never copied into two that both put the bytes back.",
  "words": [
   [
    "The",
-   0.078
+   0.091
   ],
   [
    "Patch",
-   0.156
+   0.143
   ],
   [
    "Its",
-   1.185
+   1.159
   ],
   [
    "constructor",
-   1.354
+   1.302
   ],
   [
    "reads",
-   1.979
+   1.927
   ],
   [
    "the",
-   2.292
+   2.266
   ],
   [
    "bytes",
-   2.409
+   2.383
   ],
   [
    "there",
-   2.734
+   2.708
   ],
   [
    "now",
-   2.904
+   2.878
   ],
   [
    "before",
-   3.542
+   3.516
   ],
   [
    "anything",
-   4.023
+   4.036
   ],
   [
    "is",
@@ -52,79 +52,103 @@
   ],
   [
    "written",
-   4.557
+   4.583
   ],
   [
    "Its",
-   5.326
+   5.391
   ],
   [
    "destructor",
-   5.495
+   5.586
   ],
   [
    "is",
-   6.159
+   6.237
   ],
   [
    "one",
-   6.432
+   6.536
   ],
   [
    "line",
-   6.719
+   6.862
   ],
   [
    "off",
-   7.435
+   7.656
   ],
   [
    "And",
-   8.307
+   8.542
   ],
   [
    "copying",
-   8.555
+   8.75
   ],
   [
    "is",
-   9.102
+   9.31
   ],
   [
    "deleted",
-   9.232
+   9.427
   ],
   [
    "so",
-   10.247
+   10.208
   ],
   [
-   "two",
-   10.625
+   "a",
+   10.43
   ],
   [
-   "Patches",
-   10.885
+   "Patch",
+   10.508
+  ],
+  [
+   "is",
+   11.003
   ],
   [
    "never",
-   11.576
+   11.146
   ],
   [
-   "fight",
-   11.979
+   "copied",
+   11.562
   ],
   [
-   "over",
-   12.383
+   "into",
+   11.966
   ],
   [
-   "one",
-   12.617
+   "two",
+   12.148
   ],
   [
-   "place",
-   12.826
+   "that",
+   12.5
+  ],
+  [
+   "both",
+   12.682
+  ],
+  [
+   "put",
+   12.982
+  ],
+  [
+   "the",
+   13.112
+  ],
+  [
+   "bytes",
+   13.203
+  ],
+  [
+   "back",
+   13.49
   ]
  ]
 }

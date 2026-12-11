@@ -204,6 +204,14 @@ before its first episode is made.
   range), not on a line from another scene of that episode; memory written at run time can differ between runs (ep11:
   episode 8's FF 08 scan had Writable in the "does not matter" state; its 53 against our 54 is a read-write match that
   is not in the file, written at run time).
+- **The package description ends with its full last line and is 5000 bytes or less in UTF-8** (`len(d.encode('utf-8'))`;
+  each emoji is 4 bytes). The packager cuts at 5000 characters mid-sentence (ep12: 5057 bytes, cut at "Start with the
+  full "). Measure the `**Description:**` block of YOUTUBE.md and keep a margin.
+- **A highlight box on capture text holds the whole row and ends clear of the next character**: give `wmt`/`cmt` the
+  row's exact text instead of a hand-counted width, and check it on a rendered frame when the box appears (ep12: a box
+  one character short read "saved |F C8").
+- **A heading states only what the scene proves**: a general claim must not contradict another scene (ep12: "destructors
+  always run" next to ExitProcess skipping them; "leaving a scope runs the destructor" is exact).
 
 ## Before you call it done
 
