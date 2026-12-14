@@ -1,162 +1,110 @@
 {
- "key": "1935b929ffc83d115f4692e647865e4d990d0039",
- "text": "Job one: find the process by its name. Create Toolhelp thirty-two Snapshot takes a snapshot of every running process. Process thirty-two First W gives the first entry. Process thirty-two Next W, the next one, until the list runs out.",
+ "key": "f397e03f65229c3797f219df5de4ec3aed1d0a1e",
+ "text": "Name it target. I keep these projects in a short folder, C colon backslash gh, and tick: place solution and project in the same directory. Create.",
  "words": [
   [
-   "Job",
+   "Name",
    0.078
   ],
   [
-   "one",
-   0.352
+   "it",
+   0.378
   ],
   [
-   "find",
-   1.159
+   "target",
+   0.482
   ],
   [
-   "the",
-   1.445
+   "I",
+   1.536
   ],
   [
-   "process",
-   1.523
+   "keep",
+   1.68
   ],
   [
-   "by",
-   2.174
+   "these",
+   1.966
   ],
   [
-   "its",
-   2.344
+   "projects",
+   2.148
   ],
   [
-   "name",
-   2.513
-  ],
-  [
-   "Create",
-   3.359
-  ],
-  [
-   "Toolhelp",
-   3.815
-  ],
-  [
-   "thirty-two",
-   4.362
-  ],
-  [
-   "Snapshot",
-   4.935
-  ],
-  [
-   "takes",
-   5.56
+   "in",
+   2.643
   ],
   [
    "a",
-   5.859
+   2.747
   ],
   [
-   "snapshot",
-   5.924
+   "short",
+   2.786
   ],
   [
-   "of",
-   6.68
+   "folder",
+   3.125
   ],
   [
-   "every",
-   6.992
+   "C",
+   3.88
   ],
   [
-   "running",
-   7.318
+   "colon",
+   4.128
   ],
   [
-   "process",
-   7.604
+   "backslash",
+   4.557
   ],
   [
-   "Process",
-   8.698
+   "gh",
+   5.234
   ],
   [
-   "thirty-two",
-   9.206
+   "and",
+   5.99
   ],
   [
-   "First",
-   9.792
+   "tick",
+   6.172
   ],
   [
-   "W",
-   10.234
+   "place",
+   7.005
   ],
   [
-   "gives",
-   10.964
+   "solution",
+   7.279
   ],
   [
-   "the",
-   11.224
+   "and",
+   8.021
   ],
   [
-   "first",
-   11.328
+   "project",
+   8.229
   ],
   [
-   "entry",
-   11.706
-  ],
-  [
-   "Process",
-   12.591
-  ],
-  [
-   "thirty-two",
-   13.177
-  ],
-  [
-   "Next",
-   13.802
-  ],
-  [
-   "W",
-   14.128
+   "in",
+   8.815
   ],
   [
    "the",
-   15.026
+   8.932
   ],
   [
-   "next",
-   15.117
+   "same",
+   9.036
   ],
   [
-   "one",
-   15.469
+   "directory",
+   9.323
   ],
   [
-   "until",
-   16.198
-  ],
-  [
-   "the",
-   16.432
-  ],
-  [
-   "list",
-   16.536
-  ],
-  [
-   "runs",
-   16.875
-  ],
-  [
-   "out",
-   17.174
+   "Create",
+   10.326
   ]
  ]
 }

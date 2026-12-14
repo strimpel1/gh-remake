@@ -1,226 +1,122 @@
 {
- "key": "5984510a3bce1cfb2a6869f9f2c4548e10520a15",
- "text": "Three pairs of brackets: three reads, from the inside out. Read one: four zero zero zero zero zero plus one seven E zero A eight holds the player. Read two: player plus three six four holds the weapon. Read three: weapon plus one four holds where the magazine is. And one last read there: twenty.",
+ "key": "ea12e1c08d5da0775c3f1e1327316c2de8e9e008",
+ "text": "Build, with control shift B. The output ends with where the program lands: C, gh, target, x64, Debug, target dot E X E. The two boxes from the toolbar.",
  "words": [
   [
-   "Three",
-   0.143
+   "Build",
+   0.078
   ],
   [
-   "pairs",
-   0.417
+   "with",
+   0.69
   ],
   [
-   "of",
-   0.781
-  ],
-  [
-   "brackets",
+   "control",
    0.885
   ],
   [
-   "three",
-   2.057
+   "shift",
+   1.432
   ],
   [
-   "reads",
-   2.422
+   "B",
+   1.875
   ],
   [
-   "from",
-   3.164
+   "The",
+   2.617
   ],
   [
-   "the",
-   3.346
+   "output",
+   2.734
   ],
   [
-   "inside",
-   3.411
+   "ends",
+   3.203
   ],
   [
-   "out",
-   3.893
-  ],
-  [
-   "Read",
-   4.609
-  ],
-  [
-   "one",
-   4.883
-  ],
-  [
-   "four",
-   5.768
-  ],
-  [
-   "zero",
-   6.055
-  ],
-  [
-   "zero",
-   6.51
-  ],
-  [
-   "zero",
-   6.979
-  ],
-  [
-   "zero",
-   7.448
-  ],
-  [
-   "zero",
-   8.047
-  ],
-  [
-   "plus",
-   8.516
-  ],
-  [
-   "one",
-   9.115
-  ],
-  [
-   "seven",
-   9.44
-  ],
-  [
-   "E",
-   9.792
-  ],
-  [
-   "zero",
-   9.896
-  ],
-  [
-   "A",
-   10.547
-  ],
-  [
-   "eight",
-   11.133
-  ],
-  [
-   "holds",
-   11.576
-  ],
-  [
-   "the",
-   11.849
-  ],
-  [
-   "player",
-   11.94
-  ],
-  [
-   "Read",
-   12.786
-  ],
-  [
-   "two",
-   13.021
-  ],
-  [
-   "player",
-   13.893
-  ],
-  [
-   "plus",
-   14.206
-  ],
-  [
-   "three",
-   14.57
-  ],
-  [
-   "six",
-   14.87
-  ],
-  [
-   "four",
-   15.326
-  ],
-  [
-   "holds",
-   15.664
-  ],
-  [
-   "the",
-   15.977
-  ],
-  [
-   "weapon",
-   16.094
-  ],
-  [
-   "Read",
-   16.938
-  ],
-  [
-   "three",
-   17.224
-  ],
-  [
-   "weapon",
-   18.188
-  ],
-  [
-   "plus",
-   18.501
-  ],
-  [
-   "one",
-   18.865
-  ],
-  [
-   "four",
-   19.126
-  ],
-  [
-   "holds",
-   19.464
+   "with",
+   3.49
   ],
   [
    "where",
-   19.894
+   3.659
   ],
   [
    "the",
-   20.037
+   3.802
   ],
   [
-   "magazine",
-   20.115
+   "program",
+   3.893
   ],
   [
-   "is",
-   20.662
+   "lands",
+   4.375
   ],
   [
-   "And",
-   21.484
+   "C",
+   5.365
   ],
   [
-   "one",
-   21.654
+   "gh",
+   6.198
   ],
   [
-   "last",
-   21.888
+   "target",
+   7.161
   ],
   [
-   "read",
-   22.24
+   "x64",
+   8.047
   ],
   [
-   "there",
-   22.487
+   "Debug",
+   9.388
   ],
   [
-   "twenty",
-   23.073
+   "target",
+   10.26
+  ],
+  [
+   "dot",
+   10.664
+  ],
+  [
+   "E",
+   10.833
+  ],
+  [
+   "X",
+   10.964
+  ],
+  [
+   "E",
+   11.289
+  ],
+  [
+   "The",
+   11.992
+  ],
+  [
+   "two",
+   12.083
+  ],
+  [
+   "boxes",
+   12.357
+  ],
+  [
+   "from",
+   12.969
+  ],
+  [
+   "the",
+   13.112
+  ],
+  [
+   "toolbar",
+   13.19
   ]
  ]
 }

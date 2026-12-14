@@ -1,714 +1,614 @@
-"""Game Hacking from Scratch, episode 9: Read a Game's Memory From Your Own C++ Program (the first episode of Arc 3).
+"""Game Hacking from Scratch, episode 9 (code-along remake, 2026-12-14): read a game's memory from your own C++ program.
 
-Long-form YouTube episode. Every screenshot and recording is real: lab/reader.cpp (built 64-bit with lab/build.bat) run
-in a plain console against lab/target.cpp (the practice target of this episode) and against AssaultCube 1.3.0.2 (open
-source, single player, offline). The capture session is lab/ep09_cap.py in the repo's lab folder; prep_clips.py cuts
-the recordings. All numbers come from that session and from lab/*.out.txt.   Run: python build.py
+Everything on screen is real and comes from one capture session on this PC (lab/ep09_vs.py in the repo's lab folder):
+Visual Studio Community 2026 in its own settings hive (devenv /RootSuffix GhRec), Target and the reader typed line by
+line into C:\\gh\\target and C:\\gh\\reader, built x64/Debug and run with Ctrl+F5; AssaultCube 1.3.0.2 offline; the
+learn.microsoft.com pages in a clean browser window (docs stills, with the box of every highlighted phrase measured in
+the page itself). The raw recordings are in lab/shots/ep09v2. prep() cuts them, masks the account picture and the
+settings-hive badge at the top right of Visual Studio, and fits each one to its narration (narration.py): typing is
+sped up when it runs longer than the voice, and a run is held (never slowed) so each output lands on its word.
+The first version of this episode is git tag arc3-v1.   Run: python build.py
 """
+import json
 import re
+import shutil
+import subprocess
 import sys
 from pathlib import Path
 
-from PIL import Image
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent / "tools"))
+import azure_tts  # noqa: E402
+from kit import LAST_TAIL, LEAD, TAIL, Scene, Shot, build, card, tag, term, tile, txt  # noqa: E402
+from narration import N  # noqa: E402
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
-from kit import Scene, Shot, bar, build, card, cells, fit_clip, tag, term, tile, txt  # noqa: E402,F401
-
-A = Path(__file__).resolve().parent / "assets"
-LAB = Path(__file__).resolve().parent / "lab"
-M = 20                              # console shots and clips have a 20 px margin (prep_clips.py)
-CON = (756, 864)                    # a console clip: 46 columns x 24 rows, 16 x 36 px per character, plus the margin
-TGT = (788, 432)                    # target.exe's console clip
-GAME = (1580, 890)                  # the game without its title bar
-DIMC = "#6A9188"
+A = HERE / "assets"
+RAW = HERE.parents[1] / "lab" / "shots" / "ep09v2"
+V2 = A / "v2"
+CLIPS, DOCS = V2 / "clips", V2 / "docs"
+CLIPS.mkdir(parents=True, exist_ok=True)
+DOCS.mkdir(parents=True, exist_ok=True)
+LEADF = 1.45          # step times in name.steps.txt start 1.45 s into the raw file (measured on trun: the H key)
 ACC = "#E8490F"
+
+SAY = dict(N)
+_VO = azure_tts.voice_lines(HERE, [s for _, s in N])
+DUR = {sid: round(LEAD + v["duration"] + (LAST_TAIL if i == len(N) - 1 else TAIL), 1) for i, ((sid, _), v) in enumerate(zip(N, _VO))}
+WORDS = {sid: [(re.sub(r"[^a-z0-9'-]", "", w.lower()), t) for w, t in v["words"]] for (sid, _), v in zip(N, _VO)}
+
+
+def at(sid, spec):
+    """The scene time of a word (same rules as kit's <<word>> tokens): 'word', 'word#2', 'word+0.3'."""
+    m = re.match(r"^(.+?)(?:#(\d+))?([+-]\d+(?:\.\d+)?)?$", spec)
+    word, k, off = m.group(1), int(m.group(2) or 1) - 1, float(m.group(3) or 0)
+    w = re.sub(r"[^a-z0-9'-]", "", word.lower())
+    hits = [t for x, t in WORDS[sid] if x == w] or [t for x, t in WORDS[sid] if x.startswith(w)]
+    if len(hits) <= k:
+        sys.exit(f'scene "{sid}": word "{word}" #{k + 1} not in narration: {" ".join(x for x, _ in WORDS[sid])}')
+    return round(LEAD + hits[k] + off, 2)
 
 
 def esc(s):
     return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
 
-def hi(s):
-    return f'<span class="hi">{s}</span>'
+# ------------------------------------------------------------------ recordings
+def steps(raw):
+    return {w.strip(): float(t) for t, w in (ln.split(None, 1) for ln in (RAW / f"{raw}.steps.txt").read_text().splitlines())}
 
 
-def dimc(s):
-    return f'<span class="dimc">{s}</span>'
+# job 3 was recorded after the dumpbin run of job 4: its terminal pane still shows that output, so it is blanked there
+NOTERM = "drawbox=x=4:y=775:w=1530:h=112:color=0x272727:t=fill"
+MASK = ("drawbox=x=1622:y=2:w=46:h=38:color=0x1B1B1B:t=fill,"      # the account picture
+        "drawbox=x=1760:y=40:w=76:h=38:color=0x1B1B1B:t=fill")       # the GHREC settings-hive badge
 
 
-def src(a, b):
-    """Lines a..b (1-based, inclusive) of the real reader.cpp, as plain text. Runs of spaces before a // comment are
-    trimmed to two (the cards say so); nothing else changes."""
-    lines = (LAB / "reader.cpp").read_text(encoding="utf-8").splitlines()[a - 1:b]
-    return [re.sub(r"(\S)\s{3,}//", r"\1  //", ln) for ln in lines]
+def prep(name, pieces, sid, anchors=(), mask=True):
+    """pieces: [(raw, a, b)] in step time (b=None: to the end mark), joined. anchors: [(content time, scene time)]:
+    between anchors the recording is held on a frame (never slowed) or sped up, so each event lands on its word; after
+    the last anchor it is sped up only if it would run past the scene. The clip is exactly as long as the scene."""
+    dur = DUR[sid]
+    key = json.dumps([pieces, anchors, mask, dur, 4])
+    out = CLIPS / f"{name}.mp4"
+    kf = out.with_suffix(".key")
+    if out.exists() and kf.exists() and kf.read_text() == key:
+        return out
+    tmp = CLIPS / f"_c_{name}.mp4"
+    ins, parts, total = [], [], 0.0
+    for i, (raw, a, b, *flt) in enumerate(pieces):
+        b = steps(raw)["end"] if b is None else b
+        ins += ["-ss", f"{a + LEADF:.3f}", "-t", f"{b - a:.3f}", "-i", str(RAW / f"{raw}.mp4")]
+        parts.append(f"[{i}:v]fps=30,setpts=PTS-STARTPTS{''.join(',' + x for x in flt)}[p{i}]")
+        total += b - a
+    f = ";".join(parts) + ";" + "".join(f"[p{i}]" for i in range(len(pieces))) + f"concat=n={len(pieces)}:v=1"
+    f += ("," + MASK if mask else "") + "[o]"
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *ins, "-filter_complex", f, "-map", "[o]", "-c:v", "libx264",
+                    "-crf", "14", "-pix_fmt", "yuv420p", "-an", str(tmp)], check=True)
+    pts = [(0.0, 0.0)] + sorted(anchors)
+    c_l, o_l = pts[-1]
+    pts.append((total, o_l + min(total - c_l, dur - 0.6 - o_l)))
+    segs, fs = [], []
+    for i in range(len(pts) - 1):
+        (c0, o0), (c1, o1) = pts[i], pts[i + 1]
+        r, o = max(c1 - c0, 0.04), o1 - o0
+        if o <= 0.04:
+            sys.exit(f"{name}: anchors out of order at {pts[i + 1]}")
+        k, hold = (1.0, o - r) if o >= r else (r / o, 0.0)
+        segs.append((round(k, 2), round(hold, 2)))
+        fs.append(f"[s{i}]trim=start={c0:.3f}:end={c0 + r:.3f},setpts=(PTS-STARTPTS)/{k:.4f},"
+                  f"tpad=stop_mode=clone:stop_duration={hold:.3f}[w{i}]")
+    n = len(fs)
+    f = f"[0:v]split={n}" + "".join(f"[s{i}]" for i in range(n)) + ";" + ";".join(fs) + ";" + "".join(f"[w{i}]" for i in range(n))
+    f += f"concat=n={n}:v=1,fps=30,tpad=stop_mode=clone:stop_duration={dur:.2f}[o]"
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(tmp), "-filter_complex", f, "-map", "[o]", "-t", f"{dur:.2f}",
+                    "-c:v", "libx264", "-crf", "17", "-pix_fmt", "yuv420p", "-g", "30", "-an", str(out)], check=True)
+    tmp.unlink()
+    kf.write_text(key)
+    print(f"  clip {name}: content {total:.1f}s, scene {dur}s, (speed, hold) {segs}")
+    return out
+
+
+def c_of(raw, step, shift=0.0):
+    """Content time of a raw step mark (+0.1 s for the screen to show it), shifted by the pieces before it."""
+    return round(shift + steps(raw)[step] + 0.1, 2)
+
+
+# where a recording sits on the 1920x1080 frame (crop in source pixels)
+P = {
+    "ed": dict(crop=(0, 0, 1560, 960), x=24, y=24, w=1540, size=(1840, 960)),       # editor + bottom panel, notes on the right
+    "full": dict(crop=(0, 0, 1840, 960), x=40, y=16, w=1840, size=(1840, 960)),     # all of Visual Studio (consoles, dialogs)
+    "term": dict(crop=(0, 420, 1240, 400), x=40, y=330, w=1840, size=(1840, 960)),  # VS's terminal pane, enlarged
+    "game": dict(crop=(0, 0, 1840, 722), x=40, y=230, w=1840, size=(1840, 960)),    # the game and the reader's console
+    "dlg": dict(crop=None, x=40, y=60, w=1400, size=(1112, 718)),                   # the New Project dialog
+    "web": dict(crop=None, x=40, y=16, w=1840, size=(1820, 950)),                   # the browser
+}
+
+
+def vshot(name, preset, id="@p-v"):
+    p = P[preset]
+    return Shot(id, CLIPS / f"{name}.mp4", p["x"], p["y"], p["w"], crop=p["crop"], size=p["size"])
+
+
+def side(sid, tg, head, lines, x=1596, w=300):
+    """Notes beside an editor recording: a tag, a heading, then short lines, each shown on its spoken word."""
+    body = tag("@p-sg", x, 40, tg, 30) + txt("@p-sh", x, 118, head, "h", fs=42, w=w)
+    js = '    blurIn("#@p-sg", 0.3);\n    blurIn("#@p-sh", 0.6);\n'
+    y = 360
+    for i, (ln, word) in enumerate(lines):
+        body += txt(f"@p-s{i}", x, y, esc(ln), "m", fs=28, w=w)
+        js += f'    blurIn("#@p-s{i}", {at(sid, word) if word else 1.0 + 0.4 * i});\n'
+        y += 34 * (1 + len(ln) // 17) + 40
+    return body, js
+
+
+def clip_scene(sid, name, pieces, preset="ed", anchors=(), mask=True, notes=None, body="", js=""):
+    prep(name, pieces, sid, anchors, mask)
+    s = vshot(name, preset)
+    b, j = side(sid, *notes) if notes else ("", "")
+    return Scene(sid, SAY[sid], b + body, j + js, media=lambda dur, s=s: s.video(0, dur), early=False,
+                 css=".@p-m { overflow-wrap: anywhere; }")
+
+
+def C(sid, name, *a, flt=(), **k):
+    return clip_scene(sid, name, [(name, 0.0, None, *flt)], *a, **k)
+
+
+# ------------------------------------------------------------------ docs pages: stills + measured phrase boxes
+RECTS = {}
+for j in sorted((RAW / "docs").glob("*.json")):
+    if j.stem.startswith("_"):
+        continue
+    RECTS[j.stem] = json.loads(j.read_text(encoding="utf-8"))["rects"]
+    src, dst = RAW / "docs" / f"{j.stem}.png", DOCS / f"{j.stem}.png"
+    if not dst.exists() or dst.stat().st_mtime < src.stat().st_mtime:
+        shutil.copy2(src, dst)
+
+
+# measured by hand on the still (dark pixels of the line): pe_syntax's crop ends above szExeFile, pe_dwsize starts with it
+RECTS["pe_dwsize"]["WCHAR     szExeFile[MAX_PATH];"] = [460, 95, 324, 27]
+
+
+def docs(sid, pages):
+    """pages: [(page, word it appears on (None: from the start), [(phrase, word its box appears on)])]."""
+    body, js = "", ""
+    for i, (name, word, marks) in enumerate(pages):
+        s = Shot(f"@p-d{i}", DOCS / f"{name}.png", 40, 16, 1840)
+        body += s.html()
+        if word:
+            js += f'    blurIn("#@p-d{i}", {at(sid, word)}, 0.3);\n'
+        for k, (ph, w) in enumerate(marks):
+            r = RECTS[name][ph]
+            if not r:
+                sys.exit(f"{sid}: no box for {ph!r} on {name}")
+            body += s.mark(f"@p-m{i}{k}", *r, pad=6)
+            js += f'    blurIn("#@p-m{i}{k}", {at(sid, w)});\n'
+    # a slow push-in on the whole page (boxes included, so they stay on their text) while it is read
+    js += f'    tl.fromTo("#@p-stage", {{scale: 1}}, {{scale: 1.03, duration: {DUR[sid]}, ease: "none"}}, 0);\n'
+    return Scene(sid, SAY[sid], body, js)
+
+
+def doc_crop(name, phrase, id, x, y, w, above=60, below=60, left=200, right=1600):
+    """A strip of a docs page around one measured phrase; returns the Shot and the phrase's box."""
+    r = RECTS[name][phrase]
+    return Shot(id, DOCS / f"{name}.png", x, y, w, crop=(left, r[1] - above, right - left, r[3] + above + below)), r
 
 
 class Code:
-    """A code card from plain lines: comments dimmed, lines in `hot` highlighted. mark() finds a word's column."""
+    """A code card from plain lines: comments dimmed; mark() boxes a word."""
 
-    def __init__(self, x, y, w, lines, fs=30, lh=1.42, hot=(), id="@p-o"):
-        self.x, self.y, self.w, self.lines, self.fs, self.lh, self.hot, self.id = x, y, w, lines, fs, lh, hot, id
+    def __init__(self, x, y, w, lines, fs=34, lh=1.45, id="@p-o"):
+        self.x, self.y, self.w, self.lines, self.fs, self.lh, self.id = x, y, w, lines, fs, lh, id
 
     def html(self):
         out = []
-        for i, ln in enumerate(self.lines):
+        for ln in self.lines:
             code, sep, cmt = ln.partition("//")
-            h = esc(code) + (dimc(esc(sep + cmt)) if sep else "")
-            out.append(hi(h) if i in self.hot else h)
+            out.append(esc(code) + (f'<span class="dimc">{esc(sep + cmt)}</span>' if sep else ""))
         return term(self.id, self.x, self.y, self.w, out, fs=self.fs, lh=self.lh)
 
-    def mark(self, id, i, word, k=0, pad=6):
-        ln, c0 = self.lines[i], -1
-        for _ in range(k + 1):
-            c0 = ln.index(word, c0 + 1)
+    def mark(self, id, i, word, pad=6):
+        c0 = self.lines[i].index(word)
         cw, rh = self.fs * 0.6, round(self.fs * self.lh)
         left, top = self.x + 8 + 34 + c0 * cw, self.y + 8 + 26 + i * rh
         return (f'      <div id="{id}" class="{{p}}-mark" style="left: {left - pad:.0f}px; top: {top - pad + 2}px; '
                 f'width: {len(word) * cw + 2 * pad:.0f}px; height: {rh + 2 * pad - 4}px"></div>\n')
 
-    def width(self):
-        return 8 * 2 + 34 * 2 + max(len(l) for l in self.lines) * self.fs * 0.6
 
+# ------------------------------------------------------------------ scenes
+S = []
+add = S.append
 
-def shot(id, name, x, y, w, crop=None):
-    return Shot(id, A / f"shots/{name}.png", x, y, w, crop=crop)
+# ---- cold open: the finished reader next to the game (the same run as the game scenes near the end)
+# game footage is never sped up (EPISODES.md): the pieces are cut so they fit the scene
+prep("cold", [("gfixed", 3.9, None), ("glive", 0.8, None)], "cold", mask=False)
+_v = vshot("cold", "game")
+add(Scene("cold", SAY["cold"],
+          txt("@p-t", 40, 70, 'AssaultCube, and <span class="@p-acc">our own C++ program</span> reading it', "h", fs=64),
+          '    blurIn("#@p-t", 0.3);\n', media=lambda dur, s=_v: s.video(0, dur), early=False))
 
+add(Scene("hook", SAY["hook"],
+          txt("@p-t", 192, 130, "Not a file to copy.", "h", fs=96)
+          + card("@p-a", 192, 360, 1300, 140, "TYPE every line", 64)
+          + card("@p-b", 192, 560, 1300, 140, "READ every docs page", 64, "soft")
+          + card("@p-c", 192, 760, 1300, 140, "FIX the real errors", 64, "on"),
+          """
+    blurIn("#@p-t", <<point#2>>);
+    land("#@p-a", <<type>>);
+    land("#@p-b", <<look>>);
+    land("#@p-c", <<fix>>);
+"""))
 
-def con(id, name, x, y, w, r0, r1, cols=46):
-    """Rows r0..r1 of a console screenshot (row r spans y = 36r .. 36r+36), `cols` columns wide plus the margin."""
-    iw = Image.open(A / f"shots/{name}.png").width
-    return shot(id, name, x, y, w, (0, 36 * r0, min(M + 16 * cols + 12, iw), 36 * (r1 - r0 + 1)))
-
-
-def cm(s, id, row, c0, n, pad=4):
-    """A highlight on console text: row, first column, number of columns."""
-    return s.mark(id, M + 16 * c0 - 2, 36 * row, 16 * n + 6, 36, pad=pad)
-
-
-def clip(id, name, x, y, w, crop, size, start=0.0):
-    """A recording in a frame: returns (Shot for marks, media function for Scene)."""
-    s = Shot(id, A / f"clips/{name}.mp4", x, y, w, crop=crop, size=size)
-
-    def media(dur):
-        p = fit_clip(A / f"clips/{name}.mp4", dur, start)
-        s.path, s.src = p, f"assets/clips/{p.name}"
-        return s.video(0, dur)
-    return s, media
-
-
-def both(*media):
-    return lambda dur: "".join(m(dur) for m in media)
-
-
-# ---- code cards: the real reader.cpp (lines picked by number; a shortened card says so) ----
-FIND = src(20, 32)
-OPEN = src(131, 136)
-BASE = src(36, 49)
-READ = src(59, 65)
-FAIL = src(51, 57)
-# line 55 is 125 characters: the card shortens it, and says so
-FAIL[4] = "    FormatMessageA(FORMAT_MESSAGE_FROM_SYSTEM | ..., nullptr, err, 0, text, sizeof(text), nullptr);"
-FAIL[0] = "// What went wrong: GetLastError's number, and Windows' own words for it. (line 55 shortened)"
-TARGET_SHORT = ["// reader.cpp, watch_target(), shortened: the if/return around each read cut",
-                "uintptr_t player = 0;                          // 8 bytes",
-                "int health = 0, ammo = 0;",
-                "read(h, base + offset, &player, sizeof(player));   // the player",
-                "read(h, player + 0x10, &health, sizeof(health));   // health",
-                "read(h, player + 0x14, &ammo, sizeof(ammo));       // ammo",
-                "if (health != last_health || ammo != last_ammo)",
-                '    printf("  health %3d   ammo %3d\\n", health, ammo);',
-                "Sleep(100);                                    // and again"]
-GAME_SHORT = ["// reader.cpp, watch_game(), shortened: the if/return and the printing cut",
-              "typedef uintptr_t gameptr;     // copied from the target: 8 bytes",
-              "",
-              "gameptr player = 0, weapon = 0, mag_at = 0;",
-              "int health = 0, mag = 0;",
-              "read(h, base + 0x17E0A8, &player, sizeof(player));  // the player",
-              "read(h, player + 0xEC, &health, sizeof(health));    // health",
-              "read(h, player + 0x364, &weapon, sizeof(weapon));   // the weapon",
-              "read(h, weapon + 0x14, &mag_at, sizeof(mag_at));    // where the magazine is",
-              "read(h, mag_at, &mag, sizeof(mag));                 // the magazine"]
-TYPEDEF = src(84, 89)
-STRUCT = ["// target.cpp (shortened)",
-          "struct Player {",
-          "    char name[16];   // +00",
-          "    int  health;     // +10",
-          "    int  ammo;       // +14",
-          "    int  coins;      // +18",
-          "};",
-          "",
-          "Player* g_player = nullptr;",
-          "// static: inside target.exe",
-          'g_player = new Player{"hero", 100, 30, 250};',
-          "// the player: on the heap"]
-
-C_FIND = Code(80, 160, 1760, FIND, 30, 1.42)
-C_OPEN = Code(80, 160, 1760, OPEN, 28, 1.45)
-C_BASE = Code(80, 160, 1760, BASE, 29, 1.38)
-C_READ = Code(80, 170, 1760, READ, 32, 1.45)
-C_TARGET = Code(80, 160, 1760, TARGET_SHORT, 32, 1.45)
-C_GAME = Code(80, 150, 1760, GAME_SHORT, 29, 1.42, hot=(1,))
-C_FAIL = Code(80, 160, 1760, FAIL, 28, 1.42)
-C_TYPEDEF = Code(80, 180, 1760, TYPEDEF, 29, 1.5, hot=(4,))
-C_STRUCT = Code(1000, 175, 840, STRUCT, 28, 1.42, hot=(8,))
-for _c in (C_FIND, C_OPEN, C_BASE, C_READ, C_TARGET, C_GAME, C_FAIL, C_TYPEDEF, C_STRUCT):
-    assert _c.width() <= _c.w, (_c.lines[0], _c.width(), _c.w)
-
-# ---- recordings ----
-cold_g, cold_gm = clip("@p-g", "cold_game", 80, 175, 1150, None, GAME)
-cold_k, cold_km = clip("@p-k", "cold_con", 1270, 175, 570, (0, 0, 756, 864), CON)
-live_g, live_gm = clip("@p-g", "live_game", 80, 175, 1150, None, GAME)
-live_k, live_km = clip("@p-k", "live_con", 1270, 175, 570, (0, 0, 756, 864), CON)
-tl_t, tl_tm = clip("@p-t2", "tlive_target", 80, 220, 860, None, TGT)
-tl_k, tl_km = clip("@p-k", "tlive_con", 1000, 220, 840, (0, 0, 756, 360), CON)
-
-# ---- stills ----
-t_fresh = shot("@p-s", "t_fresh", 80, 175, 880)
-t_before = shot("@p-s2", "t_before", 80, 220, 860)
-r_target = con("@p-k", "r_target", 1000, 220, 840, 1, 6)
-modules = con("@p-k", "g_modules", 80, 175, 1000, 1, 11, cols=40)
-mistake = con("@p-k", "g_mistake", 80, 175, 1080, 1, 9, cols=42)
-mistake_err = con("@p-k", "g_mistake", 80, 600, 1080, 7, 9, cols=42)
-g_reader = con("@p-k", "g_reader", 80, 175, 1000, 1, 8, cols=40)
-notrun = con("@p-k", "e_notrunning", 80, 230, 860, 1, 3, cols=36)
-wrongname = con("@p-k2", "e_wrongname", 980, 230, 860, 1, 3, cols=36)
-closed = con("@p-k", "g_closed", 80, 175, 1240, 1, 12, cols=46)
-build_s = con("@p-k", "p_build", 80, 180, 560, 1, 5, cols=18)
-gframe = shot("@p-g", "g_frame", 980, 300, 860)
-title_s = shot("@p-ti", "r_title", 80, 700, 900, (0, 0, 738, 44))
-
-
-CH = Code(80, 520, 1760, ["read 1: [400000+17E0A8] = [57E0A8] = 007F6208"], 34, 1.55)   # geometry of the chain card's first line
-
-
-def chain_row(y):
-    """Episode 6's chain, with this run's real values (reader.exe, process 32092)."""
-    return (card("@p-c0", 80, y, 470, 120, "ac_client.exe+17E0A8", 34, "on") + txt("@p-v0", 80, y + 135, "holds 007F6208", "m", fs=34)
-            + bar("@p-b0", 550, y + 54, 50, 12)
-            + card("@p-c1", 600, y, 360, 120, "player", 50) + txt("@p-v1", 600, y + 135, "+364 holds 007E5140", "m", fs=34)
-            + bar("@p-b1", 960, y + 54, 50, 12)
-            + card("@p-c2", 1010, y, 360, 120, "weapon", 50) + txt("@p-v2", 1010, y + 135, "+14 holds 007F6348", "m", fs=34)
-            + bar("@p-b2", 1370, y + 54, 50, 12)
-            + tile("@p-c3", 1420, y - 10, 300, 140, "20", 90) + txt("@p-v3", 1420, y + 150, "the magazine", "m", fs=34))
-
-
-scenes = [
-    # ------------------------------------------------------------------ cold open
-    Scene("cold", "This is AssaultCube, running offline. And this window is not Cheat Engine. It is a small program I wrote in C plus plus. "
-                  "Every round I fire, it reads the magazine straight out of the game's memory, and prints the new count.",
-          media=both(cold_gm, cold_km), early=False,
-          body=txt("@p-t", 80, 45, "my own program, reading the game", "h", fs=72)
-          + tag("@p-a", 1270, 850, "reader.exe: 151 lines of C++", 28)
-          + tag("@p-b", 80, 920, "AssaultCube 1.3.0.2, offline. nothing hit me in this run: health stays 100", 28),
-          js="""
-    wipe("#@p-t", 0.3, 0.5); land("#@p-b", 0.5);
-    land("#@p-a", <<program>>);
-"""),
-
-    Scene("hook", "By the end of this video, you will have written it. Until now, Cheat Engine did this for us. "
-                  "Today, your own program does it, with four Windows calls: find the game, open it, find where it is loaded, and read.",
-          body=txt("@p-t", 190, 90, "no Cheat Engine this time", "h", fs=84)
-          + card("@p-a", 190, 260, 760, 130, "Cheat Engine", 60, "soft").replace("<div ", "<div data-layout-allow-occlusion ", 1)
-          + bar("@p-a1", 170, 320, 800, 12).replace("<div ", "<div data-layout-allow-occlusion ", 1)
-          + txt("@p-r", 1000, 270, "&rarr;", "h", fs=100)
-          + tile("@p-b", 1150, 250, 600, 160, "reader.exe", 70)
-          + card("@p-c1", 190, 520, 360, 120, "1 find", 50, "soft") + card("@p-c2", 590, 520, 360, 120, "2 open", 50, "soft")
-          + card("@p-c3", 990, 520, 360, 120, "3 base", 50, "soft") + card("@p-c4", 1390, 520, 360, 120, "4 read", 50, "on")
-          + txt("@p-d", 190, 720, 'four Windows calls, <span class="@p-acc">in C++</span>', "h", fs=64),
-          js="""
-    wipe("#@p-t", 0.3, 0.5);
-    land("#@p-b", <<written>>);
-    land("#@p-a", <<cheat-0.2>>); wipe("#@p-a1", <<us>>, 0.3); blurIn("#@p-r", <<today>>);
-    wipe("#@p-d", <<four>>, 0.6);
-    land("#@p-c1", <<find>>); land("#@p-c2", <<open>>); land("#@p-c3", <<loaded>>); land("#@p-c4", <<read>>);
-"""),
-
-    Scene("title", "This is Game Hacking from Scratch. Episode nine: read a game's memory from your own program.",
-          body=txt("@p-s", 192, 250, "GAME HACKING FROM SCRATCH", "m", fs=64)
-          + txt("@p-a", 192, 360, "Read a Game's Memory", "h", fs=130) + txt("@p-b", 192, 510, '<span class="@p-acc">From Your Own Program</span>', "h", fs=120)
+add(Scene("title", SAY["title"],
+          txt("@p-s", 192, 250, "GAME HACKING FROM SCRATCH", "m", fs=64)
+          + txt("@p-a", 192, 360, "Read a Game's Memory", "h", fs=130)
+          + txt("@p-b", 192, 510, '<span class="@p-acc">From Your Own C++ Program</span>', "h", fs=110)
           + tile("@p-e", 192, 760, 420, 130, "EPISODE 9", 60),
-          js="""
+          """
     blurIn("#@p-s", <<game>>);
     wipe("#@p-a", <<read-0.3>>, 0.6);
     wipe("#@p-b", <<own-0.4>>, 0.6);
     land("#@p-e", <<episode>>);
-"""),
+"""))
 
-    # ------------------------------------------------------------------ the plan
-    Scene("jobs", "Before Cheat Engine showed us a single value, it did four jobs. It found the game in the list of running processes. "
-                  "It opened it. It found where the game's E X E sits in memory. And it read. Each job is one Windows call, or a pair.",
-          body=txt("@p-t", 80, 50, "four jobs, four calls", "h", fs=80)
-          + tile("@p-n1", 80, 200, 120, 120, "1", 64) + txt("@p-j1", 240, 225, "find the process", "m", fs=46)
-          + card("@p-a1", 860, 205, 980, 110, "CreateToolhelp32Snapshot + Process32FirstW / NextW", 28, "soft")
-          + tile("@p-n2", 80, 370, 120, 120, "2", 64) + txt("@p-j2", 240, 395, "open it", "m", fs=46)
-          + card("@p-a2", 860, 375, 980, 110, "OpenProcess", 44, "soft")
-          + tile("@p-n3", 80, 540, 120, 120, "3", 64) + txt("@p-j3", 240, 565, "where is the EXE?", "m", fs=46)
-          + card("@p-a3", 860, 545, 980, 110, "Module32FirstW / NextW", 40, "soft")
-          + tile("@p-n4", 80, 710, 120, 120, "4", 64) + txt("@p-j4", 240, 735, "read", "m", fs=46)
-          + card("@p-a4", 860, 715, 980, 110, "ReadProcessMemory", 44, "on")
-          + txt("@p-e", 80, 900, "all four live in kernel32.dll", "m", fs=36, color=DIMC),
-          js="""
-    wipe("#@p-t", 0.3, 0.5);
-    land("#@p-n1", <<found-0.2>>); blurIn("#@p-j1", <<found>>);
-    land("#@p-n2", <<opened-0.2>>); blurIn("#@p-j2", <<opened>>);
-    land("#@p-n3", <<sits-0.6>>); blurIn("#@p-j3", <<sits-0.4>>);
-    land("#@p-n4", <<read-0.3>>); blurIn("#@p-j4", <<read>>);
-    each(["#@p-a1", "#@p-a2", "#@p-a3", "#@p-a4"], <<each>>, 0.2); blurIn("#@p-e", <<each>>);
-"""),
+add(Scene("jobs", SAY["jobs"],
+          txt("@p-t", 120, 110, "What Cheat Engine did for us: four jobs", "h", fs=76)
+          + tile("@p-a", 120, 380, 400, 340, "1<br>FIND the process", 52)
+          + tile("@p-b", 560, 380, 400, 340, "2<br>OPEN it", 52)
+          + tile("@p-c", 1000, 380, 400, 340, "3<br>FIND the .exe's base", 52)
+          + tile("@p-d", 1440, 380, 400, 340, "4<br>READ", 52)
+          + txt("@p-x", 120, 820, "Today each job becomes a few lines of our own code.", "m", fs=48),
+          """
+    blurIn("#@p-t", 0.3);
+    land("#@p-a", <<find>>);
+    land("#@p-b", <<open>>);
+    land("#@p-c", <<find#2>>);
+    land("#@p-d", <<read>>);
+    blurIn("#@p-x", <<today>>);
+""", css=".@p-tile { line-height: 1.2 !important; padding: 50px 16px 0; font-size: 46px !important; }"))
 
-    Scene("targets", "We do it twice. First on a practice program of my own, Target, where nothing is hidden: it prints its own addresses. "
-                     "Then on the game.",
-          body=txt("@p-t", 80, 50, "two targets", "h", fs=80)
-          + tag("@p-g1", 80, 210, "1. target.exe: my practice program", 34) + shot("@p-s", "t_fresh", 80, 300, 860).html()
-          + tag("@p-g2", 980, 210, "2. ac_client.exe: AssaultCube, offline", 34) + gframe.html()
-          + txt("@p-e", 80, 820, "exact numbers first, then the real thing", "m", fs=44),
-          js="""
-    wipe("#@p-t", 0.3, 0.5);
-    land("#@p-g1", <<first-0.2>>); land("#@p-s", <<practice>>, 1.03, 0.4);
-    blurIn("#@p-e", <<hidden>>);
-    land("#@p-g2", <<then-0.2>>); land("#@p-g", <<game>>, 1.03, 0.4);
-"""),
+add(Scene("twoprogs", SAY["twoprogs"],
+          txt("@p-t", 120, 110, "Two programs, then the game", "h", fs=84)
+          + card("@p-a", 120, 360, 760, 150, "target.exe", 64)
+          + txt("@p-a2", 120, 540, "prints its own addresses:<br>every number can be checked", "m", fs=40)
+          + card("@p-b", 1040, 360, 760, 150, "reader.exe", 64, "on")
+          + txt("@p-b2", 1040, 540, "finds them from outside", "m", fs=40)
+          + card("@p-c", 1040, 740, 760, 150, "ac_client.exe", 64, "soft")
+          + txt("@p-c2", 120, 790, "at the end: the game", "m", fs=40),
+          """
+    blurIn("#@p-t", 0.3);
+    land("#@p-a", <<target>>);
+    blurIn("#@p-a2", <<prints>>);
+    land("#@p-b", <<reader>>);
+    blurIn("#@p-b2", <<reader+0.4>>);
+    land("#@p-c", <<game>>);
+    blurIn("#@p-c2", <<game>>);
+"""))
 
-    Scene("target", "Target has the same shape as the game: a player on the heap, and one static pointer to it, G player. "
-                    "Target prints where G player is, target dot E X E plus two five B eight zero, and what it holds: the player's address, eight bytes.",
-          body=txt("@p-t", 80, 45, "target.exe tells the truth", "h", fs=72) + t_fresh.html()
-          + t_fresh.mark("@p-m1", M + 16 * 1, 36 * 3, 16 * 46, 36, pad=4) + t_fresh.mark("@p-m2", M + 16 * 1, 36 * 4, 16 * 46, 36, pad=4)
-          + t_fresh.mark("@p-m3", M + 16 * 1, 36 * 6, 16 * 29, 108, pad=4)
-          + C_STRUCT.html()
-          + C_STRUCT.mark("@p-m4", 8, "Player* g_player")
-          + tag("@p-g", 80, 700, "static: the same offset every run of this build", 30)
-          + txt("@p-e", 80, 820, 'static pointer &rarr; <span class="@p-acc">player on the heap</span>', "h", fs=56),
-          js="""
-    wipe("#@p-t", 0.3, 0.5);
-    land("#@p-s", 0.3, 1.03, 0.4);
-    land("#@p-o", <<shape>>, 1.03, 0.4);
-    land("#@p-m3", <<heap>>, 1.05);
-    wipe("#@p-e", <<static-0.2>>, 0.7);
-    land("#@p-m4", <<prints>>, 1.05); land("#@p-m1", <<target#3>>, 1.05); land("#@p-g", <<two>>); land("#@p-m2", <<holds>>, 1.05);
-"""),
+# ---- setup in Visual Studio
+add(C("vsnew", "vsnew", "dlg", mask=False, notes=("SETUP", "New project", [
+    ("C# Console App: not ours", "sharp"), ("Language: C++", "filter"), ("Console App with the C++ tag", "pick")])))
+add(C("vsconf", "vsconf", "dlg", mask=False, notes=("SETUP", "Configure", [
+    ("Name: target", "name"), ("Location: C:\\gh", "folder"), ("same directory: ticked", "tick")])))
+_v = vshot("vsbar", "ed")
+add(C("vsbar", "vsbar", notes=("SETUP", "Two boxes", [("x64: a 64-bit program", "x64"), ("Debug: no optimizations", "debug")]),
+      body=_v.mark("@p-k1", 500, 44, 98, 30) + _v.mark("@p-k2", 393, 44, 98, 30),
+      js=f"    blurIn('#@p-k1', {at('vsbar', 'x64')});\n    blurIn('#@p-k2', {at('vsbar', 'debug')});\n"))
+add(C("vschar", "vschar", notes=("SETUP", "Character set", [("Project > Properties", "project"), ("Advanced", "advanced"),
+                                                           ("Character Set: Unicode", "unicode")])))
+add(C("vsclear", "vsclear", notes=("SETUP", "An empty file", [("Ctrl+A, Delete", "select"), ("editor zoom 150 %", "zoomed")])))
 
-    # ------------------------------------------------------------------ job 1: find
-    Scene("find", "Job one: find the process by its name. Create Toolhelp thirty-two Snapshot takes a snapshot of every running process. "
-                  "Process thirty-two First W gives the first entry. Process thirty-two Next W, the next one, until the list runs out.",
-          body=txt("@p-t", 80, 40, "1. find the process", "h", fs=72)
-          + C_FIND.html()
-          + C_FIND.mark("@p-m1", 1, "CreateToolhelp32Snapshot") + C_FIND.mark("@p-m2", 5, "Process32FirstW") + C_FIND.mark("@p-m3", 8, "Process32NextW")
-          + txt("@p-e", 80, 900, "reader.cpp, lines 20 to 32: the real file", "m", fs=34, color=DIMC),
-          js="""
-    wipe("#@p-t", 0.3, 0.5);
-    land("#@p-o", 0.3, 1.02, 0.4); blurIn("#@p-e", 1.0);
-    land("#@p-m1", <<snapshot>>, 1.05); land("#@p-m2", <<first>>, 1.05); land("#@p-m3", <<next>>, 1.05);
-"""),
+# ---- Target, typed
+add(C("tinc", "tinc", notes=("TARGET", "Headers", [("<cstdio>: printf", "print"), ("<cstdint>: uintptr_t, uint32_t", "fixed-size"),
+                                                   ("<conio.h>: _getch", "con"), ("<Windows.h>: Windows", "windows")])))
+add(C("tstruct", "tstruct", notes=("TARGET", "struct Player", [("char name[16]", "sixteen"), ("int: 4 bytes", "four-byte"),
+                                                              ("// +10: the offset, in hex", "comments")])))
+_b, _j, _x = txt("@p-t", 120, 110, "One player, fields at fixed offsets", "h", fs=80), "    blurIn('#@p-t', 0.3);\n", 120
+for _i, (_n, _o, _w, _wd) in enumerate([("char name[16]", "+0", 720, "sixteen"), ("health", "+10", 330, "health"),
+                                        ("ammo", "+14", 330, "one#2"), ("coins", "+18", 330, "eight")]):
+    _b += card(f"@p-c{_i}", _x, 420, _w - 20, 170, _n, 50, "on" if _i == 1 else "") + txt(f"@p-o{_i}", _x + 10, 620, _o, "m", fs=60)
+    _j += f"    land('#@p-c{_i}', {at('toffsets', _wd)});\n    blurIn('#@p-o{_i}', {at('toffsets', _wd)});\n"
+    _x += _w
+add(Scene("toffsets", SAY["toffsets"], _b + txt("@p-x", 120, 800, "16 bytes of name: health starts at byte 16 = 0x10", "m", fs=44),
+          _j + f"    blurIn('#@p-x', {at('toffsets', 'like')});\n"))
+add(C("tglobal", "tglobal", notes=("TARGET", "A global", [("outside every function", "outside"), ("lives inside target.exe", "inside"),
+                                                         ("same offset every run: a static pointer", "static")])))
+add(C("tmain", "tmain", notes=("TARGET", "main", [("new: on the heap", "heap"), ("{ }: fills the fields in order", "braces"),
+                                                 ("g_player: its address", "remembers")])))
+add(docs("dgcpid", [("gcpid_syntax", None, [("Syntax", "syntax"), ("DWORD GetCurrentProcessId();", "returns")])]))
+add(docs("dgcpid2", [("gcpid_req", None, [("The return value is the process identifier of the calling process.", "identifier"),
+                                          ("processthreadsapi.h", "header"), ("Kernel32.lib", "library")])]))
+add(docs("dtypes", [("types_dword", None, [("A 32-bit unsigned integer. The range is 0 through 4294967295 decimal.", "thirty-two"),
+                                           ("typedef unsigned long DWORD;", "long")])]))
+add(docs("dgmh", [("gmh_param", None, [("HMODULE GetModuleHandleW(", "handle"),
+                                       ("If this parameter is NULL, GetModuleHandle returns a handle to the file used to create the calling process (.exe file).", "null")]),
+                  ("types_hmodule", "data", [("A handle to a module. This is the base address of the module in memory.", "base")])]))
+add(C("tvars", "tvars", notes=("TARGET", "Three numbers", [("base, &g_player, g_player", "three"), ("uintptr_t: as wide as a pointer", "unsigned"),
+                                                          ("(uintptr_t)x: a cast", "cast")])))
+add(C("tprints", "tprints", notes=("TARGET", "printf", [("%lu: a DWORD", "percent"), ("%llX: 8 bytes, in hex", "hex"), ("\\n: end of line", "ends")])))
+add(C("tloop", "tloop", notes=("TARGET", "The loop", [("while (key != 'q')", "while"), ("%d: an int", "percent"),
+                                                     ("p->field: through a pointer", "arrow")])))
+add(C("tloop2", "tloop2", notes=("TARGET", "Keys", [("_getch(): one key", "wait"), ("h: health -= 10", "ten"), ("f: ammo -= 1", "fires"),
+                                                    ("delete g_player", "delete")])))
+add(docs("dgetch", [("getch_req", None, [("Required header", "required"), ("<conio.h>#1", "con")])]))
+add(C("tbuild", "tbuild", notes=("TARGET", "Build", [("Ctrl+Shift+B", "control"), ("C:\\gh\\target\\x64\\Debug\\target.exe", "lands")])))
+add(C("trun", "trun", "full", anchors=[(c_of("trun", "h"), at("trun", "ninety") - 0.4), (c_of("trun", "f"), at("trun", "twenty-nine") - 0.4)]))
 
-    Scene("match", "Each entry carries S Z Exe File, the file name, and the process I D. "
-                   "We compare the name, ignoring upper and lower case. When it matches, we keep the process I D, and stop.",
-          body=txt("@p-t", 80, 40, "compare the file name", "h", fs=72)
-          + C_FIND.html()
-          + C_FIND.mark("@p-m1", 7, "pe.szExeFile") + C_FIND.mark("@p-m2", 7, "_wcsicmp") + C_FIND.mark("@p-m3", 7, "pid = pe.th32ProcessID")
-          + card("@p-a", 80, 840, 860, 100, "_wcsicmp: case does not matter", 34, "soft")
-          + card("@p-b", 980, 840, 860, 100, "th32ProcessID = the PID", 38, "on"),
-          js="""
-    wipe("#@p-t", 0.3, 0.5);
-    land("#@p-o", 0.3, 1.02, 0.4);
-    land("#@p-m1", <<file>>, 1.05);
-    land("#@p-m2", <<compare>>, 1.05); land("#@p-a", <<ignoring>>);
-    land("#@p-m3", <<keep>>, 1.05); land("#@p-b", <<keep+0.2>>);
-"""),
+# ---- the reader: project, argument, wmain
+add(C("rnew", "rnew", notes=("READER", "A second project", [("same steps, name: reader", "named"), ("C:\\gh\\reader", "gh"),
+                                                           ("Target keeps running", "keeps")])))
+add(C("rargs", "rargs", notes=("READER", "An argument", [("Properties > Debugging", "debugging"), ("Command Arguments: target.exe", "arguments"),
+                                                        ("Ctrl+F5 passes it on", "passes")])))
+add(C("rinc", "rinc", notes=("READER", "Headers", [("<wchar.h>: a string function", "string")])))
+add(C("rwmain", "rwmain", notes=("READER", "wmain", [("wchar_t: 16 bits per character", "sixteen"), ("argc: how many", "counts"),
+                                                    ("none: print usage, stop", "without")])))
+_c = Code(120, 330, 1680, ["int wmain(int argc, wchar_t* argv[])",
+                           "",
+                           "argv[0]    // the program itself",
+                           "argv[1]    // our argument: target.exe",
+                           "",
+                           'L"target.exe"              // a wide string literal',
+                           'printf("%ls", argv[1]);    // %ls: print a wide string'], fs=40)
+add(Scene("cwide", SAY["cwide"], txt("@p-t", 120, 110, "Wide strings", "h", fs=84) + _c.html()
+          + _c.mark("@p-k0", 2, "argv[0]") + _c.mark("@p-k1", 3, "argv[1]") + _c.mark("@p-k2", 5, 'L"') + _c.mark("@p-k3", 6, "%ls"),
+          f"""
+    blurIn("#@p-t", 0.3);
+    blurIn("#@p-o", 0.6);
+    blurIn("#@p-k0", {at('cwide', 'zero')});
+    blurIn("#@p-k1", {at('cwide', 'one')});
+    blurIn("#@p-k2", {at('cwide', 'capital')});
+    blurIn("#@p-k3", {at('cwide', 'percent')});
+"""))
 
-    # ------------------------------------------------------------------ job 2: open
-    Scene("open", "Job two: open it. Open Process takes the process I D and returns a handle: our ticket into that process. "
-                  "The first argument says what the ticket allows. We ask for one right: process V M read. Read memory. That is all.",
-          body=txt("@p-t", 80, 40, "2. open it", "h", fs=72)
-          + C_OPEN.html()
-          + C_OPEN.mark("@p-m1", 0, "OpenProcess") + C_OPEN.mark("@p-m2", 0, "PROCESS_VM_READ") + C_OPEN.mark("@p-m3", 0, "HANDLE h")
-          + tile("@p-a", 80, 560, 820, 150, "PROCESS_VM_READ", 60)
-          + txt("@p-al", 80, 740, "= read memory. nothing else.", "h", fs=50)
-          + card("@p-b", 1000, 560, 840, 150, "HANDLE h = a ticket", 50, "soft")
-          + txt("@p-bl", 1000, 740, "every later call takes h", "m", fs=40, color=DIMC),
-          js="""
-    wipe("#@p-t", 0.3, 0.5);
-    land("#@p-o", 0.3, 1.02, 0.4);
-    land("#@p-m1", <<open#2>>, 1.05);
-    land("#@p-m3", <<handle>>, 1.05); land("#@p-b", <<ticket>>); blurIn("#@p-bl", <<ticket+0.4>>);
-    land("#@p-m2", <<allows-0.5>>, 1.05);
-    land("#@p-a", <<right>>); wipe("#@p-al", <<read>>, 0.6);
-"""),
+# ---- job 1: find the process
+add(C("dsearch", "dsearch", "web", mask=False, anchors=[(c_of("dsearch", "open") - 0.4, at("dsearch", "taking") - 0.4)]))
+add(docs("dexample", [("example", None, [("CreateToolhelp32Snapshot( TH32CS_SNAPPROCESS, 0 )", "create"),
+                                         ("Process32First( hProcessSnap, &pe32 )", "walks")])]))
+add(docs("dsnap", [("snap_syntax", None, [("HANDLE CreateToolhelp32Snapshot(", "handle"), ("[in] DWORD dwFlags,", "two"),
+                                          ("[in] DWORD th32ProcessID", "brackets")])]))
+add(docs("dsnapflags", [("snap_flags", None, [("Includes all processes in the system in the snapshot.", "all"),
+                                              ("Otherwise, it is ignored and all processes are included in the snapshot.", "ignored")])]))
+add(docs("dsnapret", [("snap_ret", None, [("If the function succeeds, it returns an open handle to the specified snapshot.", "handle"),
+                                          ("INVALID_HANDLE_VALUE#1", "invalid")]),
+                      ("snap_close", "remarks", [("To destroy the snapshot, use the CloseHandle function.", "destroy")])]))
+_d, _r = doc_crop("types_handle", "typedef PVOID HANDLE;", "@p-d", 120, 300, 940, above=140, below=50, left=300, right=1100)
+add(Scene("chandle", SAY["chandle"], txt("@p-t", 120, 110, "What is a HANDLE?", "h", fs=84) + _d.html() + _d.mark("@p-m", *_r)
+          + card("@p-a", 1120, 300, 700, 130, "a snapshot, a process, a file", 34)
+          + txt("@p-a2", 1120, 460, "Windows keeps it; you only pass the handle back", "m", fs=34, w=700)
+          + card("@p-b", 1120, 640, 700, 110, "INVALID_HANDLE_VALUE = -1", 38, "on")
+          + card("@p-c", 1120, 800, 700, 110, "NULL = 0", 38, "soft"),
+          f"""
+    blurIn("#@p-t", 0.3);
+    blurIn("#@p-d", 0.6);
+    blurIn("#@p-a", {at('chandle', 'snapshot')});
+    blurIn("#@p-m", {at('chandle', 'void')});
+    blurIn("#@p-a2", {at('chandle', 'pass')});
+    land("#@p-b", {at('chandle', 'invalid')});
+    land("#@p-c", {at('chandle', 'null')});
+"""))
+add(C("rfind1", "rfind1", notes=("JOB 1 · FIND", "find_pid", [("const wchar_t*: a wide string it only reads", "const"),
+                                                              ("returns a DWORD", "returns"), ("failed: return 0", "zero")])))
+add(docs("dpe", [("pe_dwsize", None, [("WCHAR     szExeFile[MAX_PATH];", "file")]),
+                 ("pe_syntax", "process#2", [("DWORD     th32ProcessID;", "process#2"), ("DWORD     dwSize;", "size")]),
+                 ("pe_dwsize", "initialize", [("If you do not initialize dwSize, Process32First fails.", "first")])]))
+add(C("rfind2", "rfind2", notes=("JOB 1 · FIND", "The entry", [("= {}: every member zero", "braces"), ("sizeof(pe): its size in bytes", "size"),
+                                                               ("DWORD pid = 0", "answer")])))
+_s = docs("dfirst", [("first_syntax", None, [("[in, out] LPPROCESSENTRY32W lppe", "pointer")])])
+_s.body += term("@p-q", 380, 700, 1440, ["Return value (further down the same page):",
+                                         "Returns TRUE if the first entry of the process list has been",
+                                         "copied to the buffer or FALSE otherwise."], fs=34)
+_s.js += f'    blurIn("#@p-q", {at("dfirst", "true")});\n'
+add(_s)
+add(docs("daw", [("first_alias", None, [("The tlhelp32.h header defines Process32First as an alias", "alias")])]))
+add(C("rfind3", "rfind3", notes=("JOB 1 · FIND", "do ... while", [("the body runs once, then checks", "once"), ("names match: keep the ID", "match"),
+                                                                  ("break: leave the loop", "break")])))
+add(docs("dwcsicmp", [("wcsicmp_req", None, [("<string.h> or <wchar.h>", "string")])]))
+add(C("rfind4", "rfind4", notes=("JOB 1 · FIND", "Clean up", [("CloseHandle(snap)", "close"), ("return pid", "return")])))
+add(C("rmain1", "rmain1", notes=("JOB 1 · FIND", "In wmain", [("find_pid(argv[1])", "call"), ("0: not running", "zero"),
+                                                              ("%ls name, %lu DWORD", "percent")])))
+_s = docs("dclose", [("close_page", None, [("[in] HANDLE hObject", "parameter")]),
+                    ("close_req", "header", [("handleapi.h (include Windows.h)", "header"), ("Kernel32.lib", "kernel")])])
+_s.body = _s.body.replace('<div id="@p-d1"', term("@p-q", 380, 700, 1200, ["Return value (further down the same page):",
+                                                                         "If the function succeeds, the return value is nonzero."], fs=34)
+                          .rstrip("\n").replace("      ", "", 1) + '\n      <div id="@p-d1"', 1)
+_s.js += f'    blurIn("#@p-q", {at("dclose", "nonzero")});\n'
+add(_s)
+_v = vshot("rerr", "ed")
+add(C("rerr", "rerr", notes=("JOB 1 · FIND", "It fails", [("one include left out, on purpose", "purpose"),
+                                                           ("undeclared identifier", "undeclared"), ("identifier not found", "found")]),
+      body=_v.mark("@p-k1", 104, 594, 390, 24) + _v.mark("@p-k2", 104, 619, 400, 24),
+      js=f"    blurIn('#@p-k1', {at('rerr', 'undeclared')});\n    blurIn('#@p-k2', {at('rerr', 'found')});\n"))
+add(docs("dreq", [("snap_req", None, [("tlhelp32.h", "header"), ("Kernel32.lib", "library")])]))
+add(C("rfix", "rfix", notes=("JOB 1 · FIND", "The fix", [("#include <tlhelp32.h>", "include"), ("after <Windows.h>", "after"),
+                                                         ("Build: succeeded", "succeeded")])))
+add(C("rlinker", "rlinker", "full"))
+add(C("rrun1", "rrun1", "full"))
 
-    Scene("least", "Ask only for what you use. A handle that can only read cannot change a byte of the game, even by mistake. "
-                   "Writing needs other rights: next episode. And the reader runs as the normal user, not as administrator, like Cheat Engine in this series.",
-          body=txt("@p-t", 80, 40, "least access", "h", fs=80)
-          + card("@p-a", 80, 180, 900, 110, "PROCESS_VM_READ: read", 42, "on") + txt("@p-al", 1020, 205, "what this program does", "m", fs=40)
-          + card("@p-b", 80, 320, 900, 110, "PROCESS_VM_WRITE: write", 42, "soft") + txt("@p-bl", 1020, 345, "not asked for: episode 10", "m", fs=40, color=DIMC)
-          + card("@p-c", 80, 460, 900, 110, "PROCESS_ALL_ACCESS", 42, "soft") + txt("@p-cl", 1020, 485, "never: more than we use", "m", fs=40, color=DIMC)
-          + title_s.html() + tag("@p-g", 80, 790, "no &quot;Administrator:&quot; in the title: not elevated", 30)
-          + txt("@p-e", 1020, 700, "the game and the reader:<br>the same user", "m", fs=44),
-          js="""
-    wipe("#@p-t", 0.3, 0.5);
-    land("#@p-a", <<only>>); blurIn("#@p-al", <<use>>);
-    land("#@p-b", <<writing-0.2>>); blurIn("#@p-bl", <<next>>);
-    land("#@p-c", <<cannot>>); blurIn("#@p-cl", <<mistake>>);
-    land("#@p-ti", <<normal-0.2>>, 1.03, 0.4); land("#@p-g", <<administrator>>);
-    blurIn("#@p-e", <<user>>);
-"""),
+# ---- job 2: open it
+add(docs("dopen", [("open_syntax", None, [("[in] DWORD dwDesiredAccess,", "access"), ("[in] BOOL  bInheritHandle,", "inherit"),
+                                          ("[in] DWORD dwProcessId", "process#3")])]))
+add(docs("daccess", [("access_vmread", None, [("Required to read memory in a process using ReadProcessMemory.", "required")])]))
+add(docs("dopenret", [("types_bool", None, [("A Boolean variable (should be TRUE or FALSE).", "own"), ("typedef int BOOL;", "int")]),
+                      ("open_ret", "failure", [("If the function fails, the return value is NULL. To get extended error information, call GetLastError.", "null")])]))
+add(C("ropen", "ropen", notes=("JOB 2 · OPEN", "OpenProcess", [("PROCESS_VM_READ, FALSE, pid", "read"), ("nullptr: C++'s null pointer", "null"),
+                                                               ("print_error: not written yet", "underlines")])))
+add(docs("dgle", [("gle_page", None, [("The return value is the calling thread's last-error code.", "returns"),
+                                      ("You should call the GetLastError function immediately", "away")])]))
+add(docs("dfmt", [("fmt_syntax", None, [("[in] DWORD dwFlags,", "system"), ("[in] DWORD dwLanguageId,", "language"),
+                                        ("[out] LPWSTR lpBuffer,", "buffer"), ("[in] DWORD nSize,", "characters")])]))
+add(C("rerrfn", "rerrfn", notes=("JOB 2 · OPEN", "print_error", [("const char*: a plain string", "name"), ("GetLastError() first", "first"),
+                                                                 ("wchar_t text[256] = {}", "buffer")])))
+add(C("rerrfn2", "rerrfn2", notes=("JOB 2 · OPEN", "FormatMessageW", [("FLAG | FLAG: both flags", "bar"), ("%s %lu %ls", "percent")])))
+add(C("rrun2", "rrun2", "full"))
+_d, _r = doc_crop("open_system", "this function fails and the last error code is ERROR_ACCESS_DENIED", "@p-d", 120, 60, 1680,
+                  above=90, below=30, left=200, right=1420)
+_r1 = RECTS["open_system"]["If the specified process is the System process"]
+prep("rsystem", [("rsystem", 0.0, None)], "rsystem", anchors=[(c_of("rsystem", "run"), at("rsystem", "system") - 0.3)])
+_v = vshot("rsystem", "term")
+add(Scene("rsystem", SAY["rsystem"], txt("@p-t", 120, 120, "A failure, on purpose: reader.exe System", "h", fs=64)
+          + _d.html() + _d.mark("@p-m1", *_r1) + _d.mark("@p-m2", *_r),
+          f"""
+    blurIn("#@p-t", 0.3);
+    blurOut("#@p-t", {at('rsystem', 'page') - 0.3});
+    blurIn("#@p-d", {at('rsystem', 'page')}, 0.3);
+    blurIn("#@p-m1", {at('rsystem', 'system#2')});
+    blurIn("#@p-m2", {at('rsystem', 'opened')});
+""", media=lambda dur, s=_v: s.video(0, dur), early=False))
 
-    # ------------------------------------------------------------------ job 3: base
-    Scene("base", "Job three: where is the E X E loaded? A second snapshot, this time of the modules inside one process: its E X E, and every D L L it loaded. "
-                  "Module thirty-two First W, Next W, compare the module's name, and keep mod Base Addr: the base address.",
-          body=txt("@p-t", 80, 40, "3. where is it loaded?", "h", fs=72)
-          + C_BASE.html()
-          + C_BASE.mark("@p-m1", 1, "TH32CS_SNAPMODULE | TH32CS_SNAPMODULE32") + C_BASE.mark("@p-m2", 6, "Module32FirstW")
-          + C_BASE.mark("@p-m3", 8, "_wcsicmp(me.szModule, name)") + C_BASE.mark("@p-m4", 8, "me.modBaseAddr")
-          + C_BASE.mark("@p-m5", 1, "pid")
-          + card("@p-a", 1100, 820, 740, 90, "its EXE + every DLL", 38, "soft")
-          + txt("@p-e", 80, 920, "reader.cpp, lines 36 to 49", "m", fs=34, color=DIMC),
-          js="""
-    wipe("#@p-t", 0.3, 0.5);
-    land("#@p-o", 0.3, 1.02, 0.4); blurIn("#@p-e", 1.0);
-    land("#@p-m1", <<second>>, 1.03); land("#@p-m5", <<one>>, 1.1); land("#@p-a", <<every>>);
-    land("#@p-m2", <<thirty-two>>, 1.05); land("#@p-m3", <<compare>>, 1.05); land("#@p-m4", <<mod>>, 1.05);
-"""),
+# ---- job 3: the module's base
+add(docs("dme", [("me_syntax", None, [("WCHAR   szModule[MAX_MODULE_NAME32 + 1];", "name"), ("BYTE    *modBaseAddr;", "base"),
+                                      ("DWORD   dwSize;", "size")])]))
+add(docs("dsnap32", [("snap_mod32", None, [("TH32CS_SNAPMODULE32#2", "adds")])]))
+add(C("rmod1", "rmod1", flt=(NOTERM,), notes=("JOB 3 · BASE", "module_base", [("returns a uintptr_t", "returns"), ("SNAPMODULE | SNAPMODULE32", "flags"),
+                                                               ("|: bitwise or", "bitwise"), ("2nd argument: the pid", "second")])))
+add(C("rmod1b", "rmod1b", flt=(NOTERM,), notes=("JOB 3 · BASE", "The entry", [("MODULEENTRY32W me = {}", "zero"), ("me.dwSize = sizeof(me)", "size")])))
+add(C("rmod2", "rmod2", flt=(NOTERM,), notes=("JOB 3 · BASE", "The same shape", [("Module32FirstW / NextW", "first"), ("szModule == name?", "compare"),
+                                                                  ("keep modBaseAddr", "keep")])))
+_c = Code(120, 330, 1680, ["BYTE* modBaseAddr;                  // from the snapshot",
+                           "",
+                           "*me.modBaseAddr                     // never: those bytes are in the other process",
+                           "base = (uintptr_t)me.modBaseAddr;   // to us, just a number"], fs=36)
+add(Scene("ccast", SAY["ccast"], txt("@p-t", 120, 110, "An address in another process", "h", fs=84) + _c.html()
+          + _c.mark("@p-k0", 0, "BYTE*") + _c.mark("@p-k1", 2, "*me.modBaseAddr") + _c.mark("@p-k2", 3, "(uintptr_t)"),
+          f"""
+    blurIn("#@p-t", 0.3);
+    blurIn("#@p-o", 0.6);
+    blurIn("#@p-k0", {at('ccast', 'byte')});
+    blurIn("#@p-k1", {at('ccast', 'dereference')});
+    blurIn("#@p-k2", {at('ccast', 'cast')});
+"""))
+add(clip_scene("rrun3", "rrun3c", [("rmain3", 1.0, 7.3, NOTERM), ("rrun3", 0.8, None)], "full",
+               anchors=[(c_of("rrun3", "console", 6.3 - 0.8), at("rrun3", "loaded") - 0.3)]))
 
-    Scene("snap32", "Notice the two flags. Our reader is sixty-four bit; the game is thirty-two bit. "
-                    "With snap module alone, a sixty-four bit reader sees seven modules of the game, and S D L two, a D L L the game loaded, is missing. "
-                    "Add snap module thirty-two: ninety-five.",
-          body=txt("@p-t", 80, 40, "why SNAPMODULE32?", "h", fs=72) + modules.html()
-          + cm(modules, "@p-m1", 2, 0, 17) + cm(modules, "@p-m2", 5, 2, 9) + cm(modules, "@p-m6", 5, 13, 11)
-          + cm(modules, "@p-m3", 7, 0, 39) + cm(modules, "@p-m4", 10, 2, 32) + cm(modules, "@p-m5", 11, 2, 10)
-          + card("@p-a", 1150, 180, 690, 110, "reader.exe: 64-bit", 44, "soft") + card("@p-b", 1150, 310, 690, 110, "ac_client.exe: 32-bit", 44, "on")
-          + tile("@p-c", 1150, 480, 330, 140, "7", 80) + tile("@p-d", 1510, 480, 330, 140, "95", 80)
-          + txt("@p-cl", 1150, 640, "SNAPMODULE", "m", fs=34) + txt("@p-dl", 1510, 640, "+ SNAPMODULE32", "m", fs=34)
-          + txt("@p-sl", 1150, 740, "SDL2.dll: only with SNAPMODULE32", "m", fs=34, color=ACC)
-          + tag("@p-g", 80, 920, "modules.exe, a small test in the lab folder, run on the game", 30),
-          js="""
-    wipe("#@p-t", 0.3, 0.5);
-    land("#@p-k", 0.3, 1.02, 0.4); land("#@p-g", 0.8);
-    land("#@p-a", <<sixty-four-0.2>>); land("#@p-b", <<thirty-two-0.2>>);
-    land("#@p-m1", <<alone-0.4>>, 1.05); land("#@p-m2", <<seven-0.2>>, 1.05); land("#@p-c", <<seven>>); blurIn("#@p-cl", <<seven>>);
-    land("#@p-m6", <<s>>, 1.05); blurIn("#@p-sl", <<missing>>);
-    land("#@p-m3", <<add>>, 1.05); land("#@p-m4", <<add+0.4>>, 1.05); land("#@p-m5", <<ninety-five-0.3>>, 1.05); land("#@p-d", <<ninety-five>>); blurIn("#@p-dl", <<ninety-five>>);
-"""),
+# ---- job 4: read
+add(docs("drpm", [("rpm_syntax", None, [("[in]  LPCVOID lpBaseAddress,", "address"), ("[out] LPVOID  lpBuffer,", "buffer"),
+                                        ("[in]  SIZE_T  nSize,", "bytes"), ("[out] SIZE_T  *lpNumberOfBytesRead", "out")])]))
+_b, _j = txt("@p-t", 120, 80, "The names spell it out", "h", fs=80), "    blurIn('#@p-t', 0.3);\n"
+for _i, (_l, _m, _w, _cls) in enumerate([("LP", "long pointer", "long", "on"), ("C", "constant", "constant", ""), ("VOID", "any type", "void", "soft")]):
+    _b += card(f"@p-c{_i}", 120 + _i * 560, 220, 520, 120, _l, 64, _cls) + txt(f"@p-l{_i}", 140 + _i * 560, 360, _m, "m", fs=40)
+    _j += f"    land('#@p-c{_i}', {at('clp', _w)});\n    blurIn('#@p-l{_i}', {at('clp', _w)});\n"
+for _i, (_n, _ph, _w) in enumerate([("types_lpcvoid", "A pointer to a constant of any type.", "reads"),
+                                    ("types_lpvoid", "A pointer to any type.", "buffer"),
+                                    ("types_sizet", "The maximum number of bytes to which a pointer can point. Use for a count that must span the full range of a pointer.", "count")]):
+    _d, _r = doc_crop(_n, _ph, f"@p-d{_i}", 120, 460 + _i * 175, 1680, above=20, below=20)
+    _b += _d.html()
+    _j += f"    blurIn('#@p-d{_i}', {at('clp', _w)});\n"
+add(Scene("clp", SAY["clp"], _b, _j))
+add(docs("drpmret", [("rpm_ret", None, [("If the function succeeds, the return value is nonzero.", "nonzero"),
+                                        ("The entire area to be read must be accessible", "entire")]),
+                     ("rpm_req", "requirements", [("onecore.lib", "core")])]))
+_r0 = RECTS["rpm_req"]["Kernel32.dll"]
+_d, _r = doc_crop("rpm_req", "Kernel32.dll", "@p-d", 1060, 50, 820, above=110, below=30, left=_r0[0] - 490, right=_r0[0] + 320)
+prep("donecore", [("donecore", 0.0, None)], "donecore",
+     anchors=[(c_of("donecore", "kernel32"), at("donecore", "dumpbin")), (c_of("donecore", "onecore") + 2.5, at("donecore", "links") + 0.3)])
+_v = vshot("donecore", "term")
+add(Scene("donecore", SAY["donecore"], txt("@p-t", 120, 110, "Is ReadProcessMemory in kernel32.lib?", "h", fs=56, w=900)
+          + _d.html() + _d.mark("@p-m1", *RECTS["rpm_req"]["onecore.lib"]) + _d.mark("@p-m2", *_r),
+          f"""
+    blurIn("#@p-t", 0.3);
+    blurIn("#@p-d", 0.6);
+    blurIn("#@p-m1", 0.8);
+    blurIn("#@p-m2", {at('donecore', 'last')});
+""", media=lambda dur, s=_v: s.video(0, dur), early=False))
+add(C("rread", "rread", notes=("JOB 4 · READ", "read()", [("handle, address, out, size", "handle"), ("(LPCVOID)address", "cast"),
+                                                         ("nullptr: no count", "null"), ("fails: print, return false", "failure")])))
+add(C("rplayer", "rplayer", notes=("JOB 4 · READ", "The player", [("target.exe + 0x1E4D0", "offset"), ("8 bytes: uintptr_t", "eight")])))
+add(C("rloop", "rloop", notes=("JOB 4 · READ", "The loop", [("-1: the first pass prints", "minus"), ("for (;;): forever", "forever"),
+                                                           ("player + 0x10, + 0x14", "health"), ("a read failed: break", "break")])))
+add(C("rloop2", "rloop2", notes=("JOB 4 · READ", "Print on change", [("remember the new values", "remember"), ("Sleep(100): 10 reads a second", "sleep"),
+                                                                     ("CloseHandle(h)", "close")])))
+add(docs("dsleep", [("sleep_page", None, [("[in] DWORD dwMilliseconds", "milliseconds")]),
+                    ("sleep_req", "header", [("synchapi.h", "synch"), ("Kernel32.lib", "kernel")])]))
+add(C("rrun4", "rrun4", "full"))
+add(C("rlive", "rlive", "full", anchors=[(c_of("rlive", "f"), at("rlive", "twenty-eight") - 0.6), (c_of("rlive", "h"), at("rlive", "eighty") - 0.6)]))
 
-    Scene("whybase", "Why look the base up at all? An offset only means something next to a base, and Windows can load a program at a different base: "
-                     "the same Target, after a rebuild, got another one. AssaultCube has no dynamic base, episode four: it always sits at four zero zero zero zero zero.",
-          body=txt("@p-t", 80, 40, "base + offset", "h", fs=80)
-          + term("@p-o", 80, 190, 1200, ["target.exe is loaded at     " + hi("7FF711E90000"), dimc("  (the capture run, process 40608)"),
-                                         "target.exe is loaded at     " + hi("7FF61C5C0000"), dimc("  (target.out.txt, after a rebuild)")], fs=34, lh=1.5)
-          + card("@p-a", 1330, 200, 510, 110, "+25B80", 54, "on") + txt("@p-al", 1330, 325, "the same in both", "m", fs=36, color=DIMC)
-          + card("@p-b", 80, 560, 760, 120, "ac_client.exe: 400000", 46, "soft") + txt("@p-bl", 80, 700, "no dynamic base (episode 4)", "m", fs=40, color=DIMC)
-          + txt("@p-e", 80, 820, 'the reader <span class="@p-acc">asks every time</span>', "h", fs=64),
-          js="""
-    wipe("#@p-t", 0.3, 0.5);
-    land("#@p-a", <<offset>>); blurIn("#@p-al", <<offset+0.4>>);
-    land("#@p-o", <<different-0.3>>, 1.02, 0.4);
-    land("#@p-b", <<assaultcube-0.2>>); blurIn("#@p-bl", <<dynamic>>);
-    wipe("#@p-e", <<always>>, 0.6);
-"""),
+# ---- the game
+add(clip_scene("gname", "gnamec", [("gname", 0.0, None), ("gname_run", 0.0, None)], "full",
+               anchors=[(steps("gname")["end"] + 0.2, at("gname", "run") - 0.2)]))
+prep("gcode", [("gcode", 0.0, None)], "gcode", anchors=[(0.2, at("gcode", "static") - 0.6)])
+_v = vshot("gcode", "ed")
+shutil.copy2(RAW / "gstart.png", V2 / "gstart.png")
+_g = Shot("@p-g", V2 / "gstart.png", 120, 100, 1380)
+_b, _j = side("gcode", "THE GAME", "ac_client.exe", [("+ 0x17E0A8: from episode 6", "static"), ('printf("player ...")', "print")])
+add(Scene("gcode", SAY["gcode"], _g.html() + _b, _j + f"""
+    blurIn("#@p-g", 0.3);
+    blurOut("#@p-g", {at('gcode', 'static') - 0.5}, 0.3);
+""", media=lambda dur, s=_v: s.video(0, dur), early=False))
+add(C("gchainw", "gchainw", notes=("THE GAME", "Two more reads", [("player + 0x364: the weapon", "weapon"), ("weapon + 0x14: the magazine", "magazine"),
+                                                                  ("uintptr_t, left as it was", "leave")])))
+add(C("gcode2", "gcode2", notes=("THE GAME", "The loop", [("health: player + 0xEC", "health"), ("ammo: read at mag_at", "ammo")])))
+add(C("gmistake", "gmistake", "full", anchors=[(c_of("gmistake", "console"), at("gmistake", "player") - 0.5)]))
+_b, _j = txt("@p-t", 120, 80, "Eight bytes read: four were the pointer", "h", fs=72), "    blurIn('#@p-t', 0.3);\n"
+for _ri, (_lab, _bs, _val, _w0, _w1) in enumerate([
+        ("[57E0A8]", ["08", "57", "83", "00", "00", "00", "00", "00"], "835708", "after#2", "zero"),
+        ("[835708 + 364]", ["28", "43", "82", "00", "28", "43", "82", "00"], "82432800824328", "weapon", "glued")]):
+    _y = 300 + _ri * 330
+    _b += txt(f"@p-r{_ri}", 120, _y + 36, _lab, "m", fs=38)
+    for _k, _by in enumerate(_bs):
+        _b += card(f"@p-b{_ri}{_k}", 520 + _k * 150 + (40 if _k >= 4 else 0), _y, 130, 120, _by, 52, "on" if _k < 4 else "soft")
+    _b += txt(f"@p-v{_ri}", 520, _y + 150, f"as one 8-byte uintptr_t: {_val}", "m", fs=44, color=ACC)
+    _sel = ", ".join(f"#@p-b{_ri}{_k}" for _k in range(8))
+    _j += (f"    blurIn('#@p-r{_ri}', {at('gglued', _w0)});\n    each('{_sel}', {at('gglued', _w0)}, 0.06);\n"
+           f"    blurIn('#@p-v{_ri}', {at('gglued', _w1)});\n")
+add(Scene("gglued", SAY["gglued"], _b + txt("@p-x", 520, 960, "orange: the pointer      green: the four bytes after it", "m", fs=30), _j
+          + f"    blurIn('#@p-x', {at('gglued', 'after')});\n"))
+add(C("gfix", "gfix", notes=("THE GAME", "The fix", [("uint32_t: 4 bytes", "four"), ("player, weapon, mag_at", "player"),
+                                                     ("%X instead of %llX", "percent")])))
+add(C("gfixed", "gfixed", "game", mask=False, anchors=[(c_of("gfixed", "console"), at("gfixed", "player") - 0.5)],
+      body=txt("@p-t", 40, 80, "Run again", "h", fs=72), js="    blurIn('#@p-t', 0.3);\n"))
+_c = Code(80, 260, 1760, ["[[[ac_client.exe + 17E0A8] + 364] + 14]",
+                          "",
+                          "[400000 + 17E0A8] = [57E0A8]  ->  835708   // the player",
+                          "[835708 + 364]    = [835A6C]  ->  824328   // the weapon",
+                          "[824328 + 14]     = [82433C]  ->  835848   // the magazine's address",
+                          "[835848]                      ->  20       // the magazine"], fs=36)
+add(Scene("gchain", SAY["gchain"], txt("@p-t", 80, 100, "Episode 6's chain, one read per bracket pair", "h", fs=68) + _c.html(),
+          "    blurIn('#@p-t', 0.3);\n    blurIn('#@p-o', 0.6);\n" + "".join(
+              f"    tl.fromTo('#@p-o-l{i}', {{opacity: 0.12}}, {{opacity: 1, duration: 0.3}}, {at('gchain', w)});\n"
+              for i, w in [(2, "static"), (3, "player#2"), (4, "weapon#2"), (5, "one#2")])))
+add(clip_scene("glive", "glive", [("glive", 2.0, 8.9)], "game", mask=False, body=txt("@p-t", 40, 80, "I fire", "h", fs=72), js="    blurIn('#@p-t', 0.3);\n"))
+add(C("gmods", "gmods", "term", body=txt("@p-t", 120, 100, "The module flags, tested", "h", fs=64, w=1700)
+      + txt("@p-x", 120, 200, "lab/modules.cpp, built 64-bit, given the game's process ID: modules.exe 25364", "m", fs=34, w=1700),
+      js="    blurIn('#@p-t', 0.3);\n    blurIn('#@p-x', 0.6);\n"))
+add(C("gclosed", "gclosed", "game", mask=False, anchors=[(c_of("gclosed", "close game"), at("gclosed", "closes") - 0.2)],
+      body=txt("@p-t", 40, 80, "The game closes", "h", fs=72), js="    blurIn('#@p-t', 0.3);\n"))
 
-    # ------------------------------------------------------------------ job 4: read, on the target
-    Scene("rpm", "Job four: Read Process Memory. Give it the handle, an address in the other process, a variable in ours, and a size in bytes. "
-                 "It copies those bytes across. If it cannot, it returns false, and then we ask why.",
-          body=txt("@p-t", 80, 40, "4. read", "h", fs=80)
-          + C_READ.html()
-          + C_READ.mark("@p-m1", 2, "ReadProcessMemory") + C_READ.mark("@p-m2", 2, "h,") + C_READ.mark("@p-m3", 2, "(LPCVOID)addr")
-          + C_READ.mark("@p-m4", 2, "out") + C_READ.mark("@p-m5", 2, "n,")
-          + card("@p-a", 80, 620, 400, 100, "h: the handle", 36, "soft") + card("@p-b", 510, 620, 420, 100, "addr: theirs", 36, "soft")
-          + card("@p-c", 960, 620, 400, 100, "out: ours", 36, "soft") + card("@p-d", 1390, 620, 450, 100, "n: how many bytes", 34, "soft")
-          + txt("@p-e", 80, 790, 'false? <span class="@p-acc">ask why</span> (fail() prints the reason)', "h", fs=54),
-          js="""
-    wipe("#@p-t", 0.3, 0.5);
-    land("#@p-o", 0.3, 1.02, 0.4);
-    land("#@p-m1", <<read>>, 1.05);
-    land("#@p-m2", <<handle>>, 1.1); land("#@p-a", <<handle>>);
-    land("#@p-m3", <<address>>, 1.05); land("#@p-b", <<address>>);
-    land("#@p-m4", <<variable>>, 1.1); land("#@p-c", <<variable>>);
-    land("#@p-m5", <<size>>, 1.1); land("#@p-d", <<size>>);
-    wipe("#@p-e", <<false>>, 0.7);
-"""),
-
-    Scene("wtarget", "For Target: read eight bytes at the base plus two five B eight zero. That is the player. "
-                     "Then four bytes at player plus one zero, the health, and at plus one four, the ammo. "
-                     "Ten times a second, printing a line whenever something changed.",
-          body=txt("@p-t", 80, 40, "reading the target", "h", fs=72)
-          + C_TARGET.html()
-          + C_TARGET.mark("@p-m1", 3, "base + offset") + C_TARGET.mark("@p-m2", 4, "player + 0x10") + C_TARGET.mark("@p-m3", 5, "player + 0x14")
-          + C_TARGET.mark("@p-m4", 8, "Sleep(100)")
-          + card("@p-a", 80, 790, 540, 110, "[base+25B80] = player", 36, "on")
-          + card("@p-b", 650, 790, 540, 110, "player+10 = health", 36, "soft") + card("@p-c", 1220, 790, 540, 110, "player+14 = ammo", 36, "soft"),
-          js="""
-    wipe("#@p-t", 0.3, 0.5);
-    land("#@p-o", 0.3, 1.02, 0.4);
-    land("#@p-m1", <<eight>>, 1.05); land("#@p-a", <<player>>);
-    land("#@p-m2", <<four>>, 1.05); land("#@p-b", <<health>>);
-    land("#@p-m3", <<ammo-0.4>>, 1.05); land("#@p-c", <<ammo>>);
-    land("#@p-m4", <<ten>>, 1.05);
-"""),
-
-    Scene("runtarget", "I start Target, then the reader, with the name target dot E X E. Process I D four zero six zero eight: the same as Target says. "
-                       "The same base. The same player. Health one hundred, ammo thirty.",
-          body=txt("@p-t", 80, 40, "the reader against the target", "h", fs=70)
-          + tag("@p-g1", 80, 150, "target.exe", 32) + t_before.html() + tag("@p-g2", 1000, 150, "reader.exe target.exe", 32) + r_target.html()
-          + t_before.mark("@p-a1", M + 16 * 30, 0, 16 * 9, 36) + cm(r_target, "@p-b1", 2, 26, 5)
-          + t_before.mark("@p-a2", M + 16 * 30, 72, 16 * 12, 36) + cm(r_target, "@p-b2", 4, 27, 12)
-          + t_before.mark("@p-a3", M + 16 * 30, 144, 16 * 16, 36) + cm(r_target, "@p-b3", 5, 21, 16)
-          + t_before.mark("@p-a4", M + 16 * 2, 216, 16 * 12, 72) + cm(r_target, "@p-b4", 6, 2, 21)
-          + txt("@p-e", 80, 820, 'every number <span class="@p-acc">matches</span>', "h", fs=64),
-          js="""
-    wipe("#@p-t", 0.3, 0.5);
-    land("#@p-g1", 0.3); land("#@p-s2", 0.4, 1.02, 0.4);
-    land("#@p-g2", <<reader-0.2>>); land("#@p-k", <<reader>>, 1.02, 0.4);
-    land("#@p-b1", <<four-0.2>>, 1.05); land("#@p-a1", <<same-0.2>>, 1.05);
-    land("#@p-a2", <<base-0.3>>, 1.05); land("#@p-b2", <<base-0.2>>, 1.05);
-    land("#@p-a3", <<player-0.3>>, 1.05); land("#@p-b3", <<player-0.2>>, 1.05);
-    land("#@p-a4", <<health>>, 1.05); land("#@p-b4", <<health>>, 1.05);
-    wipe("#@p-e", <<thirty>>, 0.6);
-"""),
-
-    Scene("livetarget", "Now I press H in Target, and the reader prints the new health a moment later: ninety. "
-                        "F, and F again: twenty-nine, twenty-eight. One program is reading the other one's memory.",
-          media=both(tl_tm, tl_km), early=False,
-          body=txt("@p-t", 80, 40, "two programs, one memory", "h", fs=72)
-          + tag("@p-g1", 80, 150, "target.exe", 32) + tag("@p-g2", 1000, 150, "reader.exe", 32)
-          + card("@p-a", 80, 760, 380, 110, "H: 100 &rarr; 90", 40, "soft") + card("@p-b", 490, 760, 380, 110, "F, F: 29, 28", 40, "soft")
-          + txt("@p-e", 80, 910, "reader.exe only reads: target.exe changes its own values", "m", fs=34, color=DIMC),
-          js="""
-    wipe("#@p-t", 0.3, 0.5); land("#@p-g1", 0.3); land("#@p-g2", 0.4);
-    land("#@p-a", <<ninety>>); land("#@p-b", <<twenty-eight>>);
-    blurIn("#@p-e", <<one-0.3>>);
-"""),
-
-    Scene("ptr8", "Why is the player read into a U int pointer T? Target is a sixty-four bit program, so its pointers are eight bytes. "
-                  "Our reader is sixty-four bit too, and U int pointer T is eight bytes. Same size. It fits.",
-          body=txt("@p-t", 80, 50, "the target's pointer: 8 bytes", "h", fs=72)
-          + cells("@p-x", 80, 220, ["00", "00", "01", "35", "E7", "94", "EF", "B0"], size=180, gap=24, on=(4, 5, 6, 7))
-          + txt("@p-a", 80, 440, "g_player holds 00000135E794EFB0", "m", fs=44)
-          + card("@p-b", 80, 590, 860, 120, "target.exe: 64-bit", 50, "soft") + card("@p-c", 980, 590, 860, 120, "uintptr_t: 8 bytes", 50, "on")
-          + txt("@p-e", 80, 780, 'same size: <span class="@p-acc">it fits</span>', "h", fs=72),
-          js="""
-    wipe("#@p-t", 0.3, 0.5);
-    each(".c-@p-x", <<pointer-0.2>>, 0.08); blurIn("#@p-a", <<eight>>);
-    land("#@p-b", <<target>>); land("#@p-c", <<pointer#2>>);
-    wipe("#@p-e", <<same-0.2>>, 0.6);
-"""),
-
-    # ------------------------------------------------------------------ the game
-    Scene("togame", "Now the game. I copy the target's code, change the name to A C client dot E X E, and the offsets to the ones from episode six: "
-                    "the player at plus one seven E zero A eight, the health at plus E C, and the magazine through the weapon. And I leave U int pointer T as it was.",
-          body=txt("@p-t", 80, 40, "the same code, pointed at the game", "h", fs=68)
-          + C_GAME.html()
-          + C_GAME.mark("@p-m1", 5, "base + 0x17E0A8") + C_GAME.mark("@p-m2", 6, "player + 0xEC")
-          + C_GAME.mark("@p-m3", 7, "player + 0x364") + C_GAME.mark("@p-m4", 8, "weapon + 0x14")
-          + card("@p-n", 1240, 650, 600, 90, "name: ac_client.exe", 36, "on")
-          + tag("@p-g", 80, 770, "build.bat builds this version on purpose: reader_mistake.exe", 30)
-          + txt("@p-e", 80, 860, "episode 6: [[[ac_client.exe+17E0A8]+364]+14]", "m", fs=44),
-          js="""
-    wipe("#@p-t", 0.3, 0.5);
-    land("#@p-o", 0.3, 1.02, 0.4);
-    land("#@p-n", <<name>>); blurIn("#@p-e", <<offsets>>);
-    land("#@p-m1", <<player>>, 1.05); land("#@p-m2", <<health>>, 1.05);
-    land("#@p-m3", <<magazine>>, 1.05); land("#@p-m4", <<weapon>>, 1.05);
-    land("#@p-g", <<leave>>);
-"""),
-
-    Scene("mistake", "Run it. The first line looks right: the player, seven F six two zero eight, with zeros in front. "
-                     "The second does not: seven E five one four zero, twice in a row. And the next read fails.",
-          body=txt("@p-t", 80, 40, "reader_mistake.exe ac_client.exe", "h", fs=66) + mistake.html()
-          + cm(mistake, "@p-m1", 5, 25, 16) + cm(mistake, "@p-m2", 6, 25, 16) + cm(mistake, "@p-m3", 7, 0, 35)
-          + card("@p-a", 1210, 380, 630, 110, "007F6208: the player", 36, "soft")
-          + card("@p-b", 1210, 520, 630, 110, "007E5140, twice", 40, "on")
-          + txt("@p-e", 80, 880, "the same game process, 32092, as every game shot in this episode", "m", fs=32, color=DIMC),
-          js="""
-    wipe("#@p-t", 0.3, 0.5);
-    land("#@p-k", 0.3, 1.02, 0.4); blurIn("#@p-e", 1.0);
-    land("#@p-m1", <<first>>, 1.05); land("#@p-a", <<player>>);
-    land("#@p-m2", <<second>>, 1.05); land("#@p-b", <<twice>>);
-    land("#@p-m3", <<fails-0.4>>, 1.03);
-"""),
-
-    Scene("glued", "AssaultCube is thirty-two bit: its pointers are four bytes. An eight-byte variable takes the pointer, and the four bytes after it. "
-                   "After the player pointer, those happen to be zero: the first read looked right, by luck. "
-                   "After the weapon pointer, the next four bytes hold the weapon again. Glued together: an address that does not exist.",
-          body=txt("@p-t", 80, 40, "4 bytes of pointer + 4 bytes of whatever is next", "h", fs=58)
-          + txt("@p-l1", 80, 180, "ac_client.exe+17E0A8, 8 bytes:", "m", fs=38)
-          + cells("@p-x", 80, 240, ["08", "62", "7F", "00"], size=150, gap=18, on=(0, 1, 2, 3)) + cells("@p-y", 780, 240, ["00", "00", "00", "00"], size=150, gap=18)
-          + txt("@p-ly", 1470, 270, "zero:<br>luck", "m", fs=40, color=DIMC)
-          + txt("@p-l2", 80, 460, "player+364, 8 bytes:", "m", fs=38)
-          + cells("@p-z", 80, 520, ["40", "51", "7E", "00"], size=150, gap=18, on=(0, 1, 2, 3)) + cells("@p-w", 780, 520, ["40", "51", "7E", "00"], size=150, gap=18)
-          + txt("@p-lw", 1470, 530, "player+368:<br>the weapon<br>again", "m", fs=40, color=ACC)
-          + txt("@p-e", 80, 740, "= 007E5140007E5140", "h", fs=64)
-          + txt("@p-f", 80, 840, "+14 = 7E5140007E5154: nothing lives there", "m", fs=44)
-          + tag("@p-g", 80, 920, "bytes read from the game at the moment of that run (lowest byte first)", 28),
-          js="""
-    wipe("#@p-t", 0.3, 0.6); land("#@p-g", 0.5);
-    blurIn("#@p-l1", <<four#1>>); each(".c-@p-x", <<four#1>>, 0.08);
-    each(".c-@p-y", <<after-0.2>>, 0.08);
-    blurIn("#@p-ly", <<luck-0.6>>);
-    blurIn("#@p-l2", <<weapon-0.4>>); each(".c-@p-z", <<weapon-0.2>>, 0.08); each(".c-@p-w", <<again-0.6>>, 0.08); blurIn("#@p-lw", <<again>>);
-    wipe("#@p-e", <<glued>>, 0.6); blurIn("#@p-f", <<exist-0.6>>);
-"""),
-
-    Scene("lasterror", "So Read Process Memory returned false. Get Last Error says why, as a number: nine nine eight. "
-                       "Format Message turns that number into Windows' own words: invalid access to memory location.",
-          body=txt("@p-t", 80, 40, "GetLastError: why it failed", "h", fs=72)
-          + C_FAIL.html()
-          + C_FAIL.mark("@p-m1", 2, "GetLastError()") + C_FAIL.mark("@p-m2", 4, "FormatMessageA")
-          + mistake_err.html() + cm(mistake_err, "@p-m3", 7, 26, 9) + cm(mistake_err, "@p-m4", 8, 2, 34)
-          + tile("@p-a", 1260, 620, 580, 150, "998", 90) + txt("@p-al", 1260, 790, "ERROR_NOACCESS", "m", fs=40),
-          js="""
-    wipe("#@p-t", 0.3, 0.5);
-    land("#@p-o", 0.3, 1.02, 0.4); land("#@p-k", 0.5, 1.02, 0.4);
-    land("#@p-m1", <<get>>, 1.05); land("#@p-m3", <<number>>, 1.05); land("#@p-a", <<nine>>); blurIn("#@p-al", <<nine+0.8>>);
-    land("#@p-m2", <<format>>, 1.05); land("#@p-m4", <<words>>, 1.03);
-"""),
-
-    Scene("fix", "The fix is one word. U int thirty-two T: four bytes, exactly the size of the game's pointers. "
-                 "The target keeps its U int pointer T, because its pointers really are eight bytes.",
-          body=txt("@p-t", 80, 40, "the fix: uint32_t", "h", fs=80)
-          + C_TYPEDEF.html()
-          + C_TYPEDEF.mark("@p-m1", 4, "uint32_t")
-          + card("@p-a", 80, 560, 860, 130, "game: uint32_t, 4 bytes", 46, "on") + card("@p-b", 980, 560, 860, 130, "target: uintptr_t, 8 bytes", 42, "soft")
-          + txt("@p-e", 80, 760, 'the variable is <span class="@p-acc">the size of their pointer</span>,', "h", fs=56)
-          + txt("@p-f", 80, 850, "not the size of yours", "h", fs=56),
-          js="""
-    wipe("#@p-t", 0.3, 0.5);
-    land("#@p-o", 0.3, 1.02, 0.4);
-    land("#@p-m1", <<thirty-two-0.3>>, 1.05); land("#@p-a", <<four>>);
-    land("#@p-b", <<keeps>>);
-    wipe("#@p-e", <<pointers>>, 0.6); wipe("#@p-f", <<pointers+0.8>>, 0.5);
-"""),
-
-    Scene("fixedrun", "Run it again. The player: seven F six two zero eight, now in eight digits, four bytes. Then the weapon, and the magazine's address. "
-                      "Health one hundred, magazine twenty, exactly what the game shows.",
-          body=txt("@p-t", 80, 40, "reader.exe ac_client.exe", "h", fs=72) + g_reader.html()
-          + cm(g_reader, "@p-m1", 5, 25, 8) + cm(g_reader, "@p-m2", 6, 25, 8) + cm(g_reader, "@p-m3", 7, 25, 8) + cm(g_reader, "@p-m4", 8, 2, 25)
-          + shot("@p-g", "g_hud", 1140, 300, 700, (0, 840, 700, 90)).html()
-          + tag("@p-g1", 1140, 220, "the game, same run", 30)
-          + txt("@p-e", 1140, 470, "health 100<br>magazine 20", "m", fs=44)
-          + card("@p-d", 80, 660, 760, 100, "8 hex digits = 4 bytes", 40, "on"),
-          js="""
-    wipe("#@p-t", 0.3, 0.5);
-    land("#@p-k", 0.3, 1.02, 0.4);
-    land("#@p-m1", <<player>>, 1.05); land("#@p-d", <<digits>>); land("#@p-m2", <<weapon>>, 1.05); land("#@p-m3", <<address>>, 1.05);
-    land("#@p-m4", <<health>>, 1.05);
-    land("#@p-g1", <<shows-0.6>>); land("#@p-g", <<shows-0.4>>, 1.03, 0.4); blurIn("#@p-e", <<shows>>);
-"""),
-
-    Scene("chain", "Three pairs of brackets: three reads, from the inside out. Read one: four zero zero zero zero zero plus one seven E zero A eight holds the player. "
-                   "Read two: player plus three six four holds the weapon. Read three: weapon plus one four holds where the magazine is. "
-                   "And one last read there: twenty.",
-          body=txt("@p-t", 80, 40, "[[[ac_client.exe+17E0A8]+364]+14]", "h", fs=66)
-          + chain_row(190)
-          + term("@p-o", 80, 520, 1760, ["read 1: [400000+17E0A8] = [57E0A8] = " + hi("007F6208") + "  " + dimc("the player"),
-                                         "read 2: [007F6208+364]  = [7F656C] = " + hi("007E5140") + "  " + dimc("the weapon"),
-                                         "read 3: [007E5140+14]   = [7E5154] = " + hi("007F6348") + "  " + dimc("the magazine's address"),
-                                         "then:   [007F6348]                 = " + hi("20") + "        " + dimc("the magazine")], fs=34, lh=1.55)
-          + CH.mark("@p-h0", 0, "[400000+17E0A8]")
-          + tag("@p-g", 80, 880, "007F6348 = player+140: the magazine sits inside the player (episode 6)", 30),
-          js="""
-    wipe("#@p-t", 0.3, 0.6);
-    land("#@p-o", <<three-0.2>>, 1.02, 0.4);
-    land("#@p-c0", <<one>>); land("#@p-h0", <<plus>>, 1.05); blurIn("#@p-v0", <<player-0.4>>); wipe("#@p-b0", <<player-0.3>>, 0.3); land("#@p-c1", <<player>>);
-    tl.fromTo("#@p-o-l1", { opacity: 0 }, { opacity: 1, duration: 0.3 }, <<two-0.2>>); blurIn("#@p-v1", <<weapon-0.4>>); wipe("#@p-b1", <<weapon-0.3>>, 0.3); land("#@p-c2", <<weapon>>);
-    tl.fromTo("#@p-o-l2", { opacity: 0 }, { opacity: 1, duration: 0.3 }, <<three#4-0.3>>); blurIn("#@p-v2", <<magazine-0.6>>); wipe("#@p-b2", <<magazine-0.3>>, 0.3);
-    land("#@p-g", <<magazine>>);
-    tl.fromTo("#@p-o-l3", { opacity: 0 }, { opacity: 1, duration: 0.3 }, <<last>>); land("#@p-c3", <<twenty>>); blurIn("#@p-v3", <<twenty+0.2>>);
-"""),
-
-    Scene("live", "Now I play. Every round I fire, the reader prints the new count, a moment after the game. "
-                  "Empty, the game reloads, and the reader shows twenty again. Nothing hit me in this run, so the health stays at one hundred.",
-          media=both(live_gm, live_km), early=False,
-          body=txt("@p-t", 80, 45, "live, while I play", "h", fs=72)
-          + tag("@p-a", 1270, 920, "the same run as the cold open", 28)
-          + tag("@p-b", 80, 920, "one line per round: automatic fire, two rounds per click", 28),
-          js="""
-    wipe("#@p-t", 0.3, 0.5); land("#@p-b", 0.5); land("#@p-a", <<moment>>);
-"""),
-
-    # ------------------------------------------------------------------ the errors you will meet
-    Scene("names", "The errors you will meet. The game is not running yet: no process has that name. "
-                   "Or the name is wrong. AssaultCube is the window's title, but the file is A C client dot E X E. "
-                   "The snapshot compares file names: the names in Task Manager's Details tab.",
-          body=txt("@p-t", 80, 40, "not running? wrong name?", "h", fs=72)
-          + tag("@p-g1", 80, 150, "before the game started", 30) + notrun.html()
-          + tag("@p-g2", 980, 150, "the game running", 30) + wrongname.html()
-          + card("@p-a", 80, 500, 860, 110, "window title: AssaultCube", 40, "soft") + card("@p-b", 980, 500, 860, 110, "file name: ac_client.exe", 40, "on")
-          + txt("@p-e", 80, 700, "the snapshot compares file names", "h", fs=60)
-          + txt("@p-f", 80, 800, "Task Manager, Details tab: the Name column", "m", fs=44),
-          js="""
-    wipe("#@p-t", 0.3, 0.5);
-    land("#@p-g1", <<running-0.4>>); land("#@p-k", <<running-0.2>>, 1.02, 0.4);
-    land("#@p-g2", <<wrong-0.2>>); land("#@p-k2", <<wrong>>, 1.02, 0.4);
-    land("#@p-a", <<title>>); land("#@p-b", <<file>>);
-    wipe("#@p-e", <<snapshot>>, 0.6); blurIn("#@p-f", <<task>>);
-"""),
-
-    Scene("closed", "And when the game closes under the reader, the next read fails too: error two nine nine, only part of the request was completed. "
-                    "The reader prints the reason, and stops.",
-          body=txt("@p-t", 80, 40, "the game closed under the reader", "h", fs=68) + closed.html()
-          + cm(closed, "@p-m0", 8, 2, 25) + cm(closed, "@p-m1", 9, 0, 35) + cm(closed, "@p-m2", 10, 2, 44) + cm(closed, "@p-m4", 11, 0, 33) + cm(closed, "@p-m3", 12, 2, 19)
-          + tile("@p-a", 1390, 300, 450, 150, "299", 90) + txt("@p-al", 1390, 470, "ERROR_PARTIAL_COPY", "m", fs=34),
-          js="""
-    wipe("#@p-t", 0.3, 0.5);
-    land("#@p-k", 0.3, 1.02, 0.4);
-    land("#@p-m0", <<closes>>, 1.05); land("#@p-m1", <<error-0.3>>, 1.05); land("#@p-a", <<two>>); blurIn("#@p-al", <<two+0.6>>);
-    land("#@p-m2", <<only>>, 1.03); land("#@p-m4", <<only>>, 1.03); land("#@p-m3", <<stops-0.8>>, 1.05);
-"""),
-
-    # ------------------------------------------------------------------ recap, practice, next
-    Scene("recap", "So: find the process in a snapshot. Open it with only the rights you use. Find the module's base. "
-                   "Read, one pair of brackets at a time, into variables the size of the game's pointers. And when a call fails, ask Get Last Error.",
-          body=txt("@p-t", 190, 60, "your own reader", "h", fs=90)
-          + card("@p-a", 190, 220, 300, 110, "find", 50, "soft") + txt("@p-al", 540, 245, "Process32FirstW / NextW", "m", fs=46)
-          + card("@p-b", 190, 350, 300, 110, "open", 50, "soft") + txt("@p-bl", 540, 375, "OpenProcess(PROCESS_VM_READ)", "m", fs=46)
-          + card("@p-c", 190, 480, 300, 110, "base", 50, "soft") + txt("@p-cl", 540, 505, "Module32FirstW: modBaseAddr", "m", fs=46)
-          + card("@p-d", 190, 610, 300, 110, "read", 50, "on") + txt("@p-dl", 540, 635, 'ReadProcessMemory, <span class="@p-acc">uint32_t</span>', "m", fs=46)
-          + card("@p-e", 190, 740, 300, 110, "why?", 50, "soft") + txt("@p-el", 540, 765, "GetLastError + FormatMessage", "m", fs=46),
-          js="""
-    wipe("#@p-t", 0.3, 0.6);
-    land("#@p-a", <<find-0.3>>); blurIn("#@p-al", <<snapshot>>);
-    land("#@p-b", <<open-0.3>>); blurIn("#@p-bl", <<rights>>);
-    land("#@p-c", <<base-0.5>>); blurIn("#@p-cl", <<base>>);
-    land("#@p-d", <<read-0.3>>); blurIn("#@p-dl", <<size>>);
-    land("#@p-e", <<fails-0.3>>); blurIn("#@p-el", <<get>>);
-"""),
-
-    Scene("practice", "Your practice. The files are in the description. Build them with build dot bat, start Target, then the reader: every number must match. "
-                      "Then make the reader print the coins at player plus one eight: Target shows the answer. "
-                      "And in the game, the reserve ammo at player plus one one C: the H U D shows forty.",
-          body=txt("@p-t", 80, 40, "practice", "h", fs=96)
-          + tag("@p-g", 620, 70, "target.cpp, reader.cpp, build.bat: links in the description", 32)
-          + build_s.html() + tag("@p-g2", 80, 535, "build.bat, for real", 28)
-          + txt("@p-a", 700, 200, "1. target.exe, then reader.exe target.exe:", "m", fs=40)
-          + txt("@p-a2", 700, 255, '<span class="@p-acc">every number matches</span>', "m", fs=40)
-          + txt("@p-b", 700, 360, "2. read the coins at player+18", "m", fs=40)
-          + txt("@p-b2", 700, 415, "(target.exe shows them: 250)", "m", fs=40, color=DIMC)
-          + txt("@p-c", 700, 520, "3. the game: reserve ammo at player+11C", "m", fs=40)
-          + txt("@p-c2", 700, 575, "(the HUD shows it: 40)", "m", fs=40, color=DIMC)
-          + shot("@p-hud", "g_hud", 700, 680, 500, (470, 840, 230, 90)).html(),
-          js="""
-    wipe("#@p-t", <<practice-0.2>>, 0.5);
-    land("#@p-g", <<description-0.4>>);
-    land("#@p-k", <<build-0.2>>, 1.02, 0.4); land("#@p-g2", <<build>>);
-    blurIn("#@p-a", <<start>>); blurIn("#@p-a2", <<match>>);
-    blurIn("#@p-b", <<coins>>); blurIn("#@p-b2", <<answer-0.3>>);
-    blurIn("#@p-c", <<reserve-0.3>>); land("#@p-hud", <<h>>, 1.03, 0.4); blurIn("#@p-c2", <<forty-0.3>>);
-"""),
-
-    Scene("next", "Next time, the reader learns to write. Infinite ammo from your own program, with Write Process Memory, and the rights it needs. "
-                  "One question before you go: what would you add to your reader first? The reserve ammo, the armor, or your position? "
-                  "Tell me in the comments. See you there.",
-          body=txt("@p-s", 192, 150, "WHAT COMES NEXT", "m", fs=64)
-          + txt("@p-a", 192, 250, "Infinite Ammo From", "h", fs=110) + txt("@p-b", 192, 380, 'Your Own Program', "h", fs=110)
-          + card("@p-x", 192, 560, 760, 120, "WriteProcessMemory", 50, "on") + card("@p-y", 992, 560, 760, 120, "+ VM_WRITE + VM_OPERATION", 36, "soft")
-          + txt("@p-q", 192, 750, "What would you add to your reader first?", "m", fs=46)
-          + txt("@p-q2", 192, 820, "reserve ammo, armor, or your position?", "m", fs=46)
-          + txt("@p-q3", 192, 890, '<span class="@p-acc">Tell me in the comments.</span>', "m", fs=46),
-          js="""
+# ---- recap, practice, next
+_items = [("Search what you want to do; find the function", "search"), ("Read the syntax: what goes in, what comes out", "syntax"),
+          ("Read the return value: what failure looks like", "value"), ("Include the header the table names", "include"),
+          ("Check the library", "library"), ("Set dwSize; ask GetLastError", "ask"), ("Size variables like THEIR pointers, not yours", "size")]
+_b = txt("@p-t", 120, 60, "How to do it yourself", "h", fs=80)
+for _i, (_t, _w) in enumerate(_items):
+    _b += card(f"@p-c{_i}", 120, 190 + _i * 112, 1680, 92, f"{_i + 1}. {esc(_t)}", 40, "on" if _i == 6 else "")
+add(Scene("recap", SAY["recap"], _b, "    blurIn('#@p-t', 0.3);\n" + "".join(
+    f"    land('#@p-c{_i}', {at('recap', _w)});\n" for _i, (_t, _w) in enumerate(_items)),
+    css=".@p-card { text-align: left; padding-left: 40px; }"))
+add(Scene("practice", SAY["practice"],
+          txt("@p-t", 120, 70, "Practice, three levels", "h", fs=80)
+          + card("@p-a", 120, 230, 1680, 180, "1. Target and the reader again, from an empty project, with only the docs", 40)
+          + card("@p-b", 120, 450, 1680, 180, "2. Print the game's full path: QueryFullProcessImageNameW. Find its header, library and access right yourself", 36, "soft")
+          + card("@p-c", 120, 670, 1680, 180, "3. Read the reserve ammo: player + 0x11C", 42, "on")
+          + txt("@p-x", 120, 900, "the files and the answers: lab/ and lab/solutions/ (link in the description)", "m", fs=34),
+          f"""
+    blurIn("#@p-t", 0.3);
+    land("#@p-a", {at('practice', 'one')});
+    land("#@p-b", {at('practice', 'two')});
+    land("#@p-c", {at('practice', 'three#2')});
+    blurIn("#@p-x", {at('practice', 'three#2') + 0.6});
+""", css=".@p-card { line-height: 1.3 !important; padding: 34px 40px; text-align: left; }"))
+add(Scene("next", SAY["next"],
+          txt("@p-s", 192, 200, "NEXT TIME", "m", fs=60)
+          + txt("@p-a", 192, 300, "The reader learns to write", "h", fs=110)
+          + txt("@p-b", 192, 450, '<span class="@p-acc">WriteProcessMemory</span>, and the rights it needs', "h", fs=64)
+          + card("@p-q", 192, 700, 1500, 150, "Which docs page confused you most?", 52, "soft"),
+          f"""
     blurIn("#@p-s", 0.3);
-    wipe("#@p-a", <<infinite-0.3>>, 0.6); wipe("#@p-b", <<own-0.3>>, 0.5);
-    land("#@p-x", <<write>>); land("#@p-y", <<rights>>);
-    blurIn("#@p-q", <<question-0.2>>); blurIn("#@p-q2", <<reserve-0.2>>); blurIn("#@p-q3", <<tell-0.2>>);
-"""),
-]
+    wipe("#@p-a", 0.6, 0.6);
+    blurIn("#@p-b", {at('next', 'write#2')});
+    land("#@p-q", {at('next', 'question')});
+"""))
+
+_got, _want = [s.sid for s in S], [sid for sid, _ in N]
+assert _got == _want, [(a, b) for a, b in zip(_got, _want) if a != b][:3]
 
 if __name__ == "__main__":
-    build(__file__, scenes, "Game Hacking from Scratch 9: Read a Game's Memory From Your Own Program")
+    build(__file__, S, "Read a Game's Memory From Your Own C++ Program (Game Hacking from Scratch #9)")

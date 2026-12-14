@@ -1,158 +1,182 @@
 {
- "key": "80d9df895b8b86ed26643f8339a6024044f7433e",
- "text": "I start Target, then the reader, with the name target dot E X E. Process I D four zero six zero eight: the same as Target says. The same base. The same player. Health one hundred, ammo thirty.",
+ "key": "8ae319a3166c7890c0a8eb678f70bc377037b8a1",
+ "text": "Target will print its process I D. Windows has a function for that, and here is how you meet any Windows function: search its name on Microsoft Learn. Get Current Process I D. The syntax block: it takes nothing, and returns a D WORD.",
  "words": [
   [
-   "I",
+   "Target",
    0.091
   ],
   [
-   "start",
-   0.247
+   "will",
+   0.495
   ],
   [
-   "Target",
-   0.56
+   "print",
+   0.625
   ],
   [
-   "then",
-   1.445
+   "its",
+   1.107
   ],
   [
-   "the",
-   1.602
-  ],
-  [
-   "reader",
-   1.693
-  ],
-  [
-   "with",
-   2.279
-  ],
-  [
-   "the",
-   2.409
-  ],
-  [
-   "name",
-   2.474
-  ],
-  [
-   "target",
-   2.76
-  ],
-  [
-   "dot",
-   3.138
-  ],
-  [
-   "E",
-   3.698
-  ],
-  [
-   "X",
-   3.789
-  ],
-  [
-   "E",
-   4.128
-  ],
-  [
-   "Process",
-   4.727
+   "process",
+   1.25
   ],
   [
    "I",
-   5.234
+   1.745
   ],
   [
    "D",
-   5.365
+   1.875
   ],
   [
-   "four",
-   5.664
+   "Windows",
+   2.747
   ],
   [
-   "zero",
-   6.003
+   "has",
+   3.099
   ],
   [
-   "six",
-   6.432
+   "a",
+   3.242
   ],
   [
-   "zero",
-   6.758
+   "function",
+   3.307
   ],
   [
-   "eight",
-   7.161
+   "for",
+   3.737
   ],
   [
-   "the",
-   8.112
+   "that",
+   3.854
   ],
   [
-   "same",
-   8.229
+   "and",
+   4.583
   ],
   [
-   "as",
-   8.724
+   "here",
+   4.766
   ],
   [
-   "Target",
-   8.906
+   "is",
+   5.104
   ],
   [
-   "says",
-   9.245
+   "how",
+   5.234
+  ],
+  [
+   "you",
+   5.391
+  ],
+  [
+   "meet",
+   5.547
+  ],
+  [
+   "any",
+   5.938
+  ],
+  [
+   "Windows",
+   6.133
+  ],
+  [
+   "function",
+   6.484
+  ],
+  [
+   "search",
+   7.461
+  ],
+  [
+   "its",
+   7.826
+  ],
+  [
+   "name",
+   7.995
+  ],
+  [
+   "on",
+   8.333
+  ],
+  [
+   "Microsoft",
+   8.464
+  ],
+  [
+   "Learn",
+   9.062
+  ],
+  [
+   "Get",
+   9.779
+  ],
+  [
+   "Current",
+   9.961
+  ],
+  [
+   "Process",
+   10.312
+  ],
+  [
+   "I",
+   10.833
+  ],
+  [
+   "D",
+   10.951
   ],
   [
    "The",
-   10.117
+   11.745
   ],
   [
-   "same",
-   10.221
+   "syntax",
+   11.823
   ],
   [
-   "base",
-   10.69
+   "block",
+   12.357
   ],
   [
-   "The",
-   11.628
+   "it",
+   13.385
   ],
   [
-   "same",
-   11.706
+   "takes",
+   13.451
   ],
   [
-   "player",
-   12.096
+   "nothing",
+   13.724
   ],
   [
-   "Health",
-   13.008
+   "and",
+   14.466
   ],
   [
-   "one",
-   13.32
+   "returns",
+   14.661
   ],
   [
-   "hundred",
-   13.529
+   "a",
+   15.352
   ],
   [
-   "ammo",
-   14.036
+   "D",
+   15.677
   ],
   [
-   "thirty",
-   14.336
+   "WORD",
+   15.924
   ]
  ]
 }

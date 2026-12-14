@@ -26,10 +26,10 @@ read `ep01-bytes-behind-the-health-bar/build.py` and `ep02-why-the-address-chang
 | 6 | `ep06-finding-the-pointer` | How to Find a Pointer in a Game You Have Never Seen | 2.3 finding pointers, 2.4 cheat tables and hotkeys | Changing the Code |
 | 7 | `ep07-changing-the-code` | Stop Freezing Values: Change the Game's Code Instead | 2.5 code injection and scripts, 2.6 shared code and structures | Scripts That Survive an Update |
 | 8 | `ep08-scripts-that-survive-an-update` | Why Your Cheat Engine Script Breaks After an Update | 2.7 floats and multipliers, 2.8 AOB and updating scripts | Your own trainer, in C++ (end of the Cheat Engine track) |
-| 9 | `ep09-your-own-trainer` | Read a Game's Memory From Your Own C++ Program | §4 brief "ep09" below | Write It Back |
-| 10 | `ep10-write-it-back` | Infinite Ammo From Your Own C++ Program: WriteProcessMemory | §4 brief "ep10" below | Scan for a Signature in C++ |
-| 11 | `ep11-signature-scan-in-cpp` | Find Code by Its Bytes From Your Own Program | §4 brief "ep11" below | A Trainer Worth Keeping |
-| 12 | `ep12-a-trainer-worth-keeping` | Build a Real Trainer: Hotkeys, Toggles and a Clean Exit | §4 brief "ep12" below | The Same Trainer in Python |
+| 9 | `ep09-your-own-trainer` **REMAKE: code-along (v1 rejected 2026-12-13)** | Read a Game's Memory From Your Own C++ Program | §4 brief "ep09" below | Write It Back |
+| 10 | `ep10-write-it-back` **REMAKE: code-along (v1 rejected 2026-12-13)** | Infinite Ammo From Your Own C++ Program: WriteProcessMemory | §4 brief "ep10" below | Scan for a Signature in C++ |
+| 11 | `ep11-signature-scan-in-cpp` **REMAKE: code-along (v1 rejected 2026-12-13)** | Find Code by Its Bytes From Your Own Program | §4 brief "ep11" below | A Trainer Worth Keeping |
+| 12 | `ep12-a-trainer-worth-keeping` **REMAKE: code-along (v1 rejected 2026-12-13)** | Build a Real Trainer: Hotkeys, Toggles and a Clean Exit | §4 brief "ep12" below | The Same Trainer in Python |
 | 13 | `ep13-the-same-trainer-in-python` | The Same Trainer in Python: Same Four Windows Calls | §4 brief "ep13" below | Every Player in the Match |
 | 14 | `ep14-every-player-in-the-match` | Read Every Player in the Match: the Entity List | §4 brief "ep14" below | Reverse engineering tools: x64dbg (start of the next arc) |
 
@@ -54,6 +54,59 @@ would need that are made as "how it works" episodes on our own targets, not drop
 cross into real operational harm, the producer stops and flags that episode to the owner instead of making it.
 
 ## Arc 3: your own trainer (episodes 9-14)
+
+### CODE-ALONG FORMAT (owner, 2026-12-13): this overrides "The format the owner chose" for every coding episode
+
+The first versions of episodes 9-12 were rejected by the owner after release scheduling: "a very shallow coding tutorial,
+focused too much on the trainer creation itself". A viewer finished episode 9 and could not do its practice: they did
+not know which headers or libraries to include and had never been shown a Microsoft docs page. "I don't like skiddy
+scripters, I'm here to teach people real skill instead of copy pasting." The old uploads are private and off the
+schedule (kept, not deleted); episodes 9-12 are remade in this format, and 13 onward are made in it.
+
+**The trainer is the vehicle; programming is the lesson.** A viewer who finishes the episode can write the program
+again from an empty project, without our lab file open, and can read the docs page of a Windows function they have
+never seen.
+
+- **Length 15 to 25 minutes**, still one continuous video (no lesson cards). About 60 to 110 scenes.
+- **On screen, a mix:** real captures of Visual Studio (Community 2026, `devenv.exe`) and of the Microsoft Learn page
+  in a browser for setup, docs and real errors; the kit's animated cards for explaining one line or one type at a time.
+- **Start from an empty project the viewer can reproduce** (episode 9 does it in full; later episodes show it in a few
+  seconds and say "same as episode 9"): New Project, the template, the x64 / Debug configuration, the character set
+  (Unicode), where the .exe ends up, how to run it with arguments (Debugging > Command Arguments, or from a terminal).
+- **Every new Windows function gets a docs beat**, on the real learn.microsoft.com page: how you find it (search the
+  function name), the syntax block, each parameter we pass and why, the `[in]` / `[out]` markers, the Return value
+  section (what success and failure look like: `NULL` for OpenProcess, `INVALID_HANDLE_VALUE` for
+  CreateToolhelp32Snapshot, `0`/FALSE for ReadProcessMemory, and "call GetLastError"), the Remarks lines that matter,
+  and the **Requirements table: Header and Library**, which is how you know what to `#include` and what to link.
+  Say honestly what the page says (verified 2026-12-13: ReadProcessMemory's page lists Library `onecore.lib`, the
+  toolhelp functions `Kernel32.lib`; a default project links `kernel32.lib`, which also has ReadProcessMemory, so it
+  links without adding anything; show Linker > Input > Additional Dependencies once). Structures get their own page
+  (PROCESSENTRY32W's `dwSize`: "If you do not initialize dwSize, Process32First fails").
+- **Every Windows type and C++ construct is explained the first time it is typed**: `DWORD`, `BOOL` vs `bool`, `HANDLE`,
+  `LPCVOID` / `LPVOID` (the `LP` and `C` in the name), `SIZE_T`, `wchar_t` / `L"..."`, the `W` and `A` versions and
+  `UNICODE`, `= {}`, `sizeof`, `do ... while`, the cast to `LPCVOID`, `uintptr_t` vs `uint32_t`, printf formats used.
+- **Code is written on screen line by line, in the order a programmer writes it**, compiled and run often (after each
+  job, not once at the end). Real compiler and linker errors are part of the lesson: at least one real missing-include
+  error (e.g. `CreateToolhelp32Snapshot` without `<tlhelp32.h>`: read the real error text, then fix it from the
+  Requirements table) and one real runtime failure read through GetLastError. Never stage an error the narration
+  pretends was an accident: say "watch what happens if we leave it out".
+- **The practice is doable with only what the episode showed**, and has three levels: (1) rebuild the program from an
+  empty project with the docs open (the lab file is the answer key, not the starting point); (2) a small extension that
+  needs one docs page the episode did NOT read, named in the description (e.g. print the process's full path with
+  `QueryFullProcessImageNameW`: find its header, library and access right yourself); (3) the game task. `lab/` holds
+  the finished file and, for level 2, `solutions/`.
+- **The recap is a "how to do it yourself" checklist**, not a list of function names: search the docs, read the return
+  value, include the header, check the library, set dwSize, ask GetLastError.
+- **Course-site notes for these episodes are a written code-along**: every code block from the video, annotated, the docs
+  links, the Requirements of each function as a small table.
+- Captures of Visual Studio and the browser: editor font large enough to read at 1080p (zoom 140-170 %), one file on
+  screen, crop to the window. **Nothing personal may appear**: hide the VS account name/avatar (top right), use a
+  neutral project path (e.g. `C:\gh\reader`), a clean browser window with no bookmarks bar, profile picture, other
+  tabs or extensions. Look at every frame's corners. Typing may be automated (SendInput) at a believable speed; turn
+  off auto brace completion / IntelliSense commit so what is typed is what appears.
+- The reviewer checks all of the above, plus: could a beginner who only watched this episode (and earlier ones) write
+  the program? List every line on screen that was never explained.
+
 
 Curriculum section 4 (External Trainers). The Cheat Engine track ended with "until now Cheat Engine did all of this for
 us"; this arc writes each of those jobs ourselves, in C++, one per episode, and every episode ends with a trainer that
@@ -144,6 +197,23 @@ before its first episode is made.
 - The screen is shared. Take the lock before any capture session and release it after:
   `python lab/lock.py acquire screen <your-episode>` ... `python lab/lock.py release screen <your-episode>`.
   Close the game and Cheat Engine before you release it.
+- **Automated typing must never reach another window** (owner, 2026-12-14: the typing script sometimes typed into
+  the owner's Claude Code terminal). SendInput goes to whatever window has focus. Prefer inserting text through Visual
+  Studio automation (EnvDTE COM of the devenv PID you started: `TextSelection.Insert` / `TypeText`), which needs no
+  keyboard focus. If SendInput is unavoidable, check `GetForegroundWindow()` is your own window (HWND and PID) before
+  every small chunk and every Enter / Ctrl / F-key, and stop the take the moment it is not. Never force focus back.
+- **The shared code-along tool is `lab/codealong.py`** (from 2026-12-14; generalised from ep12_vs.py):
+  `python lab/codealong.py --ep <episode folder> <command> ...`. The episode folder holds `codealong.json` (project
+  path, source file, exe, tools folder, raw shots folder, VS hive, Chrome port; defaults derive from the episode
+  number) and `lab/steps/steps.py` with `states()` (id, full text, edit log) for every step. Code goes into Visual
+  Studio through EnvDTE, console input through WriteConsoleInputW, docs pages through a clean Chrome; SendInput only
+  for game and hotkey keys, foreground-checked. Do not write a new per-episode input tool: extend `codealong.py`
+  (keep it episode-neutral) and say so in the report. `ep11_vs.py` is retired (keyboard typing); `ep10_vs.py` +
+  `ep10_input.py` were made safe and stay for episode 10's `vs_steps.txt` only.
+- **`PROGRESS.md` handoff, one per episode** (copy `videos/PROGRESS_TEMPLATE.md`). Work is split into phases (script,
+  captures, build+render, review fixes); each phase may be a fresh agent with a short brief, so the producer updates
+  PROGRESS.md after every finished step, with exact next commands and every verified number. A fresh agent reads
+  PROGRESS.md and EPISODES.md, not the previous transcript.
 - Crop every capture to the tool's own window and **look at it** before use. Nothing else on the desktop may appear.
 - Bots: starting a bot match from the command line has not worked reliably. If a scene needs the health to drop and you
   cannot get bots, use the ammo counter (firing) as the changing value, and say so.

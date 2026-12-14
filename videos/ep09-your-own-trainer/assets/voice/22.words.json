@@ -1,130 +1,170 @@
 {
- "key": "58f85109bfae729d2d1180d6d6a1fe1b71265aa8",
- "text": "So Read Process Memory returned false. Get Last Error says why, as a number: nine nine eight. Format Message turns that number into Windows' own words: invalid access to memory location.",
+ "key": "b0c77e3a3c0e63da3f2c60bac9b06f5d13aacb2e",
+ "text": "A loop runs while the key is not Q. It prints health, ammo and coins: percent D prints an int, and the arrow reaches a field through a pointer. The line is long, so it goes on in the next one.",
  "words": [
   [
-   "So",
-   0.104
+   "A",
+   0.091
   ],
   [
-   "Read",
-   0.586
+   "loop",
+   0.169
   ],
   [
-   "Process",
-   0.898
+   "runs",
+   0.508
   ],
   [
-   "Memory",
-   1.432
+   "while",
+   0.872
   ],
   [
-   "returned",
-   1.914
+   "the",
+   1.094
   ],
   [
-   "false",
-   2.344
+   "key",
+   1.185
   ],
   [
-   "Get",
-   3.32
+   "is",
+   1.615
   ],
   [
-   "Last",
-   3.516
+   "not",
+   1.771
   ],
   [
-   "Error",
-   3.841
+   "Q",
+   1.992
   ],
   [
-   "says",
-   4.102
+   "It",
+   2.799
   ],
   [
-   "why",
-   4.349
+   "prints",
+   2.917
   ],
   [
-   "as",
-   5.052
+   "health",
+   3.19
+  ],
+  [
+   "ammo",
+   3.815
+  ],
+  [
+   "and",
+   4.284
+  ],
+  [
+   "coins",
+   4.479
+  ],
+  [
+   "percent",
+   5.521
+  ],
+  [
+   "D",
+   5.977
+  ],
+  [
+   "prints",
+   6.146
+  ],
+  [
+   "an",
+   6.458
+  ],
+  [
+   "int",
+   6.562
+  ],
+  [
+   "and",
+   7.135
+  ],
+  [
+   "the",
+   7.266
+  ],
+  [
+   "arrow",
+   7.435
+  ],
+  [
+   "reaches",
+   7.852
   ],
   [
    "a",
-   5.247
+   8.164
   ],
   [
-   "number",
-   5.286
+   "field",
+   8.242
   ],
   [
-   "nine",
-   5.938
+   "through",
+   8.698
   ],
   [
-   "nine",
-   6.25
+   "a",
+   8.867
   ],
   [
-   "eight",
-   6.536
+   "pointer",
+   8.932
   ],
   [
-   "Format",
-   7.37
+   "The",
+   9.831
   ],
   [
-   "Message",
-   7.747
-  ],
-  [
-   "turns",
-   8.229
-  ],
-  [
-   "that",
-   8.594
-  ],
-  [
-   "number",
-   8.815
-  ],
-  [
-   "into",
-   9.193
-  ],
-  [
-   "Windows'",
-   9.492
-  ],
-  [
-   "own",
+   "line",
    9.948
   ],
   [
-   "words",
-   10.195
+   "is",
+   10.326
   ],
   [
-   "invalid",
+   "long",
+   10.495
+  ],
+  [
+   "so",
    11.146
   ],
   [
-   "access",
-   11.589
+   "it",
+   11.432
   ],
   [
-   "to",
-   12.122
+   "goes",
+   11.562
   ],
   [
-   "memory",
-   12.227
+   "on",
+   11.823
   ],
   [
-   "location",
-   12.643
+   "in",
+   12.018
+  ],
+  [
+   "the",
+   12.109
+  ],
+  [
+   "next",
+   12.174
+  ],
+  [
+   "one",
+   12.513
   ]
  ]
 }

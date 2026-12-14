@@ -31,23 +31,15 @@
     .s4-term .hi { color: #FF9A6B; font-weight: 700; }
     .s4-term .dimc { color: #7FB5A8; }
     .s4-media { position: absolute; inset: 0; }
-  </style>
+.s4-tile { line-height: 1.2 !important; padding: 50px 16px 0; font-size: 46px !important; }  </style>
   <div id="root" data-composition-id="jobs" data-width="1920" data-height="1080">
-    <div id="s4-stage" class="clip s4-stage" data-start="0" data-duration="17.8">
-      <div id="s4-t" class="s4-h" style="left: 80px; top: 50px; font-size: 80px">four jobs, four calls</div>
-      <div id="s4-n1" class="s4-tile" style="left: 80px; top: 200px; width: 120px; height: 120px; line-height: 96px; font-size: 64px">1</div>
-      <div id="s4-j1" class="s4-m" style="left: 240px; top: 225px; font-size: 46px">find the process</div>
-      <div id="s4-a1" class="s4-card soft" style="left: 860px; top: 205px; width: 980px; height: 110px; line-height: 94px; font-size: 28px">CreateToolhelp32Snapshot + Process32FirstW / NextW</div>
-      <div id="s4-n2" class="s4-tile" style="left: 80px; top: 370px; width: 120px; height: 120px; line-height: 96px; font-size: 64px">2</div>
-      <div id="s4-j2" class="s4-m" style="left: 240px; top: 395px; font-size: 46px">open it</div>
-      <div id="s4-a2" class="s4-card soft" style="left: 860px; top: 375px; width: 980px; height: 110px; line-height: 94px; font-size: 44px">OpenProcess</div>
-      <div id="s4-n3" class="s4-tile" style="left: 80px; top: 540px; width: 120px; height: 120px; line-height: 96px; font-size: 64px">3</div>
-      <div id="s4-j3" class="s4-m" style="left: 240px; top: 565px; font-size: 46px">where is the EXE?</div>
-      <div id="s4-a3" class="s4-card soft" style="left: 860px; top: 545px; width: 980px; height: 110px; line-height: 94px; font-size: 40px">Module32FirstW / NextW</div>
-      <div id="s4-n4" class="s4-tile" style="left: 80px; top: 710px; width: 120px; height: 120px; line-height: 96px; font-size: 64px">4</div>
-      <div id="s4-j4" class="s4-m" style="left: 240px; top: 735px; font-size: 46px">read</div>
-      <div id="s4-a4" class="s4-card on" style="left: 860px; top: 715px; width: 980px; height: 110px; line-height: 94px; font-size: 44px">ReadProcessMemory</div>
-      <div id="s4-e" class="s4-m" style="left: 80px; top: 900px; font-size: 36px; color: #6A9188">all four live in kernel32.dll</div>
+    <div id="s4-stage" class="clip s4-stage" data-start="0" data-duration="15.4">
+      <div id="s4-t" class="s4-h" style="left: 120px; top: 110px; font-size: 76px">What Cheat Engine did for us: four jobs</div>
+      <div id="s4-a" class="s4-tile" style="left: 120px; top: 380px; width: 400px; height: 340px; line-height: 316px; font-size: 52px">1<br>FIND the process</div>
+      <div id="s4-b" class="s4-tile" style="left: 560px; top: 380px; width: 400px; height: 340px; line-height: 316px; font-size: 52px">2<br>OPEN it</div>
+      <div id="s4-c" class="s4-tile" style="left: 1000px; top: 380px; width: 400px; height: 340px; line-height: 316px; font-size: 52px">3<br>FIND the .exe's base</div>
+      <div id="s4-d" class="s4-tile" style="left: 1440px; top: 380px; width: 400px; height: 340px; line-height: 316px; font-size: 52px">4<br>READ</div>
+      <div id="s4-x" class="s4-m" style="left: 120px; top: 820px; font-size: 48px">Today each job becomes a few lines of our own code.</div>
     </div>
   </div>
   <script>
@@ -64,14 +56,14 @@
     const dim = (sel, t, to = 0.3) => tl.to(sel, { opacity: to, duration: 0.3, ease: "power2.inOut" }, t);
     blurIn("#s4-stage", 0, 0.25);
 
-    wipe("#s4-t", 0.3, 0.5);
-    land("#s4-n1", 1.0); blurIn("#s4-j1", 5.43);
-    land("#s4-n2", 8.31); blurIn("#s4-j2", 8.51);
-    land("#s4-n3", 11.22); blurIn("#s4-j3", 11.42);
-    land("#s4-n4", 13.11); blurIn("#s4-j4", 13.41);
-    each(["#s4-a1", "#s4-a2", "#s4-a3", "#s4-a4"], 14.19, 0.2); blurIn("#s4-e", 14.19);
+    blurIn("#s4-t", 0.3);
+    land("#s4-a", 1.0);
+    land("#s4-b", 6.88);
+    land("#s4-c", 7.74);
+    land("#s4-d", 10.31);
+    blurIn("#s4-x", 11.16);
 
-    blurOut("#s4-stage", 17.5, 0.25);
+    blurOut("#s4-stage", 15.1, 0.25);
     window.__timelines["jobs"] = tl;
   </script>
 </template>

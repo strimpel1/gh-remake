@@ -4,76 +4,74 @@
 
 **Thumbnail:** `thumbnail.png`
 
-**Comment question** (spoken in the last scene; the description carries it through the studio next_block): What would you add to your reader first: the reserve ammo, the armor, or your position? Tell me in the comments.
+**Comment question** (spoken in the last scene): Which docs page confused you most? Tell me in the comments.
 
 **Description:**
 
-Game Hacking from Scratch, Episode 9. No Cheat Engine this time: a small C++ program of our own finds a game, opens it and reads its health and ammo live, with four Windows calls. First on a practice program, Target, that prints its own addresses, so every number the reader prints can be checked. Then on a real open-source game running offline, through the pointer chain from episode 6, one read per pair of brackets. On the way, the classic mistake of a 64-bit program reading a 32-bit game: an 8-byte variable for a 4-byte pointer, the garbage address it builds, and what GetLastError says about it.
+Game Hacking from Scratch, Episode 9. A code-along from File, New Project: every line of a memory reader typed in Visual Studio, and every Windows function looked up on Microsoft Learn first. For each one we read the syntax, every parameter type, the return value, and the Requirements table: which header to include and which library to link. A real missing-include error gets fixed from that table, and GetLastError tells us what went wrong each time: error 5, error 998, error 299. First on a practice program of our own, Target, that prints its own addresses so every number can be checked. Then on an open-source game running offline, through the pointer chain from episode 6.
 
 📚 IN THIS EPISODE
-✅ The four jobs behind every memory reader: find the process, open it, find its base, read
-✅ CreateToolhelp32Snapshot, Process32FirstW and Process32NextW: finding a process by its file name and keeping its process ID
-✅ OpenProcess with one right, PROCESS_VM_READ, and running as the normal user
-✅ Module32FirstW and modBaseAddr: where the EXE is loaded, and why TH32CS_SNAPMODULE32 is needed when a 64-bit program looks at a 32-bit game
-✅ Base plus offset: the same program at a different base after a rebuild
-✅ ReadProcessMemory: handle, address, variable, size
-✅ A static pointer to a heap player, read from another program and checked against the target's own screen
-✅ The 8-byte pointer mistake in a 32-bit game, the garbage address it builds, and the fix: uint32_t
-✅ GetLastError and FormatMessage: error 998 and error 299, in Windows' own words
-✅ The pointer chain [[[ac_client.exe+17E0A8]+364]+14] evaluated by hand, then read live while playing
-✅ The errors you will meet: the game not running, the wrong name (window title versus file name), the game closing
+✅ An empty C++ project: x64, Debug, the Unicode character set, wmain and wide strings
+✅ Reading a docs page: Syntax, Parameters, Return value, Requirements (header, library, DLL)
+✅ DWORD, HANDLE, BOOL, LPCVOID, SIZE_T, uintptr_t: what each type really is
+✅ CreateToolhelp32Snapshot, Process32FirstW and Process32NextW: find a process by its file name
+✅ The compile error from a missing tlhelp32.h, and Linker, Input: where kernel32.lib comes from
+✅ OpenProcess with one right, PROCESS_VM_READ; GetLastError and FormatMessageW
+✅ Module32FirstW: the EXE's base address, and why TH32CS_SNAPMODULE32 matters (7 modules versus 95)
+✅ ReadProcessMemory: handle, address, buffer, size; onecore.lib or kernel32.lib, checked with dumpbin
+✅ The 8-byte pointer mistake in a 32-bit game, error 998, and the fix: uint32_t
+✅ Episode 6's pointer chain, one read per pair of brackets, live while playing
 
-🧪 PRACTICE
-Build the lab programs with build.bat (MSVC, 64-bit), start target.exe, then run "reader.exe target.exe": every number must match Target's own screen. Then make the reader print the coins at player+18 (Target shows the right answer), and in the game, the reserve ammo at player+11C (the HUD shows it).
-https://github.com/strimpel1/gh-remake/blob/main/videos/ep09-your-own-trainer/lab/target.cpp
-https://github.com/strimpel1/gh-remake/blob/main/videos/ep09-your-own-trainer/lab/reader.cpp
-https://github.com/strimpel1/gh-remake/blob/main/videos/ep09-your-own-trainer/lab/build.bat
-The whole lab folder (target.cpp, reader.cpp, modules.cpp, build.bat and the real output of every run in the video):
+🧪 PRACTICE, THREE LEVELS
+1. Build Target and the reader again from an empty project, with only the docs open.
+2. Print the game's full path with QueryFullProcessImageNameW: find its header, library and access right yourself.
+3. Read the reserve ammo at player+11C.
+The code typed in the video, the real output of every run, and build.bat (MSVC, 64-bit):
 https://github.com/strimpel1/gh-remake/tree/main/videos/ep09-your-own-trainer/lab
+Answers for levels 2 and 3 (try first):
+https://github.com/strimpel1/gh-remake/tree/main/videos/ep09-your-own-trainer/lab/solutions
 
 🛠️ TOOLS IN THIS EPISODE (all free)
+• Visual Studio Community, with the Desktop development with C++ workload: https://visualstudio.microsoft.com
+• Microsoft Learn, the Win32 API docs: https://learn.microsoft.com/en-us/windows/win32/api/
 • AssaultCube 1.3.0.2, open-source shooter, single player, offline: https://assault.cubers.net
-• Visual Studio Community, for the MSVC C++ compiler (cl) that build.bat uses: https://visualstudio.microsoft.com
-• target.cpp, reader.cpp and modules.cpp, the programs written for this episode (links above)
 
 ⚠️ THE ONE RULE
 Everything in this series is practiced on open-source games, offline, and on programs we wrote ourselves. Never on online games, never against other players. The reader in this episode only reads: it opens the game with PROCESS_VM_READ and cannot change a byte of it.
 
 ⏱️ CHAPTERS
-0:00 My own program, reading the game
-0:16 No Cheat Engine this time
-0:39 Four jobs, four Windows calls
-0:56 Two targets: a practice program and the game
-1:08 Target: a static pointer to a heap player
-1:26 1. Find the process: CreateToolhelp32Snapshot
-1:45 Compare the file name, keep the process ID
-1:59 2. OpenProcess with PROCESS_VM_READ
-2:18 Least access, not elevated
-2:36 3. Where is it loaded? Module32FirstW
-2:57 Why TH32CS_SNAPMODULE32?
-3:17 Base + offset
-3:36 4. ReadProcessMemory
-3:51 Reading the target
-4:10 Every number matches
-4:26 Two programs, one memory
-4:40 The target's pointer: 8 bytes
-4:57 The same code, pointed at the game
-5:17 The 8-byte pointer mistake
-5:33 4 bytes of pointer + 4 bytes of whatever is next
-5:56 GetLastError: error 998
-6:11 The fix: uint32_t
-6:25 Health 100, magazine 20
-6:40 The pointer chain, read by hand
-7:05 Live, while I play
-7:21 Not running? Wrong name?
-7:41 The game closed: error 299
-7:53 Recap
-8:11 Practice
-8:34 Next: WriteProcessMemory
+0:00 The finished reader, next to the game
+0:39 Four jobs Cheat Engine did for us
+1:09 An empty project: x64, Debug, Unicode
+2:12 Target, typed line by line
+3:25 Your first docs page: GetCurrentProcessId, DWORD
+4:37 uintptr_t, casts and printf formats
+5:49 Build and run Target
+6:21 The reader: arguments, wmain, wide strings
+7:26 Job 1: find the function in the docs
+8:57 find_pid: PROCESSENTRY32W, dwSize, do while
+11:38 A real compile error, fixed from Requirements
+12:17 Which library? Linker, Input
+12:42 Job 2: OpenProcess, PROCESS_VM_READ, BOOL
+13:51 GetLastError and FormatMessageW
+14:56 A real failure: error 5
+15:22 Job 3: MODULEENTRY32W and the base address
+17:10 Job 4: ReadProcessMemory, LPCVOID, SIZE_T
+18:11 onecore.lib or kernel32.lib? dumpbin
+18:33 The read loop
+19:53 Two programs, one memory
+20:13 Pointing the reader at the game
+21:09 Error 998: the 8-byte pointer mistake
+21:55 The fix: uint32_t
+22:30 Episode 6's chain, read live
+22:55 SNAPMODULE32, tested
+23:18 The game closes: error 299
+23:30 How to do it yourself
+23:52 Practice, three levels
 
 ▶️ New to C++? Start with the full C++ course on this channel.
 🤖 Created with AI assistance.
 
 #gamehacking #cpp #reverseengineering #winapi #readprocessmemory
 
-**Tags:** game hacking, readprocessmemory, c++ game hacking, external trainer c++, winapi, openprocess, createtoolhelp32snapshot, module base address, pointer chain, getlasterror, 32-bit vs 64-bit pointers, wow64, assaultcube, game hacking tutorial, c++, low level programming
+**Tags:** game hacking, readprocessmemory, c++ game hacking, winapi tutorial, visual studio c++, msdn documentation, openprocess, createtoolhelp32snapshot, module base address, pointer chain, getlasterror, 32-bit vs 64-bit pointers, assaultcube, game hacking tutorial, c++, code along

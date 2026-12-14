@@ -1,170 +1,142 @@
 {
- "key": "ca174b131082ca130a2b7fa3c0f69bc614d7c4aa",
- "text": "Why is the player read into a U int pointer T? Target is a sixty-four bit program, so its pointers are eight bytes. Our reader is sixty-four bit too, and U int pointer T is eight bytes. Same size. It fits.",
+ "key": "ed08eca9d35eb2dda8c6c37eb1d6520da06de131",
+ "text": "What is a D WORD? Microsoft keeps one page for all of them: Windows Data Types. D WORD: a thirty-two bit unsigned integer, an unsigned long. Print F prints it with percent L U.",
  "words": [
   [
-   "Why",
-   0.104
+   "What",
+   0.052
   ],
   [
    "is",
-   0.495
-  ],
-  [
-   "the",
-   0.638
-  ],
-  [
-   "player",
-   0.742
-  ],
-  [
-   "read",
-   1.185
-  ],
-  [
-   "into",
-   1.484
+   0.234
   ],
   [
    "a",
-   1.927
+   0.546
   ],
   [
-   "U",
-   2.135
+   "D",
+   0.976
   ],
   [
-   "int",
-   2.331
+   "WORD",
+   1.197
   ],
   [
-   "pointer",
-   2.474
+   "Microsoft",
+   2.122
   ],
   [
-   "T",
-   2.799
+   "keeps",
+   2.812
   ],
   [
-   "Target",
-   3.594
+   "one",
+   3.138
   ],
   [
-   "is",
-   4.089
+   "page",
+   3.49
+  ],
+  [
+   "for",
+   3.867
+  ],
+  [
+   "all",
+   4.036
+  ],
+  [
+   "of",
+   4.206
+  ],
+  [
+   "them",
+   4.297
+  ],
+  [
+   "Windows",
+   5.026
+  ],
+  [
+   "Data",
+   5.417
+  ],
+  [
+   "Types",
+   5.664
+  ],
+  [
+   "D",
+   6.602
+  ],
+  [
+   "WORD",
+   6.784
   ],
   [
    "a",
-   4.245
+   7.747
   ],
   [
-   "sixty-four",
-   4.31
-  ],
-  [
-   "bit",
-   4.974
-  ],
-  [
-   "program",
-   5.13
-  ],
-  [
-   "so",
-   5.911
-  ],
-  [
-   "its",
-   6.133
-  ],
-  [
-   "pointers",
-   6.289
-  ],
-  [
-   "are",
-   6.836
-  ],
-  [
-   "eight",
-   7.24
-  ],
-  [
-   "bytes",
-   7.422
-  ],
-  [
-   "Our",
-   8.385
-  ],
-  [
-   "reader",
-   8.62
-  ],
-  [
-   "is",
-   9.01
-  ],
-  [
-   "sixty-four",
-   9.245
+   "thirty-two",
+   7.812
   ],
   [
    "bit",
-   9.792
+   8.594
   ],
   [
-   "too",
-   9.974
+   "unsigned",
+   8.932
   ],
   [
-   "and",
-   10.716
+   "integer",
+   9.505
+  ],
+  [
+   "an",
+   10.221
+  ],
+  [
+   "unsigned",
+   10.299
+  ],
+  [
+   "long",
+   10.859
+  ],
+  [
+   "Print",
+   11.745
+  ],
+  [
+   "F",
+   12.018
+  ],
+  [
+   "prints",
+   12.266
+  ],
+  [
+   "it",
+   12.708
+  ],
+  [
+   "with",
+   12.852
+  ],
+  [
+   "percent",
+   13.021
+  ],
+  [
+   "L",
+   13.568
   ],
   [
    "U",
-   10.938
-  ],
-  [
-   "int",
-   11.094
-  ],
-  [
-   "pointer",
-   11.289
-  ],
-  [
-   "T",
-   11.667
-  ],
-  [
-   "is",
-   12.109
-  ],
-  [
-   "eight",
-   12.461
-  ],
-  [
-   "bytes",
-   12.63
-  ],
-  [
-   "Same",
-   13.516
-  ],
-  [
-   "size",
-   13.958
-  ],
-  [
-   "It",
-   14.987
-  ],
-  [
-   "fits",
-   15.13
+   13.737
   ]
  ]
 }

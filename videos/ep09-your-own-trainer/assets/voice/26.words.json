@@ -1,170 +1,126 @@
 {
- "key": "3665f6aeec5b0fd385ac702a2f7ccd8a4b7b4306",
- "text": "Now I play. Every round I fire, the reader prints the new count, a moment after the game. Empty, the game reloads, and the reader shows twenty again. Nothing hit me in this run, so the health stays at one hundred.",
+ "key": "fd7ef181b73195964478829b92dd3851c3283600",
+ "text": "Run it with control F5. Target prints its process I D, its base, g player's offset, and the player's address. H: health ninety. F: ammo twenty-nine. I leave it running.",
  "words": [
   [
-   "Now",
-   0.091
+   "Run",
+   0.065
   ],
   [
-   "I",
+   "it",
    0.365
   ],
   [
-   "play",
-   0.469
+   "with",
+   0.495
   ],
   [
-   "Every",
-   1.354
+   "control",
+   0.664
   ],
   [
-   "round",
-   1.693
+   "F5",
+   1.341
   ],
   [
-   "I",
-   2.018
-  ],
-  [
-   "fire",
-   2.161
-  ],
-  [
-   "the",
-   3.151
-  ],
-  [
-   "reader",
-   3.281
+   "Target",
+   2.513
   ],
   [
    "prints",
-   3.685
+   2.891
   ],
   [
-   "the",
-   4.01
+   "its",
+   3.229
   ],
   [
-   "new",
-   4.089
+   "process",
+   3.398
   ],
   [
-   "count",
-   4.336
+   "I",
+   3.932
   ],
   [
-   "a",
-   5.234
+   "D",
+   4.062
   ],
   [
-   "moment",
-   5.273
+   "its",
+   4.896
   ],
   [
-   "after",
-   5.729
+   "base",
+   5.065
   ],
   [
-   "the",
-   5.99
+   "g",
+   6.003
   ],
   [
-   "game",
-   6.068
+   "player's",
+   6.224
   ],
   [
-   "Empty",
-   6.953
-  ],
-  [
-   "the",
-   7.682
-  ],
-  [
-   "game",
-   7.786
-  ],
-  [
-   "reloads",
-   8.112
+   "offset",
+   6.615
   ],
   [
    "and",
-   8.828
+   7.253
   ],
   [
    "the",
-   9.036
+   7.435
   ],
   [
-   "reader",
-   9.141
+   "player's",
+   7.526
   ],
   [
-   "shows",
-   9.492
+   "address",
+   7.956
   ],
   [
-   "twenty",
-   9.935
-  ],
-  [
-   "again",
-   10.26
-  ],
-  [
-   "Nothing",
-   11.146
-  ],
-  [
-   "hit",
-   11.523
-  ],
-  [
-   "me",
-   11.719
-  ],
-  [
-   "in",
-   11.901
-  ],
-  [
-   "this",
-   11.992
-  ],
-  [
-   "run",
-   12.201
-  ],
-  [
-   "so",
-   12.721
-  ],
-  [
-   "the",
-   12.891
+   "H",
+   8.997
   ],
   [
    "health",
-   12.982
+   10.026
   ],
   [
-   "stays",
-   13.307
+   "ninety",
+   10.273
   ],
   [
-   "at",
-   13.698
+   "F",
+   11.172
   ],
   [
-   "one",
-   13.828
+   "ammo",
+   12.292
   ],
   [
-   "hundred",
+   "twenty-nine",
+   12.669
+  ],
+  [
+   "I",
+   13.867
+  ],
+  [
+   "leave",
    13.971
+  ],
+  [
+   "it",
+   14.271
+  ],
+  [
+   "running",
+   14.401
   ]
  ]
 }

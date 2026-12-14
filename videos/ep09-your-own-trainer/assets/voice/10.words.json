@@ -1,186 +1,78 @@
 {
- "key": "712178b0f16194a35ce216c713d3f4c23bc17e49",
- "text": "Ask only for what you use. A handle that can only read cannot change a byte of the game, even by mistake. Writing needs other rights: next episode. And the reader runs as the normal user, not as administrator, like Cheat Engine in this series.",
+ "key": "afe25e5d0e578eb51ee7ac00a7b9f15720ce9b85",
+ "text": "The template's hello world goes: select all, delete. I zoomed the editor in for this video. Now, Target.",
  "words": [
   [
-   "Ask",
-   0.091
+   "The",
+   0.104
   ],
   [
-   "only",
-   0.56
+   "template's",
+   0.182
   ],
   [
-   "for",
-   0.885
+   "hello",
+   0.664
   ],
   [
-   "what",
-   1.042
+   "world",
+   1.081
   ],
   [
-   "you",
-   1.198
+   "goes",
+   1.393
   ],
   [
-   "use",
-   1.289
+   "select",
+   2.279
   ],
   [
-   "A",
-   2.305
+   "all",
+   2.747
   ],
   [
-   "handle",
-   2.357
+   "delete",
+   3.294
   ],
   [
-   "that",
-   2.76
+   "I",
+   4.245
   ],
   [
-   "can",
-   2.904
-  ],
-  [
-   "only",
-   3.177
-  ],
-  [
-   "read",
-   3.516
-  ],
-  [
-   "cannot",
-   3.815
-  ],
-  [
-   "change",
-   4.219
-  ],
-  [
-   "a",
-   4.701
-  ],
-  [
-   "byte",
-   4.792
-  ],
-  [
-   "of",
-   5.039
+   "zoomed",
+   4.44
   ],
   [
    "the",
-   5.117
+   4.87
   ],
   [
-   "game",
-   5.195
-  ],
-  [
-   "even",
-   6.12
-  ],
-  [
-   "by",
-   6.419
-  ],
-  [
-   "mistake",
-   6.628
-  ],
-  [
-   "Writing",
-   7.656
-  ],
-  [
-   "needs",
-   8.047
-  ],
-  [
-   "other",
-   8.398
-  ],
-  [
-   "rights",
-   8.672
-  ],
-  [
-   "next",
-   9.661
-  ],
-  [
-   "episode",
-   9.974
-  ],
-  [
-   "And",
-   10.977
-  ],
-  [
-   "the",
-   11.107
-  ],
-  [
-   "reader",
-   11.198
-  ],
-  [
-   "runs",
-   11.536
-  ],
-  [
-   "as",
-   11.966
-  ],
-  [
-   "the",
-   12.122
-  ],
-  [
-   "normal",
-   12.214
-  ],
-  [
-   "user",
-   12.63
-  ],
-  [
-   "not",
-   13.542
-  ],
-  [
-   "as",
-   13.763
-  ],
-  [
-   "administrator",
-   13.893
-  ],
-  [
-   "like",
-   14.909
-  ],
-  [
-   "Cheat",
-   15.117
-  ],
-  [
-   "Engine",
-   15.534
+   "editor",
+   4.935
   ],
   [
    "in",
-   15.911
+   5.43
+  ],
+  [
+   "for",
+   5.651
   ],
   [
    "this",
-   16.016
+   5.755
   ],
   [
-   "series",
-   16.172
+   "video",
+   5.951
+  ],
+  [
+   "Now",
+   6.836
+  ],
+  [
+   "Target",
+   7.266
   ]
  ]
 }

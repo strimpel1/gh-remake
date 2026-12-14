@@ -1,166 +1,154 @@
 {
- "key": "8059d48707708e5f08367ab0e39cd1189fba0745",
- "text": "Job four: Read Process Memory. Give it the handle, an address in the other process, a variable in ours, and a size in bytes. It copies those bytes across. If it cannot, it returns false, and then we ask why.",
+ "key": "5bf58019f2d806621a7aad4b97e2b7b8bef0e2c0",
+ "text": "Then one pointer to the player, outside every function: a global. A global lives inside target dot E X E itself, at the same offset from its start on every run. That makes it our static pointer.",
  "words": [
   [
-   "Job",
-   0.091
+   "Then",
+   0.078
   ],
   [
-   "four",
-   0.352
+   "one",
+   0.404
   ],
   [
-   "Read",
-   1.237
+   "pointer",
+   0.69
   ],
   [
-   "Process",
-   1.497
-  ],
-  [
-   "Memory",
-   2.018
-  ],
-  [
-   "Give",
-   2.917
-  ],
-  [
-   "it",
-   3.034
+   "to",
+   1.068
   ],
   [
    "the",
-   3.125
+   1.146
   ],
   [
-   "handle",
-   3.203
+   "player",
+   1.25
   ],
   [
-   "an",
-   3.932
+   "outside",
+   2.266
   ],
   [
-   "address",
-   4.076
+   "every",
+   2.943
   ],
   [
-   "in",
-   4.596
+   "function",
+   3.216
+  ],
+  [
+   "a",
+   3.802
+  ],
+  [
+   "global",
+   3.854
+  ],
+  [
+   "A",
+   4.857
+  ],
+  [
+   "global",
+   4.948
+  ],
+  [
+   "lives",
+   5.43
+  ],
+  [
+   "inside",
+   5.807
+  ],
+  [
+   "target",
+   6.302
+  ],
+  [
+   "dot",
+   6.758
+  ],
+  [
+   "E",
+   7.005
+  ],
+  [
+   "X",
+   7.109
+  ],
+  [
+   "E",
+   7.396
+  ],
+  [
+   "itself",
+   7.461
+  ],
+  [
+   "at",
+   8.49
   ],
   [
    "the",
-   4.688
+   8.581
   ],
   [
-   "other",
-   4.766
+   "same",
+   8.685
   ],
   [
-   "process",
-   4.987
+   "offset",
+   9.102
   ],
   [
-   "a",
-   5.586
+   "from",
+   9.583
   ],
   [
-   "variable",
-   5.664
+   "its",
+   9.74
   ],
   [
-   "in",
-   6.198
+   "start",
+   9.857
   ],
   [
-   "ours",
-   6.328
+   "on",
+   10.208
   ],
   [
-   "and",
-   6.745
+   "every",
+   10.625
   ],
   [
-   "a",
-   6.914
+   "run",
+   10.964
   ],
   [
-   "size",
-   6.953
+   "That",
+   11.797
   ],
   [
-   "in",
-   7.357
-  ],
-  [
-   "bytes",
-   7.487
-  ],
-  [
-   "It",
-   8.411
-  ],
-  [
-   "copies",
-   8.516
-  ],
-  [
-   "those",
-   9.076
-  ],
-  [
-   "bytes",
-   9.336
-  ],
-  [
-   "across",
-   9.622
-  ],
-  [
-   "If",
-   10.638
+   "makes",
+   12.057
   ],
   [
    "it",
-   10.794
+   12.357
   ],
   [
-   "cannot",
-   10.911
+   "our",
+   12.461
   ],
   [
-   "it",
-   11.719
+   "static",
+   12.63
   ],
   [
-   "returns",
-   11.836
-  ],
-  [
-   "false",
-   12.266
-  ],
-  [
-   "and",
-   12.995
-  ],
-  [
-   "then",
-   13.138
-  ],
-  [
-   "we",
-   13.307
-  ],
-  [
-   "ask",
-   13.451
-  ],
-  [
-   "why",
-   13.737
+   "pointer",
+   13.112
   ]
  ]
 }

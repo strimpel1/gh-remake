@@ -1,130 +1,118 @@
 {
- "key": "2f7e44b55d75c8e52883ebd303f2fa66c29201c2",
- "text": "And when the game closes under the reader, the next read fails too: error two nine nine, only part of the request was completed. The reader prints the reason, and stops.",
+ "key": "061440914f92a21d5fbb8e6b41a7ecc5a0dda1f6",
+ "text": "The reader gets the name of the program to read as a command-line argument: Properties, Debugging, Command Arguments: target dot E X E. Control F5 passes it on.",
  "words": [
   [
-   "And",
-   0.091
-  ],
-  [
-   "when",
-   0.247
-  ],
-  [
-   "the",
-   0.378
-  ],
-  [
-   "game",
-   0.469
-  ],
-  [
-   "closes",
-   0.729
-  ],
-  [
-   "under",
-   1.289
-  ],
-  [
-   "the",
-   1.471
+   "The",
+   0.104
   ],
   [
    "reader",
-   1.549
+   0.182
+  ],
+  [
+   "gets",
+   0.482
   ],
   [
    "the",
-   2.344
+   0.703
   ],
   [
-   "next",
-   2.435
-  ],
-  [
-   "read",
-   2.799
-  ],
-  [
-   "fails",
-   3.073
-  ],
-  [
-   "too",
-   3.503
-  ],
-  [
-   "error",
-   4.518
-  ],
-  [
-   "two",
-   4.805
-  ],
-  [
-   "nine",
-   5.13
-  ],
-  [
-   "nine",
-   5.404
-  ],
-  [
-   "only",
-   6.341
-  ],
-  [
-   "part",
-   6.549
+   "name",
+   0.794
   ],
   [
    "of",
-   6.771
+   1.029
   ],
   [
    "the",
-   6.836
+   1.12
   ],
   [
-   "request",
-   6.914
+   "program",
+   1.211
   ],
   [
-   "was",
-   7.357
+   "to",
+   1.732
   ],
   [
-   "completed",
+   "read",
+   1.888
+  ],
+  [
+   "as",
+   2.279
+  ],
+  [
+   "a",
+   2.422
+  ],
+  [
+   "command-line",
+   2.474
+  ],
+  [
+   "argument",
+   3.112
+  ],
+  [
+   "Properties",
+   4.089
+  ],
+  [
+   "Debugging",
+   4.987
+  ],
+  [
+   "Command",
+   5.768
+  ],
+  [
+   "Arguments",
+   6.159
+  ],
+  [
+   "target",
+   7.135
+  ],
+  [
+   "dot",
    7.487
   ],
   [
-   "The",
-   8.424
+   "E",
+   7.917
   ],
   [
-   "reader",
-   8.529
+   "X",
+   8.021
   ],
   [
-   "prints",
-   8.945
+   "E",
+   8.451
   ],
   [
-   "the",
-   9.271
+   "Control",
+   8.997
   ],
   [
-   "reason",
-   9.388
+   "F5",
+   9.674
   ],
   [
-   "and",
-   10.065
+   "passes",
+   10.208
   ],
   [
-   "stops",
-   10.273
+   "it",
+   10.56
+  ],
+  [
+   "on",
+   10.651
   ]
  ]
 }

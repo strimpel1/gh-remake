@@ -1,194 +1,126 @@
 {
- "key": "d899ca6b8a7af796081b32d76284397e0bcf8daf",
- "text": "Notice the two flags. Our reader is sixty-four bit; the game is thirty-two bit. With snap module alone, a sixty-four bit reader sees seven modules of the game, and S D L two, a D L L the game loaded, is missing. Add snap module thirty-two: ninety-five.",
+ "key": "9a69b9111335fefc8b5c84845484baf89559eb5c",
+ "text": "The player: a name of sixteen characters, then health, ammo and coins, each a four-byte int. The comments are each field's offset from the start of the player, in hex.",
  "words": [
   [
-   "Notice",
-   0.078
+   "The",
+   0.104
   ],
   [
-   "the",
-   0.534
-  ],
-  [
-   "two",
-   0.651
-  ],
-  [
-   "flags",
-   0.885
-  ],
-  [
-   "Our",
-   1.94
-  ],
-  [
-   "reader",
-   2.161
-  ],
-  [
-   "is",
-   2.539
-  ],
-  [
-   "sixty-four",
-   2.76
-  ],
-  [
-   "bit",
-   3.307
-  ],
-  [
-   "the",
-   3.893
-  ],
-  [
-   "game",
-   3.997
-  ],
-  [
-   "is",
-   4.336
-  ],
-  [
-   "thirty-two",
-   4.531
-  ],
-  [
-   "bit",
-   5.013
-  ],
-  [
-   "With",
-   5.742
-  ],
-  [
-   "snap",
-   5.911
-  ],
-  [
-   "module",
-   6.302
-  ],
-  [
-   "alone",
-   6.719
+   "player",
+   0.169
   ],
   [
    "a",
-   7.565
+   1.016
   ],
   [
-   "sixty-four",
-   7.617
-  ],
-  [
-   "bit",
-   8.268
-  ],
-  [
-   "reader",
-   8.438
-  ],
-  [
-   "sees",
-   8.711
-  ],
-  [
-   "seven",
-   9.049
-  ],
-  [
-   "modules",
-   9.388
+   "name",
+   1.042
   ],
   [
    "of",
-   9.857
+   1.393
   ],
   [
-   "the",
-   9.922
+   "sixteen",
+   1.497
   ],
   [
-   "game",
-   10.0
+   "characters",
+   2.018
+  ],
+  [
+   "then",
+   2.865
+  ],
+  [
+   "health",
+   3.034
+  ],
+  [
+   "ammo",
+   3.724
   ],
   [
    "and",
-   10.742
+   4.18
   ],
   [
-   "S",
-   10.898
+   "coins",
+   4.388
   ],
   [
-   "D",
-   11.133
-  ],
-  [
-   "L",
-   11.302
-  ],
-  [
-   "two",
-   11.536
+   "each",
+   5.391
   ],
   [
    "a",
-   12.396
+   5.573
   ],
   [
-   "D",
-   12.526
+   "four-byte",
+   5.664
   ],
   [
-   "L",
-   12.93
+   "int",
+   6.133
   ],
   [
-   "L",
-   13.268
+   "The",
+   6.862
+  ],
+  [
+   "comments",
+   6.927
+  ],
+  [
+   "are",
+   7.422
+  ],
+  [
+   "each",
+   7.773
+  ],
+  [
+   "field's",
+   8.047
+  ],
+  [
+   "offset",
+   8.424
+  ],
+  [
+   "from",
+   8.932
   ],
   [
    "the",
-   13.451
+   9.102
   ],
   [
-   "game",
-   13.568
+   "start",
+   9.18
   ],
   [
-   "loaded",
-   13.867
+   "of",
+   9.479
   ],
   [
-   "is",
-   14.44
+   "the",
+   9.544
   ],
   [
-   "missing",
-   14.583
+   "player",
+   9.635
   ],
   [
-   "Add",
-   15.508
+   "in",
+   10.26
   ],
   [
-   "snap",
-   15.781
-  ],
-  [
-   "module",
-   16.211
-  ],
-  [
-   "thirty-two",
-   16.693
-  ],
-  [
-   "ninety-five",
-   17.839
+   "hex",
+   10.352
   ]
  ]
 }

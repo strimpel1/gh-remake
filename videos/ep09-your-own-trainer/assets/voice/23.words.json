@@ -1,138 +1,114 @@
 {
- "key": "c941576f9320232bcac2098db114a6d704101f08",
- "text": "The fix is one word. U int thirty-two T: four bytes, exactly the size of the game's pointers. The target keeps its U int pointer T, because its pointers really are eight bytes.",
+ "key": "d8576bf81426cbeddad62a2ca2bbe9a45106d0f3",
+ "text": "Then wait for one key with underscore get C H. H takes ten health, F fires one round. After the loop, delete the player, and close main.",
  "words": [
   [
-   "The",
-   0.078
+   "Then",
+   0.091
   ],
   [
-   "fix",
-   0.182
+   "wait",
+   0.299
   ],
   [
-   "is",
-   0.69
+   "for",
+   0.599
   ],
   [
    "one",
-   0.859
+   0.794
   ],
   [
-   "word",
-   1.146
+   "key",
+   1.068
   ],
   [
-   "U",
-   1.992
+   "with",
+   1.406
   ],
   [
-   "int",
-   2.24
+   "underscore",
+   1.536
   ],
   [
-   "thirty-two",
-   2.461
+   "get",
+   2.109
   ],
   [
-   "T",
-   2.969
+   "C",
+   2.318
   ],
   [
-   "four",
-   3.789
+   "H",
+   2.578
   ],
   [
-   "bytes",
-   3.997
+   "H",
+   3.529
   ],
   [
-   "exactly",
-   4.844
+   "takes",
+   3.763
+  ],
+  [
+   "ten",
+   4.062
+  ],
+  [
+   "health",
+   4.31
+  ],
+  [
+   "F",
+   5.182
+  ],
+  [
+   "fires",
+   5.404
+  ],
+  [
+   "one",
+   5.911
+  ],
+  [
+   "round",
+   6.159
+  ],
+  [
+   "After",
+   7.031
   ],
   [
    "the",
-   5.326
+   7.344
   ],
   [
-   "size",
-   5.443
+   "loop",
+   7.435
   ],
   [
-   "of",
-   5.898
+   "delete",
+   8.073
   ],
   [
    "the",
-   5.99
+   8.411
   ],
   [
-   "game's",
-   6.081
+   "player",
+   8.49
   ],
   [
-   "pointers",
-   6.445
+   "and",
+   8.971
   ],
   [
-   "The",
-   7.461
+   "close",
+   9.141
   ],
   [
-   "target",
-   7.539
-  ],
-  [
-   "keeps",
-   8.034
-  ],
-  [
-   "its",
-   8.372
-  ],
-  [
-   "U",
-   8.503
-  ],
-  [
-   "int",
-   8.646
-  ],
-  [
-   "pointer",
-   8.776
-  ],
-  [
-   "T",
-   9.115
-  ],
-  [
-   "because",
-   9.674
-  ],
-  [
-   "its",
-   9.987
-  ],
-  [
-   "pointers",
-   10.156
-  ],
-  [
-   "really",
-   10.716
-  ],
-  [
-   "are",
-   11.302
-  ],
-  [
-   "eight",
-   11.602
-  ],
-  [
-   "bytes",
-   11.797
+   "main",
+   9.479
   ]
  ]
 }

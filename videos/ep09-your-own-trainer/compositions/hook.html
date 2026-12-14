@@ -33,17 +33,11 @@
     .s2-media { position: absolute; inset: 0; }
   </style>
   <div id="root" data-composition-id="hook" data-width="1920" data-height="1080">
-    <div id="s2-stage" class="clip s2-stage" data-start="0" data-duration="15.1">
-      <div id="s2-t" class="s2-h" style="left: 190px; top: 90px; font-size: 84px">no Cheat Engine this time</div>
-      <div data-layout-allow-occlusion id="s2-a" class="s2-card soft" style="left: 190px; top: 260px; width: 760px; height: 130px; line-height: 114px; font-size: 60px">Cheat Engine</div>
-      <div data-layout-allow-occlusion id="s2-a1" class="s2-bar" style="left: 170px; top: 320px; width: 800px; height: 12px"></div>
-      <div id="s2-r" class="s2-h" style="left: 1000px; top: 270px; font-size: 100px">&rarr;</div>
-      <div id="s2-b" class="s2-tile" style="left: 1150px; top: 250px; width: 600px; height: 160px; line-height: 136px; font-size: 70px">reader.exe</div>
-      <div id="s2-c1" class="s2-card soft" style="left: 190px; top: 520px; width: 360px; height: 120px; line-height: 104px; font-size: 50px">1 find</div>
-      <div id="s2-c2" class="s2-card soft" style="left: 590px; top: 520px; width: 360px; height: 120px; line-height: 104px; font-size: 50px">2 open</div>
-      <div id="s2-c3" class="s2-card soft" style="left: 990px; top: 520px; width: 360px; height: 120px; line-height: 104px; font-size: 50px">3 base</div>
-      <div id="s2-c4" class="s2-card on" style="left: 1390px; top: 520px; width: 360px; height: 120px; line-height: 104px; font-size: 50px">4 read</div>
-      <div id="s2-d" class="s2-h" style="left: 190px; top: 720px; font-size: 64px">four Windows calls, <span class="s2-acc">in C++</span></div>
+    <div id="s2-stage" class="clip s2-stage" data-start="0" data-duration="15.5">
+      <div id="s2-t" class="s2-h" style="left: 192px; top: 130px; font-size: 96px">Not a file to copy.</div>
+      <div id="s2-a" class="s2-card " style="left: 192px; top: 360px; width: 1300px; height: 140px; line-height: 124px; font-size: 64px">TYPE every line</div>
+      <div id="s2-b" class="s2-card soft" style="left: 192px; top: 560px; width: 1300px; height: 140px; line-height: 124px; font-size: 64px">READ every docs page</div>
+      <div id="s2-c" class="s2-card on" style="left: 192px; top: 760px; width: 1300px; height: 140px; line-height: 124px; font-size: 64px">FIX the real errors</div>
     </div>
   </div>
   <script>
@@ -60,13 +54,12 @@
     const dim = (sel, t, to = 0.3) => tl.to(sel, { opacity: to, duration: 0.3, ease: "power2.inOut" }, t);
     blurIn("#s2-stage", 0, 0.25);
 
-    wipe("#s2-t", 0.3, 0.5);
-    land("#s2-b", 1.0);
-    land("#s2-a", 4.16); wipe("#s2-a1", 5.67, 0.3); blurIn("#s2-r", 6.49);
-    wipe("#s2-d", 8.6, 0.6);
-    land("#s2-c1", 10.36); land("#s2-c2", 11.49); land("#s2-c3", 12.82); land("#s2-c4", 13.58);
+    blurIn("#s2-t", 0.3);
+    land("#s2-a", 1.0);
+    land("#s2-b", 8.55);
+    land("#s2-c", 12.48);
 
-    blurOut("#s2-stage", 14.8, 0.25);
+    blurOut("#s2-stage", 15.2, 0.25);
     window.__timelines["hook"] = tl;
   </script>
 </template>

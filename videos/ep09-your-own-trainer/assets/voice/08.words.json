@@ -1,146 +1,118 @@
 {
- "key": "38185158789f1fceb2fdb7f1814d67eb2f647b76",
- "text": "Each entry carries S Z Exe File, the file name, and the process I D. We compare the name, ignoring upper and lower case. When it matches, we keep the process I D, and stop.",
+ "key": "f5563cc867256495d4444b5487743c74e861a045",
+ "text": "Two boxes in the toolbar matter. x64: we build a sixty-four bit program. Debug: no optimizations, and everything a debugger needs is kept. Leave both as they are.",
  "words": [
   [
-   "Each",
-   0.078
+   "Two",
+   0.104
   ],
   [
-   "entry",
-   0.456
+   "boxes",
+   0.299
   ],
   [
-   "carries",
-   0.82
-  ],
-  [
-   "S",
-   1.302
-  ],
-  [
-   "Z",
-   1.758
-  ],
-  [
-   "Exe",
-   2.018
-  ],
-  [
-   "File",
-   2.487
+   "in",
+   0.951
   ],
   [
    "the",
-   3.216
+   1.068
   ],
   [
-   "file",
-   3.32
+   "toolbar",
+   1.159
   ],
   [
-   "name",
-   3.737
+   "matter",
+   1.589
   ],
   [
-   "and",
-   4.375
-  ],
-  [
-   "the",
-   4.531
-  ],
-  [
-   "process",
-   4.609
-  ],
-  [
-   "I",
-   5.065
-  ],
-  [
-   "D",
-   5.182
-  ],
-  [
-   "We",
-   5.951
-  ],
-  [
-   "compare",
-   6.107
-  ],
-  [
-   "the",
-   6.458
-  ],
-  [
-   "name",
-   6.523
-  ],
-  [
-   "ignoring",
-   7.331
-  ],
-  [
-   "upper",
-   7.93
-  ],
-  [
-   "and",
-   8.385
-  ],
-  [
-   "lower",
-   8.594
-  ],
-  [
-   "case",
-   8.945
-  ],
-  [
-   "When",
-   9.818
-  ],
-  [
-   "it",
-   9.948
-  ],
-  [
-   "matches",
-   10.052
+   "x64",
+   2.435
   ],
   [
    "we",
-   10.938
+   3.828
   ],
   [
-   "keep",
-   11.055
+   "build",
+   3.945
   ],
   [
-   "the",
-   11.289
+   "a",
+   4.31
   ],
   [
-   "process",
-   11.38
+   "sixty-four",
+   4.388
   ],
   [
-   "I",
-   11.862
+   "bit",
+   5.195
   ],
   [
-   "D",
-   12.018
+   "program",
+   5.365
+  ],
+  [
+   "Debug",
+   6.315
+  ],
+  [
+   "no",
+   7.083
+  ],
+  [
+   "optimizations",
+   7.331
   ],
   [
    "and",
-   12.409
+   8.464
   ],
   [
-   "stop",
-   12.591
+   "everything",
+   8.737
+  ],
+  [
+   "a",
+   9.167
+  ],
+  [
+   "debugger",
+   9.219
+  ],
+  [
+   "needs",
+   9.648
+  ],
+  [
+   "is",
+   9.948
+  ],
+  [
+   "kept",
+   10.091
+  ],
+  [
+   "Leave",
+   10.911
+  ],
+  [
+   "both",
+   11.236
+  ],
+  [
+   "as",
+   11.523
+  ],
+  [
+   "they",
+   11.653
+  ],
+  [
+   "are",
+   11.848
   ]
  ]
 }

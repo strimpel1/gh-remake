@@ -1,194 +1,150 @@
 {
- "key": "e558fff7f7b4fcdcbcaa30ccb8e6cce63fb81616",
- "text": "Target has the same shape as the game: a player on the heap, and one static pointer to it, G player. Target prints where G player is, target dot E X E plus two five B eight zero, and what it holds: the player's address, eight bytes.",
+ "key": "e957ea9f45fc7ec527dac8cd965e6de045e8ecbd",
+ "text": "Visual Studio Community, the free edition. Create a new project. The first Console App is C sharp: not ours. Filter the language to C plus plus, and pick Console App with the C plus plus tag.",
  "words": [
   [
-   "Target",
-   0.091
+   "Visual",
+   0.052
   ],
   [
-   "has",
+   "Studio",
    0.456
   ],
   [
-   "the",
-   0.69
-  ],
-  [
-   "same",
-   0.807
-  ],
-  [
-   "shape",
-   1.172
-  ],
-  [
-   "as",
-   1.562
+   "Community",
+   0.872
   ],
   [
    "the",
-   1.706
+   1.901
   ],
   [
-   "game",
-   1.797
+   "free",
+   2.018
+  ],
+  [
+   "edition",
+   2.318
+  ],
+  [
+   "Create",
+   3.242
   ],
   [
    "a",
-   2.578
+   3.607
   ],
   [
-   "player",
-   2.617
+   "new",
+   3.659
   ],
   [
-   "on",
-   2.969
+   "project",
+   3.932
   ],
   [
-   "the",
-   3.073
+   "The",
+   5.091
   ],
   [
-   "heap",
-   3.125
+   "first",
+   5.195
   ],
   [
-   "and",
-   3.802
+   "Console",
+   5.573
   ],
   [
-   "one",
-   3.958
-  ],
-  [
-   "static",
-   4.258
-  ],
-  [
-   "pointer",
-   4.648
-  ],
-  [
-   "to",
-   4.948
-  ],
-  [
-   "it",
-   5.117
-  ],
-  [
-   "G",
-   5.508
-  ],
-  [
-   "player",
-   5.716
-  ],
-  [
-   "Target",
-   6.641
-  ],
-  [
-   "prints",
-   6.992
-  ],
-  [
-   "where",
-   7.344
-  ],
-  [
-   "G",
-   7.604
-  ],
-  [
-   "player",
-   7.839
+   "App",
+   6.029
   ],
   [
    "is",
-   8.294
+   6.367
   ],
   [
-   "target",
-   8.867
+   "C",
+   6.51
   ],
   [
-   "dot",
-   9.297
+   "sharp",
+   6.667
   ],
   [
-   "E",
-   9.831
+   "not",
+   7.552
   ],
   [
-   "X",
-   9.948
+   "ours",
+   7.773
   ],
   [
-   "E",
-   10.43
-  ],
-  [
-   "plus",
-   10.56
-  ],
-  [
-   "two",
-   11.003
-  ],
-  [
-   "five",
-   11.315
-  ],
-  [
-   "B",
-   11.706
-  ],
-  [
-   "eight",
-   11.94
-  ],
-  [
-   "zero",
-   12.135
-  ],
-  [
-   "and",
-   12.891
-  ],
-  [
-   "what",
-   13.125
-  ],
-  [
-   "it",
-   13.268
-  ],
-  [
-   "holds",
-   13.346
+   "Filter",
+   8.711
   ],
   [
    "the",
-   14.297
+   9.023
   ],
   [
-   "player's",
-   14.388
+   "language",
+   9.115
   ],
   [
-   "address",
-   14.831
+   "to",
+   9.583
   ],
   [
-   "eight",
-   15.846
+   "C",
+   9.674
   ],
   [
-   "bytes",
-   16.016
+   "plus",
+   10.0
+  ],
+  [
+   "plus",
+   10.299
+  ],
+  [
+   "and",
+   10.951
+  ],
+  [
+   "pick",
+   11.406
+  ],
+  [
+   "Console",
+   11.667
+  ],
+  [
+   "App",
+   12.188
+  ],
+  [
+   "with",
+   12.617
+  ],
+  [
+   "the",
+   12.747
+  ],
+  [
+   "C",
+   12.852
+  ],
+  [
+   "plus",
+   13.19
+  ],
+  [
+   "plus",
+   13.503
+  ],
+  [
+   "tag",
+   13.789
   ]
  ]
 }

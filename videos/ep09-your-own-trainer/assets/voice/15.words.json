@@ -1,186 +1,142 @@
 {
- "key": "4178cd957a01bb3bda06d0a1900a48e9c0af9093",
- "text": "For Target: read eight bytes at the base plus two five B eight zero. That is the player. Then four bytes at player plus one zero, the health, and at plus one four, the ammo. Ten times a second, printing a line whenever something changed.",
+ "key": "8931d855f1ca9f0d189b9a3c0299fc3d8cf7635a",
+ "text": "In main, new creates the player on the heap, at an address that changes from run to run. The values in braces fill its fields in order. And g player remembers where it is.",
  "words": [
   [
-   "For",
+   "In",
    0.104
   ],
   [
-   "Target",
+   "main",
    0.247
   ],
   [
-   "read",
-   1.276
+   "new",
+   1.25
   ],
   [
-   "eight",
-   1.628
-  ],
-  [
-   "bytes",
-   1.81
-  ],
-  [
-   "at",
-   2.148
+   "creates",
+   1.432
   ],
   [
    "the",
-   2.24
+   1.849
   ],
   [
-   "base",
-   2.344
+   "player",
+   1.953
   ],
   [
-   "plus",
-   2.656
+   "on",
+   2.318
   ],
   [
-   "two",
-   3.242
+   "the",
+   2.435
   ],
   [
-   "five",
-   3.568
+   "heap",
+   2.487
   ],
   [
-   "B",
-   4.036
+   "at",
+   3.372
   ],
   [
-   "eight",
-   4.349
+   "an",
+   3.555
   ],
   [
-   "zero",
-   4.557
+   "address",
+   3.711
   ],
   [
-   "That",
-   5.469
+   "that",
+   4.206
+  ],
+  [
+   "changes",
+   4.375
+  ],
+  [
+   "from",
+   4.896
+  ],
+  [
+   "run",
+   5.169
+  ],
+  [
+   "to",
+   5.391
+  ],
+  [
+   "run",
+   5.521
+  ],
+  [
+   "The",
+   6.38
+  ],
+  [
+   "values",
+   6.458
+  ],
+  [
+   "in",
+   7.057
+  ],
+  [
+   "braces",
+   7.214
+  ],
+  [
+   "fill",
+   7.812
+  ],
+  [
+   "its",
+   8.021
+  ],
+  [
+   "fields",
+   8.19
+  ],
+  [
+   "in",
+   8.555
+  ],
+  [
+   "order",
+   8.685
+  ],
+  [
+   "And",
+   9.557
+  ],
+  [
+   "g",
+   10.039
+  ],
+  [
+   "player",
+   10.326
+  ],
+  [
+   "remembers",
+   10.703
+  ],
+  [
+   "where",
+   11.185
+  ],
+  [
+   "it",
+   11.367
   ],
   [
    "is",
-   5.69
-  ],
-  [
-   "the",
-   5.82
-  ],
-  [
-   "player",
-   5.911
-  ],
-  [
-   "Then",
-   6.888
-  ],
-  [
-   "four",
-   7.188
-  ],
-  [
-   "bytes",
-   7.591
-  ],
-  [
-   "at",
-   7.956
-  ],
-  [
-   "player",
-   8.099
-  ],
-  [
-   "plus",
-   8.438
-  ],
-  [
-   "one",
-   8.724
-  ],
-  [
-   "zero",
-   9.023
-  ],
-  [
-   "the",
-   9.857
-  ],
-  [
-   "health",
-   9.935
-  ],
-  [
-   "and",
-   10.586
-  ],
-  [
-   "at",
-   10.807
-  ],
-  [
-   "plus",
-   10.964
-  ],
-  [
-   "one",
-   11.237
-  ],
-  [
-   "four",
-   11.471
-  ],
-  [
-   "the",
-   12.005
-  ],
-  [
-   "ammo",
-   12.214
-  ],
-  [
-   "Ten",
-   13.099
-  ],
-  [
-   "times",
-   13.346
-  ],
-  [
-   "a",
-   13.659
-  ],
-  [
-   "second",
-   13.711
-  ],
-  [
-   "printing",
-   14.583
-  ],
-  [
-   "a",
-   14.974
-  ],
-  [
-   "line",
-   15.039
-  ],
-  [
-   "whenever",
-   15.521
-  ],
-  [
-   "something",
-   15.885
-  ],
-  [
-   "changed",
-   16.276
+   11.445
   ]
  ]
 }

@@ -1,182 +1,126 @@
 {
- "key": "ad5308decce037ceb1e92c058541d52c7573cb12",
- "text": "So: find the process in a snapshot. Open it with only the rights you use. Find the module's base. Read, one pair of brackets at a time, into variables the size of the game's pointers. And when a call fails, ask Get Last Error.",
+ "key": "0b3fe658e43014ad08eb3bb7519e120a3a383f3c",
+ "text": "The headers: C S T D I O, C S T D I N T, W char dot H for a string function we need soon, and Windows dot H.",
  "words": [
   [
-   "So",
-   0.104
+   "The",
+   0.091
   ],
   [
-   "find",
-   1.107
+   "headers",
+   0.143
   ],
   [
-   "the",
-   1.367
+   "C",
+   1.042
   ],
   [
-   "process",
-   1.432
+   "S",
+   1.276
   ],
   [
-   "in",
-   2.096
+   "T",
+   1.549
   ],
   [
-   "a",
-   2.214
+   "D",
+   1.745
   ],
   [
-   "snapshot",
-   2.279
+   "I",
+   1.914
   ],
   [
-   "Open",
-   3.398
+   "O",
+   2.188
   ],
   [
-   "it",
-   3.672
+   "C",
+   2.93
   ],
   [
-   "with",
-   3.828
+   "S",
+   3.151
   ],
   [
-   "only",
-   4.076
+   "T",
+   3.438
   ],
   [
-   "the",
-   4.388
+   "D",
+   3.646
   ],
   [
-   "rights",
-   4.479
+   "I",
+   3.88
   ],
   [
-   "you",
-   4.896
+   "N",
+   4.18
   ],
   [
-   "use",
-   5.0
+   "T",
+   4.466
   ],
   [
-   "Find",
-   6.107
+   "W",
+   5.339
   ],
   [
-   "the",
-   6.367
+   "char",
+   5.703
   ],
   [
-   "module's",
-   6.432
+   "dot",
+   6.055
   ],
   [
-   "base",
-   6.979
+   "H",
+   6.419
   ],
   [
-   "Read",
-   7.917
-  ],
-  [
-   "one",
-   8.711
-  ],
-  [
-   "pair",
-   8.971
-  ],
-  [
-   "of",
-   9.193
-  ],
-  [
-   "brackets",
-   9.271
-  ],
-  [
-   "at",
-   9.727
+   "for",
+   6.667
   ],
   [
    "a",
-   9.831
+   6.797
   ],
   [
-   "time",
-   9.883
+   "string",
+   6.862
   ],
   [
-   "into",
-   10.859
+   "function",
+   7.188
   ],
   [
-   "variables",
-   11.107
+   "we",
+   7.617
   ],
   [
-   "the",
-   11.745
+   "need",
+   7.734
   ],
   [
-   "size",
-   11.862
+   "soon",
+   7.969
   ],
   [
-   "of",
-   12.357
+   "and",
+   8.75
   ],
   [
-   "the",
-   12.435
+   "Windows",
+   8.945
   ],
   [
-   "game's",
-   12.526
+   "dot",
+   9.44
   ],
   [
-   "pointers",
-   12.865
-  ],
-  [
-   "And",
-   13.893
-  ],
-  [
-   "when",
-   14.023
-  ],
-  [
-   "a",
-   14.154
-  ],
-  [
-   "call",
-   14.219
-  ],
-  [
-   "fails",
-   14.557
-  ],
-  [
-   "ask",
-   15.378
-  ],
-  [
-   "Get",
-   15.716
-  ],
-  [
-   "Last",
-   15.898
-  ],
-  [
-   "Error",
-   16.25
+   "H",
+   9.753
   ]
  ]
 }

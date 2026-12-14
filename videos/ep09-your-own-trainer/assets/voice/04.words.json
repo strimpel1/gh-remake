@@ -1,198 +1,182 @@
 {
- "key": "c2ed7769099cba4079507656a348a75e1b1d4055",
- "text": "Before Cheat Engine showed us a single value, it did four jobs. It found the game in the list of running processes. It opened it. It found where the game's E X E sits in memory. And it read. Each job is one Windows call, or a pair.",
+ "key": "4d156b41cb9678511b815504cf22dc7bb202b7d6",
+ "text": "Until now, Cheat Engine did this for us, in four jobs: find the game in the list of running processes, open it, find where its E X E sits in memory, and read. Today each job becomes a few lines of our own code.",
  "words": [
   [
-   "Before",
-   0.091
+   "Until",
+   0.104
+  ],
+  [
+   "now",
+   0.417
   ],
   [
    "Cheat",
-   0.469
+   1.042
   ],
   [
    "Engine",
-   0.807
-  ],
-  [
-   "showed",
-   1.211
-  ],
-  [
-   "us",
-   1.602
-  ],
-  [
-   "a",
-   1.94
-  ],
-  [
-   "single",
-   1.992
-  ],
-  [
-   "value",
-   2.422
-  ],
-  [
-   "it",
-   3.32
+   1.419
   ],
   [
    "did",
-   3.398
+   1.732
+  ],
+  [
+   "this",
+   1.888
+  ],
+  [
+   "for",
+   2.083
+  ],
+  [
+   "us",
+   2.214
+  ],
+  [
+   "in",
+   2.539
   ],
   [
    "four",
-   3.581
+   2.708
   ],
   [
    "jobs",
-   3.867
+   2.995
   ],
   [
-   "It",
-   4.896
-  ],
-  [
-   "found",
-   5.026
+   "find",
+   3.997
   ],
   [
    "the",
-   5.299
+   4.219
   ],
   [
    "game",
-   5.391
+   4.284
   ],
   [
    "in",
-   5.781
+   4.583
   ],
   [
    "the",
-   5.859
+   4.661
   ],
   [
    "list",
-   5.951
+   4.74
   ],
   [
    "of",
-   6.341
+   5.065
   ],
   [
    "running",
-   6.51
+   5.182
   ],
   [
    "processes",
-   6.797
+   5.443
   ],
   [
-   "It",
-   7.995
-  ],
-  [
-   "opened",
-   8.112
+   "open",
+   6.484
   ],
   [
    "it",
-   8.438
+   6.745
   ],
   [
-   "It",
-   9.089
-  ],
-  [
-   "found",
-   9.219
+   "find",
+   7.344
   ],
   [
    "where",
-   9.622
+   7.708
   ],
   [
-   "the",
-   9.74
-  ],
-  [
-   "game's",
-   9.857
+   "its",
+   7.865
   ],
   [
    "E",
-   10.43
+   8.008
   ],
   [
    "X",
-   10.651
+   8.125
   ],
   [
    "E",
-   11.263
+   8.555
   ],
   [
    "sits",
-   11.419
+   8.659
   ],
   [
    "in",
-   11.706
+   8.945
   ],
   [
    "memory",
-   11.81
+   9.115
   ],
   [
-   "And",
-   12.708
-  ],
-  [
-   "it",
-   12.878
+   "and",
+   9.674
   ],
   [
    "read",
-   13.008
+   9.909
   ],
   [
-   "Each",
-   13.789
+   "Today",
+   10.755
+  ],
+  [
+   "each",
+   11.12
   ],
   [
    "job",
-   14.076
+   11.419
   ],
   [
-   "is",
-   14.518
-  ],
-  [
-   "one",
-   14.701
-  ],
-  [
-   "Windows",
-   14.987
-  ],
-  [
-   "call",
-   15.378
-  ],
-  [
-   "or",
-   15.807
+   "becomes",
+   11.771
   ],
   [
    "a",
-   15.938
+   12.214
   ],
   [
-   "pair",
-   16.003
+   "few",
+   12.305
+  ],
+  [
+   "lines",
+   12.643
+  ],
+  [
+   "of",
+   13.086
+  ],
+  [
+   "our",
+   13.19
+  ],
+  [
+   "own",
+   13.307
+  ],
+  [
+   "code",
+   13.516
   ]
  ]
 }

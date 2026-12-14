@@ -1,214 +1,150 @@
 {
- "key": "0ebd6e529efe0d81a66fb0156fe17e0d1feff0af",
- "text": "Why look the base up at all? An offset only means something next to a base, and Windows can load a program at a different base: the same Target, after a rebuild, got another one. AssaultCube has no dynamic base, episode four: it always sits at four zero zero zero zero zero.",
+ "key": "b322fae4bf82d3d85c439611d09095b7d6ef6930",
+ "text": "Sixteen bytes of name, so health starts at byte sixteen: one zero in hex. Ammo at one four, coins at one eight. Like the game's player in episode six: fields at fixed offsets from one address.",
  "words": [
   [
-   "Why",
-   0.078
+   "Sixteen",
+   0.091
   ],
   [
-   "look",
-   0.286
+   "bytes",
+   0.729
   ],
   [
-   "the",
-   0.547
+   "of",
+   1.003
   ],
   [
-   "base",
-   0.664
+   "name",
+   1.081
   ],
   [
-   "up",
-   0.951
+   "so",
+   1.953
   ],
   [
-   "at",
-   1.068
+   "health",
+   2.201
   ],
   [
-   "all",
-   1.146
-  ],
-  [
-   "An",
-   1.874
-  ],
-  [
-   "offset",
-   2.004
-  ],
-  [
-   "only",
-   2.655
-  ],
-  [
-   "means",
-   2.929
-  ],
-  [
-   "something",
-   3.202
-  ],
-  [
-   "next",
-   3.567
-  ],
-  [
-   "to",
-   3.801
-  ],
-  [
-   "a",
-   3.892
-  ],
-  [
-   "base",
-   3.983
-  ],
-  [
-   "and",
-   4.673
-  ],
-  [
-   "Windows",
-   4.895
-  ],
-  [
-   "can",
-   5.351
-  ],
-  [
-   "load",
-   5.52
-  ],
-  [
-   "a",
-   5.715
-  ],
-  [
-   "program",
-   5.767
+   "starts",
+   2.526
   ],
   [
    "at",
-   6.301
+   2.891
   ],
   [
-   "a",
-   6.444
+   "byte",
+   3.073
   ],
   [
-   "different",
-   6.509
-  ],
-  [
-   "base",
-   6.848
-  ],
-  [
-   "the",
-   7.59
-  ],
-  [
-   "same",
-   7.72
-  ],
-  [
-   "Target",
-   8.098
-  ],
-  [
-   "after",
-   8.58
-  ],
-  [
-   "a",
-   8.866
-  ],
-  [
-   "rebuild",
-   8.905
-  ],
-  [
-   "got",
-   9.452
-  ],
-  [
-   "another",
-   9.621
+   "sixteen",
+   3.307
   ],
   [
    "one",
-   9.934
+   4.479
   ],
   [
-   "AssaultCube",
-   10.599
+   "zero",
+   4.714
   ],
   [
-   "has",
-   11.302
+   "in",
+   5.182
   ],
   [
-   "no",
-   11.51
+   "hex",
+   5.286
   ],
   [
-   "dynamic",
-   11.758
-  ],
-  [
-   "base",
-   12.227
-  ],
-  [
-   "episode",
-   12.826
-  ],
-  [
-   "four",
-   13.255
-  ],
-  [
-   "it",
-   14.18
-  ],
-  [
-   "always",
-   14.258
-  ],
-  [
-   "sits",
-   14.648
+   "Ammo",
+   6.224
   ],
   [
    "at",
-   14.844
+   6.654
+  ],
+  [
+   "one",
+   6.875
   ],
   [
    "four",
-   15.0
+   7.122
   ],
   [
-   "zero",
-   15.404
+   "coins",
+   7.826
   ],
   [
-   "zero",
-   15.82
+   "at",
+   8.19
   ],
   [
-   "zero",
-   16.237
+   "one",
+   8.294
   ],
   [
-   "zero",
-   16.641
+   "eight",
+   8.542
   ],
   [
-   "zero",
-   17.005
+   "Like",
+   9.245
+  ],
+  [
+   "the",
+   9.479
+  ],
+  [
+   "game's",
+   9.57
+  ],
+  [
+   "player",
+   9.935
+  ],
+  [
+   "in",
+   10.339
+  ],
+  [
+   "episode",
+   10.521
+  ],
+  [
+   "six",
+   11.003
+  ],
+  [
+   "fields",
+   11.953
+  ],
+  [
+   "at",
+   12.331
+  ],
+  [
+   "fixed",
+   12.487
+  ],
+  [
+   "offsets",
+   12.852
+  ],
+  [
+   "from",
+   13.398
+  ],
+  [
+   "one",
+   13.594
+  ],
+  [
+   "address",
+   13.776
   ]
  ]
 }

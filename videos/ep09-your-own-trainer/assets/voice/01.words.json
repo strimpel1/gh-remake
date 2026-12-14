@@ -1,174 +1,162 @@
 {
- "key": "7138a7ec05c8faa08142fad29088152965e9baeb",
- "text": "This is AssaultCube, running offline. And this window is not Cheat Engine. It is a small program I wrote in C plus plus. Every round I fire, it reads the magazine straight out of the game's memory, and prints the new count.",
+ "key": "cd7d17118043eed11313c39cdef44b5d8b871211",
+ "text": "This is AssaultCube, running offline. The console next to it is a C plus plus program we write today, from an empty project. Every round I fire, it reads the magazine out of the game's memory and prints it.",
  "words": [
   [
    "This",
-   0.078
+   0.091
   ],
   [
    "is",
-   0.404
+   0.339
   ],
   [
    "AssaultCube",
-   0.495
+   0.443
   ],
   [
    "running",
-   1.458
+   1.367
   ],
   [
    "offline",
-   1.719
+   1.602
   ],
   [
-   "And",
-   2.76
+   "The",
+   2.565
   ],
   [
-   "this",
-   2.93
+   "console",
+   2.63
   ],
   [
-   "window",
-   3.138
+   "next",
+   3.112
   ],
   [
-   "is",
-   3.581
-  ],
-  [
-   "not",
-   3.789
-  ],
-  [
-   "Cheat",
-   4.01
-  ],
-  [
-   "Engine",
-   4.245
-  ],
-  [
-   "It",
-   5.13
-  ],
-  [
-   "is",
-   5.208
-  ],
-  [
-   "a",
-   5.326
-  ],
-  [
-   "small",
-   5.391
-  ],
-  [
-   "program",
-   5.781
-  ],
-  [
-   "I",
-   6.289
-  ],
-  [
-   "wrote",
-   6.419
-  ],
-  [
-   "in",
-   6.784
-  ],
-  [
-   "C",
-   6.966
-  ],
-  [
-   "plus",
-   7.253
-  ],
-  [
-   "plus",
-   7.552
-  ],
-  [
-   "Every",
-   8.451
-  ],
-  [
-   "round",
-   8.776
-  ],
-  [
-   "I",
-   9.076
-  ],
-  [
-   "fire",
-   9.206
+   "to",
+   3.398
   ],
   [
    "it",
-   10.273
+   3.568
+  ],
+  [
+   "is",
+   4.154
+  ],
+  [
+   "a",
+   4.609
+  ],
+  [
+   "C",
+   4.792
+  ],
+  [
+   "plus",
+   5.221
+  ],
+  [
+   "plus",
+   5.586
+  ],
+  [
+   "program",
+   5.885
+  ],
+  [
+   "we",
+   6.354
+  ],
+  [
+   "write",
+   6.484
+  ],
+  [
+   "today",
+   6.719
+  ],
+  [
+   "from",
+   7.357
+  ],
+  [
+   "an",
+   7.526
+  ],
+  [
+   "empty",
+   7.708
+  ],
+  [
+   "project",
+   7.969
+  ],
+  [
+   "Every",
+   9.049
+  ],
+  [
+   "round",
+   9.375
+  ],
+  [
+   "I",
+   9.674
+  ],
+  [
+   "fire",
+   9.805
+  ],
+  [
+   "it",
+   10.833
   ],
   [
    "reads",
-   10.391
+   10.938
   ],
   [
    "the",
-   10.677
+   11.198
   ],
   [
    "magazine",
-   10.781
-  ],
-  [
-   "straight",
-   11.419
+   11.289
   ],
   [
    "out",
-   11.758
+   11.927
   ],
   [
    "of",
-   11.888
+   12.07
   ],
   [
    "the",
-   11.953
+   12.148
   ],
   [
    "game's",
-   12.044
+   12.253
   ],
   [
    "memory",
-   12.396
+   12.643
   ],
   [
    "and",
-   13.138
+   13.398
   ],
   [
    "prints",
-   13.542
+   13.568
   ],
   [
-   "the",
-   13.919
-  ],
-  [
-   "new",
-   14.023
-  ],
-  [
-   "count",
-   14.258
+   "it",
+   13.906
   ]
  ]
 }

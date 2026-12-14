@@ -1,234 +1,158 @@
 {
- "key": "55d16547ecae26ccdd6ea7969b1d2024be4b166d",
- "text": "AssaultCube is thirty-two bit: its pointers are four bytes. An eight-byte variable takes the pointer, and the four bytes after it. After the player pointer, those happen to be zero: the first read looked right, by luck. After the weapon pointer, the next four bytes hold the weapon again. Glued together: an address that does not exist.",
+ "key": "96963538e8138077a83b13ee8bd351fc914fcea7",
+ "text": "Then print them. The process I D with percent L U. The base, g player's offset from the base, and what it holds, with percent L L X: an eight-byte number, in hex. Backslash N ends the line.",
  "words": [
   [
-   "AssaultCube",
-   0.078
+   "Then",
+   0.104
   ],
   [
-   "is",
-   0.898
+   "print",
+   0.378
   ],
   [
-   "thirty-two",
-   1.133
+   "them",
+   0.638
   ],
   [
-   "bit",
-   1.628
+   "The",
+   1.341
   ],
   [
-   "its",
-   2.448
+   "process",
+   1.419
   ],
   [
-   "pointers",
-   2.604
+   "I",
+   2.07
   ],
   [
-   "are",
-   3.164
+   "D",
+   2.24
   ],
   [
-   "four",
-   3.438
+   "with",
+   2.63
   ],
   [
-   "bytes",
-   3.75
+   "percent",
+   2.812
   ],
   [
-   "An",
-   4.727
+   "L",
+   3.372
   ],
   [
-   "eight-byte",
-   5.013
+   "U",
+   3.529
   ],
   [
-   "variable",
-   5.495
+   "The",
+   4.258
   ],
   [
-   "takes",
-   6.003
+   "base",
+   4.362
+  ],
+  [
+   "g",
+   5.091
+  ],
+  [
+   "player's",
+   5.299
+  ],
+  [
+   "offset",
+   5.703
+  ],
+  [
+   "from",
+   6.146
   ],
   [
    "the",
-   6.263
+   6.315
   ],
   [
-   "pointer",
-   6.354
+   "base",
+   6.406
   ],
   [
    "and",
-   7.292
+   6.862
   ],
   [
-   "the",
-   7.461
-  ],
-  [
-   "four",
-   7.552
-  ],
-  [
-   "bytes",
-   7.904
-  ],
-  [
-   "after",
-   8.164
+   "what",
+   7.096
   ],
   [
    "it",
-   8.451
+   7.227
   ],
   [
-   "After",
-   9.062
+   "holds",
+   7.305
   ],
   [
-   "the",
-   9.31
+   "with",
+   8.073
   ],
   [
-   "player",
-   9.375
+   "percent",
+   8.255
   ],
   [
-   "pointer",
-   9.674
+   "L",
+   8.867
   ],
   [
-   "those",
-   10.273
+   "L",
+   9.258
   ],
   [
-   "happen",
-   10.508
-  ],
-  [
-   "to",
-   10.794
-  ],
-  [
-   "be",
-   10.859
-  ],
-  [
-   "zero",
-   10.99
-  ],
-  [
-   "the",
-   11.719
-  ],
-  [
-   "first",
-   11.81
-  ],
-  [
-   "read",
-   12.253
-  ],
-  [
-   "looked",
-   12.539
-  ],
-  [
-   "right",
-   12.786
-  ],
-  [
-   "by",
-   13.294
-  ],
-  [
-   "luck",
-   13.477
-  ],
-  [
-   "After",
-   14.323
-  ],
-  [
-   "the",
-   14.648
-  ],
-  [
-   "weapon",
-   14.727
-  ],
-  [
-   "pointer",
-   15.013
-  ],
-  [
-   "the",
-   16.029
-  ],
-  [
-   "next",
-   16.12
-  ],
-  [
-   "four",
-   16.497
-  ],
-  [
-   "bytes",
-   16.797
-  ],
-  [
-   "hold",
-   17.201
-  ],
-  [
-   "the",
-   17.487
-  ],
-  [
-   "weapon",
-   17.552
-  ],
-  [
-   "again",
-   17.865
-  ],
-  [
-   "Glued",
-   18.685
-  ],
-  [
-   "together",
-   18.984
+   "X",
+   9.479
   ],
   [
    "an",
-   20.091
+   10.208
   ],
   [
-   "address",
-   20.378
+   "eight-byte",
+   10.482
   ],
   [
-   "that",
-   20.951
+   "number",
+   10.859
   ],
   [
-   "does",
-   21.094
+   "in",
+   11.393
   ],
   [
-   "not",
-   21.263
+   "hex",
+   11.51
   ],
   [
-   "exist",
-   21.51
+   "Backslash",
+   12.461
+  ],
+  [
+   "N",
+   13.477
+  ],
+  [
+   "ends",
+   14.023
+  ],
+  [
+   "the",
+   14.232
+  ],
+  [
+   "line",
+   14.323
   ]
  ]
 }

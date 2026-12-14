@@ -1,110 +1,138 @@
 {
- "key": "f6f5f0f10e7288d4f657da4cd9d33d431d64a078",
- "text": "We do it twice. First on a practice program of my own, Target, where nothing is hidden: it prints its own addresses. Then on the game.",
+ "key": "4d0e5bc887ca9b33eda1a51a9b7b4b6787c7c4ed",
+ "text": "Two programs. First Target, a tiny program that prints its own addresses, so every number our reader finds can be checked. Then the reader. At the end, we point it at the game.",
  "words": [
   [
-   "We",
-   0.052
+   "Two",
+   0.104
   ],
   [
-   "do",
-   0.182
-  ],
-  [
-   "it",
-   0.352
-  ],
-  [
-   "twice",
-   0.456
+   "programs",
+   0.339
   ],
   [
    "First",
-   1.641
-  ],
-  [
-   "on",
-   1.94
-  ],
-  [
-   "a",
-   2.044
-  ],
-  [
-   "practice",
-   2.122
-  ],
-  [
-   "program",
-   2.526
-  ],
-  [
-   "of",
-   2.969
-  ],
-  [
-   "my",
-   3.06
-  ],
-  [
-   "own",
-   3.294
+   1.549
   ],
   [
    "Target",
-   4.154
+   1.797
   ],
   [
-   "where",
-   4.857
+   "a",
+   2.656
   ],
   [
-   "nothing",
-   5.039
+   "tiny",
+   2.708
   ],
   [
-   "is",
-   5.456
+   "program",
+   3.242
   ],
   [
-   "hidden",
-   5.586
-  ],
-  [
-   "it",
-   6.536
+   "that",
+   3.776
   ],
   [
    "prints",
-   6.654
+   3.945
   ],
   [
    "its",
-   7.005
+   4.232
   ],
   [
    "own",
-   7.266
+   4.427
   ],
   [
    "addresses",
-   7.539
+   4.674
+  ],
+  [
+   "so",
+   5.651
+  ],
+  [
+   "every",
+   6.12
+  ],
+  [
+   "number",
+   6.432
+  ],
+  [
+   "our",
+   6.771
+  ],
+  [
+   "reader",
+   6.966
+  ],
+  [
+   "finds",
+   7.266
+  ],
+  [
+   "can",
+   7.773
+  ],
+  [
+   "be",
+   7.917
+  ],
+  [
+   "checked",
+   8.034
   ],
   [
    "Then",
-   8.723
-  ],
-  [
-   "on",
-   9.088
+   8.958
   ],
   [
    "the",
-   9.231
+   9.232
+  ],
+  [
+   "reader",
+   9.323
+  ],
+  [
+   "At",
+   10.234
+  ],
+  [
+   "the",
+   10.352
+  ],
+  [
+   "end",
+   10.43
+  ],
+  [
+   "we",
+   11.432
+  ],
+  [
+   "point",
+   11.562
+  ],
+  [
+   "it",
+   11.914
+  ],
+  [
+   "at",
+   12.005
+  ],
+  [
+   "the",
+   12.096
   ],
   [
    "game",
-   9.309
+   12.161
   ]
  ]
 }

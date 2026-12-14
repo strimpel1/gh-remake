@@ -1,10 +1,10 @@
 {
- "key": "5ebe08619ff71c66f1a10ede565191941ca46995",
- "text": "This is Game Hacking from Scratch. Episode nine: read a game's memory from your own program.",
+ "key": "117ddccd77d59540ec890673079f0330b6c95e8b",
+ "text": "This is Game Hacking from Scratch. Episode nine: read a game's memory from your own C plus plus program.",
  "words": [
   [
    "This",
-   0.091
+   0.065
   ],
   [
    "is",
@@ -12,7 +12,7 @@
   ],
   [
    "Game",
-   0.599
+   0.573
   ],
   [
    "Hacking",
@@ -20,7 +20,7 @@
   ],
   [
    "from",
-   1.393
+   1.38
   ],
   [
    "Scratch",
@@ -28,7 +28,7 @@
   ],
   [
    "Episode",
-   2.604
+   2.617
   ],
   [
    "nine",
@@ -36,35 +36,47 @@
   ],
   [
    "read",
-   4.154
+   4.102
   ],
   [
    "a",
-   4.31
+   4.271
   ],
   [
    "game's",
-   4.375
+   4.362
   ],
   [
    "memory",
-   4.74
+   4.727
   ],
   [
    "from",
-   5.169
+   5.143
   ],
   [
    "your",
-   5.352
+   5.299
   ],
   [
    "own",
-   5.495
+   5.456
+  ],
+  [
+   "C",
+   5.768
+  ],
+  [
+   "plus",
+   6.081
+  ],
+  [
+   "plus",
+   6.432
   ],
   [
    "program",
-   5.703
+   6.706
   ]
  ]
 }

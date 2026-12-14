@@ -1,158 +1,158 @@
 {
- "key": "515fdacc9e834f3b1031f636c566aefadc0e5b46",
- "text": "Run it. The first line looks right: the player, seven F six two zero eight, with zeros in front. The second does not: seven E five one four zero, twice in a row. And the next read fails.",
+ "key": "e4af2b6855f1e545d8f143af128618ea9ec79804",
+ "text": "Three numbers: the base, the address of g player, and the address g player holds. Each is cast to U int pointer T: an unsigned integer as wide as a pointer, eight bytes in this sixty-four bit program.",
  "words": [
   [
-   "Run",
-   0.052
+   "Three",
+   0.13
   ],
   [
-   "it",
-   0.312
-  ],
-  [
-   "The",
-   0.964
-  ],
-  [
-   "first",
-   1.055
-  ],
-  [
-   "line",
-   1.419
-  ],
-  [
-   "looks",
-   1.706
-  ],
-  [
-   "right",
-   1.927
+   "numbers",
+   0.326
   ],
   [
    "the",
-   2.708
+   1.25
+  ],
+  [
+   "base",
+   1.367
+  ],
+  [
+   "the",
+   2.083
+  ],
+  [
+   "address",
+   2.201
+  ],
+  [
+   "of",
+   2.695
+  ],
+  [
+   "g",
+   2.786
   ],
   [
    "player",
-   2.799
+   3.034
   ],
   [
-   "seven",
-   3.516
-  ],
-  [
-   "F",
-   3.906
-  ],
-  [
-   "six",
-   4.089
-  ],
-  [
-   "two",
-   4.492
-  ],
-  [
-   "zero",
-   4.74
-  ],
-  [
-   "eight",
-   5.221
-  ],
-  [
-   "with",
-   5.951
-  ],
-  [
-   "zeros",
-   6.12
-  ],
-  [
-   "in",
-   6.667
-  ],
-  [
-   "front",
-   6.784
-  ],
-  [
-   "The",
-   7.682
-  ],
-  [
-   "second",
-   7.747
-  ],
-  [
-   "does",
-   8.099
-  ],
-  [
-   "not",
-   8.242
-  ],
-  [
-   "seven",
-   9.167
-  ],
-  [
-   "E",
-   9.531
-  ],
-  [
-   "five",
-   9.688
-  ],
-  [
-   "one",
-   10.156
-  ],
-  [
-   "four",
-   10.443
-  ],
-  [
-   "zero",
-   10.742
-  ],
-  [
-   "twice",
-   11.458
-  ],
-  [
-   "in",
-   11.797
-  ],
-  [
-   "a",
-   11.875
-  ],
-  [
-   "row",
-   11.94
-  ],
-  [
-   "And",
-   12.76
+   "and",
+   3.724
   ],
   [
    "the",
-   12.891
+   3.854
   ],
   [
-   "next",
-   12.969
+   "address",
+   4.023
   ],
   [
-   "read",
-   13.32
+   "g",
+   4.583
   ],
   [
-   "fails",
-   13.62
+   "player",
+   4.844
+  ],
+  [
+   "holds",
+   5.195
+  ],
+  [
+   "Each",
+   6.146
+  ],
+  [
+   "is",
+   6.458
+  ],
+  [
+   "cast",
+   6.615
+  ],
+  [
+   "to",
+   7.044
+  ],
+  [
+   "U",
+   7.135
+  ],
+  [
+   "int",
+   7.279
+  ],
+  [
+   "pointer",
+   7.474
+  ],
+  [
+   "T",
+   7.812
+  ],
+  [
+   "an",
+   8.607
+  ],
+  [
+   "unsigned",
+   8.698
+  ],
+  [
+   "integer",
+   9.258
+  ],
+  [
+   "as",
+   9.805
+  ],
+  [
+   "wide",
+   10.0
+  ],
+  [
+   "as",
+   10.417
+  ],
+  [
+   "a",
+   10.534
+  ],
+  [
+   "pointer",
+   10.599
+  ],
+  [
+   "eight",
+   11.719
+  ],
+  [
+   "bytes",
+   11.901
+  ],
+  [
+   "in",
+   12.396
+  ],
+  [
+   "this",
+   12.526
+  ],
+  [
+   "sixty-four",
+   12.747
+  ],
+  [
+   "bit",
+   13.477
+  ],
+  [
+   "program",
+   13.646
   ]
  ]
 }

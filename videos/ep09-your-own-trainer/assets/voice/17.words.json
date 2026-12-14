@@ -1,130 +1,174 @@
 {
- "key": "1241cd6d00581d81806c8722a0d64f32f1ba6c34",
- "text": "Now I press H in Target, and the reader prints the new health a moment later: ninety. F, and F again: twenty-nine, twenty-eight. One program is reading the other one's memory.",
+ "key": "2db9669b06def5ae17082f51277163ce35abf1a6",
+ "text": "Return value: the identifier of the calling process. At the bottom, Requirements. Header: process threads A P I dot H, which Windows dot H includes for us. Library: kernel thirty-two dot lib. These rows answer what to include, and what to link.",
  "words": [
   [
-   "Now",
-   0.091
+   "Return",
+   0.078
+  ],
+  [
+   "value",
+   0.456
+  ],
+  [
+   "the",
+   1.38
+  ],
+  [
+   "identifier",
+   1.497
+  ],
+  [
+   "of",
+   2.409
+  ],
+  [
+   "the",
+   2.5
+  ],
+  [
+   "calling",
+   2.591
+  ],
+  [
+   "process",
+   2.995
+  ],
+  [
+   "At",
+   4.102
+  ],
+  [
+   "the",
+   4.245
+  ],
+  [
+   "bottom",
+   4.349
+  ],
+  [
+   "Requirements",
+   5.091
+  ],
+  [
+   "Header",
+   6.354
+  ],
+  [
+   "process",
+   7.253
+  ],
+  [
+   "threads",
+   7.812
+  ],
+  [
+   "A",
+   8.307
+  ],
+  [
+   "P",
+   8.529
   ],
   [
    "I",
-   0.391
+   8.828
   ],
   [
-   "press",
-   0.508
+   "dot",
+   8.971
   ],
   [
    "H",
-   1.055
-  ],
-  [
-   "in",
-   1.302
-  ],
-  [
-   "Target",
-   1.406
-  ],
-  [
-   "and",
-   2.331
-  ],
-  [
-   "the",
-   2.461
-  ],
-  [
-   "reader",
-   2.565
-  ],
-  [
-   "prints",
-   2.891
-  ],
-  [
-   "the",
-   3.229
-  ],
-  [
-   "new",
-   3.333
-  ],
-  [
-   "health",
-   3.659
-  ],
-  [
-   "a",
-   4.01
-  ],
-  [
-   "moment",
-   4.062
-  ],
-  [
-   "later",
-   4.466
-  ],
-  [
-   "ninety",
-   5.391
-  ],
-  [
-   "F",
-   6.263
-  ],
-  [
-   "and",
-   6.914
-  ],
-  [
-   "F",
-   7.122
-  ],
-  [
-   "again",
-   7.331
-  ],
-  [
-   "twenty-nine",
-   8.164
-  ],
-  [
-   "twenty-eight",
    9.271
   ],
   [
-   "One",
-   10.326
+   "which",
+   10.052
   ],
   [
-   "program",
-   10.612
+   "Windows",
+   10.273
   ],
   [
-   "is",
-   11.289
+   "dot",
+   10.807
   ],
   [
-   "reading",
-   11.51
+   "H",
+   11.172
   ],
   [
-   "the",
-   11.862
+   "includes",
+   11.419
   ],
   [
-   "other",
-   11.966
+   "for",
+   11.836
   ],
   [
-   "one's",
-   12.305
+   "us",
+   11.992
   ],
   [
-   "memory",
-   12.578
+   "Library",
+   12.786
+  ],
+  [
+   "kernel",
+   13.906
+  ],
+  [
+   "thirty-two",
+   14.258
+  ],
+  [
+   "dot",
+   15.078
+  ],
+  [
+   "lib.",
+   15.221
+  ],
+  [
+   "These",
+   15.938
+  ],
+  [
+   "rows",
+   16.224
+  ],
+  [
+   "answer",
+   16.615
+  ],
+  [
+   "what",
+   17.083
+  ],
+  [
+   "to",
+   17.266
+  ],
+  [
+   "include",
+   17.396
+  ],
+  [
+   "and",
+   18.138
+  ],
+  [
+   "what",
+   18.424
+  ],
+  [
+   "to",
+   18.607
+  ],
+  [
+   "link",
+   18.711
   ]
  ]
 }

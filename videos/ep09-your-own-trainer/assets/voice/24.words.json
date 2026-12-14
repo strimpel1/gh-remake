@@ -1,142 +1,158 @@
 {
- "key": "de7d4d5ecf393840def398f9e9729d43b9dfbc2a",
- "text": "Run it again. The player: seven F six two zero eight, now in eight digits, four bytes. Then the weapon, and the magazine's address. Health one hundred, magazine twenty, exactly what the game shows.",
+ "key": "4df4dd02e317c4100d17435d9c2a6c95c39aab51",
+ "text": "Underscore get C H is not a Windows function. It belongs to Microsoft's C runtime, and its page has the same kind of table: required header, con I O dot H. That is where our include came from.",
  "words": [
   [
-   "Run",
-   0.05
+   "Underscore",
+   0.091
   ],
   [
-   "it",
-   0.362
+   "get",
+   0.664
   ],
   [
-   "again",
-   0.428
+   "C",
+   0.885
   ],
   [
-   "The",
-   1.354
+   "H",
+   1.237
   ],
   [
-   "player",
-   1.432
+   "is",
+   1.68
   ],
   [
-   "seven",
-   2.161
+   "not",
+   1.823
   ],
   [
-   "F",
-   2.552
+   "a",
+   2.083
   ],
   [
-   "six",
-   2.747
+   "Windows",
+   2.148
   ],
   [
-   "two",
-   3.151
+   "function",
+   2.604
   ],
   [
-   "zero",
-   3.372
+   "It",
+   3.503
   ],
   [
-   "eight",
-   3.854
+   "belongs",
+   3.62
   ],
   [
-   "now",
-   4.661
+   "to",
+   4.102
   ],
   [
-   "in",
-   4.961
+   "Microsoft's",
+   4.193
   ],
   [
-   "eight",
-   5.247
+   "C",
+   4.896
   ],
   [
-   "digits",
-   5.417
-  ],
-  [
-   "four",
-   6.003
-  ],
-  [
-   "bytes",
-   6.211
-  ],
-  [
-   "Then",
-   7.148
-  ],
-  [
-   "the",
-   7.331
-  ],
-  [
-   "weapon",
-   7.409
+   "runtime",
+   5.065
   ],
   [
    "and",
-   7.93
+   6.003
+  ],
+  [
+   "its",
+   6.159
+  ],
+  [
+   "page",
+   6.315
+  ],
+  [
+   "has",
+   6.719
   ],
   [
    "the",
-   8.138
+   6.901
   ],
   [
-   "magazine's",
-   8.216
+   "same",
+   7.005
   ],
   [
-   "address",
-   8.815
+   "kind",
+   7.435
   ],
   [
-   "Health",
-   9.766
+   "of",
+   7.682
   ],
   [
-   "one",
-   10.104
+   "table",
+   7.773
   ],
   [
-   "hundred",
-   10.273
+   "required",
+   8.737
   ],
   [
-   "magazine",
-   11.003
+   "header",
+   9.193
   ],
   [
-   "twenty",
-   11.523
+   "con",
+   9.818
   ],
   [
-   "exactly",
-   12.227
+   "I",
+   10.039
   ],
   [
-   "what",
+   "O",
+   10.391
+  ],
+  [
+   "dot",
+   10.755
+  ],
+  [
+   "H",
+   10.99
+  ],
+  [
+   "That",
+   11.758
+  ],
+  [
+   "is",
+   11.875
+  ],
+  [
+   "where",
+   12.044
+  ],
+  [
+   "our",
+   12.305
+  ],
+  [
+   "include",
+   12.409
+  ],
+  [
+   "came",
    12.826
   ],
   [
-   "the",
-   12.982
-  ],
-  [
-   "game",
-   13.06
-  ],
-  [
-   "shows",
-   13.372
+   "from",
+   13.112
   ]
  ]
 }

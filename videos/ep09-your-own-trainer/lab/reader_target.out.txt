@@ -1,0 +1,16 @@
+Real runs of reader_target.cpp (the reader as it was for Target) from the episode 9 capture session (2026-12-13),
+copied from the consoles in the recordings, against the target.exe run in target.out.txt (process 5288).
+
+=== Ctrl+F5, Command Arguments: target.exe (Target running; F, then H in Target; later Target was closed) ===
+target.exe: process id 5288
+opened with PROCESS_VM_READ
+target.exe is loaded at 7FF68E290000
+g_player holds 1B92D117400
+health 90   ammo 29
+health 90   ammo 28
+health 80   ammo 28
+ReadProcessMemory failed: error 299: Only part of a ReadProcessMemory or WriteProcessMemory request was completed.
+
+=== from a terminal in x64\Debug: .\reader.exe System ===
+System: process id 4
+OpenProcess failed: error 5: Access is denied.

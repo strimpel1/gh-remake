@@ -378,6 +378,35 @@ Verified on this PC (Windows 11 Pro 10.0.26300, not elevated), 64-bit trainer:
   health at 100.00 (hits taken still counted up); after End the next H cost 25 (75.00).
 - `"F3 0F 5C C8 ?? ??"` on build 1: 2 results, +102A (hit) and +107A (sprint); the trainer patches nothing.
 
+### Episode 11 v2: the code-along (Visual Studio, line by line)
+
+| Script | What it does |
+|---|---|
+| `ep11_vs.py vs / settings / vsplace / reset n / step id [rec] / build / vsshot` | Visual Studio Community 2026 with its own settings hive (`/rootsuffix Gh11`, project `C:\gh\ep11\trainer`); `step` types one step of `videos/ep11-*/lab/steps/steps.py` with SendInput (Unicode, so the desktop's keyboard layout does not matter), arrow keys between edits, then checks the saved file against the step's expected text |
+| `ep11_vs.py con / run / conshot` | Consoles in the project's `x64\Debug` folder; `conshot` saves the still and the console's text and size (`<name>.txt`, `<name>.json`), so build.py finds rings by text |
+| `ep11_vs.py findme 1 x y` | findme.exe from `C:\gh\ep11\findme\build1` (copies of this lab's build1/build2: no long path in a typed command) |
+| `ep11_takes.py speeds / take <scene> [build secs] / builds / runs / fm / game / gplay / gstop` | The capture session in order: typing speed per take from the voiced narration, one recorded take per scene, console stills, findme + trainer recordings, the game take |
+| `ep11_docs.py headless [names]` | The docs stills: Chrome off screen (fresh profile, 1280x720 CSS px at 1.5x = 1920x1080), scrolled to each target, screenshot, and each highlighted phrase's rectangles as the browser measured them (`d_*.rects.json`). No screen lock needed |
+
+Notes on driving this machine:
+- The Gh11 hive is separate from the owner's Visual Studio settings: auto brace completion, auto indent, completion
+  lists while typing and format-on-type are off only there (`ep11_vs.py settings`, Visual Studio closed).
+- Another producer's Visual Studio may be open (hive GhRec): never close Visual Studio by image name.
+- A trainer run that waits for F8 / End cannot be piped (stdout is buffered): for text output use a scan-only run (a
+  second word on the command line), which exits.
+
+Verified on this PC, 2026-12-13/14 (episode 10 v2's trainer.cpp as the starting file, `lab/steps/start.cpp`):
+- Every step state of `steps.py` builds with the Visual Studio project (MSBuild Debug|x64) except state 12 (parser typed,
+  `<string>`/`<vector>` not yet included): first error `C2039: 'wstring': is not a member of 'std'`
+  (`lab/steps/build_error.out.txt`). `lab/trainer.cpp` (= `steps/final.cpp`) builds with `cl /W4` without a warning.
+- With episode 10's rights plus `PROCESS_QUERY_INFORMATION` the handle's rights print as 1438 (1038 before).
+- findme build 1: size 2B000, five regions (2, 20, 2, 4, 2, all MEM_COMMIT); module + one page: error 299, got 2B000;
+  `VirtualQueryEx` right after the module: state 10000 (MEM_FREE). Short signature: +102A and +107A (build 2: +108A,
+  +10DA); full signature: exactly one, +102A (build 2: +108A). `lab/trainer.out.txt`.
+- `solutions/scan_all.exe` (GetSystemInfo: 10000 to 7FFFFFFEFFFF): the short signature 2 times in the whole process,
+  both inside findme.exe (61 readable regions). `lab/solutions/scan_all.out.txt`.
+- The four wildcard bytes of episode 8's signature in the files: build 1 `2F 4B 02 00`, build 2 `CF 4A 02 00`.
+
 ## A trainer you can leave running: console handler, Ctrl+C, the window's X (episode 12)
 
 | Script | What it does |
