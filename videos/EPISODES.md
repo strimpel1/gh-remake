@@ -67,7 +67,8 @@ schedule (kept, not deleted); episodes 9-12 are remade in this format, and 13 on
 again from an empty project, without our lab file open, and can read the docs page of a Windows function they have
 never seen.
 
-- **Length 15 to 25 minutes**, still one continuous video (no lesson cards). About 60 to 110 scenes.
+- **Length 15 to 25 minutes**, still one continuous video (no lesson cards). About 60 to 110 scenes. The length is a guide, not a
+  gate (owner, 2026-12-14): never spend a pass trimming because an episode runs a little over.
 - **On screen, a mix:** real captures of Visual Studio (Community 2026, `devenv.exe`) and of the Microsoft Learn page
   in a browser for setup, docs and real errors; the kit's animated cards for explaining one line or one type at a time.
 - **Start from an empty project the viewer can reproduce** (episode 9 does it in full; later episodes show it in a few
@@ -282,6 +283,17 @@ before its first episode is made.
   one character short read "saved |F C8").
 - **A heading states only what the scene proves**: a general claim must not contradict another scene (ep12: "destructors
   always run" next to ExitProcess skipping them; "leaving a scope runs the destructor" is exact).
+
+- **Code-along docs coverage is a ticked list** (ep09 v2: OpenProcess had no Requirements, Module32FirstW/NextW and
+  Process32NextW were never opened, yet the description said "for each one"). List every Windows function the
+  finished program calls; tick syntax / return value / Requirements for each. The description says "for each one" only
+  if every row is ticked; a short combined Requirements scene is fine for the minor ones.
+- **Every type and keyword typed gets its words**, including the small ones: `bool` vs `BOOL`, `void*`, `!`, `0x`,
+  `&` for an address, `nullptr` (when first typed, not 40 scenes later). Names in tlhelp32.h: the ANSI function is
+  `Process32First` (no `A`), the macro maps it to `...W` when UNICODE is defined: say "ANSI or Unicode".
+
+- **A highlight box sized to exact text gets 4-6 px padding** before it is drawn, or its border covers the first and
+  last letter (ep09 v2 docs stills).
 
 ## Before you call it done
 
