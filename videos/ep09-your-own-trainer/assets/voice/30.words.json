@@ -1,6 +1,6 @@
 {
- "key": "16e129f4614a20541fb6467a593a8a2ba8bb97e5",
- "text": "The reader starts at W main instead of main: the arguments arrive as wide strings, W char T, sixteen bits per character, the text Windows uses inside. Arg C counts them. Without one, print how to use it, and stop.",
+ "key": "088a462bf459eaf259168289e42a322b0018c807",
+ "text": "The reader starts at W main instead of main: the arguments arrive as wide strings, W char T, sixteen bits per character. Arg C counts them. Without one, print how to use it, and stop.",
  "words": [
   [
    "The",
@@ -8,51 +8,51 @@
   ],
   [
    "reader",
-   0.182
+   0.169
   ],
   [
    "starts",
-   0.495
+   0.469
   ],
   [
    "at",
-   0.872
+   0.846
   ],
   [
    "W",
-   1.081
+   1.055
   ],
   [
    "main",
-   1.51
+   1.484
   ],
   [
    "instead",
-   1.81
+   1.771
   ],
   [
    "of",
-   2.188
+   2.161
   ],
   [
    "main",
-   2.266
+   2.253
   ],
   [
    "the",
-   3.203
+   3.164
   ],
   [
    "arguments",
-   3.32
+   3.281
   ],
   [
    "arrive",
-   3.763
+   3.737
   ],
   [
    "as",
-   4.284
+   4.271
   ],
   [
    "wide",
@@ -60,107 +60,87 @@
   ],
   [
    "strings",
-   4.818
+   4.831
   ],
   [
    "W",
-   5.612
+   5.755
   ],
   [
    "char",
-   5.964
+   6.107
   ],
   [
    "T",
-   6.289
+   6.419
   ],
   [
    "sixteen",
-   7.057
+   7.227
   ],
   [
    "bits",
-   7.669
-  ],
-  [
-   "per",
    7.904
   ],
   [
+   "per",
+   8.164
+  ],
+  [
    "character",
-   8.06
-  ],
-  [
-   "the",
-   8.828
-  ],
-  [
-   "text",
-   8.932
-  ],
-  [
-   "Windows",
-   9.297
-  ],
-  [
-   "uses",
-   9.74
-  ],
-  [
-   "inside",
-   10.026
+   8.346
   ],
   [
    "Arg",
-   10.99
+   9.336
   ],
   [
    "C",
-   11.263
+   9.674
   ],
   [
    "counts",
-   11.602
+   10.091
   ],
   [
    "them",
-   11.979
+   10.456
   ],
   [
    "Without",
-   12.682
+   11.185
   ],
   [
    "one",
-   13.047
+   11.549
   ],
   [
    "print",
-   13.359
+   11.888
   ],
   [
    "how",
-   13.607
+   12.135
   ],
   [
    "to",
-   13.75
+   12.305
   ],
   [
    "use",
-   13.815
+   12.383
   ],
   [
    "it",
-   14.089
+   12.63
   ],
   [
    "and",
-   14.492
+   12.812
   ],
   [
    "stop",
-   14.661
+   12.982
   ]
  ]
 }

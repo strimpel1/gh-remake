@@ -1,170 +1,166 @@
 {
- "key": "e6e34e43615ce05453940d80511433d4f75906a0",
- "text": "A small helper, read: the handle, an address, where to put the bytes, and how many. Read Process Memory, with the address cast to L P C VOID, and NULL for the count. On failure, print the error, and return false.",
+ "key": "a79d478be9bceeff815aa11c31bfdc70c0f61c14",
+ "text": "Return value: nonzero when it worked, zero when it failed, and then Get Last Error. The remarks add one rule: the entire area must be accessible, or the read fails. And Requirements says something new. Library: one core dot lib.",
  "words": [
   [
-   "A",
-   0.078
+   "Return",
+   0.052
   ],
   [
-   "small",
-   0.156
+   "value",
+   0.404
   ],
   [
-   "helper",
-   0.573
+   "nonzero",
+   1.51
   ],
   [
-   "read",
-   1.081
+   "when",
+   2.161
   ],
   [
-   "the",
-   2.122
+   "it",
+   2.292
   ],
   [
-   "handle",
-   2.201
+   "worked",
+   2.422
   ],
   [
-   "an",
-   2.943
+   "zero",
+   3.242
   ],
   [
-   "address",
-   3.099
+   "when",
+   3.75
   ],
   [
-   "where",
-   3.893
+   "it",
+   3.867
   ],
   [
-   "to",
-   4.062
-  ],
-  [
-   "put",
-   4.154
-  ],
-  [
-   "the",
-   4.349
-  ],
-  [
-   "bytes",
-   4.44
+   "failed",
+   3.984
   ],
   [
    "and",
-   4.948
+   4.844
   ],
   [
-   "how",
-   5.247
+   "then",
+   4.974
   ],
   [
-   "many",
-   5.521
+   "Get",
+   5.208
   ],
   [
-   "Read",
-   6.315
+   "Last",
+   5.443
   ],
   [
-   "Process",
-   6.602
+   "Error",
+   5.794
   ],
   [
-   "Memory",
-   7.07
+   "The",
+   6.576
   ],
   [
-   "with",
-   7.904
+   "remarks",
+   6.654
+  ],
+  [
+   "add",
+   7.161
+  ],
+  [
+   "one",
+   7.461
+  ],
+  [
+   "rule",
+   7.747
   ],
   [
    "the",
-   8.034
+   8.568
   ],
   [
-   "address",
-   8.203
+   "entire",
+   8.646
   ],
   [
-   "cast",
-   8.711
+   "area",
+   9.258
   ],
   [
-   "to",
-   9.167
+   "must",
+   9.661
   ],
   [
-   "L",
-   9.284
+   "be",
+   9.935
   ],
   [
-   "P",
-   9.531
+   "accessible",
+   10.039
   ],
   [
-   "C",
-   9.753
-  ],
-  [
-   "VOID",
-   9.974
-  ],
-  [
-   "and",
-   10.664
-  ],
-  [
-   "NULL",
-   10.859
-  ],
-  [
-   "for",
+   "or",
    11.159
   ],
   [
    "the",
-   11.276
+   11.315
   ],
   [
-   "count",
-   11.367
+   "read",
+   11.432
   ],
   [
-   "On",
-   12.253
+   "fails",
+   11.745
   ],
   [
-   "failure",
-   12.435
+   "And",
+   12.747
   ],
   [
-   "print",
-   13.451
+   "Requirements",
+   12.891
   ],
   [
-   "the",
-   13.698
+   "says",
+   13.568
   ],
   [
-   "error",
-   13.776
+   "something",
+   13.893
   ],
   [
-   "and",
-   14.479
+   "new",
+   14.232
   ],
   [
-   "return",
-   14.688
+   "Library",
+   14.948
   ],
   [
-   "false",
-   15.078
+   "one",
+   16.042
+  ],
+  [
+   "core",
+   16.315
+  ],
+  [
+   "dot",
+   16.849
+  ],
+  [
+   "lib",
+   17.005
   ]
  ]
 }

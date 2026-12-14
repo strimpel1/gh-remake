@@ -1,122 +1,206 @@
 {
- "key": "146a69745aaea65aa9df1080890b5a5e78157ca5",
- "text": "Sleep has a page too: one D WORD, the time in milliseconds. Header: synch A P I dot H, inside Windows dot H, and again, kernel thirty-two dot lib.",
+ "key": "11493b4fdcc24144a8d0fb12488b290a37902ba7",
+ "text": "Then the loop. Two variables remember the last values we printed, minus one so the first pass always prints. For, with nothing between the semicolons, runs forever. Each pass reads health at player plus one zero, and ammo at plus one four. If a read fails, break leaves the loop.",
  "words": [
   [
-   "Sleep",
-   0.104
-  ],
-  [
-   "has",
-   0.404
-  ],
-  [
-   "a",
-   0.547
-  ],
-  [
-   "page",
-   0.612
-  ],
-  [
-   "too",
-   1.068
-  ],
-  [
-   "one",
-   2.057
-  ],
-  [
-   "D",
-   2.292
-  ],
-  [
-   "WORD",
-   2.5
+   "Then",
+   0.078
   ],
   [
    "the",
-   3.138
+   0.352
   ],
   [
-   "time",
-   3.229
+   "loop",
+   0.443
   ],
   [
-   "in",
-   3.62
+   "Two",
+   1.263
   ],
   [
-   "milliseconds",
-   3.698
+   "variables",
+   1.549
   ],
   [
-   "Header",
-   4.948
+   "remember",
+   2.24
   ],
   [
-   "synch",
-   5.573
+   "the",
+   2.617
   ],
   [
-   "A",
+   "last",
+   2.721
+  ],
+  [
+   "values",
+   3.112
+  ],
+  [
+   "we",
+   3.542
+  ],
+  [
+   "printed",
+   3.672
+  ],
+  [
+   "minus",
+   4.622
+  ],
+  [
+   "one",
+   5.013
+  ],
+  [
+   "so",
+   5.352
+  ],
+  [
+   "the",
+   5.521
+  ],
+  [
+   "first",
+   5.638
+  ],
+  [
+   "pass",
    5.99
   ],
   [
-   "P",
-   6.172
+   "always",
+   6.406
   ],
   [
-   "I",
-   6.497
+   "prints",
+   6.771
   ],
   [
-   "dot",
-   6.602
+   "For",
+   7.76
   ],
   [
-   "H",
-   6.823
+   "with",
+   8.646
   ],
   [
-   "inside",
-   7.578
+   "nothing",
+   8.841
   ],
   [
-   "Windows",
-   8.073
+   "between",
+   9.414
   ],
   [
-   "dot",
-   8.49
+   "the",
+   9.753
   ],
   [
-   "H",
-   8.698
+   "semicolons",
+   9.831
+  ],
+  [
+   "runs",
+   11.146
+  ],
+  [
+   "forever",
+   11.497
+  ],
+  [
+   "Each",
+   12.474
+  ],
+  [
+   "pass",
+   12.747
+  ],
+  [
+   "reads",
+   13.164
+  ],
+  [
+   "health",
+   13.424
+  ],
+  [
+   "at",
+   13.75
+  ],
+  [
+   "player",
+   13.958
+  ],
+  [
+   "plus",
+   14.297
+  ],
+  [
+   "one",
+   14.596
+  ],
+  [
+   "zero",
+   14.857
   ],
   [
    "and",
-   9.167
+   15.716
   ],
   [
-   "again",
-   9.362
+   "ammo",
+   15.924
   ],
   [
-   "kernel",
-   10.052
+   "at",
+   16.341
   ],
   [
-   "thirty-two",
-   10.378
+   "plus",
+   16.536
   ],
   [
-   "dot",
-   11.003
+   "one",
+   16.81
   ],
   [
-   "lib",
-   11.185
+   "four",
+   17.005
+  ],
+  [
+   "If",
+   17.799
+  ],
+  [
+   "a",
+   17.917
+  ],
+  [
+   "read",
+   18.008
+  ],
+  [
+   "fails",
+   18.333
+  ],
+  [
+   "break",
+   19.31
+  ],
+  [
+   "leaves",
+   19.674
+  ],
+  [
+   "the",
+   20.0
+  ],
+  [
+   "loop",
+   20.091
   ]
  ]
 }

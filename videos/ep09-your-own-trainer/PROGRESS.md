@@ -5,7 +5,32 @@ update after each finished step, not only at the end). A fresh agent must be abl
 alone, without the previous agent's transcript.
 
 ## Phase
-done (render + package files ready; NOT packaged, queued, uploaded or pushed)
+REMAKE 1 (review game-hacking__ep09-your-own-trainer.md, verdict REMAKE #1) in progress, 2026-12-14
+
+## Remake 1: done so far
+- New docs stills, headless Chrome (`docs_headless.py shot`, fresh profile, 1213x634 at 1.5x, left TOC collapsed):
+  open_req, mfirst_syntax, mfirst_ret, mfirst_req, mnext_req, pnext_syntax, pnext_req, gmh_req, gle_req, fmt_req
+  in `lab/shots/ep09v2/docs/` (+ .json with measured boxes). Page text dumped with `docs_headless.py text`:
+  OpenProcess Header = "processthreadsapi.h (include Windows.h on Windows Server 2003, Windows Vista, Windows 7, ...)";
+  Module32NextW / Process32NextW second parameter is [out] (Module32FirstW: [in, out]); all Kernel32.lib.
+- Verified with a probe (cl, scratchpad fmt.cpp): FormatMessageW system messages for 5, 998, 299 end with CR LF (13 10).
+- narration.py: new scenes dmfirst (before rmod2) and dreqs (after rrun3); changed tglobal (nullptr), tvars (&),
+  daw (ANSI or Unicode), rlinker ($(CoreLibraryDependencies)), dopen (+ Requirements), rerrfn2 (no \n), rread (bool,
+  void*), rplayer (0x, &, !), gchainw (watch what happens), gmods (EXE listed either way). Voice files renumbered
+  (cached lines kept), 12 lines voiced new.
+- build.py: ccast card (fs 34, shorter comment, cast box = whole expression), dreqs scene, dmfirst docs, dopen open_req,
+  daw ANSI / Unicode boxes (hand-measured), clp tiles at 0.5 s, gglued rows at 0.5/0.9 s, recap item 1 by 0.8 s,
+  rsystem crop down to "opening them" + "OpenProcess page" tag, side notes.
+- Trimmed narration (dreqs, dmfirst, dopen, rplayer, rread, gmods, rerrfn2, tglobal, dgcpid, dgcpid2, vsclear, dexample, gfix, gchain, clp, practice, donecore, rsystem, gname, rwmain, dsleep): build 97 scenes, 1530.7 s (25:31).
+
+- Frames checked (daw, dopen, dmfirst, ccast, dreqs, clp, gglued, recap, rsystem, side headings; cwide marks); Code.mark hpad=12; FormatMessageW heading wraps; npm run check passed 0 errors. Rendering.
+
+- YOUTUBE.md: description sentence matches what is shown (Requirements for every function; syntax/params/return for the main calls), bullets, 29 chapters from the new SCRIPT.md (added 17:39 Requirements). studio/projects/game-hacking.json ep09: yt_description synced, next_block question = 'Which docs page confused you most?' (4633 bytes with next_block).
+
+## Remake 1: render
+- FINAL RENDER: renders/ep09-your-own-trainer_2026-12-14_12-20-20.mp4, 25:30.7 (1530.7 s), 1920x1080 30 fps, mean -19.5 dB,
+  max -1.4 dB. Frames of the fixed scenes checked on the mp4. Old 10-38-31 render deleted. Owner: 25:31 is fine.
+- Next: commit + push, studio.py package, autopilot.py resubmit (no writes in the reviews folder).
 
 ## Done (verified, with the file that proves it)
 - All captures recorded and checked (raw VS/console/game recordings + step marks): `D:\AI\gh-remake\lab\shots\ep09v2\*.mp4`, `*.steps.txt`
@@ -21,7 +46,7 @@ done (render + package files ready; NOT packaged, queued, uploaded or pushed)
 - Screen lock released; my VS (pid 38120), browser, consoles closed. Owner's windows untouched.
 
 ## Next steps, in order (exact commands)
-FINAL RENDER: renders/ep09-your-own-trainer_2026-12-14_10-38-31.mp4 (24m 34.9s, 1920x1080 30 fps, mean -19.5 dB, max -1.4 dB, no black stretches, donecore crop fixed and checked). Render 1 deleted. Remaining: the owner's session packages, queues and pushes.
+(before remake 1) FINAL RENDER: renders/ep09-your-own-trainer_2026-12-14_10-38-31.mp4 (deleted) (24m 34.9s, 1920x1080 30 fps, mean -19.5 dB, max -1.4 dB, no black stretches, donecore crop fixed and checked). Render 1 deleted. Remaining: the owner's session packages, queues and pushes.
 No captures left: all recordings were finished before the VS update; no rehearsal, typing or screen lock needed.
 1. Render 1 done (renders/ep09-your-own-trainer_2026-12-14_10-10-41.mp4, 24m 34.9s, mean -19.5 dB, max -1.4 dB; frames checked). One flaw found (donecore crop cut the Header value) -> fixed in build.py, rebuilt, check passed, snapshot OK. Render 2 started ~10:40 (log scratchpad render2.log); when it is done, delete render 1 and re-run the volume check on render 2. Command: `cd D:\AI\gh-remake\videos\ep09-your-own-trainer; npm run render` -> `renders/` (v1 in `renders/v1/` stays). Log: scratchpad render.log.
 2. Volume: `ffmpeg -i renders\<new>.mp4 -af volumedetect -vn -f null -` (target mean about -19 dB). Duration with ffprobe (expect ~24:35).

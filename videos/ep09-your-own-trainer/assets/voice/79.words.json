@@ -1,66 +1,122 @@
 {
- "key": "3ed8affa7a20a6576b6389a82eef89f253115c1b",
- "text": "Run. The reader finds the same player address Target shows, and health ninety, ammo twenty-nine.",
+ "key": "cb3ac68c12b3bed2a3e7d5617a734f9255ab4528",
+ "text": "When something changed, print a line, and remember the new values. Then sleep one hundred milliseconds: ten reads a second, not millions. After the loop, close the process handle.",
  "words": [
   [
-   "Run",
-   0.065
+   "When",
+   0.091
   ],
   [
-   "The",
-   1.003
+   "something",
+   0.286
   ],
   [
-   "reader",
-   1.081
+   "changed",
+   0.703
   ],
   [
-   "finds",
-   1.419
+   "print",
+   1.602
   ],
   [
-   "the",
-   1.784
+   "a",
+   1.823
   ],
   [
-   "same",
-   1.901
-  ],
-  [
-   "player",
-   2.331
-  ],
-  [
-   "address",
-   2.799
-  ],
-  [
-   "Target",
-   3.19
-  ],
-  [
-   "shows",
-   3.529
+   "line",
+   1.862
   ],
   [
    "and",
-   3.958
+   2.552
   ],
   [
-   "health",
-   4.076
+   "remember",
+   2.773
   ],
   [
-   "ninety",
-   4.401
+   "the",
+   3.177
   ],
   [
-   "ammo",
-   5.156
+   "new",
+   3.242
   ],
   [
-   "twenty-nine",
-   5.56
+   "values",
+   3.438
+  ],
+  [
+   "Then",
+   4.492
+  ],
+  [
+   "sleep",
+   4.727
+  ],
+  [
+   "one",
+   5.104
+  ],
+  [
+   "hundred",
+   5.299
+  ],
+  [
+   "milliseconds",
+   5.612
+  ],
+  [
+   "ten",
+   6.836
+  ],
+  [
+   "reads",
+   7.148
+  ],
+  [
+   "a",
+   7.383
+  ],
+  [
+   "second",
+   7.448
+  ],
+  [
+   "not",
+   8.177
+  ],
+  [
+   "millions",
+   8.451
+  ],
+  [
+   "After",
+   9.661
+  ],
+  [
+   "the",
+   9.974
+  ],
+  [
+   "loop",
+   10.065
+  ],
+  [
+   "close",
+   10.677
+  ],
+  [
+   "the",
+   11.12
+  ],
+  [
+   "process",
+   11.211
+  ],
+  [
+   "handle",
+   11.719
   ]
  ]
 }

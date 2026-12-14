@@ -1,6 +1,6 @@
 {
- "key": "9d8693dfeaab7105edc174004f52f5eff0bb38bf",
- "text": "Format Message W fills it: our two flags, joined with a bar, no source, the error code, language zero, the buffer and its size. Then print F shows the call with percent S, the number, and the words.",
+ "key": "1646342275ce6c851521238a356b5f89c72cfe1a",
+ "text": "Format Message W fills it: our two flags, joined with a bar, no source, the error code, language zero, the buffer and its size. Then print F: the call with percent S, the number, the words, and no backslash N: Windows' message already ends with a line break.",
  "words": [
   [
    "Format",
@@ -8,151 +8,191 @@
   ],
   [
    "Message",
-   0.612
+   0.625
   ],
   [
    "W",
-   1.159
+   1.172
   ],
   [
    "fills",
-   1.536
+   1.562
   ],
   [
    "it",
-   1.849
+   1.875
   ],
   [
    "our",
-   2.682
+   2.656
   ],
   [
    "two",
-   2.865
+   2.878
   ],
   [
    "flags",
-   3.151
+   3.164
   ],
   [
    "joined",
-   3.711
+   3.945
   ],
   [
    "with",
-   4.01
+   4.245
   ],
   [
    "a",
-   4.115
+   4.362
   ],
   [
    "bar",
-   4.193
+   4.427
   ],
   [
    "no",
-   4.831
+   5.026
   ],
   [
    "source",
-   5.039
+   5.247
   ],
   [
    "the",
-   5.586
+   5.99
   ],
   [
    "error",
-   5.677
+   6.081
   ],
   [
    "code",
-   6.003
+   6.419
   ],
   [
    "language",
-   6.849
+   7.253
   ],
   [
    "zero",
-   7.266
+   7.656
   ],
   [
    "the",
-   7.969
+   8.359
   ],
   [
    "buffer",
-   8.086
+   8.451
   ],
   [
    "and",
-   8.672
+   9.036
   ],
   [
    "its",
-   8.854
+   9.206
   ],
   [
    "size",
-   8.997
+   9.349
   ],
   [
    "Then",
-   9.961
+   10.312
   ],
   [
    "print",
-   10.273
+   10.599
   ],
   [
    "F",
-   10.547
-  ],
-  [
-   "shows",
-   10.742
+   10.859
   ],
   [
    "the",
-   11.055
+   11.562
   ],
   [
    "call",
-   11.12
+   11.68
   ],
   [
    "with",
-   11.745
+   12.044
   ],
   [
    "percent",
-   11.888
+   12.227
   ],
   [
    "S",
-   12.331
+   12.643
   ],
   [
    "the",
-   12.93
+   13.203
   ],
   [
    "number",
-   13.034
-  ],
-  [
-   "and",
-   13.685
+   13.294
   ],
   [
    "the",
-   14.102
+   13.997
   ],
   [
    "words",
-   14.18
+   14.115
+  ],
+  [
+   "and",
+   14.635
+  ],
+  [
+   "no",
+   14.857
+  ],
+  [
+   "backslash",
+   15.091
+  ],
+  [
+   "N",
+   15.872
+  ],
+  [
+   "Windows'",
+   16.732
+  ],
+  [
+   "message",
+   17.135
+  ],
+  [
+   "already",
+   17.695
+  ],
+  [
+   "ends",
+   18.112
+  ],
+  [
+   "with",
+   18.503
+  ],
+  [
+   "a",
+   18.646
+  ],
+  [
+   "line",
+   18.711
+  ],
+  [
+   "break",
+   19.076
   ]
  ]
 }

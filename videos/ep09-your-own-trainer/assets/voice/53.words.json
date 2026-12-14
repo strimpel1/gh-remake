@@ -1,6 +1,6 @@
 {
- "key": "0247fd8a9c99e872485c4916f64321b895e1203f",
- "text": "Job two: open the process. Open Process, three parameters, all in: the access we ask for, whether processes we start inherit the handle, and the process I D. It returns a handle to the process.",
+ "key": "414ed31347fccab085b15e423ea7fb93c4b3d6e6",
+ "text": "Job two: open the process. Open Process, three parameters, all in: the access we ask for, whether processes we start inherit the handle, and the process I D. At the bottom, Requirements. Header: process threads A P I dot H, include Windows dot H. Library: kernel thirty-two dot lib.",
  "words": [
   [
    "Job",
@@ -8,99 +8,99 @@
   ],
   [
    "two",
-   0.43
+   0.417
   ],
   [
    "open",
-   1.328
+   1.406
   ],
   [
    "the",
-   1.536
+   1.628
   ],
   [
    "process",
-   1.602
+   1.706
   ],
   [
    "Open",
-   2.708
+   2.826
   ],
   [
    "Process",
-   3.008
+   3.099
   ],
   [
    "three",
-   3.906
+   3.984
   ],
   [
    "parameters",
-   4.141
+   4.219
   ],
   [
    "all",
-   4.87
+   4.961
   ],
   [
    "in",
-   5.195
+   5.26
   ],
   [
    "the",
-   6.055
+   5.833
   ],
   [
    "access",
-   6.185
+   5.938
   ],
   [
    "we",
-   6.693
+   6.484
   ],
   [
    "ask",
-   6.849
+   6.641
   ],
   [
    "for",
-   7.148
+   6.953
   ],
   [
    "whether",
-   7.708
+   7.552
   ],
   [
    "processes",
-   7.917
+   7.773
   ],
   [
    "we",
-   8.555
+   8.411
   ],
   [
    "start",
-   8.672
+   8.516
   ],
   [
    "inherit",
-   8.984
+   8.815
   ],
   [
    "the",
-   9.427
+   9.271
   ],
   [
    "handle",
-   9.505
+   9.323
   ],
   [
    "and",
-   10.234
+   10.026
   ],
   [
    "the",
-   10.404
+   10.391
   ],
   [
    "process",
@@ -108,39 +108,95 @@
   ],
   [
    "I",
-   10.964
+   11.003
   ],
   [
    "D",
-   11.081
+   11.12
   ],
   [
-   "It",
-   11.862
-  ],
-  [
-   "returns",
-   12.005
-  ],
-  [
-   "a",
-   12.409
-  ],
-  [
-   "handle",
-   12.474
-  ],
-  [
-   "to",
-   12.93
+   "At",
+   11.888
   ],
   [
    "the",
-   13.021
+   12.018
+  ],
+  [
+   "bottom",
+   12.122
+  ],
+  [
+   "Requirements",
+   12.812
+  ],
+  [
+   "Header",
+   14.115
   ],
   [
    "process",
-   13.112
+   14.961
+  ],
+  [
+   "threads",
+   15.508
+  ],
+  [
+   "A",
+   15.964
+  ],
+  [
+   "P",
+   16.172
+  ],
+  [
+   "I",
+   16.471
+  ],
+  [
+   "dot",
+   16.654
+  ],
+  [
+   "H",
+   16.979
+  ],
+  [
+   "include",
+   17.591
+  ],
+  [
+   "Windows",
+   18.008
+  ],
+  [
+   "dot",
+   18.477
+  ],
+  [
+   "H",
+   18.737
+  ],
+  [
+   "Library",
+   19.375
+  ],
+  [
+   "kernel",
+   20.417
+  ],
+  [
+   "thirty-two",
+   20.716
+  ],
+  [
+   "dot",
+   21.367
+  ],
+  [
+   "lib",
+   21.51
   ]
  ]
 }

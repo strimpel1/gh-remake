@@ -33,7 +33,7 @@
     .s17-media { position: absolute; inset: 0; }
   </style>
   <div id="root" data-composition-id="dgcpid2" data-width="1920" data-height="1080">
-    <div id="s17-stage" class="clip s17-stage" data-start="0" data-duration="20.5">
+    <div id="s17-stage" class="clip s17-stage" data-start="0" data-duration="16.8">
       <div id="s17-d0" class="s17-shot" style="left: 40px; top: 16px; width: 1840px; height: 969px"><img src="assets/v2/docs/gcpid_req.png" style="left: 0.0px; top: 0.0px; width: 1824.0px; height: 953.1px"></div>
       <div id="s17-m00" class="s17-mark" style="left: 464px; top: 52px; width: 629px; height: 42px"></div>
       <div id="s17-m01" class="s17-mark" style="left: 684px; top: 740px; width: 184px; height: 38px"></div>
@@ -54,11 +54,11 @@
     const dim = (sel, t, to = 0.3) => tl.to(sel, { opacity: to, duration: 0.3, ease: "power2.inOut" }, t);
     blurIn("#s17-stage", 0, 0.25);
     blurIn("#s17-m00", 1.9);
-    blurIn("#s17-m01", 6.75);
-    blurIn("#s17-m02", 13.19);
-    tl.fromTo("#s17-stage", {scale: 1}, {scale: 1.03, duration: 20.5, ease: "none"}, 0);
+    blurIn("#s17-m01", 6.64);
+    blurIn("#s17-m02", 12.94);
+    tl.fromTo("#s17-stage", {scale: 1}, {scale: 1.03, duration: 16.8, ease: "none"}, 0);
 
-    blurOut("#s17-stage", 20.2, 0.25);
+    blurOut("#s17-stage", 16.5, 0.25);
     window.__timelines["dgcpid2"] = tl;
   </script>
 </template>

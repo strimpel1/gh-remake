@@ -1,230 +1,198 @@
 {
- "key": "c82d87e3a13c432ea29127b2fd93d35d44b4b08d",
- "text": "So, how to do this yourself. Search what you want to do, and find the function. Read the syntax: what goes in, what comes out. Read the return value: what failure looks like. Include the header, check the library, set D W size, ask Get Last Error. And size your variables like their pointers, not yours.",
+ "key": "622f8ee51877f8378872c4f1102926cdfc9d5dbd",
+ "text": "The two module flags, tested: a small sixty-four bit program from the lab folder, given the game's process I D. Snap module alone: seven modules. The E X E is there, but the thirty-two bit D L Ls, like S D L two, are missing. Both flags: ninety-five.",
  "words": [
   [
-   "So",
+   "The",
    0.104
   ],
   [
-   "how",
-   0.677
+   "two",
+   0.195
   ],
   [
-   "to",
-   0.807
+   "module",
+   0.469
   ],
   [
-   "do",
-   0.885
+   "flags",
+   0.846
   ],
   [
-   "this",
-   1.081
+   "tested",
+   1.576
   ],
   [
-   "yourself",
-   1.276
+   "a",
+   2.344
   ],
   [
-   "Search",
-   2.24
+   "small",
+   2.409
   ],
   [
-   "what",
-   2.656
+   "sixty-four",
+   2.826
   ],
   [
-   "you",
-   2.773
+   "bit",
+   3.451
   ],
   [
-   "want",
-   2.852
+   "program",
+   3.62
   ],
   [
-   "to",
-   3.021
-  ],
-  [
-   "do",
-   3.086
-  ],
-  [
-   "and",
-   3.633
-  ],
-  [
-   "find",
-   3.88
+   "from",
+   4.089
   ],
   [
    "the",
-   4.206
+   4.258
   ],
   [
-   "function",
-   4.271
+   "lab",
+   4.349
   ],
   [
-   "Read",
-   5.234
+   "folder",
+   4.661
   ],
   [
-   "the",
-   5.521
-  ],
-  [
-   "syntax",
-   5.599
-  ],
-  [
-   "what",
-   6.589
-  ],
-  [
-   "goes",
-   6.797
-  ],
-  [
-   "in",
-   7.07
-  ],
-  [
-   "what",
-   7.266
-  ],
-  [
-   "comes",
-   7.435
-  ],
-  [
-   "out",
-   7.747
-  ],
-  [
-   "Read",
-   8.529
+   "given",
+   5.534
   ],
   [
    "the",
-   8.828
+   5.755
   ],
   [
-   "return",
-   8.906
+   "game's",
+   5.846
   ],
   [
-   "value",
-   9.271
+   "process",
+   6.211
   ],
   [
-   "what",
-   10.299
-  ],
-  [
-   "failure",
-   10.456
-  ],
-  [
-   "looks",
-   11.068
-  ],
-  [
-   "like",
-   11.328
-  ],
-  [
-   "Include",
-   12.083
-  ],
-  [
-   "the",
-   12.474
-  ],
-  [
-   "header",
-   12.539
-  ],
-  [
-   "check",
-   13.177
-  ],
-  [
-   "the",
-   13.385
-  ],
-  [
-   "library",
-   13.477
-  ],
-  [
-   "set",
-   14.492
+   "I",
+   6.745
   ],
   [
    "D",
-   14.779
+   6.875
   ],
   [
-   "W",
-   14.935
+   "Snap",
+   7.513
   ],
   [
-   "size",
-   15.312
+   "module",
+   7.865
   ],
   [
-   "ask",
-   16.25
+   "alone",
+   8.307
   ],
   [
-   "Get",
-   16.654
+   "seven",
+   9.245
   ],
   [
-   "Last",
-   16.862
+   "modules",
+   9.544
   ],
   [
-   "Error",
-   17.214
+   "The",
+   10.599
   ],
   [
-   "And",
-   18.034
+   "E",
+   10.768
   ],
   [
-   "size",
-   18.19
+   "X",
+   10.964
   ],
   [
-   "your",
-   18.581
+   "E",
+   11.289
   ],
   [
-   "variables",
-   18.711
+   "is",
+   11.38
+  ],
+  [
+   "there",
+   11.523
+  ],
+  [
+   "but",
+   12.096
+  ],
+  [
+   "the",
+   12.227
+  ],
+  [
+   "thirty-two",
+   12.344
+  ],
+  [
+   "bit",
+   12.943
+  ],
+  [
+   "D",
+   13.177
+  ],
+  [
+   "L",
+   13.359
+  ],
+  [
+   "Ls",
+   13.62
   ],
   [
    "like",
-   19.375
+   14.297
   ],
   [
-   "their",
-   19.57
+   "S",
+   14.648
   ],
   [
-   "pointers",
-   19.74
+   "D",
+   14.844
   ],
   [
-   "not",
-   20.299
+   "L",
+   15.0
   ],
   [
-   "yours",
-   20.56
+   "two",
+   15.195
+  ],
+  [
+   "are",
+   15.951
+  ],
+  [
+   "missing",
+   16.081
+  ],
+  [
+   "Both",
+   16.966
+  ],
+  [
+   "flags",
+   17.201
+  ],
+  [
+   "ninety-five",
+   18.047
   ]
  ]
 }

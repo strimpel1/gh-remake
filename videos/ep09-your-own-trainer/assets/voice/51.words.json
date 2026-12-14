@@ -1,134 +1,158 @@
 {
- "key": "df5aa5dbde5aea7a1bf4ec809f1c5d454efc2f70",
- "text": "And the library? Linker, Input, Additional Dependencies. Kernel thirty-two dot lib is already in the list every new project inherits. A library the table names that is not here, you add here.",
+ "key": "c48ed4325e6fc32a59e978dc71e0c5a82bdc8dd2",
+ "text": "And the library? Linker, Input, Additional Dependencies. Kernel thirty-two dot lib is already there, inside the macro Core Library Dependencies: the list every new project inherits. A library the table names that is not here, you add here.",
  "words": [
   [
    "And",
-   0.091
+   0.104
   ],
   [
    "the",
-   0.182
+   0.26
   ],
   [
    "library",
-   0.286
+   0.352
   ],
   [
    "Linker",
-   1.289
+   1.354
   ],
   [
    "Input",
-   2.044
+   2.201
   ],
   [
    "Additional",
-   2.799
+   2.956
   ],
   [
    "Dependencies",
-   3.242
+   3.398
   ],
   [
    "Kernel",
-   4.531
+   4.701
   ],
   [
    "thirty-two",
-   4.844
+   5.013
   ],
   [
    "dot",
-   5.534
+   5.82
   ],
   [
    "lib",
-   5.664
+   6.068
   ],
   [
    "is",
-   6.016
+   6.445
   ],
   [
    "already",
-   6.224
+   6.602
   ],
   [
-   "in",
-   6.81
+   "there",
+   6.953
+  ],
+  [
+   "inside",
+   7.461
   ],
   [
    "the",
-   6.94
+   7.956
+  ],
+  [
+   "macro",
+   8.034
+  ],
+  [
+   "Core",
+   8.542
+  ],
+  [
+   "Library",
+   8.867
+  ],
+  [
+   "Dependencies",
+   9.336
+  ],
+  [
+   "the",
+   10.625
   ],
   [
    "list",
-   7.057
+   10.755
   ],
   [
    "every",
-   7.565
-  ],
-  [
-   "new",
-   7.878
-  ],
-  [
-   "project",
-   8.099
-  ],
-  [
-   "inherits",
-   8.594
-  ],
-  [
-   "A",
-   9.609
-  ],
-  [
-   "library",
-   9.688
-  ],
-  [
-   "the",
-   10.299
-  ],
-  [
-   "table",
-   10.417
-  ],
-  [
-   "names",
-   10.768
-  ],
-  [
-   "that",
-   11.081
-  ],
-  [
-   "is",
    11.198
   ],
   [
+   "new",
+   11.484
+  ],
+  [
+   "project",
+   11.693
+  ],
+  [
+   "inherits",
+   12.188
+  ],
+  [
+   "A",
+   13.255
+  ],
+  [
+   "library",
+   13.32
+  ],
+  [
+   "the",
+   13.932
+  ],
+  [
+   "table",
+   14.049
+  ],
+  [
+   "names",
+   14.414
+  ],
+  [
+   "that",
+   14.74
+  ],
+  [
+   "is",
+   14.857
+  ],
+  [
    "not",
-   11.341
+   15.0
   ],
   [
    "here",
-   11.615
+   15.247
   ],
   [
    "you",
-   12.539
+   15.885
   ],
   [
    "add",
-   12.708
+   16.042
   ],
   [
    "here",
-   12.956
+   16.302
   ]
  ]
 }

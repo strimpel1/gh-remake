@@ -1,10 +1,10 @@
 {
- "key": "2db9669b06def5ae17082f51277163ce35abf1a6",
- "text": "Return value: the identifier of the calling process. At the bottom, Requirements. Header: process threads A P I dot H, which Windows dot H includes for us. Library: kernel thirty-two dot lib. These rows answer what to include, and what to link.",
+ "key": "40e0e46b3ec15486ac4e0e75b8f2be25139fedd8",
+ "text": "Return value: the identifier of the calling process. At the bottom, Requirements. Header: process threads A P I dot H, which Windows dot H includes for us. Library: kernel thirty-two dot lib.",
  "words": [
   [
    "Return",
-   0.078
+   0.065
   ],
   [
    "value",
@@ -20,155 +20,115 @@
   ],
   [
    "of",
-   2.409
+   2.422
   ],
   [
    "the",
-   2.5
+   2.513
   ],
   [
    "calling",
-   2.591
+   2.604
   ],
   [
    "process",
-   2.995
+   3.021
   ],
   [
    "At",
-   4.102
+   4.128
   ],
   [
    "the",
-   4.245
+   4.271
   ],
   [
    "bottom",
-   4.349
+   4.388
   ],
   [
    "Requirements",
-   5.091
+   5.052
   ],
   [
    "Header",
-   6.354
+   6.237
   ],
   [
    "process",
-   7.253
+   7.148
   ],
   [
    "threads",
-   7.812
+   7.669
   ],
   [
    "A",
-   8.307
+   8.151
   ],
   [
    "P",
-   8.529
+   8.346
   ],
   [
    "I",
-   8.828
+   8.646
   ],
   [
    "dot",
-   8.971
+   8.776
   ],
   [
    "H",
-   9.271
+   9.128
   ],
   [
    "which",
-   10.052
+   9.935
   ],
   [
    "Windows",
-   10.273
+   10.156
   ],
   [
    "dot",
-   10.807
+   10.69
   ],
   [
    "H",
-   11.172
+   10.99
   ],
   [
    "includes",
-   11.419
+   11.211
   ],
   [
    "for",
-   11.836
+   11.615
   ],
   [
    "us",
-   11.992
+   11.771
   ],
   [
    "Library",
-   12.786
+   12.539
   ],
   [
    "kernel",
-   13.906
+   13.75
   ],
   [
    "thirty-two",
-   14.258
+   14.062
   ],
   [
    "dot",
-   15.078
+   14.896
   ],
   [
-   "lib.",
-   15.221
-  ],
-  [
-   "These",
-   15.938
-  ],
-  [
-   "rows",
-   16.224
-  ],
-  [
-   "answer",
-   16.615
-  ],
-  [
-   "what",
-   17.083
-  ],
-  [
-   "to",
-   17.266
-  ],
-  [
-   "include",
-   17.396
-  ],
-  [
-   "and",
-   18.138
-  ],
-  [
-   "what",
-   18.424
-  ],
-  [
-   "to",
-   18.607
-  ],
-  [
-   "link",
-   18.711
+   "lib",
+   15.052
   ]
  ]
 }

@@ -1,6 +1,6 @@
 {
- "key": "c0e8ded0f0827eb7c1b28415e58f05b9a3172b0c",
- "text": "The note at the bottom: Process thirty-two First without the W is an alias for the A or the W version, depending on UNICODE, the character set from the settings. We write the W ourselves.",
+ "key": "88c7f3d0bf873fba9bb8eba6c0280982c38f770e",
+ "text": "The note at the bottom: the header defines Process thirty-two First as an alias. It picks the ANSI or the Unicode version, depending on the UNICODE constant, which the Unicode character set in our settings defines. We write the W ourselves.",
  "words": [
   [
    "The",
@@ -8,139 +8,163 @@
   ],
   [
    "note",
-   0.182
+   0.169
   ],
   [
    "at",
-   0.469
+   0.495
   ],
   [
    "the",
-   0.56
+   0.599
   ],
   [
    "bottom",
-   0.651
-  ],
-  [
-   "Process",
-   1.51
-  ],
-  [
-   "thirty-two",
-   2.005
-  ],
-  [
-   "First",
-   2.539
-  ],
-  [
-   "without",
-   3.255
+   0.69
   ],
   [
    "the",
-   3.568
+   1.536
   ],
   [
-   "W",
-   3.659
+   "header",
+   1.628
   ],
   [
-   "is",
-   4.206
+   "defines",
+   1.927
+  ],
+  [
+   "Process",
+   2.513
+  ],
+  [
+   "thirty-two",
+   3.112
+  ],
+  [
+   "First",
+   3.646
+  ],
+  [
+   "as",
+   4.219
   ],
   [
    "an",
-   4.336
+   4.362
   ],
   [
    "alias",
    4.518
   ],
   [
-   "for",
-   5.0
+   "It",
+   5.599
+  ],
+  [
+   "picks",
+   5.742
   ],
   [
    "the",
-   5.117
-  ],
-  [
-   "A",
-   5.352
-  ],
-  [
-   "or",
-   5.716
-  ],
-  [
-   "the",
-   5.964
-  ],
-  [
-   "W",
    6.068
   ],
   [
-   "version",
-   6.419
+   "ANSI",
+   6.263
   ],
   [
-   "depending",
-   7.083
+   "or",
+   7.135
   ],
   [
-   "on",
+   "the",
+   7.37
+  ],
+  [
+   "Unicode",
    7.422
   ],
   [
+   "version",
+   7.878
+  ],
+  [
+   "depending",
+   8.477
+  ],
+  [
+   "on",
+   8.854
+  ],
+  [
+   "the",
+   8.932
+  ],
+  [
    "UNICODE",
-   7.539
+   8.971
   ],
   [
-   "the",
-   8.49
-  ],
-  [
-   "character",
-   8.581
-  ],
-  [
-   "set",
-   9.023
-  ],
-  [
-   "from",
-   9.271
-  ],
-  [
-   "the",
-   9.414
-  ],
-  [
-   "settings",
+   "constant",
    9.505
   ],
   [
-   "We",
-   10.495
-  ],
-  [
-   "write",
-   10.703
+   "which",
+   10.378
   ],
   [
    "the",
-   11.042
+   10.651
+  ],
+  [
+   "Unicode",
+   10.716
+  ],
+  [
+   "character",
+   11.237
+  ],
+  [
+   "set",
+   11.693
+  ],
+  [
+   "in",
+   11.979
+  ],
+  [
+   "our",
+   12.096
+  ],
+  [
+   "settings",
+   12.214
+  ],
+  [
+   "defines",
+   12.591
+  ],
+  [
+   "We",
+   13.672
+  ],
+  [
+   "write",
+   13.841
+  ],
+  [
+   "the",
+   14.18
   ],
   [
    "W",
-   11.159
+   14.297
   ],
   [
    "ourselves",
-   11.523
+   14.661
   ]
  ]
 }

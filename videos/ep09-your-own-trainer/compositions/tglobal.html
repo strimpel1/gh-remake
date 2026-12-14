@@ -34,14 +34,15 @@
 .s14-m { overflow-wrap: anywhere; }  </style>
   <div id="root" data-composition-id="tglobal" data-width="1920" data-height="1080">
     <div id="s14-media" class="s14-media">
-      <div id="s14-v" class="s14-shot" style="left: 24px; top: 24px; width: 1540px; height: 954px"><video id="s14-v-v" class="clip" src="assets/v2/clips/tglobal.mp4" muted playsinline data-start="0" data-duration="15.0" data-media-start="0" data-track-index="2" style="left: 0.0px; top: 0.0px; width: 1797.5px; height: 937.8px"></video></div>
+      <div id="s14-v" class="s14-shot" style="left: 24px; top: 24px; width: 1540px; height: 954px"><video id="s14-v-v" class="clip" src="assets/v2/clips/tglobal.mp4" muted playsinline data-start="0" data-duration="18.4" data-media-start="0" data-track-index="2" style="left: 0.0px; top: 0.0px; width: 1797.5px; height: 937.8px"></video></div>
     </div>
-    <div id="s14-stage" class="clip s14-stage" data-start="0" data-duration="15.0">
+    <div id="s14-stage" class="clip s14-stage" data-start="0" data-duration="18.4">
       <div id="s14-sg" class="s14-tag" style="left: 1596px; top: 40px; font-size: 30px">TARGET</div>
       <div id="s14-sh" class="s14-h" style="left: 1596px; top: 118px; font-size: 42px; width: 300px">A global</div>
       <div id="s14-s0" class="s14-m" style="left: 1596px; top: 360px; font-size: 28px; width: 300px">outside every function</div>
-      <div id="s14-s1" class="s14-m" style="left: 1596px; top: 468px; font-size: 28px; width: 300px">lives inside target.exe</div>
-      <div id="s14-s2" class="s14-m" style="left: 1596px; top: 576px; font-size: 28px; width: 300px">same offset every run: a static pointer</div>
+      <div id="s14-s1" class="s14-m" style="left: 1596px; top: 468px; font-size: 28px; width: 300px">nullptr: points to nothing</div>
+      <div id="s14-s2" class="s14-m" style="left: 1596px; top: 576px; font-size: 28px; width: 300px">lives inside target.exe</div>
+      <div id="s14-s3" class="s14-m" style="left: 1596px; top: 684px; font-size: 28px; width: 300px">same offset every run: a static pointer</div>
     </div>
   </div>
   <script>
@@ -59,11 +60,12 @@
     blurIn("#s14-stage, #s14-media", 0, 0.25);
     blurIn("#s14-sg", 0.3);
     blurIn("#s14-sh", 0.6);
-    blurIn("#s14-s0", 2.67);
-    blurIn("#s14-s1", 6.21);
-    blurIn("#s14-s2", 13.03);
+    blurIn("#s14-s0", 2.72);
+    blurIn("#s14-s1", 6.12);
+    blurIn("#s14-s2", 10.99);
+    blurIn("#s14-s3", 16.55);
 
-    blurOut("#s14-stage, #s14-media", 14.7, 0.25);
+    blurOut("#s14-stage, #s14-media", 18.1, 0.25);
     window.__timelines["tglobal"] = tl;
   </script>
 </template>

@@ -1,158 +1,174 @@
 {
- "key": "e4af2b6855f1e545d8f143af128618ea9ec79804",
- "text": "Three numbers: the base, the address of g player, and the address g player holds. Each is cast to U int pointer T: an unsigned integer as wide as a pointer, eight bytes in this sixty-four bit program.",
+ "key": "7eacc3c72d9e93c333342919985a959e6972407c",
+ "text": "Three numbers: the base, the address of g player, written ampersand g player, and the address g player holds. Each is cast to U int pointer T: an unsigned integer as wide as a pointer, eight bytes in this sixty-four bit program.",
  "words": [
   [
    "Three",
-   0.13
+   0.143
   ],
   [
    "numbers",
-   0.326
+   0.352
   ],
   [
    "the",
-   1.25
+   1.302
   ],
   [
    "base",
-   1.367
+   1.406
   ],
   [
    "the",
-   2.083
+   2.122
   ],
   [
    "address",
-   2.201
+   2.24
   ],
   [
    "of",
-   2.695
+   2.721
   ],
   [
    "g",
-   2.786
+   2.839
   ],
   [
    "player",
-   3.034
+   3.099
   ],
   [
-   "and",
-   3.724
+   "written",
+   3.867
   ],
   [
-   "the",
-   3.854
-  ],
-  [
-   "address",
-   4.023
+   "ampersand",
+   4.245
   ],
   [
    "g",
-   4.583
-  ],
-  [
-   "player",
    4.844
   ],
   [
+   "player",
+   5.026
+  ],
+  [
+   "and",
+   5.703
+  ],
+  [
+   "the",
+   5.833
+  ],
+  [
+   "address",
+   5.951
+  ],
+  [
+   "g",
+   6.536
+  ],
+  [
+   "player",
+   6.784
+  ],
+  [
    "holds",
-   5.195
+   7.148
   ],
   [
    "Each",
-   6.146
+   8.125
   ],
   [
    "is",
-   6.458
+   8.438
   ],
   [
    "cast",
-   6.615
+   8.594
   ],
   [
    "to",
-   7.044
+   9.062
   ],
   [
    "U",
-   7.135
+   9.167
   ],
   [
    "int",
-   7.279
+   9.323
   ],
   [
    "pointer",
-   7.474
+   9.531
   ],
   [
    "T",
-   7.812
+   9.896
   ],
   [
    "an",
-   8.607
+   10.703
   ],
   [
    "unsigned",
-   8.698
+   10.781
   ],
   [
    "integer",
-   9.258
+   11.328
   ],
   [
    "as",
-   9.805
+   11.875
   ],
   [
    "wide",
-   10.0
+   12.057
   ],
   [
    "as",
-   10.417
+   12.448
   ],
   [
    "a",
-   10.534
+   12.591
   ],
   [
    "pointer",
-   10.599
+   12.669
   ],
   [
    "eight",
-   11.719
+   13.789
   ],
   [
    "bytes",
-   11.901
+   13.997
   ],
   [
    "in",
-   12.396
+   14.44
   ],
   [
    "this",
-   12.526
+   14.583
   ],
   [
    "sixty-four",
-   12.747
+   14.818
   ],
   [
    "bit",
-   13.477
+   15.534
   ],
   [
    "program",
-   13.646
+   15.703
   ]
  ]
 }

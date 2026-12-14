@@ -1,122 +1,214 @@
 {
- "key": "cb3ac68c12b3bed2a3e7d5617a734f9255ab4528",
- "text": "When something changed, print a line, and remember the new values. Then sleep one hundred milliseconds: ten reads a second, not millions. After the loop, close the process handle.",
+ "key": "29aba7ffcd8fb9db0d939b3c601e6592b173b921",
+ "text": "Now the player, where Target said: target dot E X E plus an offset. Zero X starts a hex number. Read eight bytes into a U int pointer T: Target's pointers are sixty-four bit. Ampersand player: our variable's address, where read writes. The exclamation mark means not: if the read failed, stop.",
  "words": [
   [
-   "When",
-   0.091
-  ],
-  [
-   "something",
-   0.286
-  ],
-  [
-   "changed",
-   0.703
-  ],
-  [
-   "print",
-   1.602
-  ],
-  [
-   "a",
-   1.823
-  ],
-  [
-   "line",
-   1.862
-  ],
-  [
-   "and",
-   2.552
-  ],
-  [
-   "remember",
-   2.773
+   "Now",
+   0.104
   ],
   [
    "the",
-   3.177
+   0.299
   ],
   [
-   "new",
-   3.242
+   "player",
+   0.404
   ],
   [
-   "values",
-   3.438
+   "where",
+   1.263
   ],
   [
-   "Then",
-   4.492
+   "Target",
+   1.471
   ],
   [
-   "sleep",
+   "said",
+   1.849
+  ],
+  [
+   "target",
+   2.669
+  ],
+  [
+   "dot",
+   3.099
+  ],
+  [
+   "E",
+   3.646
+  ],
+  [
+   "X",
+   3.763
+  ],
+  [
+   "E",
+   4.258
+  ],
+  [
+   "plus",
+   4.375
+  ],
+  [
+   "an",
    4.727
   ],
   [
-   "one",
-   5.104
+   "offset",
+   4.818
   ],
   [
-   "hundred",
-   5.299
+   "Zero",
+   5.781
   ],
   [
-   "milliseconds",
-   5.612
+   "X",
+   6.315
   ],
   [
-   "ten",
-   6.836
-  ],
-  [
-   "reads",
-   7.148
+   "starts",
+   6.615
   ],
   [
    "a",
-   7.383
+   6.953
   ],
   [
-   "second",
-   7.448
+   "hex",
+   7.005
+  ],
+  [
+   "number",
+   7.37
+  ],
+  [
+   "Read",
+   8.203
+  ],
+  [
+   "eight",
+   8.594
+  ],
+  [
+   "bytes",
+   8.828
+  ],
+  [
+   "into",
+   9.206
+  ],
+  [
+   "a",
+   9.583
+  ],
+  [
+   "U",
+   9.792
+  ],
+  [
+   "int",
+   10.091
+  ],
+  [
+   "pointer",
+   10.299
+  ],
+  [
+   "T",
+   10.638
+  ],
+  [
+   "Target's",
+   11.458
+  ],
+  [
+   "pointers",
+   11.797
+  ],
+  [
+   "are",
+   12.318
+  ],
+  [
+   "sixty-four",
+   12.604
+  ],
+  [
+   "bit",
+   13.294
+  ],
+  [
+   "Ampersand",
+   14.023
+  ],
+  [
+   "player",
+   14.609
+  ],
+  [
+   "our",
+   15.586
+  ],
+  [
+   "variable's",
+   15.794
+  ],
+  [
+   "address",
+   16.38
+  ],
+  [
+   "where",
+   17.201
+  ],
+  [
+   "read",
+   17.513
+  ],
+  [
+   "writes",
+   17.76
+  ],
+  [
+   "The",
+   18.737
+  ],
+  [
+   "exclamation",
+   18.802
+  ],
+  [
+   "mark",
+   19.544
+  ],
+  [
+   "means",
+   19.883
   ],
   [
    "not",
-   8.177
+   20.156
   ],
   [
-   "millions",
-   8.451
-  ],
-  [
-   "After",
-   9.661
+   "if",
+   21.12
   ],
   [
    "the",
-   9.974
+   21.276
   ],
   [
-   "loop",
-   10.065
+   "read",
+   21.38
   ],
   [
-   "close",
-   10.677
+   "failed",
+   21.68
   ],
   [
-   "the",
-   11.12
-  ],
-  [
-   "process",
-   11.211
-  ],
-  [
-   "handle",
-   11.719
+   "stop",
+   22.422
   ]
  ]
 }

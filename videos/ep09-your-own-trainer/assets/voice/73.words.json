@@ -1,226 +1,186 @@
 {
- "key": "3323ee020e80e148320270c5e67457b10b658a1e",
- "text": "Do we add one core dot lib? Dumpbin lists what a library contains: kernel thirty-two dot lib has Read Process Memory too, and every project already links it. The last row of the table names the D L L where the function lives: kernel thirty-two dot D L L. So it builds with nothing added.",
+ "key": "1f194d67bfcc169b158b71d1347667e63978994e",
+ "text": "L P: long pointer, an old name for a plain pointer. C: constant. VOID: any type. So L P C VOID: a pointer the function only reads through. L P VOID: our buffer, it writes. SIZE T: a byte count as wide as a pointer.",
  "words": [
   [
-   "Do",
-   0.091
+   "L",
+   0.104
   ],
   [
-   "we",
-   0.443
+   "P",
+   0.273
   ],
   [
-   "add",
-   0.677
-  ],
-  [
-   "one",
-   1.068
-  ],
-  [
-   "core",
+   "long",
    1.302
   ],
   [
-   "dot",
-   1.836
+   "pointer",
+   1.576
   ],
   [
-   "lib",
-   2.005
+   "an",
+   2.357
   ],
   [
-   "Dumpbin",
-   2.734
+   "old",
+   2.591
   ],
   [
-   "lists",
-   3.112
+   "name",
+   2.826
   ],
   [
-   "what",
-   3.477
+   "for",
+   3.099
   ],
   [
    "a",
-   3.607
+   3.216
   ],
   [
-   "library",
-   3.672
+   "plain",
+   3.281
   ],
   [
-   "contains",
-   4.219
+   "pointer",
+   3.594
   ],
   [
-   "kernel",
-   5.326
+   "C",
+   4.479
   ],
   [
-   "thirty-two",
-   5.638
+   "constant",
+   5.469
   ],
   [
-   "dot",
-   6.419
+   "VOID",
+   6.523
   ],
   [
-   "lib",
-   6.549
+   "any",
+   7.656
   ],
   [
-   "has",
-   6.81
-  ],
-  [
-   "Read",
-   7.044
-  ],
-  [
-   "Process",
-   7.266
-  ],
-  [
-   "Memory",
-   7.76
-  ],
-  [
-   "too",
-   8.125
-  ],
-  [
-   "and",
-   8.763
-  ],
-  [
-   "every",
-   9.141
-  ],
-  [
-   "project",
-   9.401
-  ],
-  [
-   "already",
-   9.935
-  ],
-  [
-   "links",
-   10.273
-  ],
-  [
-   "it",
-   10.547
-  ],
-  [
-   "The",
-   11.237
-  ],
-  [
-   "last",
-   11.341
-  ],
-  [
-   "row",
-   11.784
-  ],
-  [
-   "of",
-   12.083
-  ],
-  [
-   "the",
-   12.188
-  ],
-  [
-   "table",
-   12.279
-  ],
-  [
-   "names",
-   12.669
-  ],
-  [
-   "the",
-   12.969
-  ],
-  [
-   "D",
-   13.112
-  ],
-  [
-   "L",
-   13.385
-  ],
-  [
-   "L",
-   13.659
-  ],
-  [
-   "where",
-   13.971
-  ],
-  [
-   "the",
-   14.128
-  ],
-  [
-   "function",
-   14.219
-  ],
-  [
-   "lives",
-   14.714
-  ],
-  [
-   "kernel",
-   15.573
-  ],
-  [
-   "thirty-two",
-   15.872
-  ],
-  [
-   "dot",
-   16.536
-  ],
-  [
-   "D",
-   17.018
-  ],
-  [
-   "L",
-   17.201
-  ],
-  [
-   "L",
-   17.396
+   "type",
+   7.839
   ],
   [
    "So",
-   18.125
+   8.698
+  ],
+  [
+   "L",
+   9.128
+  ],
+  [
+   "P",
+   9.375
+  ],
+  [
+   "C",
+   9.609
+  ],
+  [
+   "VOID",
+   9.857
+  ],
+  [
+   "a",
+   10.807
+  ],
+  [
+   "pointer",
+   10.859
+  ],
+  [
+   "the",
+   11.263
+  ],
+  [
+   "function",
+   11.367
+  ],
+  [
+   "only",
+   11.992
+  ],
+  [
+   "reads",
+   12.318
+  ],
+  [
+   "through",
+   12.682
+  ],
+  [
+   "L",
+   13.49
+  ],
+  [
+   "P",
+   13.685
+  ],
+  [
+   "VOID",
+   13.906
+  ],
+  [
+   "our",
+   14.948
+  ],
+  [
+   "buffer",
+   15.117
   ],
   [
    "it",
-   18.398
+   15.625
   ],
   [
-   "builds",
-   18.516
+   "writes",
+   15.716
   ],
   [
-   "with",
-   18.867
+   "SIZE",
+   16.628
   ],
   [
-   "nothing",
-   19.049
+   "T",
+   17.109
   ],
   [
-   "added",
+   "a",
+   18.008
+  ],
+  [
+   "byte",
+   18.073
+  ],
+  [
+   "count",
+   18.372
+  ],
+  [
+   "as",
+   18.88
+  ],
+  [
+   "wide",
+   19.089
+  ],
+  [
+   "as",
    19.544
+  ],
+  [
+   "a",
+   19.635
+  ],
+  [
+   "pointer",
+   19.701
   ]
  ]
 }

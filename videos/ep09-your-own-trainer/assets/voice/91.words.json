@@ -1,226 +1,150 @@
 {
- "key": "bfcdc20f4475ac2ce1d93a40c3e7423c66ae6c92",
- "text": "Those two module flags, tested. A small program in the lab folder lists the game's modules from our sixty-four bit side. I pass it the game's process I D. Snap module alone: seven modules, and the game's thirty-two bit D L Ls, like S D L two, are missing. With snap module thirty-two added: ninety-five.",
+ "key": "b5430d7824dad5e8702e706c1c3fc12cb5253811",
+ "text": "Episode six's chain, read from the inside out. The static pointer gives the player. Player plus three six four gives the weapon. Weapon plus one four gives the magazine's address. And one more read there: twenty.",
  "words": [
   [
-   "Those",
-   0.091
+   "Episode",
+   0.078
   ],
   [
-   "two",
-   0.404
+   "six's",
+   0.677
   ],
   [
-   "module",
-   0.69
+   "chain",
+   1.198
   ],
   [
-   "flags",
-   1.107
-  ],
-  [
-   "tested",
-   1.823
-  ],
-  [
-   "A",
-   2.826
-  ],
-  [
-   "small",
-   2.904
-  ],
-  [
-   "program",
-   3.268
-  ],
-  [
-   "in",
-   3.828
-  ],
-  [
-   "the",
-   3.932
-  ],
-  [
-   "lab",
-   4.023
-  ],
-  [
-   "folder",
-   4.362
-  ],
-  [
-   "lists",
-   4.727
-  ],
-  [
-   "the",
-   5.065
-  ],
-  [
-   "game's",
-   5.182
-  ],
-  [
-   "modules",
-   5.508
+   "read",
+   2.135
   ],
   [
    "from",
-   6.094
+   2.383
   ],
   [
-   "our",
-   6.263
+   "the",
+   2.526
   ],
   [
-   "sixty-four",
-   6.406
+   "inside",
+   2.591
   ],
   [
-   "bit",
-   7.109
+   "out",
+   3.021
   ],
   [
-   "side",
-   7.279
+   "The",
+   3.737
   ],
   [
-   "I",
+   "static",
+   3.841
+  ],
+  [
+   "pointer",
+   4.284
+  ],
+  [
+   "gives",
+   4.74
+  ],
+  [
+   "the",
+   4.987
+  ],
+  [
+   "player",
+   5.078
+  ],
+  [
+   "Player",
+   5.964
+  ],
+  [
+   "plus",
+   6.276
+  ],
+  [
+   "three",
+   6.68
+  ],
+  [
+   "six",
+   7.005
+  ],
+  [
+   "four",
+   7.5
+  ],
+  [
+   "gives",
+   7.812
+  ],
+  [
+   "the",
+   8.034
+  ],
+  [
+   "weapon",
    8.138
   ],
   [
-   "pass",
-   8.268
+   "Weapon",
+   8.971
   ],
   [
-   "it",
-   8.776
+   "plus",
+   9.336
   ],
   [
-   "the",
-   8.841
+   "one",
+   9.896
   ],
   [
-   "game's",
-   8.919
+   "four",
+   10.247
   ],
   [
-   "process",
-   9.245
-  ],
-  [
-   "I",
-   9.714
-  ],
-  [
-   "D",
-   9.792
-  ],
-  [
-   "Snap",
-   10.326
-  ],
-  [
-   "module",
-   10.651
-  ],
-  [
-   "alone",
-   11.042
-  ],
-  [
-   "seven",
-   11.966
-  ],
-  [
-   "modules",
-   12.24
-  ],
-  [
-   "and",
-   12.852
+   "gives",
+   10.638
   ],
   [
    "the",
-   13.034
+   10.885
   ],
   [
-   "game's",
-   13.112
+   "magazine's",
+   10.99
   ],
   [
-   "thirty-two",
-   13.49
+   "address",
+   11.628
   ],
   [
-   "bit",
-   14.062
+   "And",
+   12.617
   ],
   [
-   "D",
-   14.284
+   "one",
+   12.826
   ],
   [
-   "L",
-   14.44
+   "more",
+   13.06
   ],
   [
-   "Ls",
-   14.648
+   "read",
+   13.32
   ],
   [
-   "like",
-   15.143
+   "there",
+   13.555
   ],
   [
-   "S",
-   15.508
-  ],
-  [
-   "D",
-   15.716
-  ],
-  [
-   "L",
-   15.859
-  ],
-  [
-   "two",
-   16.055
-  ],
-  [
-   "are",
-   16.81
-  ],
-  [
-   "missing",
-   16.966
-  ],
-  [
-   "With",
-   17.839
-  ],
-  [
-   "snap",
-   18.021
-  ],
-  [
-   "module",
-   18.451
-  ],
-  [
-   "thirty-two",
-   18.984
-  ],
-  [
-   "added",
-   19.635
-  ],
-  [
-   "ninety-five",
-   20.508
+   "twenty",
+   14.154
   ]
  ]
 }

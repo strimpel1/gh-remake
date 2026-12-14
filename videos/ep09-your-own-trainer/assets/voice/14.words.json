@@ -1,6 +1,6 @@
 {
- "key": "5bf58019f2d806621a7aad4b97e2b7b8bef0e2c0",
- "text": "Then one pointer to the player, outside every function: a global. A global lives inside target dot E X E itself, at the same offset from its start on every run. That makes it our static pointer.",
+ "key": "4c71d8fa7bf42c745fbf0f4c007cb1188993c958",
+ "text": "Then one pointer to the player, outside every function: a global. It starts as null P T R: C plus plus's pointer to nothing. A global lives inside target dot E X E, at the same offset on every run: our static pointer.",
  "words": [
   [
    "Then",
@@ -8,147 +8,171 @@
   ],
   [
    "one",
-   0.404
+   0.43
   ],
   [
    "pointer",
-   0.69
+   0.716
   ],
   [
    "to",
-   1.068
+   1.107
   ],
   [
    "the",
-   1.146
+   1.185
   ],
   [
    "player",
-   1.25
+   1.276
   ],
   [
    "outside",
-   2.266
+   2.318
   ],
   [
    "every",
-   2.943
+   2.982
   ],
   [
    "function",
-   3.216
+   3.268
   ],
   [
    "a",
-   3.802
-  ],
-  [
-   "global",
    3.854
   ],
   [
-   "A",
-   4.857
-  ],
-  [
    "global",
-   4.948
+   3.906
   ],
   [
-   "lives",
-   5.43
+   "It",
+   4.896
   ],
   [
-   "inside",
-   5.807
+   "starts",
+   5.013
   ],
   [
-   "target",
-   6.302
+   "as",
+   5.443
   ],
   [
-   "dot",
-   6.758
+   "null",
+   5.716
   ],
   [
-   "E",
-   7.005
+   "P",
+   5.964
   ],
   [
-   "X",
-   7.109
+   "T",
+   6.133
   ],
   [
-   "E",
-   7.396
+   "R",
+   6.497
   ],
   [
-   "itself",
-   7.461
+   "C",
+   7.07
   ],
   [
-   "at",
-   8.49
+   "plus",
+   7.331
   ],
   [
-   "the",
-   8.581
-  ],
-  [
-   "same",
-   8.685
-  ],
-  [
-   "offset",
-   9.102
-  ],
-  [
-   "from",
-   9.583
-  ],
-  [
-   "its",
-   9.74
-  ],
-  [
-   "start",
-   9.857
-  ],
-  [
-   "on",
-   10.208
-  ],
-  [
-   "every",
-   10.625
-  ],
-  [
-   "run",
-   10.964
-  ],
-  [
-   "That",
-   11.797
-  ],
-  [
-   "makes",
-   12.057
-  ],
-  [
-   "it",
-   12.357
-  ],
-  [
-   "our",
-   12.461
-  ],
-  [
-   "static",
-   12.63
+   "plus's",
+   7.643
   ],
   [
    "pointer",
-   13.112
+   8.216
+  ],
+  [
+   "to",
+   8.646
+  ],
+  [
+   "nothing",
+   8.75
+  ],
+  [
+   "A",
+   9.674
+  ],
+  [
+   "global",
+   9.766
+  ],
+  [
+   "lives",
+   10.234
+  ],
+  [
+   "inside",
+   10.586
+  ],
+  [
+   "target",
+   11.094
+  ],
+  [
+   "dot",
+   11.51
+  ],
+  [
+   "E",
+   11.758
+  ],
+  [
+   "X",
+   11.862
+  ],
+  [
+   "E",
+   12.227
+  ],
+  [
+   "at",
+   12.995
+  ],
+  [
+   "the",
+   13.099
+  ],
+  [
+   "same",
+   13.19
+  ],
+  [
+   "offset",
+   13.672
+  ],
+  [
+   "on",
+   14.284
+  ],
+  [
+   "every",
+   14.648
+  ],
+  [
+   "run",
+   14.961
+  ],
+  [
+   "our",
+   15.964
+  ],
+  [
+   "static",
+   16.146
+  ],
+  [
+   "pointer",
+   16.536
   ]
  ]
 }

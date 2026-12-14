@@ -1,170 +1,66 @@
 {
- "key": "f1d4018a502e1a59f4731628beb69bddc3fe01bc",
- "text": "Now the game. Its file is A C client dot E X E, the name in Task Manager's details; AssaultCube is only the window title. I change the argument, and run before the game is started. Not running: our own message.",
+ "key": "3ed8affa7a20a6576b6389a82eef89f253115c1b",
+ "text": "Run. The reader finds the same player address Target shows, and health ninety, ammo twenty-nine.",
  "words": [
   [
-   "Now",
-   0.091
+   "Run",
+   0.065
+  ],
+  [
+   "The",
+   1.003
+  ],
+  [
+   "reader",
+   1.081
+  ],
+  [
+   "finds",
+   1.419
   ],
   [
    "the",
-   0.443
+   1.784
   ],
   [
-   "game",
-   0.534
+   "same",
+   1.901
   ],
   [
-   "Its",
-   1.393
+   "player",
+   2.331
   ],
   [
-   "file",
-   1.589
+   "address",
+   2.799
   ],
   [
-   "is",
-   2.018
+   "Target",
+   3.19
   ],
   [
-   "A",
-   2.448
-  ],
-  [
-   "C",
-   2.643
-  ],
-  [
-   "client",
-   3.021
-  ],
-  [
-   "dot",
-   3.451
-  ],
-  [
-   "E",
-   3.984
-  ],
-  [
-   "X",
-   4.062
-  ],
-  [
-   "E",
-   4.518
-  ],
-  [
-   "the",
-   5.208
-  ],
-  [
-   "name",
-   5.299
-  ],
-  [
-   "in",
-   5.599
-  ],
-  [
-   "Task",
-   5.716
-  ],
-  [
-   "Manager's",
-   6.146
-  ],
-  [
-   "details",
-   6.641
-  ],
-  [
-   "AssaultCube",
-   7.734
-  ],
-  [
-   "is",
-   8.542
-  ],
-  [
-   "only",
-   8.867
-  ],
-  [
-   "the",
-   9.193
-  ],
-  [
-   "window",
-   9.336
-  ],
-  [
-   "title",
-   9.648
-  ],
-  [
-   "I",
-   10.573
-  ],
-  [
-   "change",
-   10.755
-  ],
-  [
-   "the",
-   11.211
-  ],
-  [
-   "argument",
-   11.328
+   "shows",
+   3.529
   ],
   [
    "and",
-   12.122
+   3.958
   ],
   [
-   "run",
-   12.422
+   "health",
+   4.076
   ],
   [
-   "before",
-   12.656
+   "ninety",
+   4.401
   ],
   [
-   "the",
-   12.956
+   "ammo",
+   5.156
   ],
   [
-   "game",
-   13.034
-  ],
-  [
-   "is",
-   13.281
-  ],
-  [
-   "started",
-   13.372
-  ],
-  [
-   "Not",
-   14.245
-  ],
-  [
-   "running",
-   14.609
-  ],
-  [
-   "our",
-   15.586
-  ],
-  [
-   "own",
-   15.768
-  ],
-  [
-   "message",
-   15.977
+   "twenty-nine",
+   5.56
   ]
  ]
 }

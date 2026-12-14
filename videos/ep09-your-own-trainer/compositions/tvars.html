@@ -34,14 +34,15 @@
 .s20-m { overflow-wrap: anywhere; }  </style>
   <div id="root" data-composition-id="tvars" data-width="1920" data-height="1080">
     <div id="s20-media" class="s20-media">
-      <div id="s20-v" class="s20-shot" style="left: 24px; top: 24px; width: 1540px; height: 954px"><video id="s20-v-v" class="clip" src="assets/v2/clips/tvars.mp4" muted playsinline data-start="0" data-duration="15.7" data-media-start="0" data-track-index="2" style="left: 0.0px; top: 0.0px; width: 1797.5px; height: 937.8px"></video></div>
+      <div id="s20-v" class="s20-shot" style="left: 24px; top: 24px; width: 1540px; height: 954px"><video id="s20-v-v" class="clip" src="assets/v2/clips/tvars.mp4" muted playsinline data-start="0" data-duration="17.7" data-media-start="0" data-track-index="2" style="left: 0.0px; top: 0.0px; width: 1797.5px; height: 937.8px"></video></div>
     </div>
-    <div id="s20-stage" class="clip s20-stage" data-start="0" data-duration="15.7">
+    <div id="s20-stage" class="clip s20-stage" data-start="0" data-duration="17.7">
       <div id="s20-sg" class="s20-tag" style="left: 1596px; top: 40px; font-size: 30px">TARGET</div>
       <div id="s20-sh" class="s20-h" style="left: 1596px; top: 118px; font-size: 42px; width: 300px">Three numbers</div>
       <div id="s20-s0" class="s20-m" style="left: 1596px; top: 360px; font-size: 28px; width: 300px">base, &amp;g_player, g_player</div>
-      <div id="s20-s1" class="s20-m" style="left: 1596px; top: 468px; font-size: 28px; width: 300px">uintptr_t: as wide as a pointer</div>
-      <div id="s20-s2" class="s20-m" style="left: 1596px; top: 576px; font-size: 28px; width: 300px">(uintptr_t)x: a cast</div>
+      <div id="s20-s1" class="s20-m" style="left: 1596px; top: 468px; font-size: 28px; width: 300px">&amp;: the address of</div>
+      <div id="s20-s2" class="s20-m" style="left: 1596px; top: 576px; font-size: 28px; width: 300px">uintptr_t: as wide as a pointer</div>
+      <div id="s20-s3" class="s20-m" style="left: 1596px; top: 684px; font-size: 28px; width: 300px">(uintptr_t)x: a cast</div>
     </div>
   </div>
   <script>
@@ -59,11 +60,12 @@
     blurIn("#s20-stage, #s20-media", 0, 0.25);
     blurIn("#s20-sg", 0.3);
     blurIn("#s20-sh", 0.6);
-    blurIn("#s20-s0", 0.53);
-    blurIn("#s20-s1", 9.1);
-    blurIn("#s20-s2", 7.02);
+    blurIn("#s20-s0", 0.54);
+    blurIn("#s20-s1", 4.65);
+    blurIn("#s20-s2", 11.18);
+    blurIn("#s20-s3", 8.99);
 
-    blurOut("#s20-stage, #s20-media", 15.4, 0.25);
+    blurOut("#s20-stage, #s20-media", 17.4, 0.25);
     window.__timelines["tvars"] = tl;
   </script>
 </template>

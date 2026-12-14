@@ -1,174 +1,202 @@
 {
- "key": "eb7a0e60fb319c3b330dde2f9e0d20bf76a542a7",
- "text": "That is episode six's chain, three pairs of brackets, read from the inside out. The static pointer gives the player. Player plus three six four gives the weapon. Weapon plus one four gives the magazine's address. And one more read there: twenty.",
+ "key": "7345883268fb2c8efc983b5b588266c0c7152283",
+ "text": "The fix: the game's pointers are four bytes, so the variables that hold them must be too. U int thirty-two T, for the player, the weapon and the magazine's address. And each print F gets percent X, for a four-byte number, instead of percent L L X, for eight.",
  "words": [
   [
-   "That",
-   0.091
+   "The",
+   0.104
   ],
   [
-   "is",
-   0.247
+   "fix",
+   0.195
   ],
   [
-   "episode",
-   0.404
+   "the",
+   0.924
   ],
   [
-   "six's",
-   0.938
+   "game's",
+   1.042
   ],
   [
-   "chain",
-   1.367
+   "pointers",
+   1.38
   ],
   [
-   "three",
-   2.201
+   "are",
+   1.836
   ],
   [
-   "pairs",
-   2.474
+   "four",
+   2.018
   ],
   [
-   "of",
-   2.786
+   "bytes",
+   2.266
   ],
   [
-   "brackets",
-   2.878
+   "so",
+   2.995
   ],
   [
-   "read",
-   3.854
+   "the",
+   3.164
   ],
   [
-   "from",
+   "variables",
+   3.281
+  ],
+  [
+   "that",
+   3.958
+  ],
+  [
+   "hold",
    4.115
   ],
   [
+   "them",
+   4.414
+  ],
+  [
+   "must",
+   4.622
+  ],
+  [
+   "be",
+   4.87
+  ],
+  [
+   "too",
+   5.0
+  ],
+  [
+   "U",
+   5.833
+  ],
+  [
+   "int",
+   6.081
+  ],
+  [
+   "thirty-two",
+   6.302
+  ],
+  [
+   "T",
+   6.797
+  ],
+  [
+   "for",
+   7.448
+  ],
+  [
    "the",
-   4.284
-  ],
-  [
-   "inside",
-   4.349
-  ],
-  [
-   "out",
-   4.779
-  ],
-  [
-   "The",
-   5.469
-  ],
-  [
-   "static",
-   5.586
-  ],
-  [
-   "pointer",
-   6.003
-  ],
-  [
-   "gives",
-   6.445
-  ],
-  [
-   "the",
-   6.693
+   7.565
   ],
   [
    "player",
-   6.784
-  ],
-  [
-   "Player",
-   7.656
-  ],
-  [
-   "plus",
-   7.969
-  ],
-  [
-   "three",
-   8.346
-  ],
-  [
-   "six",
-   8.646
-  ],
-  [
-   "four",
-   9.167
-  ],
-  [
-   "gives",
-   9.505
+   7.643
   ],
   [
    "the",
-   9.753
+   8.372
   ],
   [
    "weapon",
-   9.844
+   8.503
   ],
   [
-   "Weapon",
-   10.703
-  ],
-  [
-   "plus",
-   11.068
-  ],
-  [
-   "one",
-   11.497
-  ],
-  [
-   "four",
-   11.823
-  ],
-  [
-   "gives",
-   12.214
+   "and",
+   9.01
   ],
   [
    "the",
-   12.448
+   9.167
   ],
   [
    "magazine's",
-   12.539
+   9.245
   ],
   [
    "address",
-   13.19
+   9.883
   ],
   [
    "And",
-   14.206
+   10.924
   ],
   [
-   "one",
-   14.414
+   "each",
+   11.341
   ],
   [
-   "more",
-   14.635
+   "print",
+   11.589
   ],
   [
-   "read",
-   14.883
+   "F",
+   11.862
   ],
   [
-   "there",
-   15.117
+   "gets",
+   12.109
   ],
   [
-   "twenty",
-   15.898
+   "percent",
+   12.344
+  ],
+  [
+   "X",
+   12.747
+  ],
+  [
+   "for",
+   13.359
+  ],
+  [
+   "a",
+   13.49
+  ],
+  [
+   "four-byte",
+   13.542
+  ],
+  [
+   "number",
+   14.089
+  ],
+  [
+   "instead",
+   14.74
+  ],
+  [
+   "of",
+   15.221
+  ],
+  [
+   "percent",
+   15.352
+  ],
+  [
+   "L",
+   15.951
+  ],
+  [
+   "L",
+   16.263
+  ],
+  [
+   "X",
+   16.445
+  ],
+  [
+   "for",
+   17.07
+  ],
+  [
+   "eight",
+   17.37
   ]
  ]
 }

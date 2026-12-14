@@ -1,10 +1,10 @@
 {
- "key": "afe25e5d0e578eb51ee7ac00a7b9f15720ce9b85",
- "text": "The template's hello world goes: select all, delete. I zoomed the editor in for this video. Now, Target.",
+ "key": "c549c114989129ff4329709065200c9132ada794",
+ "text": "The template's hello world goes: select all, delete. Now, Target.",
  "words": [
   [
    "The",
-   0.104
+   0.091
   ],
   [
    "template's",
@@ -16,63 +16,31 @@
   ],
   [
    "world",
-   1.081
+   1.094
   ],
   [
    "goes",
-   1.393
+   1.419
   ],
   [
    "select",
-   2.279
+   2.318
   ],
   [
    "all",
-   2.747
+   2.826
   ],
   [
    "delete",
-   3.294
-  ],
-  [
-   "I",
-   4.245
-  ],
-  [
-   "zoomed",
-   4.44
-  ],
-  [
-   "the",
-   4.87
-  ],
-  [
-   "editor",
-   4.935
-  ],
-  [
-   "in",
-   5.43
-  ],
-  [
-   "for",
-   5.651
-  ],
-  [
-   "this",
-   5.755
-  ],
-  [
-   "video",
-   5.951
+   3.398
   ],
   [
    "Now",
-   6.836
+   4.31
   ],
   [
    "Target",
-   7.266
+   4.701
   ]
  ]
 }

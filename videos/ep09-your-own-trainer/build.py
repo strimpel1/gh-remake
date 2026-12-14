@@ -166,6 +166,8 @@ for j in sorted((RAW / "docs").glob("*.json")):
 
 # measured by hand on the still (dark pixels of the line): pe_syntax's crop ends above szExeFile, pe_dwsize starts with it
 RECTS["pe_dwsize"]["WCHAR     szExeFile[MAX_PATH];"] = [460, 95, 324, 27]
+RECTS["first_alias"]["ANSI"] = [1288, 257, 50, 30]
+RECTS["first_alias"]["or Unicode version"] = [444, 296, 188, 30]
 
 
 def docs(sid, pages):
@@ -206,12 +208,13 @@ class Code:
             out.append(esc(code) + (f'<span class="dimc">{esc(sep + cmt)}</span>' if sep else ""))
         return term(self.id, self.x, self.y, self.w, out, fs=self.fs, lh=self.lh)
 
-    def mark(self, id, i, word, pad=6):
+    def mark(self, id, i, word, pad=6, hpad=12):
+        """hpad: the box's 8 px border is drawn inside its width, so 12 px each side keeps the border off the glyphs."""
         c0 = self.lines[i].index(word)
         cw, rh = self.fs * 0.6, round(self.fs * self.lh)
         left, top = self.x + 8 + 34 + c0 * cw, self.y + 8 + 26 + i * rh
-        return (f'      <div id="{id}" class="{{p}}-mark" style="left: {left - pad:.0f}px; top: {top - pad + 2}px; '
-                f'width: {len(word) * cw + 2 * pad:.0f}px; height: {rh + 2 * pad - 4}px"></div>\n')
+        return (f'      <div id="{id}" class="{{p}}-mark" style="left: {left - hpad:.0f}px; top: {top - pad + 2}px; '
+                f'width: {len(word) * cw + 2 * hpad:.0f}px; height: {rh + 2 * pad - 4}px"></div>\n')
 
 
 # ------------------------------------------------------------------ scenes
@@ -295,7 +298,7 @@ add(C("vsbar", "vsbar", notes=("SETUP", "Two boxes", [("x64: a 64-bit program", 
       js=f"    blurIn('#@p-k1', {at('vsbar', 'x64')});\n    blurIn('#@p-k2', {at('vsbar', 'debug')});\n"))
 add(C("vschar", "vschar", notes=("SETUP", "Character set", [("Project > Properties", "project"), ("Advanced", "advanced"),
                                                            ("Character Set: Unicode", "unicode")])))
-add(C("vsclear", "vsclear", notes=("SETUP", "An empty file", [("Ctrl+A, Delete", "select"), ("editor zoom 150 %", "zoomed")])))
+add(C("vsclear", "vsclear", notes=("SETUP", "An empty file", [("Ctrl+A, Delete", "select"), ("editor zoom 150 %", "now")])))
 
 # ---- Target, typed
 add(C("tinc", "tinc", notes=("TARGET", "Headers", [("<cstdio>: printf", "print"), ("<cstdint>: uintptr_t, uint32_t", "fixed-size"),
@@ -310,8 +313,8 @@ for _i, (_n, _o, _w, _wd) in enumerate([("char name[16]", "+0", 720, "sixteen"),
     _x += _w
 add(Scene("toffsets", SAY["toffsets"], _b + txt("@p-x", 120, 800, "16 bytes of name: health starts at byte 16 = 0x10", "m", fs=44),
           _j + f"    blurIn('#@p-x', {at('toffsets', 'like')});\n"))
-add(C("tglobal", "tglobal", notes=("TARGET", "A global", [("outside every function", "outside"), ("lives inside target.exe", "inside"),
-                                                         ("same offset every run: a static pointer", "static")])))
+add(C("tglobal", "tglobal", notes=("TARGET", "A global", [("outside every function", "outside"), ("nullptr: points to nothing", "null"),
+                                                         ("lives inside target.exe", "inside"), ("same offset every run: a static pointer", "static")])))
 add(C("tmain", "tmain", notes=("TARGET", "main", [("new: on the heap", "heap"), ("{ }: fills the fields in order", "braces"),
                                                  ("g_player: its address", "remembers")])))
 add(docs("dgcpid", [("gcpid_syntax", None, [("Syntax", "syntax"), ("DWORD GetCurrentProcessId();", "returns")])]))
@@ -322,7 +325,7 @@ add(docs("dtypes", [("types_dword", None, [("A 32-bit unsigned integer. The rang
 add(docs("dgmh", [("gmh_param", None, [("HMODULE GetModuleHandleW(", "handle"),
                                        ("If this parameter is NULL, GetModuleHandle returns a handle to the file used to create the calling process (.exe file).", "null")]),
                   ("types_hmodule", "data", [("A handle to a module. This is the base address of the module in memory.", "base")])]))
-add(C("tvars", "tvars", notes=("TARGET", "Three numbers", [("base, &g_player, g_player", "three"), ("uintptr_t: as wide as a pointer", "unsigned"),
+add(C("tvars", "tvars", notes=("TARGET", "Three numbers", [("base, &g_player, g_player", "three"), ("&: the address of", "ampersand"), ("uintptr_t: as wide as a pointer", "unsigned"),
                                                           ("(uintptr_t)x: a cast", "cast")])))
 add(C("tprints", "tprints", notes=("TARGET", "printf", [("%lu: a DWORD", "percent"), ("%llX: 8 bytes, in hex", "hex"), ("\\n: end of line", "ends")])))
 add(C("tloop", "tloop", notes=("TARGET", "The loop", [("while (key != 'q')", "while"), ("%d: an int", "percent"),
@@ -398,7 +401,8 @@ _s.body += term("@p-q", 380, 700, 1440, ["Return value (further down the same pa
                                          "copied to the buffer or FALSE otherwise."], fs=34)
 _s.js += f'    blurIn("#@p-q", {at("dfirst", "true")});\n'
 add(_s)
-add(docs("daw", [("first_alias", None, [("The tlhelp32.h header defines Process32First as an alias", "alias")])]))
+add(docs("daw", [("first_alias", None, [("The tlhelp32.h header defines Process32First as an alias", "alias"), ("ANSI", "ansi"),
+                                        ("or Unicode version", "unicode")])]))
 add(C("rfind3", "rfind3", notes=("JOB 1 · FIND", "do ... while", [("the body runs once, then checks", "once"), ("names match: keep the ID", "match"),
                                                                   ("break: leave the loop", "break")])))
 add(docs("dwcsicmp", [("wcsicmp_req", None, [("<string.h> or <wchar.h>", "string")])]))
@@ -425,7 +429,8 @@ add(C("rrun1", "rrun1", "full"))
 
 # ---- job 2: open it
 add(docs("dopen", [("open_syntax", None, [("[in] DWORD dwDesiredAccess,", "access"), ("[in] BOOL  bInheritHandle,", "inherit"),
-                                          ("[in] DWORD dwProcessId", "process#3")])]))
+                                          ("[in] DWORD dwProcessId", "process#3")]),
+                   ("open_req", "bottom", [("processthreadsapi.h (include Windows.h on Windows Server 2003, Windows Vista, Windows 7, Windows Server 2008 Windows Server 2008 R2)", "threads"), ("Kernel32.lib", "kernel")])]))
 add(docs("daccess", [("access_vmread", None, [("Required to read memory in a process using ReadProcessMemory.", "required")])]))
 add(docs("dopenret", [("types_bool", None, [("A Boolean variable (should be TRUE or FALSE).", "own"), ("typedef int BOOL;", "int")]),
                       ("open_ret", "failure", [("If the function fails, the return value is NULL. To get extended error information, call GetLastError.", "null")])]))
@@ -437,19 +442,21 @@ add(docs("dfmt", [("fmt_syntax", None, [("[in] DWORD dwFlags,", "system"), ("[in
                                         ("[out] LPWSTR lpBuffer,", "buffer"), ("[in] DWORD nSize,", "characters")])]))
 add(C("rerrfn", "rerrfn", notes=("JOB 2 · OPEN", "print_error", [("const char*: a plain string", "name"), ("GetLastError() first", "first"),
                                                                  ("wchar_t text[256] = {}", "buffer")])))
-add(C("rerrfn2", "rerrfn2", notes=("JOB 2 · OPEN", "FormatMessageW", [("FLAG | FLAG: both flags", "bar"), ("%s %lu %ls", "percent")])))
+add(C("rerrfn2", "rerrfn2", notes=("JOB 2 · OPEN", "Format<wbr>MessageW", [("FLAG | FLAG: both flags", "bar"), ("%s %lu %ls", "percent"), ("no \\n: the message ends with one", "line")])))
 add(C("rrun2", "rrun2", "full"))
-_d, _r = doc_crop("open_system", "this function fails and the last error code is ERROR_ACCESS_DENIED", "@p-d", 120, 60, 1680,
-                  above=90, below=30, left=200, right=1420)
+# the whole sentence, down to "opening them", above the terminal (y 330); labelled with the page it comes from
+_d, _r = doc_crop("open_system", "this function fails and the last error code is ERROR_ACCESS_DENIED", "@p-d", 120, 60, 1300,
+                  above=50, below=50, left=400, right=1360)
 _r1 = RECTS["open_system"]["If the specified process is the System process"]
 prep("rsystem", [("rsystem", 0.0, None)], "rsystem", anchors=[(c_of("rsystem", "run"), at("rsystem", "system") - 0.3)])
 _v = vshot("rsystem", "term")
 add(Scene("rsystem", SAY["rsystem"], txt("@p-t", 120, 120, "A failure, on purpose: reader.exe System", "h", fs=64)
-          + _d.html() + _d.mark("@p-m1", *_r1) + _d.mark("@p-m2", *_r),
+          + _d.html() + _d.mark("@p-m1", *_r1) + _d.mark("@p-m2", *_r) + tag("@p-g", 1460, 90, "OpenProcess page", 30),
           f"""
     blurIn("#@p-t", 0.3);
     blurOut("#@p-t", {at('rsystem', 'page') - 0.3});
     blurIn("#@p-d", {at('rsystem', 'page')}, 0.3);
+    blurIn("#@p-g", {at('rsystem', 'page')}, 0.3);
     blurIn("#@p-m1", {at('rsystem', 'system#2')});
     blurIn("#@p-m2", {at('rsystem', 'opened')});
 """, media=lambda dur, s=_v: s.video(0, dur), early=False))
@@ -461,14 +468,17 @@ add(docs("dsnap32", [("snap_mod32", None, [("TH32CS_SNAPMODULE32#2", "adds")])])
 add(C("rmod1", "rmod1", flt=(NOTERM,), notes=("JOB 3 · BASE", "module_base", [("returns a uintptr_t", "returns"), ("SNAPMODULE | SNAPMODULE32", "flags"),
                                                                ("|: bitwise or", "bitwise"), ("2nd argument: the pid", "second")])))
 add(C("rmod1b", "rmod1b", flt=(NOTERM,), notes=("JOB 3 · BASE", "The entry", [("MODULEENTRY32W me = {}", "zero"), ("me.dwSize = sizeof(me)", "size")])))
+add(docs("dmfirst", [("mfirst_syntax", None, [("BOOL Module32FirstW(", "module"), ("[in, out] LPMODULEENTRY32W lpme", "out")]),
+                     ("mfirst_ret", "return", [("Returns TRUE if the first entry of the module list has been copied to the buffer or FALSE otherwise.", "true")]),
+                     ("mfirst_req", "requirements", [("tlhelp32.h", "help"), ("Kernel32.lib", "kernel")])]))
 add(C("rmod2", "rmod2", flt=(NOTERM,), notes=("JOB 3 · BASE", "The same shape", [("Module32FirstW / NextW", "first"), ("szModule == name?", "compare"),
                                                                   ("keep modBaseAddr", "keep")])))
-_c = Code(120, 330, 1680, ["BYTE* modBaseAddr;                  // from the snapshot",
+_c = Code(120, 330, 1680, ["BYTE* modBaseAddr;" + " " * 18 + "// from the snapshot",
                            "",
-                           "*me.modBaseAddr                     // never: those bytes are in the other process",
-                           "base = (uintptr_t)me.modBaseAddr;   // to us, just a number"], fs=36)
+                           "*me.modBaseAddr                     // never: they are in the other process",
+                           "base = (uintptr_t)me.modBaseAddr;   // to us, just a number"], fs=34)
 add(Scene("ccast", SAY["ccast"], txt("@p-t", 120, 110, "An address in another process", "h", fs=84) + _c.html()
-          + _c.mark("@p-k0", 0, "BYTE*") + _c.mark("@p-k1", 2, "*me.modBaseAddr") + _c.mark("@p-k2", 3, "(uintptr_t)"),
+          + _c.mark("@p-k0", 0, "BYTE*") + _c.mark("@p-k1", 2, "*me.modBaseAddr") + _c.mark("@p-k2", 3, "(uintptr_t)me.modBaseAddr;"),
           f"""
     blurIn("#@p-t", 0.3);
     blurIn("#@p-o", 0.6);
@@ -479,13 +489,29 @@ add(Scene("ccast", SAY["ccast"], txt("@p-t", 120, 110, "An address in another pr
 add(clip_scene("rrun3", "rrun3c", [("rmain3", 1.0, 7.3, NOTERM), ("rrun3", 0.8, None)], "full",
                anchors=[(c_of("rrun3", "console", 6.3 - 0.8), at("rrun3", "loaded") - 0.3)]))
 
+# ---- the Requirements rows of the other functions we called (each crop is the Header and Library rows of that page)
+_b = txt("@p-t", 120, 70, "Requirements, page by page", "h", fs=72)
+_j = "    blurIn('#@p-t', 0.3);\n"
+for _i, (_n, _f, _hdr, _w) in enumerate([("gmh_req", "GetModuleHandleW", "libloaderapi.h (include Windows.h)", "module"),
+                                          ("gle_req", "GetLastError", "errhandlingapi.h (include Windows.h)", "last"),
+                                          ("fmt_req", "FormatMessageW", "winbase.h (include Windows.h)", "format"),
+                                          ("pnext_req", "Process32NextW", "tlhelp32.h", "process"),
+                                          ("mnext_req", "Module32NextW", "tlhelp32.h", "module#2")]):
+    _rh, _rl = RECTS[_n][_hdr], RECTS[_n]["Kernel32.lib"]
+    _y = 186 + _i * 160
+    _d = Shot(f"@p-d{_i}", DOCS / f"{_n}.png", 560, _y, 1000, crop=(440, _rh[1] - 14, 800, _rl[1] + _rl[3] - _rh[1] + 28))
+    _b += txt(f"@p-f{_i}", 120, _y + 46, _f, "m", fs=38) + _d.html() + _d.mark(f"@p-h{_i}", *_rh, pad=6) + _d.mark(f"@p-k{_i}", *_rl, pad=6)
+    _j += (f"    blurIn('#@p-f{_i}', {0.6 + 0.12 * _i:.2f});\n    blurIn('#@p-d{_i}', {0.6 + 0.12 * _i:.2f});\n"
+           f"    blurIn('#@p-h{_i}', {at('dreqs', _w)});\n    blurIn('#@p-k{_i}', {at('dreqs', 'every') + 0.1 * _i:.2f});\n")
+add(Scene("dreqs", SAY["dreqs"], _b, _j))
+
 # ---- job 4: read
 add(docs("drpm", [("rpm_syntax", None, [("[in]  LPCVOID lpBaseAddress,", "address"), ("[out] LPVOID  lpBuffer,", "buffer"),
                                         ("[in]  SIZE_T  nSize,", "bytes"), ("[out] SIZE_T  *lpNumberOfBytesRead", "out")])]))
 _b, _j = txt("@p-t", 120, 80, "The names spell it out", "h", fs=80), "    blurIn('#@p-t', 0.3);\n"
 for _i, (_l, _m, _w, _cls) in enumerate([("LP", "long pointer", "long", "on"), ("C", "constant", "constant", ""), ("VOID", "any type", "void", "soft")]):
     _b += card(f"@p-c{_i}", 120 + _i * 560, 220, 520, 120, _l, 64, _cls) + txt(f"@p-l{_i}", 140 + _i * 560, 360, _m, "m", fs=40)
-    _j += f"    land('#@p-c{_i}', {at('clp', _w)});\n    blurIn('#@p-l{_i}', {at('clp', _w)});\n"
+    _j += f"    land('#@p-c{_i}', {0.5 + 0.2 * _i:.1f});\n    blurIn('#@p-l{_i}', {at('clp', _w)});\n"
 for _i, (_n, _ph, _w) in enumerate([("types_lpcvoid", "A pointer to a constant of any type.", "reads"),
                                     ("types_lpvoid", "A pointer to any type.", "buffer"),
                                     ("types_sizet", "The maximum number of bytes to which a pointer can point. Use for a count that must span the full range of a pointer.", "count")]):
@@ -509,9 +535,11 @@ add(Scene("donecore", SAY["donecore"], txt("@p-t", 120, 110, "Is ReadProcessMemo
     blurIn("#@p-m1", 0.8);
     blurIn("#@p-m2", {at('donecore', 'last')});
 """, media=lambda dur, s=_v: s.video(0, dur), early=False))
-add(C("rread", "rread", notes=("JOB 4 · READ", "read()", [("handle, address, out, size", "handle"), ("(LPCVOID)address", "cast"),
-                                                         ("nullptr: no count", "null"), ("fails: print, return false", "failure")])))
-add(C("rplayer", "rplayer", notes=("JOB 4 · READ", "The player", [("target.exe + 0x1E4D0", "offset"), ("8 bytes: uintptr_t", "eight")])))
+add(C("rread", "rread", notes=("JOB 4 · READ", "read()", [("handle, address, out, size", "handle"), ("bool: C++'s true/false, not BOOL", "bool"),
+                                                         ("void*: a pointer to anything", "void"), ("(LPCVOID)address", "cast"),
+                                                         ("fails: print, return false", "failure")])))
+add(C("rplayer", "rplayer", notes=("JOB 4 · READ", "The player", [("target.exe + 0x1E4D0", "offset"), ("0x: a hex number", "zero"), ("8 bytes: uintptr_t", "eight"),
+                                                                  ("&player: its address", "ampersand"), ("!: not", "exclamation")])))
 add(C("rloop", "rloop", notes=("JOB 4 · READ", "The loop", [("-1: the first pass prints", "minus"), ("for (;;): forever", "forever"),
                                                            ("player + 0x10, + 0x14", "health"), ("a read failed: break", "break")])))
 add(C("rloop2", "rloop2", notes=("JOB 4 · READ", "Print on change", [("remember the new values", "remember"), ("Sleep(100): 10 reads a second", "sleep"),
@@ -534,7 +562,7 @@ add(Scene("gcode", SAY["gcode"], _g.html() + _b, _j + f"""
     blurOut("#@p-g", {at('gcode', 'static') - 0.5}, 0.3);
 """, media=lambda dur, s=_v: s.video(0, dur), early=False))
 add(C("gchainw", "gchainw", notes=("THE GAME", "Two more reads", [("player + 0x364: the weapon", "weapon"), ("weapon + 0x14: the magazine", "magazine"),
-                                                                  ("uintptr_t, left as it was", "leave")])))
+                                                                  ("uintptr_t, left as it was", "leave"), ("watch what happens", "watch")])))
 add(C("gcode2", "gcode2", notes=("THE GAME", "The loop", [("health: player + 0xEC", "health"), ("ammo: read at mag_at", "ammo")])))
 add(C("gmistake", "gmistake", "full", anchors=[(c_of("gmistake", "console"), at("gmistake", "player") - 0.5)]))
 _b, _j = txt("@p-t", 120, 80, "Eight bytes read: four were the pointer", "h", fs=72), "    blurIn('#@p-t', 0.3);\n"
@@ -547,10 +575,10 @@ for _ri, (_lab, _bs, _val, _w0, _w1) in enumerate([
         _b += card(f"@p-b{_ri}{_k}", 520 + _k * 150 + (40 if _k >= 4 else 0), _y, 130, 120, _by, 52, "on" if _k < 4 else "soft")
     _b += txt(f"@p-v{_ri}", 520, _y + 150, f"as one 8-byte uintptr_t: {_val}", "m", fs=44, color=ACC)
     _sel = ", ".join(f"#@p-b{_ri}{_k}" for _k in range(8))
-    _j += (f"    blurIn('#@p-r{_ri}', {at('gglued', _w0)});\n    each('{_sel}', {at('gglued', _w0)}, 0.06);\n"
+    _j += (f"    blurIn('#@p-r{_ri}', {0.5 + 0.4 * _ri:.1f});\n    each('{_sel}', {0.5 + 0.4 * _ri:.1f}, 0.06);\n"
            f"    blurIn('#@p-v{_ri}', {at('gglued', _w1)});\n")
 add(Scene("gglued", SAY["gglued"], _b + txt("@p-x", 520, 960, "orange: the pointer      green: the four bytes after it", "m", fs=30), _j
-          + f"    blurIn('#@p-x', {at('gglued', 'after')});\n"))
+          + "    blurIn('#@p-x', 1.4);\n"))
 add(C("gfix", "gfix", notes=("THE GAME", "The fix", [("uint32_t: 4 bytes", "four"), ("player, weapon, mag_at", "player"),
                                                      ("%X instead of %llX", "percent")])))
 add(C("gfixed", "gfixed", "game", mask=False, anchors=[(c_of("gfixed", "console"), at("gfixed", "player") - 0.5)],
@@ -580,7 +608,7 @@ _b = txt("@p-t", 120, 60, "How to do it yourself", "h", fs=80)
 for _i, (_t, _w) in enumerate(_items):
     _b += card(f"@p-c{_i}", 120, 190 + _i * 112, 1680, 92, f"{_i + 1}. {esc(_t)}", 40, "on" if _i == 6 else "")
 add(Scene("recap", SAY["recap"], _b, "    blurIn('#@p-t', 0.3);\n" + "".join(
-    f"    land('#@p-c{_i}', {at('recap', _w)});\n" for _i, (_t, _w) in enumerate(_items)),
+    f"    land('#@p-c{_i}', {min(at('recap', _w), 0.8) if _i == 0 else at('recap', _w)});\n" for _i, (_t, _w) in enumerate(_items)),
     css=".@p-card { text-align: left; padding-left: 40px; }"))
 add(Scene("practice", SAY["practice"],
           txt("@p-t", 120, 70, "Practice, three levels", "h", fs=80)

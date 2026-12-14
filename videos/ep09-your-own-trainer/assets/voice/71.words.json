@@ -1,218 +1,194 @@
 {
- "key": "5ca4e5eaedf0307b0a3d2010e9fe28076e21050a",
- "text": "The type names spell out what they are. L P: long pointer, an old name for a plain pointer. C: constant. VOID: any type. So L P C VOID: a pointer the function only reads through. L P VOID: our buffer, it writes. SIZE T: a byte count as wide as a pointer.",
+ "key": "c9639838702b1f55599ade4379e55551abd634ff",
+ "text": "The other functions we called, each on its own page. Get Module Handle W, Get Last Error, Format Message W: three headers, all included by Windows dot H. Process and Module thirty-two Next W: T L help thirty-two dot H. And every one: kernel thirty-two dot lib.",
  "words": [
   [
    "The",
-   0.091
+   0.078
   ],
   [
-   "type",
-   0.182
+   "other",
+   0.26
   ],
   [
-   "names",
+   "functions",
    0.521
   ],
   [
-   "spell",
-   0.833
+   "we",
+   1.042
   ],
   [
-   "out",
-   1.198
+   "called",
+   1.172
   ],
   [
-   "what",
-   1.393
+   "each",
+   1.94
   ],
   [
-   "they",
-   1.536
+   "on",
+   2.227
   ],
   [
-   "are",
-   1.693
+   "its",
+   2.383
   ],
   [
-   "L",
-   2.409
+   "own",
+   2.526
   ],
   [
-   "P",
-   2.578
+   "page",
+   2.773
   ],
   [
-   "long",
-   3.568
+   "Get",
+   3.789
   ],
   [
-   "pointer",
-   3.867
+   "Module",
+   3.984
   ],
   [
-   "an",
-   4.596
+   "Handle",
+   4.505
   ],
   [
-   "old",
+   "W",
    4.818
   ],
   [
-   "name",
-   5.039
+   "Get",
+   5.677
   ],
   [
-   "for",
-   5.339
+   "Last",
+   5.859
   ],
   [
-   "a",
-   5.482
+   "Error",
+   6.211
   ],
   [
-   "plain",
-   5.534
+   "Format",
+   6.966
   ],
   [
-   "pointer",
-   5.82
+   "Message",
+   7.435
   ],
   [
-   "C",
-   6.732
+   "W",
+   7.878
   ],
   [
-   "constant",
-   7.747
+   "three",
+   8.854
   ],
   [
-   "VOID",
-   8.737
+   "headers",
+   9.089
   ],
   [
-   "any",
-   9.518
+   "all",
+   10.026
   ],
   [
-   "type",
-   9.714
+   "included",
+   10.247
   ],
   [
-   "So",
-   10.612
+   "by",
+   10.677
   ],
   [
-   "L",
-   11.016
+   "Windows",
+   10.859
   ],
   [
-   "P",
-   11.263
+   "dot",
+   11.367
   ],
   [
-   "C",
-   11.497
+   "H",
+   11.719
   ],
   [
-   "VOID",
-   11.745
+   "Process",
+   12.357
   ],
   [
-   "a",
-   12.656
+   "and",
+   12.917
   ],
   [
-   "pointer",
-   12.721
+   "Module",
+   13.151
   ],
   [
-   "the",
-   13.099
+   "thirty-two",
+   13.646
   ],
   [
-   "function",
-   13.203
+   "Next",
+   14.193
   ],
   [
-   "only",
-   13.802
-  ],
-  [
-   "reads",
-   14.115
-  ],
-  [
-   "through",
-   14.492
-  ],
-  [
-   "L",
-   15.312
-  ],
-  [
-   "P",
-   15.508
-  ],
-  [
-   "VOID",
-   15.716
-  ],
-  [
-   "our",
-   16.81
-  ],
-  [
-   "buffer",
-   17.005
-  ],
-  [
-   "it",
-   17.5
-  ],
-  [
-   "writes",
-   17.604
-  ],
-  [
-   "SIZE",
-   18.516
+   "W",
+   14.479
   ],
   [
    "T",
-   18.971
+   15.404
   ],
   [
-   "a",
-   19.844
+   "L",
+   15.625
   ],
   [
-   "byte",
-   19.935
+   "help",
+   15.872
   ],
   [
-   "count",
-   20.221
+   "thirty-two",
+   16.133
   ],
   [
-   "as",
-   20.664
+   "dot",
+   16.875
   ],
   [
-   "wide",
-   20.924
+   "H",
+   17.044
   ],
   [
-   "as",
-   21.393
+   "And",
+   17.878
   ],
   [
-   "a",
-   21.484
+   "every",
+   18.164
   ],
   [
-   "pointer",
-   21.536
+   "one",
+   18.438
+  ],
+  [
+   "kernel",
+   19.349
+  ],
+  [
+   "thirty-two",
+   19.674
+  ],
+  [
+   "dot",
+   20.339
+  ],
+  [
+   "lib",
+   20.482
   ]
  ]
 }

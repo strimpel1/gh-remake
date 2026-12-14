@@ -1,150 +1,202 @@
 {
- "key": "f3bf65d23027fa755f047fd33d172377cbbb11a7",
- "text": "Now the player. Target printed where g player lives: target dot E X E plus an offset. Read eight bytes there into a U int pointer T: Target is sixty-four bit, and so are its pointers.",
+ "key": "d4e05d37fa78847a22f24a91b8bc644aad4d70dd",
+ "text": "Do we add one core dot lib? Dumpbin lists what a library contains: kernel thirty-two dot lib has Read Process Memory too, and every project already links it. The last row of the table names the D L L where the function lives: kernel thirty-two dot D L L.",
  "words": [
   [
-   "Now",
+   "Do",
    0.091
   ],
   [
-   "the",
-   0.352
+   "we",
+   0.221
   ],
   [
-   "player",
-   0.456
+   "add",
+   0.417
   ],
   [
-   "Target",
-   1.38
+   "one",
+   0.703
   ],
   [
-   "printed",
-   1.745
-  ],
-  [
-   "where",
-   2.214
-  ],
-  [
-   "g",
-   2.487
-  ],
-  [
-   "player",
-   2.773
-  ],
-  [
-   "lives",
-   3.138
-  ],
-  [
-   "target",
-   4.036
+   "core",
+   0.924
   ],
   [
    "dot",
-   4.414
+   1.172
   ],
   [
-   "E",
-   5.104
+   "lib",
+   1.302
   ],
   [
-   "X",
-   5.208
+   "Dumpbin",
+   2.044
   ],
   [
-   "E",
-   5.716
+   "lists",
+   2.409
   ],
   [
-   "plus",
-   5.82
-  ],
-  [
-   "an",
-   6.159
-  ],
-  [
-   "offset",
-   6.237
-  ],
-  [
-   "Read",
-   7.201
-  ],
-  [
-   "eight",
-   7.63
-  ],
-  [
-   "bytes",
-   7.865
-  ],
-  [
-   "there",
-   8.242
-  ],
-  [
-   "into",
-   8.424
+   "what",
+   2.76
   ],
   [
    "a",
-   8.789
+   2.891
   ],
   [
-   "U",
-   8.997
+   "library",
+   2.956
   ],
   [
-   "int",
-   9.206
+   "contains",
+   3.477
   ],
   [
-   "pointer",
-   9.401
+   "kernel",
+   4.557
   ],
   [
-   "T",
-   9.714
+   "thirty-two",
+   4.844
   ],
   [
-   "Target",
-   10.586
+   "dot",
+   5.469
   ],
   [
-   "is",
-   10.964
+   "lib",
+   5.599
   ],
   [
-   "sixty-four",
-   11.107
+   "has",
+   5.859
   ],
   [
-   "bit",
-   11.693
+   "Read",
+   6.081
+  ],
+  [
+   "Process",
+   6.302
+  ],
+  [
+   "Memory",
+   6.797
+  ],
+  [
+   "too",
+   7.135
   ],
   [
    "and",
-   12.201
+   7.76
   ],
   [
-   "so",
-   12.396
+   "every",
+   8.112
   ],
   [
-   "are",
-   12.63
+   "project",
+   8.372
   ],
   [
-   "its",
-   12.747
+   "already",
+   8.906
   ],
   [
-   "pointers",
-   12.865
+   "links",
+   9.258
+  ],
+  [
+   "it",
+   9.518
+  ],
+  [
+   "The",
+   10.182
+  ],
+  [
+   "last",
+   10.273
+  ],
+  [
+   "row",
+   10.677
+  ],
+  [
+   "of",
+   10.964
+  ],
+  [
+   "the",
+   11.068
+  ],
+  [
+   "table",
+   11.146
+  ],
+  [
+   "names",
+   11.51
+  ],
+  [
+   "the",
+   11.836
+  ],
+  [
+   "D",
+   11.979
+  ],
+  [
+   "L",
+   12.227
+  ],
+  [
+   "L",
+   12.5
+  ],
+  [
+   "where",
+   12.904
+  ],
+  [
+   "the",
+   13.073
+  ],
+  [
+   "function",
+   13.177
+  ],
+  [
+   "lives",
+   13.659
+  ],
+  [
+   "kernel",
+   14.544
+  ],
+  [
+   "thirty-two",
+   14.883
+  ],
+  [
+   "dot",
+   15.56
+  ],
+  [
+   "D",
+   15.964
+  ],
+  [
+   "L",
+   16.172
+  ],
+  [
+   "L",
+   16.38
   ]
  ]
 }

@@ -33,11 +33,14 @@
     .s53-media { position: absolute; inset: 0; }
   </style>
   <div id="root" data-composition-id="dopen" data-width="1920" data-height="1080">
-    <div id="s53-stage" class="clip s53-stage" data-start="0" data-duration="15.2">
+    <div id="s53-stage" class="clip s53-stage" data-start="0" data-duration="23.2">
       <div id="s53-d0" class="s53-shot" style="left: 40px; top: 16px; width: 1840px; height: 969px"><img src="assets/v2/docs/open_syntax.png" style="left: 0.0px; top: 0.0px; width: 1824.0px; height: 953.1px"></div>
       <div id="s53-m00" class="s53-mark" style="left: 504px; top: 719px; width: 304px; height: 35px"></div>
       <div id="s53-m01" class="s53-mark" style="left: 504px; top: 745px; width: 293px; height: 35px"></div>
       <div id="s53-m02" class="s53-mark" style="left: 504px; top: 772px; width: 250px; height: 35px"></div>
+      <div id="s53-d1" class="s53-shot" style="left: 40px; top: 16px; width: 1840px; height: 969px"><img src="assets/v2/docs/open_req.png" style="left: 0.0px; top: 0.0px; width: 1824.0px; height: 953.1px"></div>
+      <div id="s53-m10" class="s53-mark" style="left: 715px; top: 543px; width: 624px; height: 104px"></div>
+      <div id="s53-m11" class="s53-mark" style="left: 715px; top: 663px; width: 120px; height: 41px"></div>
     </div>
   </div>
   <script>
@@ -53,12 +56,15 @@
       tl.fromTo(sel, { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: d, ease: "power2.out" }, t);
     const dim = (sel, t, to = 0.3) => tl.to(sel, { opacity: to, duration: 0.3, ease: "power2.inOut" }, t);
     blurIn("#s53-stage", 0, 0.25);
-    blurIn("#s53-m00", 6.58);
-    blurIn("#s53-m01", 9.38);
+    blurIn("#s53-m00", 6.34);
+    blurIn("#s53-m01", 9.21);
     blurIn("#s53-m02", 10.88);
-    tl.fromTo("#s53-stage", {scale: 1}, {scale: 1.03, duration: 15.2, ease: "none"}, 0);
+    blurIn("#s53-d1", 12.52, 0.3);
+    blurIn("#s53-m10", 15.91);
+    blurIn("#s53-m11", 20.82);
+    tl.fromTo("#s53-stage", {scale: 1}, {scale: 1.03, duration: 23.2, ease: "none"}, 0);
 
-    blurOut("#s53-stage", 14.9, 0.25);
+    blurOut("#s53-stage", 22.9, 0.25);
     window.__timelines["dopen"] = tl;
   </script>
 </template>

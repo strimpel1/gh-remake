@@ -1,178 +1,114 @@
 {
- "key": "6b943ad8f8c1fcc1fb0e7a9232083f79b082203f",
- "text": "Job four: Read Process Memory. The process handle, with process V M read. The address to read, in their process. A buffer, in ours. How many bytes. And an out parameter for how many were read: if it is NULL, it is ignored.",
+ "key": "05548046bdddee7eeb9befc0b8c588585e3b874f",
+ "text": "In W main, get the base and print it. Run. Target dot E X E is loaded at the same base Target printed with Get Module Handle.",
  "words": [
   [
-   "Job",
-   0.091
+   "In",
+   0.052
   ],
   [
-   "four",
-   0.352
+   "W",
+   0.156
   ],
   [
-   "Read",
-   1.289
+   "main",
+   0.482
   ],
   [
-   "Process",
-   1.562
+   "get",
+   0.807
   ],
   [
-   "Memory",
-   2.083
+   "the",
+   0.977
   ],
   [
-   "The",
-   2.969
+   "base",
+   1.094
   ],
   [
-   "process",
-   3.034
+   "and",
+   1.497
   ],
   [
-   "handle",
-   3.529
+   "print",
+   1.654
+  ],
+  [
+   "it",
+   1.94
+  ],
+  [
+   "Run",
+   2.526
+  ],
+  [
+   "Target",
+   3.451
+  ],
+  [
+   "dot",
+   3.854
+  ],
+  [
+   "E",
+   4.388
+  ],
+  [
+   "X",
+   4.531
+  ],
+  [
+   "E",
+   5.0
+  ],
+  [
+   "is",
+   5.117
+  ],
+  [
+   "loaded",
+   5.234
+  ],
+  [
+   "at",
+   5.703
+  ],
+  [
+   "the",
+   5.833
+  ],
+  [
+   "same",
+   5.938
+  ],
+  [
+   "base",
+   6.406
+  ],
+  [
+   "Target",
+   6.745
+  ],
+  [
+   "printed",
+   7.122
   ],
   [
    "with",
-   4.115
+   7.747
   ],
   [
-   "process",
-   4.323
+   "Get",
+   7.904
   ],
   [
-   "V",
-   4.909
+   "Module",
+   8.112
   ],
   [
-   "M",
-   5.195
-  ],
-  [
-   "read",
-   5.456
-  ],
-  [
-   "The",
-   6.276
-  ],
-  [
-   "address",
-   6.432
-  ],
-  [
-   "to",
-   6.953
-  ],
-  [
-   "read",
-   7.096
-  ],
-  [
-   "in",
-   7.734
-  ],
-  [
-   "their",
-   7.852
-  ],
-  [
-   "process",
-   8.008
-  ],
-  [
-   "A",
-   9.115
-  ],
-  [
-   "buffer",
-   9.245
-  ],
-  [
-   "in",
-   9.844
-  ],
-  [
-   "ours",
-   10.013
-  ],
-  [
-   "How",
-   10.964
-  ],
-  [
-   "many",
-   11.211
-  ],
-  [
-   "bytes",
-   11.536
-  ],
-  [
-   "And",
-   12.526
-  ],
-  [
-   "an",
-   12.904
-  ],
-  [
-   "out",
-   13.008
-  ],
-  [
-   "parameter",
-   13.177
-  ],
-  [
-   "for",
-   13.724
-  ],
-  [
-   "how",
-   13.867
-  ],
-  [
-   "many",
-   14.128
-  ],
-  [
-   "were",
-   14.427
-  ],
-  [
-   "read",
-   14.635
-  ],
-  [
-   "if",
-   15.56
-  ],
-  [
-   "it",
-   15.69
-  ],
-  [
-   "is",
-   15.768
-  ],
-  [
-   "NULL",
-   15.911
-  ],
-  [
-   "it",
-   16.797
-  ],
-  [
-   "is",
-   16.901
-  ],
-  [
-   "ignored",
-   17.018
+   "Handle",
+   8.594
   ]
  ]
 }

@@ -1,142 +1,230 @@
 {
- "key": "e973bcca703661912ae19007191cd73f5ad6a083",
- "text": "Next time, the reader learns to write: Write Process Memory, and the rights it needs. One question before you go: which docs page confused you most? Tell me in the comments. See you there.",
+ "key": "c82d87e3a13c432ea29127b2fd93d35d44b4b08d",
+ "text": "So, how to do this yourself. Search what you want to do, and find the function. Read the syntax: what goes in, what comes out. Read the return value: what failure looks like. Include the header, check the library, set D W size, ask Get Last Error. And size your variables like their pointers, not yours.",
  "words": [
   [
-   "Next",
-   0.078
+   "So",
+   0.104
   ],
   [
-   "time",
-   0.391
-  ],
-  [
-   "the",
-   1.016
-  ],
-  [
-   "reader",
-   1.133
-  ],
-  [
-   "learns",
-   1.471
+   "how",
+   0.677
   ],
   [
    "to",
-   1.81
+   0.807
   ],
   [
-   "write",
-   1.927
+   "do",
+   0.885
   ],
   [
-   "Write",
-   2.826
+   "this",
+   1.081
   ],
   [
-   "Process",
+   "yourself",
+   1.276
+  ],
+  [
+   "Search",
+   2.24
+  ],
+  [
+   "what",
+   2.656
+  ],
+  [
+   "you",
+   2.773
+  ],
+  [
+   "want",
+   2.852
+  ],
+  [
+   "to",
    3.021
   ],
   [
-   "Memory",
-   3.503
+   "do",
+   3.086
   ],
   [
    "and",
-   4.023
+   3.633
+  ],
+  [
+   "find",
+   3.88
   ],
   [
    "the",
-   4.18
+   4.206
   ],
   [
-   "rights",
-   4.284
+   "function",
+   4.271
   ],
   [
-   "it",
-   4.609
+   "Read",
+   5.234
   ],
   [
-   "needs",
-   4.701
+   "the",
+   5.521
   ],
   [
-   "One",
-   5.703
+   "syntax",
+   5.599
   ],
   [
-   "question",
-   5.924
+   "what",
+   6.589
   ],
   [
-   "before",
-   6.328
-  ],
-  [
-   "you",
-   6.641
-  ],
-  [
-   "go",
-   6.745
-  ],
-  [
-   "which",
-   7.604
-  ],
-  [
-   "docs",
-   7.826
-  ],
-  [
-   "page",
-   8.164
-  ],
-  [
-   "confused",
-   8.529
-  ],
-  [
-   "you",
-   9.023
-  ],
-  [
-   "most",
-   9.115
-  ],
-  [
-   "Tell",
-   10.091
-  ],
-  [
-   "me",
-   10.339
+   "goes",
+   6.797
   ],
   [
    "in",
-   10.508
+   7.07
+  ],
+  [
+   "what",
+   7.266
+  ],
+  [
+   "comes",
+   7.435
+  ],
+  [
+   "out",
+   7.747
+  ],
+  [
+   "Read",
+   8.529
   ],
   [
    "the",
-   10.599
+   8.828
   ],
   [
-   "comments",
-   10.69
+   "return",
+   8.906
   ],
   [
-   "See",
-   11.771
+   "value",
+   9.271
   ],
   [
-   "you",
-   11.992
+   "what",
+   10.299
   ],
   [
-   "there",
-   12.096
+   "failure",
+   10.456
+  ],
+  [
+   "looks",
+   11.068
+  ],
+  [
+   "like",
+   11.328
+  ],
+  [
+   "Include",
+   12.083
+  ],
+  [
+   "the",
+   12.474
+  ],
+  [
+   "header",
+   12.539
+  ],
+  [
+   "check",
+   13.177
+  ],
+  [
+   "the",
+   13.385
+  ],
+  [
+   "library",
+   13.477
+  ],
+  [
+   "set",
+   14.492
+  ],
+  [
+   "D",
+   14.779
+  ],
+  [
+   "W",
+   14.935
+  ],
+  [
+   "size",
+   15.312
+  ],
+  [
+   "ask",
+   16.25
+  ],
+  [
+   "Get",
+   16.654
+  ],
+  [
+   "Last",
+   16.862
+  ],
+  [
+   "Error",
+   17.214
+  ],
+  [
+   "And",
+   18.034
+  ],
+  [
+   "size",
+   18.19
+  ],
+  [
+   "your",
+   18.581
+  ],
+  [
+   "variables",
+   18.711
+  ],
+  [
+   "like",
+   19.375
+  ],
+  [
+   "their",
+   19.57
+  ],
+  [
+   "pointers",
+   19.74
+  ],
+  [
+   "not",
+   20.299
+  ],
+  [
+   "yours",
+   20.56
   ]
  ]
 }

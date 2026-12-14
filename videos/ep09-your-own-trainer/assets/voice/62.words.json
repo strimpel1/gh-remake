@@ -1,10 +1,10 @@
 {
- "key": "8ebbd4e9890cb668607b1ce6aea89914ab144619",
- "text": "Now a failure, on purpose, from a terminal in the folder where the E X E lands: the other way to pass an argument. Reader dot E X E, System. Find P I D finds it: process I D four. Then Open Process failed: error five, access is denied. Its page said so: the System process cannot be opened from user-level code.",
+ "key": "df5cef2f39b0258241f2318f3c34bc83e3b752fd",
+ "text": "Now a failure, on purpose, from a terminal in the folder where the E X E lands. Reader dot E X E, System. Find P I D finds it: process I D four. Then Open Process failed: error five, access is denied. Its page said so: the System process cannot be opened from user-level code.",
  "words": [
   [
    "Now",
-   0.078
+   0.091
   ],
   [
    "a",
@@ -12,31 +12,31 @@
   ],
   [
    "failure",
-   0.56
+   0.547
   ],
   [
    "on",
-   1.471
+   1.367
   ],
   [
    "purpose",
-   1.654
+   1.536
   ],
   [
    "from",
-   2.604
+   2.487
   ],
   [
    "a",
-   2.773
+   2.669
   ],
   [
    "terminal",
-   2.839
+   2.734
   ],
   [
    "in",
-   3.294
+   3.268
   ],
   [
    "the",
@@ -44,211 +44,183 @@
   ],
   [
    "folder",
-   3.477
+   3.49
   ],
   [
    "where",
-   3.984
+   4.284
   ],
   [
    "the",
-   4.141
+   4.44
   ],
   [
    "E",
-   4.349
+   4.661
   ],
   [
    "X",
-   4.596
+   4.909
   ],
   [
    "E",
-   5.026
+   5.339
   ],
   [
    "lands",
-   5.169
-  ],
-  [
-   "the",
-   6.25
-  ],
-  [
-   "other",
-   6.38
-  ],
-  [
-   "way",
-   6.628
-  ],
-  [
-   "to",
-   6.771
-  ],
-  [
-   "pass",
-   6.862
-  ],
-  [
-   "an",
-   7.214
-  ],
-  [
-   "argument",
-   7.318
+   5.456
   ],
   [
    "Reader",
-   8.292
+   6.469
   ],
   [
    "dot",
-   8.644
+   6.847
   ],
   [
    "E",
-   8.8
+   7.042
   ],
   [
    "X",
-   8.891
+   7.133
   ],
   [
    "E",
-   9.334
+   7.589
   ],
   [
    "System",
-   9.868
+   8.084
   ],
   [
    "Find",
-   10.924
+   9.141
   ],
   [
    "P",
-   11.315
+   9.479
   ],
   [
    "I",
-   11.523
+   9.714
   ],
   [
    "D",
-   11.602
+   9.844
   ],
   [
    "finds",
-   11.784
+   10.026
   ],
   [
    "it",
-   12.174
+   10.469
   ],
   [
    "process",
-   12.839
+   11.185
   ],
   [
    "I",
-   13.477
+   11.797
   ],
   [
    "D",
-   13.659
+   11.927
   ],
   [
    "four",
-   13.854
+   12.122
   ],
   [
    "Then",
-   14.714
+   13.008
   ],
   [
    "Open",
-   15.078
+   13.281
   ],
   [
    "Process",
-   15.352
+   13.542
   ],
   [
    "failed",
-   15.859
+   14.023
   ],
   [
    "error",
-   16.836
+   15.0
   ],
   [
    "five",
-   17.083
+   15.26
   ],
   [
    "access",
-   17.982
+   16.133
   ],
   [
    "is",
-   18.451
+   16.602
   ],
   [
    "denied",
-   18.568
+   16.719
   ],
   [
    "Its",
-   19.505
+   17.656
   ],
   [
    "page",
-   19.714
+   17.852
   ],
   [
    "said",
-   20.065
+   18.229
   ],
   [
    "so",
-   20.312
+   18.477
   ],
   [
    "the",
-   21.276
+   19.44
   ],
   [
    "System",
-   21.367
+   19.557
   ],
   [
    "process",
-   21.732
+   19.922
   ],
   [
    "cannot",
-   22.318
+   20.521
   ],
   [
    "be",
-   22.734
+   20.911
   ],
   [
    "opened",
-   22.878
+   21.068
   ],
   [
    "from",
-   23.255
+   21.432
   ],
   [
    "user-level",
-   23.398
+   21.602
   ],
   [
    "code",
-   23.919
+   22.109
   ]
  ]
 }

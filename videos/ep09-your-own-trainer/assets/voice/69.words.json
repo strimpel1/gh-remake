@@ -1,114 +1,142 @@
 {
- "key": "05548046bdddee7eeb9befc0b8c588585e3b874f",
- "text": "In W main, get the base and print it. Run. Target dot E X E is loaded at the same base Target printed with Get Module Handle.",
+ "key": "03489ac6277cdbb3739cb5e56ed368a868470b88",
+ "text": "Mod Base Addr is a BYTE pointer, but those bytes are in the other process: never dereference it here. We cast it to U int pointer T: to us, it is just a number.",
  "words": [
   [
-   "In",
-   0.052
+   "Mod",
+   0.091
   ],
   [
-   "W",
-   0.156
+   "Base",
+   0.443
   ],
   [
-   "main",
-   0.482
-  ],
-  [
-   "get",
-   0.807
-  ],
-  [
-   "the",
-   0.977
-  ],
-  [
-   "base",
-   1.094
-  ],
-  [
-   "and",
-   1.497
-  ],
-  [
-   "print",
-   1.654
-  ],
-  [
-   "it",
-   1.94
-  ],
-  [
-   "Run",
-   2.526
-  ],
-  [
-   "Target",
-   3.451
-  ],
-  [
-   "dot",
-   3.854
-  ],
-  [
-   "E",
-   4.388
-  ],
-  [
-   "X",
-   4.531
-  ],
-  [
-   "E",
-   5.0
+   "Addr",
+   0.729
   ],
   [
    "is",
-   5.117
+   1.393
   ],
   [
-   "loaded",
-   5.234
+   "a",
+   1.523
   ],
   [
-   "at",
-   5.703
+   "BYTE",
+   1.706
+  ],
+  [
+   "pointer",
+   2.357
+  ],
+  [
+   "but",
+   3.294
+  ],
+  [
+   "those",
+   3.438
+  ],
+  [
+   "bytes",
+   3.724
+  ],
+  [
+   "are",
+   4.089
+  ],
+  [
+   "in",
+   4.271
   ],
   [
    "the",
-   5.833
+   4.349
   ],
   [
-   "same",
-   5.938
+   "other",
+   4.466
   ],
   [
-   "base",
-   6.406
+   "process",
+   4.688
   ],
   [
-   "Target",
-   6.745
+   "never",
+   5.885
   ],
   [
-   "printed",
-   7.122
+   "dereference",
+   6.224
   ],
   [
-   "with",
-   7.747
+   "it",
+   6.732
   ],
   [
-   "Get",
-   7.904
+   "here",
+   6.81
   ],
   [
-   "Module",
-   8.112
+   "We",
+   7.604
   ],
   [
-   "Handle",
-   8.594
+   "cast",
+   7.721
+  ],
+  [
+   "it",
+   8.19
+  ],
+  [
+   "to",
+   8.281
+  ],
+  [
+   "U",
+   8.372
+  ],
+  [
+   "int",
+   8.581
+  ],
+  [
+   "pointer",
+   8.75
+  ],
+  [
+   "T",
+   9.102
+  ],
+  [
+   "to",
+   10.091
+  ],
+  [
+   "us",
+   10.247
+  ],
+  [
+   "it",
+   10.768
+  ],
+  [
+   "is",
+   10.872
+  ],
+  [
+   "just",
+   11.029
+  ],
+  [
+   "a",
+   11.302
+  ],
+  [
+   "number",
+   11.341
   ]
  ]
 }

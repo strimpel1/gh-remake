@@ -1,166 +1,178 @@
 {
- "key": "a79d478be9bceeff815aa11c31bfdc70c0f61c14",
- "text": "Return value: nonzero when it worked, zero when it failed, and then Get Last Error. The remarks add one rule: the entire area must be accessible, or the read fails. And Requirements says something new. Library: one core dot lib.",
+ "key": "6b943ad8f8c1fcc1fb0e7a9232083f79b082203f",
+ "text": "Job four: Read Process Memory. The process handle, with process V M read. The address to read, in their process. A buffer, in ours. How many bytes. And an out parameter for how many were read: if it is NULL, it is ignored.",
  "words": [
   [
-   "Return",
-   0.052
+   "Job",
+   0.091
   ],
   [
-   "value",
-   0.404
+   "four",
+   0.352
   ],
   [
-   "nonzero",
-   1.51
+   "Read",
+   1.289
   ],
   [
-   "when",
-   2.161
+   "Process",
+   1.562
   ],
   [
-   "it",
-   2.292
-  ],
-  [
-   "worked",
-   2.422
-  ],
-  [
-   "zero",
-   3.242
-  ],
-  [
-   "when",
-   3.75
-  ],
-  [
-   "it",
-   3.867
-  ],
-  [
-   "failed",
-   3.984
-  ],
-  [
-   "and",
-   4.844
-  ],
-  [
-   "then",
-   4.974
-  ],
-  [
-   "Get",
-   5.208
-  ],
-  [
-   "Last",
-   5.443
-  ],
-  [
-   "Error",
-   5.794
+   "Memory",
+   2.083
   ],
   [
    "The",
-   6.576
+   2.969
   ],
   [
-   "remarks",
-   6.654
+   "process",
+   3.034
   ],
   [
-   "add",
-   7.161
+   "handle",
+   3.529
   ],
   [
-   "one",
-   7.461
+   "with",
+   4.115
   ],
   [
-   "rule",
-   7.747
+   "process",
+   4.323
   ],
   [
-   "the",
-   8.568
+   "V",
+   4.909
   ],
   [
-   "entire",
-   8.646
-  ],
-  [
-   "area",
-   9.258
-  ],
-  [
-   "must",
-   9.661
-  ],
-  [
-   "be",
-   9.935
-  ],
-  [
-   "accessible",
-   10.039
-  ],
-  [
-   "or",
-   11.159
-  ],
-  [
-   "the",
-   11.315
+   "M",
+   5.195
   ],
   [
    "read",
-   11.432
+   5.456
   ],
   [
-   "fails",
-   11.745
+   "The",
+   6.276
+  ],
+  [
+   "address",
+   6.432
+  ],
+  [
+   "to",
+   6.953
+  ],
+  [
+   "read",
+   7.096
+  ],
+  [
+   "in",
+   7.734
+  ],
+  [
+   "their",
+   7.852
+  ],
+  [
+   "process",
+   8.008
+  ],
+  [
+   "A",
+   9.115
+  ],
+  [
+   "buffer",
+   9.245
+  ],
+  [
+   "in",
+   9.844
+  ],
+  [
+   "ours",
+   10.013
+  ],
+  [
+   "How",
+   10.964
+  ],
+  [
+   "many",
+   11.211
+  ],
+  [
+   "bytes",
+   11.536
   ],
   [
    "And",
-   12.747
+   12.526
   ],
   [
-   "Requirements",
-   12.891
+   "an",
+   12.904
   ],
   [
-   "says",
-   13.568
+   "out",
+   13.008
   ],
   [
-   "something",
-   13.893
+   "parameter",
+   13.177
   ],
   [
-   "new",
-   14.232
+   "for",
+   13.724
   ],
   [
-   "Library",
-   14.948
+   "how",
+   13.867
   ],
   [
-   "one",
-   16.042
+   "many",
+   14.128
   ],
   [
-   "core",
-   16.315
+   "were",
+   14.427
   ],
   [
-   "dot",
-   16.849
+   "read",
+   14.635
   ],
   [
-   "lib",
-   17.005
+   "if",
+   15.56
+  ],
+  [
+   "it",
+   15.69
+  ],
+  [
+   "is",
+   15.768
+  ],
+  [
+   "NULL",
+   15.911
+  ],
+  [
+   "it",
+   16.797
+  ],
+  [
+   "is",
+   16.901
+  ],
+  [
+   "ignored",
+   17.018
   ]
  ]
 }

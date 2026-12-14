@@ -1,6 +1,6 @@
 {
- "key": "8ae319a3166c7890c0a8eb678f70bc377037b8a1",
- "text": "Target will print its process I D. Windows has a function for that, and here is how you meet any Windows function: search its name on Microsoft Learn. Get Current Process I D. The syntax block: it takes nothing, and returns a D WORD.",
+ "key": "0e1f5b24067661eacede1d6522ea4e1ddcc37917",
+ "text": "Target will print its process I D. To meet any Windows function, search its name on Microsoft Learn. Get Current Process I D. The syntax block: it takes nothing, and returns a D WORD.",
  "words": [
   [
    "Target",
@@ -8,175 +8,135 @@
   ],
   [
    "will",
-   0.495
+   0.521
   ],
   [
    "print",
-   0.625
+   0.664
   ],
   [
    "its",
-   1.107
+   1.211
   ],
   [
    "process",
-   1.25
+   1.38
   ],
   [
    "I",
-   1.745
+   1.914
   ],
   [
    "D",
-   1.875
+   2.018
   ],
   [
-   "Windows",
-   2.747
-  ],
-  [
-   "has",
-   3.099
-  ],
-  [
-   "a",
-   3.242
-  ],
-  [
-   "function",
-   3.307
-  ],
-  [
-   "for",
-   3.737
-  ],
-  [
-   "that",
-   3.854
-  ],
-  [
-   "and",
-   4.583
-  ],
-  [
-   "here",
-   4.766
-  ],
-  [
-   "is",
-   5.104
-  ],
-  [
-   "how",
-   5.234
-  ],
-  [
-   "you",
-   5.391
+   "To",
+   2.799
   ],
   [
    "meet",
-   5.547
+   2.917
   ],
   [
    "any",
-   5.938
+   3.333
   ],
   [
    "Windows",
-   6.133
+   3.555
   ],
   [
    "function",
-   6.484
+   3.971
   ],
   [
    "search",
-   7.461
+   4.922
   ],
   [
    "its",
-   7.826
+   5.326
   ],
   [
    "name",
-   7.995
+   5.521
   ],
   [
    "on",
-   8.333
+   5.951
   ],
   [
    "Microsoft",
-   8.464
+   6.12
   ],
   [
    "Learn",
-   9.062
+   6.784
   ],
   [
    "Get",
-   9.779
+   7.565
   ],
   [
    "Current",
-   9.961
+   7.734
   ],
   [
    "Process",
-   10.312
+   8.099
   ],
   [
    "I",
-   10.833
+   8.685
   ],
   [
    "D",
-   10.951
+   8.828
   ],
   [
    "The",
-   11.745
+   9.622
   ],
   [
    "syntax",
-   11.823
+   9.701
   ],
   [
    "block",
-   12.357
+   10.221
   ],
   [
    "it",
-   13.385
+   11.185
   ],
   [
    "takes",
-   13.451
+   11.276
   ],
   [
    "nothing",
-   13.724
+   11.576
   ],
   [
    "and",
-   14.466
+   12.331
   ],
   [
    "returns",
-   14.661
+   12.526
   ],
   [
    "a",
-   15.352
+   13.151
   ],
   [
    "D",
-   15.677
+   13.477
   ],
   [
    "WORD",
-   15.924
+   13.698
   ]
  ]
 }

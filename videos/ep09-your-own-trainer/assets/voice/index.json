@@ -49,8 +49,8 @@
   },
   {
    "id": "10",
-   "duration": 8.248,
-   "text": "The template's hello world goes: select all, delete. I zoomed the editor in for this video. Now, Target."
+   "duration": 5.667,
+   "text": "The template's hello world goes: select all, delete. Now, Target."
   },
   {
    "id": "11",
@@ -69,8 +69,8 @@
   },
   {
    "id": "14",
-   "duration": 13.935,
-   "text": "Then one pointer to the player, outside every function: a global. A global lives inside target dot E X E itself, at the same offset from its start on every run. That makes it our static pointer."
+   "duration": 17.307,
+   "text": "Then one pointer to the player, outside every function: a global. It starts as null P T R: C plus plus's pointer to nothing. A global lives inside target dot E X E, at the same offset on every run: our static pointer."
   },
   {
    "id": "15",
@@ -79,13 +79,13 @@
   },
   {
    "id": "16",
-   "duration": 16.695,
-   "text": "Target will print its process I D. Windows has a function for that, and here is how you meet any Windows function: search its name on Microsoft Learn. Get Current Process I D. The syntax block: it takes nothing, and returns a D WORD."
+   "duration": 14.45,
+   "text": "Target will print its process I D. To meet any Windows function, search its name on Microsoft Learn. Get Current Process I D. The syntax block: it takes nothing, and returns a D WORD."
   },
   {
    "id": "17",
-   "duration": 19.408,
-   "text": "Return value: the identifier of the calling process. At the bottom, Requirements. Header: process threads A P I dot H, which Windows dot H includes for us. Library: kernel thirty-two dot lib. These rows answer what to include, and what to link."
+   "duration": 15.672,
+   "text": "Return value: the identifier of the calling process. At the bottom, Requirements. Header: process threads A P I dot H, which Windows dot H includes for us. Library: kernel thirty-two dot lib."
   },
   {
    "id": "18",
@@ -99,8 +99,8 @@
   },
   {
    "id": "20",
-   "duration": 14.553,
-   "text": "Three numbers: the base, the address of g player, and the address g player holds. Each is cast to U int pointer T: an unsigned integer as wide as a pointer, eight bytes in this sixty-four bit program."
+   "duration": 16.605,
+   "text": "Three numbers: the base, the address of g player, written ampersand g player, and the address g player holds. Each is cast to U int pointer T: an unsigned integer as wide as a pointer, eight bytes in this sixty-four bit program."
   },
   {
    "id": "21",
@@ -149,8 +149,8 @@
   },
   {
    "id": "30",
-   "duration": 15.601,
-   "text": "The reader starts at W main instead of main: the arguments arrive as wide strings, W char T, sixteen bits per character, the text Windows uses inside. Arg C counts them. Without one, print how to use it, and stop."
+   "duration": 13.895,
+   "text": "The reader starts at W main instead of main: the arguments arrive as wide strings, W char T, sixteen bits per character. Arg C counts them. Without one, print how to use it, and stop."
   },
   {
    "id": "31",
@@ -164,8 +164,8 @@
   },
   {
    "id": "33",
-   "duration": 9.794,
-   "text": "The example takes a snapshot of the system with Create Toolhelp thirty-two Snapshot, and walks the processes in it. That is the function we need. Open its page."
+   "duration": 8.531,
+   "text": "The example takes a snapshot of the system with Create Toolhelp thirty-two Snapshot, and walks the processes in it. That is the function we need."
   },
   {
    "id": "34",
@@ -209,8 +209,8 @@
   },
   {
    "id": "42",
-   "duration": 12.605,
-   "text": "The note at the bottom: Process thirty-two First without the W is an alias for the A or the W version, depending on UNICODE, the character set from the settings. We write the W ourselves."
+   "duration": 15.774,
+   "text": "The note at the bottom: the header defines Process thirty-two First as an alias. It picks the ANSI or the Unicode version, depending on the UNICODE constant, which the Unicode character set in our settings defines. We write the W ourselves."
   },
   {
    "id": "43",
@@ -254,8 +254,8 @@
   },
   {
    "id": "51",
-   "duration": 13.718,
-   "text": "And the library? Linker, Input, Additional Dependencies. Kernel thirty-two dot lib is already in the list every new project inherits. A library the table names that is not here, you add here."
+   "duration": 17.044,
+   "text": "And the library? Linker, Input, Additional Dependencies. Kernel thirty-two dot lib is already there, inside the macro Core Library Dependencies: the list every new project inherits. A library the table names that is not here, you add here."
   },
   {
    "id": "52",
@@ -264,8 +264,8 @@
   },
   {
    "id": "53",
-   "duration": 14.141,
-   "text": "Job two: open the process. Open Process, three parameters, all in: the access we ask for, whether processes we start inherit the handle, and the process I D. It returns a handle to the process."
+   "duration": 22.131,
+   "text": "Job two: open the process. Open Process, three parameters, all in: the access we ask for, whether processes we start inherit the handle, and the process I D. At the bottom, Requirements. Header: process threads A P I dot H, include Windows dot H. Library: kernel thirty-two dot lib."
   },
   {
    "id": "54",
@@ -299,8 +299,8 @@
   },
   {
    "id": "60",
-   "duration": 15.053,
-   "text": "Format Message W fills it: our two flags, joined with a bar, no source, the error code, language zero, the buffer and its size. Then print F shows the call with percent S, the number, and the words."
+   "duration": 19.819,
+   "text": "Format Message W fills it: our two flags, joined with a bar, no source, the error code, language zero, the buffer and its size. Then print F: the call with percent S, the number, the words, and no backslash N: Windows' message already ends with a line break."
   },
   {
    "id": "61",
@@ -309,8 +309,8 @@
   },
   {
    "id": "62",
-   "duration": 24.678,
-   "text": "Now a failure, on purpose, from a terminal in the folder where the E X E lands: the other way to pass an argument. Reader dot E X E, System. Find P I D finds it: process I D four. Then Open Process failed: error five, access is denied. Its page said so: the System process cannot be opened from user-level code."
+   "duration": 22.895,
+   "text": "Now a failure, on purpose, from a terminal in the folder where the E X E lands. Reader dot E X E, System. Find P I D finds it: process I D four. Then Open Process failed: error five, access is denied. Its page said so: the System process cannot be opened from user-level code."
   },
   {
    "id": "63",
@@ -334,146 +334,156 @@
   },
   {
    "id": "67",
+   "duration": 16.567,
+   "text": "Module thirty-two First W: the snapshot, and our MODULE ENTRY thirty-two W, in and out. Return value: TRUE if the first module was copied. Requirements: T L help thirty-two dot H, and kernel thirty-two dot lib."
+  },
+  {
+   "id": "68",
    "duration": 17.075,
    "text": "Module thirty-two First W, then a do loop with Module thirty-two Next W, the shape of find P I D. Compare S Z module with the name. If it matches, keep mod Base Addr and break out. Close the snapshot, and return the base."
   },
   {
-   "id": "68",
+   "id": "69",
    "duration": 12.144,
    "text": "Mod Base Addr is a BYTE pointer, but those bytes are in the other process: never dereference it here. We cast it to U int pointer T: to us, it is just a number."
   },
   {
-   "id": "69",
+   "id": "70",
    "duration": 9.377,
    "text": "In W main, get the base and print it. Run. Target dot E X E is loaded at the same base Target printed with Get Module Handle."
   },
   {
-   "id": "70",
+   "id": "71",
+   "duration": 21.116,
+   "text": "The other functions we called, each on its own page. Get Module Handle W, Get Last Error, Format Message W: three headers, all included by Windows dot H. Process and Module thirty-two Next W: T L help thirty-two dot H. And every one: kernel thirty-two dot lib."
+  },
+  {
+   "id": "72",
    "duration": 17.94,
    "text": "Job four: Read Process Memory. The process handle, with process V M read. The address to read, in their process. A buffer, in ours. How many bytes. And an out parameter for how many were read: if it is NULL, it is ignored."
   },
   {
-   "id": "71",
-   "duration": 22.386,
-   "text": "The type names spell out what they are. L P: long pointer, an old name for a plain pointer. C: constant. VOID: any type. So L P C VOID: a pointer the function only reads through. L P VOID: our buffer, it writes. SIZE T: a byte count as wide as a pointer."
+   "id": "73",
+   "duration": 20.534,
+   "text": "L P: long pointer, an old name for a plain pointer. C: constant. VOID: any type. So L P C VOID: a pointer the function only reads through. L P VOID: our buffer, it writes. SIZE T: a byte count as wide as a pointer."
   },
   {
-   "id": "72",
+   "id": "74",
    "duration": 17.646,
    "text": "Return value: nonzero when it worked, zero when it failed, and then Get Last Error. The remarks add one rule: the entire area must be accessible, or the read fails. And Requirements says something new. Library: one core dot lib."
   },
   {
-   "id": "73",
-   "duration": 20.283,
-   "text": "Do we add one core dot lib? Dumpbin lists what a library contains: kernel thirty-two dot lib has Read Process Memory too, and every project already links it. The last row of the table names the D L L where the function lives: kernel thirty-two dot D L L. So it builds with nothing added."
-  },
-  {
-   "id": "74",
-   "duration": 15.946,
-   "text": "A small helper, read: the handle, an address, where to put the bytes, and how many. Read Process Memory, with the address cast to L P C VOID, and NULL for the count. On failure, print the error, and return false."
-  },
-  {
    "id": "75",
-   "duration": 13.849,
-   "text": "Now the player. Target printed where g player lives: target dot E X E plus an offset. Read eight bytes there into a U int pointer T: Target is sixty-four bit, and so are its pointers."
+   "duration": 17.026,
+   "text": "Do we add one core dot lib? Dumpbin lists what a library contains: kernel thirty-two dot lib has Read Process Memory too, and every project already links it. The last row of the table names the D L L where the function lives: kernel thirty-two dot D L L."
   },
   {
    "id": "76",
+   "duration": 24.012,
+   "text": "A helper, read: the handle, an address, where to put the bytes, and how many. Bool is C plus plus's own true or false, not Windows' BOOL. Void star: a pointer to anything, like L P VOID. Read Process Memory, the address cast to L P C VOID, NULL for the count. On failure, print the error, return false."
+  },
+  {
+   "id": "77",
+   "duration": 23.294,
+   "text": "Now the player, where Target said: target dot E X E plus an offset. Zero X starts a hex number. Read eight bytes into a U int pointer T: Target's pointers are sixty-four bit. Ampersand player: our variable's address, where read writes. The exclamation mark means not: if the read failed, stop."
+  },
+  {
+   "id": "78",
    "duration": 20.814,
    "text": "Then the loop. Two variables remember the last values we printed, minus one so the first pass always prints. For, with nothing between the semicolons, runs forever. Each pass reads health at player plus one zero, and ammo at plus one four. If a read fails, break leaves the loop."
   },
   {
-   "id": "77",
+   "id": "79",
    "duration": 12.547,
    "text": "When something changed, print a line, and remember the new values. Then sleep one hundred milliseconds: ten reads a second, not millions. After the loop, close the process handle."
   },
   {
-   "id": "78",
-   "duration": 11.798,
-   "text": "Sleep has a page too: one D WORD, the time in milliseconds. Header: synch A P I dot H, inside Windows dot H, and again, kernel thirty-two dot lib."
+   "id": "80",
+   "duration": 11.276,
+   "text": "Sleep has a page too: one D WORD, the time in milliseconds. Header: synch A P I dot H, inside Windows dot H, and kernel thirty-two dot lib."
   },
   {
-   "id": "79",
+   "id": "81",
    "duration": 6.635,
    "text": "Run. The reader finds the same player address Target shows, and health ninety, ammo twenty-nine."
   },
   {
-   "id": "80",
+   "id": "82",
    "duration": 10.864,
    "text": "Now I press F in Target, and the reader prints twenty-eight a moment later. H, and the health drops to eighty. One program is reading another program's memory."
   },
   {
-   "id": "81",
-   "duration": 16.957,
-   "text": "Now the game. Its file is A C client dot E X E, the name in Task Manager's details; AssaultCube is only the window title. I change the argument, and run before the game is started. Not running: our own message."
+   "id": "83",
+   "duration": 14.325,
+   "text": "Now the game. Its file is A C client dot E X E; AssaultCube is only the window title. I change the argument, and run before the game is started. Not running: our own message."
   },
   {
-   "id": "82",
+   "id": "84",
    "duration": 13.22,
    "text": "I start the game, offline. The player's static pointer comes from episode six: A C client dot E X E plus one seven E zero A eight. And the print now says player."
   },
   {
-   "id": "83",
-   "duration": 14.946,
-   "text": "Then two more reads, the same pattern. The weapon in the player's hands, at player plus three six four. And the magazine's address, at weapon plus one four. I copy the target's code, and leave U int pointer T as it was."
+   "id": "85",
+   "duration": 17.323,
+   "text": "Then two more reads, the same pattern. The weapon in the player's hands, at player plus three six four. And the magazine's address, at weapon plus one four. I copy the target's code, and leave U int pointer T as it was, on purpose. Watch what happens."
   },
   {
-   "id": "84",
+   "id": "86",
    "duration": 6.762,
    "text": "In the loop, health moves to player plus E C, and the ammo is read straight from the magazine's address."
   },
   {
-   "id": "85",
+   "id": "87",
    "duration": 21.342,
    "text": "Run. The player: eight three, five seven zero eight. Looks right. The weapon: eight two four three two eight, zero zero, eight two four three two eight. The same digits twice. And Read Process Memory failed: error nine nine eight, invalid access to memory location."
   },
   {
-   "id": "86",
+   "id": "88",
    "duration": 22.568,
    "text": "AssaultCube is thirty-two bit: its pointers are four bytes. Our U int pointer T is eight, so each read took the pointer, and the four bytes after it. After the player pointer, those were zero: it looked right, by luck. After the weapon pointer sits the same pointer again. Glued together: an address that does not exist."
   },
   {
-   "id": "87",
-   "duration": 18.546,
-   "text": "The fix: the game's pointers are four bytes, so the variables that hold them must be four bytes too. U int thirty-two T, for the player, the weapon and the magazine's address. And each print F gets percent X, for a four-byte number, instead of percent L L X, for eight."
+   "id": "89",
+   "duration": 17.978,
+   "text": "The fix: the game's pointers are four bytes, so the variables that hold them must be too. U int thirty-two T, for the player, the weapon and the magazine's address. And each print F gets percent X, for a four-byte number, instead of percent L L X, for eight."
   },
   {
-   "id": "88",
+   "id": "90",
    "duration": 14.086,
    "text": "Run again. The player: eight three, five seven zero eight. The weapon: eight two, four three two eight. The magazine's address. Health one hundred, ammo twenty: what the game shows."
   },
   {
-   "id": "89",
-   "duration": 16.661,
-   "text": "That is episode six's chain, three pairs of brackets, read from the inside out. The static pointer gives the player. Player plus three six four gives the weapon. Weapon plus one four gives the magazine's address. And one more read there: twenty."
+   "id": "91",
+   "duration": 14.916,
+   "text": "Episode six's chain, read from the inside out. The static pointer gives the player. Player plus three six four gives the weapon. Weapon plus one four gives the magazine's address. And one more read there: twenty."
   },
   {
-   "id": "90",
+   "id": "92",
    "duration": 6.441,
    "text": "Now I fire. Every round, the reader prints the new count, a moment after the game."
   },
   {
-   "id": "91",
-   "duration": 21.611,
-   "text": "Those two module flags, tested. A small program in the lab folder lists the game's modules from our sixty-four bit side. I pass it the game's process I D. Snap module alone: seven modules, and the game's thirty-two bit D L Ls, like S D L two, are missing. With snap module thirty-two added: ninety-five."
+   "id": "93",
+   "duration": 19.196,
+   "text": "The two module flags, tested: a small sixty-four bit program from the lab folder, given the game's process I D. Snap module alone: seven modules. The E X E is there, but the thirty-two bit D L Ls, like S D L two, are missing. Both flags: ninety-five."
   },
   {
-   "id": "92",
+   "id": "94",
    "duration": 10.773,
    "text": "And when the game closes under the reader, the next read fails: error two nine nine, only part of the request was completed. The reader prints why, and stops."
   },
   {
-   "id": "93",
+   "id": "95",
    "duration": 21.413,
    "text": "So, how to do this yourself. Search what you want to do, and find the function. Read the syntax: what goes in, what comes out. Read the return value: what failure looks like. Include the header, check the library, set D W size, ask Get Last Error. And size your variables like their pointers, not yours."
   },
   {
-   "id": "94",
-   "duration": 25.307,
-   "text": "Your practice, in three levels. One: close my files and write Target and the reader again, from an empty project, with only the docs. Two: print the game's full path with Query Full Process Image Name W. We never read its page: find its header, library and access right yourself. Three: read the reserve ammo, at player plus one one C."
+   "id": "96",
+   "duration": 23.03,
+   "text": "Practice, in three levels. One: close my files and write Target and the reader again, from an empty project, with only the docs. Two: print the game's full path with Query Full Process Image Name W; find its header, library and access right yourself. Three: read the reserve ammo, at player plus one one C."
   },
   {
-   "id": "95",
+   "id": "97",
    "duration": 12.842,
    "text": "Next time, the reader learns to write: Write Process Memory, and the rights it needs. One question before you go: which docs page confused you most? Tell me in the comments. See you there."
   }

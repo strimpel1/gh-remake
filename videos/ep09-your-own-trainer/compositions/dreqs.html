@@ -1,0 +1,98 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background-color: #E4F2EC;
+      background-image:
+        linear-gradient(#9CCFC0 3px, transparent 3px), linear-gradient(90deg, #9CCFC0 3px, transparent 3px),
+        linear-gradient(#C4E3D9 1px, transparent 1px), linear-gradient(90deg, #C4E3D9 1px, transparent 1px);
+      background-size: 60px 60px, 60px 60px, 20px 20px, 20px 20px; }
+
+    .s71-stage { position: absolute; inset: 0; }
+    .s71-h { position: absolute; font-family: 'Archivo Black', sans-serif; font-size: 96px; line-height: 1.05; letter-spacing: -0.01em; color: #0B2A30; }
+    .s71-m { position: absolute; font-family: 'IBM Plex Mono', monospace; font-weight: 700; font-size: 54px; line-height: 1.15; color: #2E6B63; }
+    .s71-acc { color: #E8490F; }
+    .s71-dim { color: #6A9188; }
+    .s71-cell { position: absolute; background: #fff; border: 8px solid #0B2A30; box-shadow: 10px 10px 0 #0B2A30;
+      font-family: 'IBM Plex Mono', monospace; font-weight: 700; text-align: center; color: #0B2A30; }
+    .s71-cell.on { background: #FF5A1F; color: #fff; }
+    .s71-tile { position: absolute; background: #FF5A1F; color: #fff; border: 12px solid #0B2A30; box-shadow: 16px 16px 0 #0B2A30;
+      font-family: 'IBM Plex Mono', monospace; font-weight: 700; text-align: center; }
+    .s71-card { position: absolute; background: #fff; color: #0B2A30; border: 8px solid #0B2A30; box-shadow: 10px 10px 0 #0B2A30;
+      font-family: 'IBM Plex Mono', monospace; font-weight: 700; text-align: center; }
+    .s71-card.on { background: #FF5A1F; color: #fff; }
+    .s71-card.soft { background: #CFE9DF; }
+    .s71-bar { position: absolute; background: #0B2A30; }
+    .s71-shot { position: absolute; overflow: hidden; background: #fff; border: 8px solid #0B2A30; box-shadow: 12px 12px 0 #0B2A30; }
+    .s71-shot img, .s71-shot video { position: absolute; display: block; max-width: none; }
+    .s71-mark { position: absolute; border: 8px solid #FF5A1F; border-radius: 12px; box-shadow: 0 0 0 6px rgba(255, 90, 31, 0.28); }
+    .s71-tag { position: absolute; background: #FF5A1F; color: #fff; border: 6px solid #0B2A30; box-shadow: 8px 8px 0 #0B2A30;
+      font-family: 'IBM Plex Mono', monospace; font-weight: 700; padding: 6px 22px; white-space: nowrap; }
+    .s71-term { position: absolute; background: #0B2A30; border: 8px solid #0B2A30; box-shadow: 12px 12px 0 #2E6B63; padding: 26px 34px;
+      font-family: 'IBM Plex Mono', monospace; font-weight: 500; color: #E4F2EC; white-space: pre; }
+    .s71-term .hi { color: #FF9A6B; font-weight: 700; }
+    .s71-term .dimc { color: #7FB5A8; }
+    .s71-media { position: absolute; inset: 0; }
+  </style>
+  <div id="root" data-composition-id="dreqs" data-width="1920" data-height="1080">
+    <div id="s71-stage" class="clip s71-stage" data-start="0" data-duration="22.2">
+      <div id="s71-t" class="s71-h" style="left: 120px; top: 70px; font-size: 72px">Requirements, page by page</div>
+      <div id="s71-f0" class="s71-m" style="left: 120px; top: 232px; font-size: 38px">GetModuleHandleW</div>
+      <div id="s71-d0" class="s71-shot" style="left: 560px; top: 186px; width: 1000px; height: 156px"><img src="assets/v2/docs/gmh_req.png" style="left: -541.2px; top: -549.8px; width: 2238.6px; height: 1169.7px"></div>
+      <div id="s71-h0" class="s71-mark" style="left: 1052px; top: 205px; width: 404px; height: 48px"></div>
+      <div id="s71-k0" class="s71-mark" style="left: 1052px; top: 275px; width: 145px; height: 48px"></div>
+      <div id="s71-f1" class="s71-m" style="left: 120px; top: 392px; font-size: 38px">GetLastError</div>
+      <div id="s71-d1" class="s71-shot" style="left: 560px; top: 346px; width: 1000px; height: 156px"><img src="assets/v2/docs/gle_req.png" style="left: -541.2px; top: -548.6px; width: 2238.6px; height: 1169.7px"></div>
+      <div id="s71-h1" class="s71-mark" style="left: 1011px; top: 365px; width: 435px; height: 48px"></div>
+      <div id="s71-k1" class="s71-mark" style="left: 1011px; top: 435px; width: 145px; height: 48px"></div>
+      <div id="s71-f2" class="s71-m" style="left: 120px; top: 552px; font-size: 38px">FormatMessageW</div>
+      <div id="s71-d2" class="s71-shot" style="left: 560px; top: 506px; width: 1000px; height: 156px"><img src="assets/v2/docs/fmt_req.png" style="left: -541.2px; top: -549.8px; width: 2238.6px; height: 1169.7px"></div>
+      <div id="s71-h2" class="s71-mark" style="left: 1011px; top: 525px; width: 361px; height: 48px"></div>
+      <div id="s71-k2" class="s71-mark" style="left: 1011px; top: 595px; width: 145px; height: 48px"></div>
+      <div id="s71-f3" class="s71-m" style="left: 120px; top: 712px; font-size: 38px">Process32NextW</div>
+      <div id="s71-d3" class="s71-shot" style="left: 560px; top: 666px; width: 1000px; height: 156px"><img src="assets/v2/docs/pnext_req.png" style="left: -541.2px; top: -549.8px; width: 2238.6px; height: 1169.7px"></div>
+      <div id="s71-h3" class="s71-mark" style="left: 1052px; top: 685px; width: 125px; height: 48px"></div>
+      <div id="s71-k3" class="s71-mark" style="left: 1052px; top: 755px; width: 145px; height: 48px"></div>
+      <div id="s71-f4" class="s71-m" style="left: 120px; top: 872px; font-size: 38px">Module32NextW</div>
+      <div id="s71-d4" class="s71-shot" style="left: 560px; top: 826px; width: 1000px; height: 156px"><img src="assets/v2/docs/mnext_req.png" style="left: -541.2px; top: -549.8px; width: 2238.6px; height: 1169.7px"></div>
+      <div id="s71-h4" class="s71-mark" style="left: 1052px; top: 845px; width: 125px; height: 48px"></div>
+      <div id="s71-k4" class="s71-mark" style="left: 1052px; top: 915px; width: 145px; height: 48px"></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const blurIn = (sel, t, d = 0.2) =>
+      tl.fromTo(sel, { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: d, ease: "power2.out" }, t);
+    const blurOut = (sel, t, d = 0.2) => tl.to(sel, { opacity: 0, filter: "blur(8px)", duration: d, ease: "power2.in" }, t);
+    const land = (sel, t, from = 1.3, d = 0.35) =>
+      tl.fromTo(sel, { opacity: 0, scale: from }, { opacity: 1, scale: 1, duration: d, ease: "expo.out" }, t);
+    const each = (sel, t, gap = 0.12, from = 1.3) =>
+      tl.fromTo(sel, { opacity: 0, scale: from }, { opacity: 1, scale: 1, duration: 0.3, ease: "expo.out", stagger: gap }, t);
+    const wipe = (sel, t, d = 0.3) =>
+      tl.fromTo(sel, { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: d, ease: "power2.out" }, t);
+    const dim = (sel, t, to = 0.3) => tl.to(sel, { opacity: to, duration: 0.3, ease: "power2.inOut" }, t);
+    blurIn("#s71-stage", 0, 0.25);
+    blurIn('#s71-t', 0.3);
+    blurIn('#s71-f0', 0.60);
+    blurIn('#s71-d0', 0.60);
+    blurIn('#s71-h0', 4.38);
+    blurIn('#s71-k0', 18.56);
+    blurIn('#s71-f1', 0.72);
+    blurIn('#s71-d1', 0.72);
+    blurIn('#s71-h1', 6.26);
+    blurIn('#s71-k1', 18.66);
+    blurIn('#s71-f2', 0.84);
+    blurIn('#s71-d2', 0.84);
+    blurIn('#s71-h2', 7.37);
+    blurIn('#s71-k2', 18.76);
+    blurIn('#s71-f3', 0.96);
+    blurIn('#s71-d3', 0.96);
+    blurIn('#s71-h3', 12.76);
+    blurIn('#s71-k3', 18.86);
+    blurIn('#s71-f4', 1.08);
+    blurIn('#s71-d4', 1.08);
+    blurIn('#s71-h4', 13.55);
+    blurIn('#s71-k4', 18.96);
+
+    blurOut("#s71-stage", 21.9, 0.25);
+    window.__timelines["dreqs"] = tl;
+  </script>
+</template>
