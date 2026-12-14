@@ -5,7 +5,7 @@ update after each finished step, not only at the end). A fresh agent must be abl
 alone, without the previous agent's transcript.
 
 ## Phase
-REMAKE 1 (review game-hacking__ep09-your-own-trainer.md, verdict REMAKE #1) in progress, 2026-12-14
+REMAKE 1 done and resubmitted 2026-12-14 (waiting for the reviewer)
 
 ## Remake 1: done so far
 - New docs stills, headless Chrome (`docs_headless.py shot`, fresh profile, 1213x634 at 1.5x, left TOC collapsed):
@@ -30,7 +30,7 @@ REMAKE 1 (review game-hacking__ep09-your-own-trainer.md, verdict REMAKE #1) in p
 ## Remake 1: render
 - FINAL RENDER: renders/ep09-your-own-trainer_2026-12-14_12-20-20.mp4, 25:30.7 (1530.7 s), 1920x1080 30 fps, mean -19.5 dB,
   max -1.4 dB. Frames of the fixed scenes checked on the mp4. Old 10-38-31 render deleted. Owner: 25:31 is fine.
-- Next: commit + push, studio.py package, autopilot.py resubmit (no writes in the reviews folder).
+- DONE: commit 1889c7e pushed to origin main; studio.py package (mp4 identical to the render, description 4633 bytes incl. next_block); autopilot.py resubmit -> remake #1, planned 2027-01-14 16:00.
 
 ## Done (verified, with the file that proves it)
 - All captures recorded and checked (raw VS/console/game recordings + step marks): `D:\AI\gh-remake\lab\shots\ep09v2\*.mp4`, `*.steps.txt`
