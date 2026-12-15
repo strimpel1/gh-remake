@@ -3,8 +3,9 @@
 Handoff file: read first, update after every finished step (see PROGRESS_TEMPLATE.md).
 
 ## Phase
-REMAKE 1 (review 2026-12-15, D:\AI\studio\autopilot\reviews\game-hacking__ep10-write-it-back.md): fixes in the spec done,
-re-rendering. No new captures were needed (no screen use, no screen lock taken).
+REMAKE 1 (review 2026-12-15, D:\AI\studio\autopilot\reviews\game-hacking__ep10-write-it-back.md): DONE 2026-12-15 03:05:
+fixed, rendered, packaged, pushed (5df5026). No new captures were needed (no screen use, no screen lock taken).
+Not done here (director): the "Remake 1" section of the review file and `autopilot.py resubmit game-hacking ep10-write-it-back`.
 
 ## Remake 1 (2026-12-15, night)
 - Must 1, avatar: the VS account picture (raw x 1711-1736, y 7-32 in every VS take and both VS stills, found by a scan of
@@ -29,6 +30,13 @@ re-rendering. No new captures were needed (no screen use, no screen lock taken).
 - Length 25:16 (1516.0 s, was 24:56: loop1 +18.4 s, pressed4 +1.6 s). YOUTUBE.md chapters regenerated (19 move by
   19-20 s), description still 4650 bytes before packaging.
 - npm run check: 0 errors (same deliberate-still warnings). Frames of every changed scene looked at (snapshots).
+- Render: renders/ep10-write-it-back_2026-12-15_02-37-13.mp4, 25:16 (1516.0 s), 1920x1080 30 fps, mean -19.6 dB, max -1.5 dB.
+  Corner scan of the render (2 fps, every full-window VS scene, region x 1672-1712 y 36-70): max brightness 27-37, no
+  green pixels in all 38 scenes; the same scan flags every VS scene of the old render. props/props2 are zoomed below
+  the title bar (looked at). Spot frames of the render: props, props2 (box on the filtered row), loop1, freezeidea.
+- register_episode.py (YOUTUBE.md -> project entry) + studio.py package with --thumbnail: packaged mp4 md5 = the render,
+  description 4969 bytes, new chapter times, ends on its full last line.
+- Old render ep10-write-it-back_2026-12-15_01-36-55.mp4 left in renders/ (not deleted).
 
 
 ## Done (verified)
