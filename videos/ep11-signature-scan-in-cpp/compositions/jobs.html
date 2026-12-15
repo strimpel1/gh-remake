@@ -33,17 +33,17 @@
     .s6-media { position: absolute; inset: 0; }
   </style>
   <div id="root" data-composition-id="jobs" data-width="1920" data-height="1080">
-    <div id="s6-stage" class="clip s6-stage" data-start="0" data-duration="17.9">
-      <div id="s6-t" class="s6-h" style="left: 80px; top: 40px; font-size: 80px">four jobs</div>
-      <div id="s6-a" class="s6-card soft" style="left: 80px; top: 200px; width: 840px; height: 140px; line-height: 124px; font-size: 50px">1. parse the text</div>
-      <div id="s6-al" class="s6-m" style="left: 80px; top: 360px; font-size: 36px; color: #6A9188">"F3 0F ?? C8" &rarr; bytes</div>
-      <div id="s6-b" class="s6-card soft" style="left: 1000px; top: 200px; width: 840px; height: 140px; line-height: 124px; font-size: 50px">2. find the module</div>
-      <div id="s6-bl" class="s6-m" style="left: 1000px; top: 360px; font-size: 36px; color: #6A9188">base and size</div>
-      <div id="s6-c" class="s6-card soft" style="left: 80px; top: 470px; width: 840px; height: 140px; line-height: 124px; font-size: 44px">3. read, region by region</div>
-      <div id="s6-cl" class="s6-m" style="left: 80px; top: 630px; font-size: 36px; color: #6A9188">VirtualQueryEx</div>
-      <div id="s6-d" class="s6-card on" style="left: 1000px; top: 470px; width: 840px; height: 140px; line-height: 124px; font-size: 46px">4. search: exactly one</div>
-      <div id="s6-dl" class="s6-m" style="left: 1000px; top: 630px; font-size: 36px; color: #6A9188">or touch nothing</div>
-      <div id="s6-e" class="s6-h" style="left: 80px; top: 780px; font-size: 56px">each job: <span class="s6-acc">a few lines of trainer.cpp</span></div>
+    <div id="s6-stage" class="clip s6-stage" data-start="0" data-duration="19.1">
+      <div id="s6-t" class="s6-h" style="left: 80px; top: 40px; font-size: 72px">what Cheat Engine did for us</div>
+      <div id="s6-a" class="s6-card soft" style="left: 80px; top: 200px; width: 840px; height: 140px; line-height: 124px; font-size: 50px">text into bytes</div>
+      <div id="s6-al" class="s6-m" style="left: 80px; top: 360px; font-size: 34px; color: #6A9188">"F3 0F ?? C8" &rarr; F3 0F 00 C8 + a mask</div>
+      <div id="s6-b" class="s6-card soft" style="left: 1000px; top: 200px; width: 840px; height: 140px; line-height: 124px; font-size: 44px">the module: where, how big</div>
+      <div id="s6-bl" class="s6-m" style="left: 1000px; top: 360px; font-size: 34px; color: #6A9188">base and size</div>
+      <div id="s6-c" class="s6-card soft" style="left: 80px; top: 470px; width: 840px; height: 140px; line-height: 124px; font-size: 46px">read what can be read</div>
+      <div id="s6-cl" class="s6-m" style="left: 80px; top: 630px; font-size: 34px; color: #6A9188">and skip what cannot</div>
+      <div id="s6-d" class="s6-card on" style="left: 1000px; top: 470px; width: 840px; height: 140px; line-height: 124px; font-size: 46px">search: exactly one</div>
+      <div id="s6-dl" class="s6-m" style="left: 1000px; top: 630px; font-size: 34px; color: #6A9188">or touch nothing</div>
+      <div id="s6-e" class="s6-h" style="left: 80px; top: 790px; font-size: 56px">today: <span class="s6-acc">each of them is code we write</span></div>
     </div>
   </div>
   <script>
@@ -61,13 +61,13 @@
     blurIn("#s6-stage", 0, 0.25);
 
     wipe("#s6-t", 0.3, 0.5);
-    land("#s6-a", 1.0); blurIn("#s6-al", 4.63);
-    land("#s6-b", 6.03); blurIn("#s6-bl", 6.7);
-    land("#s6-c", 7.57); blurIn("#s6-cl", 8.89);
-    land("#s6-d", 10.01); blurIn("#s6-dl", 12.44);
-    wipe("#s6-e", 13.73, 0.6);
+    land("#s6-a", 1.0); blurIn("#s6-al", 4.23);
+    land("#s6-b", 5.56); blurIn("#s6-bl", 6.6);
+    land("#s6-c", 7.76); blurIn("#s6-cl", 9.46);
+    land("#s6-d", 12.44); blurIn("#s6-dl", 14.89);
+    wipe("#s6-e", 16.19, 0.6);
 
-    blurOut("#s6-stage", 17.6, 0.25);
+    blurOut("#s6-stage", 18.8, 0.25);
     window.__timelines["jobs"] = tl;
   </script>
 </template>

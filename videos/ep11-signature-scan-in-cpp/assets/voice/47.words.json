@@ -1,0 +1,42 @@
+{
+ "key": "4d8e8c8335ad5ece4184f6769f74b78a1429d6db",
+ "text": "The experiment has done its job: out with it.",
+ "words": [
+  [
+   "The",
+   0.065
+  ],
+  [
+   "experiment",
+   0.13
+  ],
+  [
+   "has",
+   0.651
+  ],
+  [
+   "done",
+   0.833
+  ],
+  [
+   "its",
+   1.055
+  ],
+  [
+   "job",
+   1.224
+  ],
+  [
+   "out",
+   1.992
+  ],
+  [
+   "with",
+   2.227
+  ],
+  [
+   "it",
+   2.422
+  ]
+ ]
+}

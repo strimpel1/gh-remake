@@ -1,0 +1,28 @@
+# The build of step 12 (stoulcheck: parse_signature typed, <string> and <vector> not included yet), MSBuild with the
+# Visual Studio project's settings (Debug|x64), 2026-12-14. The first error is the one the episode reads.
+trainer.cpp(86,33): error C2039: 'wstring': is not a member of 'std'
+trainer.cpp(86,22): error C4430: missing type specifier - int assumed. Note: C++ does not support default-int
+trainer.cpp(86,40): error C2143: syntax error: missing ',' before '&'
+trainer.cpp(89,16): error C2065: 'text': undeclared identifier
+trainer.cpp(90,13): error C2065: 'text': undeclared identifier
+trainer.cpp(91,22): error C2065: 'text': undeclared identifier
+trainer.cpp(92,25): error C3083: 'wstring': the symbol to the left of a '::' must be a type
+trainer.cpp(92,34): error C2039: 'npos': is not a member of 'std'
+trainer.cpp(92,34): error C2065: 'npos': undeclared identifier
+trainer.cpp(92,46): error C2065: 'text': undeclared identifier
+trainer.cpp(93,14): error C2039: 'wstring': is not a member of 'std'
+trainer.cpp(93,22): error C2146: syntax error: missing ';' before identifier 'word'
+trainer.cpp(93,22): error C2065: 'word': undeclared identifier
+trainer.cpp(93,29): error C2065: 'text': undeclared identifier
+trainer.cpp(95,13): error C2065: 'word': undeclared identifier
+trainer.cpp(96,13): error C2065: 'bytes': undeclared identifier
+trainer.cpp(97,13): error C2065: 'mask': undeclared identifier
+trainer.cpp(103,26): error C2039: 'stoul': is not a member of 'std'
+trainer.cpp(103,32): error C2065: 'word': undeclared identifier
+trainer.cpp(103,26): error C3861: 'stoul': identifier not found
+trainer.cpp(107,13): error C2065: 'word': undeclared identifier
+trainer.cpp(108,41): error C2065: 'word': undeclared identifier
+trainer.cpp(108,20): warning C4473: 'printf' : not enough arguments passed for format string
+trainer.cpp(111,9): error C2065: 'bytes': undeclared identifier
+trainer.cpp(112,9): error C2065: 'mask': undeclared identifier
+trainer.cpp(114,13): error C2065: 'bytes': undeclared identifier

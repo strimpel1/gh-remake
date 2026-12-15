@@ -22,7 +22,17 @@ Raw captures go to lab/shots/<raw>. Hold the screen lock (lab/lock.py acquire sc
     python codealong.py web url                 # a clean Chrome window (own empty profile, app mode: no tabs, no
                                               # bookmarks, no profile icon, no extensions) on a docs page
     python codealong.py webgo url / webscroll "<css or text>" / webshot name
+    python codealong.py app key exe title x y [cwd]   # any console program of <tools> in its own console (target uses it)
+    python codealong.py endrun name             # end what runs in that console (its child processes, by pid)
+    python codealong.py scroll n gap [up] / goto line / zoom steps [out]   # editor view, through DTE commands
+    python codealong.py show / unshow           # lift our window to the top without activating it / put it back
     python codealong.py stop                    # closes everything this session opened (never Cheat Engine)
+
+Foreground: when another program holds the foreground and Windows' foreground lock refuses ours, nothing is forced.
+show() raises our window with SetWindowPos(HWND_TOPMOST, SWP_NOACTIVATE) for the camera only, and checks with
+WindowFromPoint that nothing covers it; keyboard focus stays where the owner left it. Visual Studio and the consoles
+need no focus (EnvDTE, console input buffers). The hotkey and game keys DO need our window in the foreground, and
+stop with FocusLost when it is not.
 
 Input safety: nothing is ever typed with SendInput into Visual Studio or a console. Code goes into the editor
 through EnvDTE (TextSelection.Insert on our own devenv, found by its pid), builds run through DTE.ExecuteCommand,
@@ -188,6 +198,53 @@ def aim(h):
     return True
 
 
+def uncovered(h, client=False):
+    """True if nothing covers window h: at a grid of points over it, the window under the point is h (or a child)."""
+    x, y, w, hh = e.capture.rect(h, client=client)
+    for px in range(x + 12, x + w - 12, max(40, (w - 24) // 12)):
+        for py in range(y + 12, y + hh - 12, max(40, (hh - 24) // 8)):
+            under = win32gui.WindowFromPoint((px, py))
+            if not under or win32gui.GetAncestor(under, 2) != h:
+                return False
+    return True
+
+
+TOP = set()
+
+
+def _swp(h, after, flags):
+    """SetWindowPos with pointer-sized arguments (HWND_TOPMOST is (HWND)-1: as a plain int it is cut to 32 bits)."""
+    f = u32.SetWindowPos
+    f.argtypes = [ctypes.c_void_p, ctypes.c_void_p, ctypes.c_int, ctypes.c_int, ctypes.c_int, ctypes.c_int, ctypes.c_uint]
+    return f(h, ctypes.c_void_p(after), 0, 0, 0, 0, flags)
+
+
+def show(h):
+    """Our window h visible for a picture, without taking anyone's focus. First a plain request to be the
+    foreground window (aim). If Windows refuses (someone else's window is the foreground window and the foreground
+    lock holds), h is only lifted above the other windows (topmost, SWP_NOACTIVATE): the keyboard focus stays where
+    it was, nothing is typed anywhere. True if h is then fully uncovered."""
+    if aim(h):
+        AIM["hwnd"] = None
+        return True
+    TOP.add(h)
+    for _ in range(3):
+        _swp(h, -1, 0x0001 | 0x0002 | 0x0010 | 0x0040)      # HWND_TOPMOST, no move/size/activate, show
+        for _ in range(4):               # a moment for the window to repaint on top
+            time.sleep(0.5)
+            if uncovered(h):
+                return True
+    return False
+
+
+def unshow(h=None):
+    """Back to a normal (not topmost) window: h, or every window show() lifted."""
+    for w in ([h] if h else list(TOP | _our_windows())):
+        if win32gui.IsWindow(w):
+            _swp(w, -2, 0x0001 | 0x0002 | 0x0010)                  # HWND_NOTOPMOST
+        TOP.discard(w)
+
+
 def _check():
     h = AIM["hwnd"]
     if not h or u32.GetForegroundWindow() != h:
@@ -286,7 +343,7 @@ def vsplace():
 
 def vsfront():
     h = vs_hwnd()
-    ok = aim(h)
+    ok = show(h)
     AIM["hwnd"] = None
     park_mouse()
     print("Visual Studio in front:", ok)
@@ -295,6 +352,10 @@ def vsfront():
 
 def vsshot(name):
     h = vs_hwnd()
+    if not show(h):
+        sys.exit("Visual Studio is covered: no still")
+    park_mouse()
+    time.sleep(0.4)
     e.capture.grab(*e.capture.rect(h), os.path.join(RAW, name + ".png"))
 
 
@@ -317,6 +378,76 @@ def dte():
     sys.exit("no automation object for our Visual Studio (pid %s)" % pid)
 
 
+def _build_wait(d, secs="12"):
+    """Build.BuildSolution through EnvDTE, wait for it to end, and at least secs in all."""
+    t = time.time()
+    d.ExecuteCommand("Build.BuildSolution")
+    time.sleep(1.0)
+    while d.Solution.SolutionBuild.BuildState != 3 and time.time() - t < 120:      # 3 = vsBuildStateDone
+        time.sleep(0.3)
+    time.sleep(max(0.0, float(secs) - (time.time() - t)))
+
+
+def _our_windows():
+    """Handles of every window this session started (Visual Studio's and the consoles in the state file)."""
+    s = c9.st()
+    mine = set()
+    for pid in [s.get("devenv_pid")] + [v for k_, v in s.items() if k_.endswith(("_pid", "_host"))]:
+        if not isinstance(pid, int):
+            continue
+        for h, _t in e.capture.windows():
+            wpid = ctypes.c_ulong()
+            u32.GetWindowThreadProcessId(h, ctypes.byref(wpid))
+            if wpid.value == pid:
+                mine.add(h)
+    mine.update(v for k_, v in s.items() if isinstance(v, int) and not k_.endswith(("_pid", "_host", "_launcher"))
+                and win32gui.IsWindow(v))
+    return mine
+
+
+def vs_aim(h):
+    """Our Visual Studio to the front. First a plain request (aim). Windows may refuse it when the foreground is one
+    of our consoles; then, and only if the foreground window is one of ours, Visual Studio activates its own main
+    window through its automation model. Never when someone else's window is in front."""
+    if aim(h):
+        return True
+    if u32.GetForegroundWindow() not in _our_windows():
+        return False
+    try:
+        dte().MainWindow.Activate()
+    except Exception as x:
+        print("MainWindow.Activate:", x)
+    time.sleep(0.6)
+    if u32.GetForegroundWindow() == h:
+        AIM["hwnd"] = h
+        return True
+    return False
+
+
+def scroll(n="10", gap="0.08", direction="down"):
+    """Scroll the editor n lines through Visual Studio's own command (Edit.ScrollLineDown/Up), no keyboard."""
+    d = dte()
+    cmd = "Edit.ScrollLineDown" if direction == "down" else "Edit.ScrollLineUp"
+    for _ in range(int(n)):
+        d.ExecuteCommand(cmd)
+        time.sleep(float(gap))
+
+
+def goto(line):
+    """Caret to the start of a line (1-based) through EnvDTE; the editor scrolls to show it."""
+    doc = _doc(dte())
+    doc.Selection.GotoLine(int(line), False)
+    time.sleep(0.4)
+
+
+def zoom(steps="0", direction="in"):
+    """Editor zoom through Visual Studio's own commands (View.ZoomIn / View.ZoomOut), no keyboard."""
+    d = dte()
+    for _ in range(int(steps)):
+        d.ExecuteCommand("View.ZoomIn" if direction == "in" else "View.ZoomOut")
+        time.sleep(0.3)
+
+
 def _doc(d):
     doc = d.ActiveDocument
     if doc is None or os.path.normcase(doc.FullName) != os.path.normcase(SRC):
@@ -330,10 +461,18 @@ class Watch:
 
     def __init__(self, h):
         self.h = h
+        self.fg0 = u32.GetForegroundWindow()
+        self.n = 0
 
     def __call__(self):
-        if u32.GetForegroundWindow() != self.h:
-            raise FocusLost("Visual Studio lost the foreground: take stopped")
+        fg = u32.GetForegroundWindow()
+        if fg == self.h:
+            return
+        if fg != self.fg0:               # the foreground changed during the take: someone is using the screen
+            raise FocusLost("the foreground window changed during the take: take stopped")
+        self.n += 1
+        if self.n % 25 == 0 and not uncovered(self.h):
+            raise FocusLost("Visual Studio is covered: take stopped")
 
 
 def typ(sel, text, cps=None, watch=None):
@@ -413,21 +552,27 @@ def do_ops(sel, log, t0=None, marks=None, watch=None):
             marks[-1] += f"   (done {time.time() - t0:.2f})"
 
 
-def step(sid, rec=None, first_off="1"):
+def step(sid, rec=None, first_off="1", cps=None, build_secs="0"):
     """Type one step into our Visual Studio through EnvDTE. rec=<name>: record the Visual Studio window (the caret
     goes to the first edit before the recording starts). A take is recorded only while our Visual Studio is the
-    foreground window; nothing is forced, and if it loses the foreground the take stops."""
+    foreground window; nothing is forced, and if it loses the foreground the take stops.
+    cps: typing speed for this take (characters a second). build_secs > 0: Build.BuildSolution at the end, inside
+    the same recording, which then runs at least build_secs longer."""
+    global CPS
     import steps
     st = steps.states()
     k = next(n for n, (s_, _, _) in enumerate(st) if s_ == sid)
     _, want, log = st[k]
+    if cps:
+        CPS = float(cps)
     h = vs_hwnd()
-    doc = _doc(dte())
+    d = dte()
+    doc = _doc(d)
     sel = doc.Selection
     marks = []
     if rec:
-        if not aim(h):
-            sys.exit("Visual Studio is not the foreground window (someone is using the screen): no take")
+        if not show(h):
+            sys.exit("Visual Studio is covered (someone is using the screen): no take")
         AIM["hwnd"] = None                    # a step sends no keys at all
         watch = Watch(h)
         if first_off == "1" and log:
@@ -437,6 +582,10 @@ def step(sid, rec=None, first_off="1"):
             time.sleep(0.8)
             do_ops(sel, log, r.t0, marks, watch)
             time.sleep(1.0)
+            if float(build_secs) > 0:
+                marks.append(f"{time.time() - r.t0:7.2f} build")
+                doc.Save()
+                _build_wait(d, build_secs)
         open(os.path.join(RAW, rec + ".steps.txt"), "w").write("\n".join(marks) + "\n")
     else:
         do_ops(sel, log, time.time(), marks)
@@ -458,16 +607,11 @@ def build(rec=None, secs="12"):
     d = dte()
 
     def go():
-        t = time.time()
-        d.ExecuteCommand("Build.BuildSolution")
-        time.sleep(1.0)
-        while d.Solution.SolutionBuild.BuildState != 3 and time.time() - t < 120:      # 3 = vsBuildStateDone
-            time.sleep(0.3)
-        time.sleep(max(0.0, float(secs) - (time.time() - t)))
+        _build_wait(d, secs)
 
     if rec:
-        if not aim(h):
-            sys.exit("Visual Studio is not the foreground window: no take")
+        if not show(h):
+            sys.exit("Visual Studio is covered: no take")
         AIM["hwnd"] = None
         with e.Rec(rec, *e.capture.rect(h)):
             time.sleep(0.6)
@@ -482,7 +626,20 @@ def build(rec=None, secs="12"):
 # ---------------------------------------------------------------- consoles
 def con(name, cols="70", lines="24", x="1940", y="0", cwd=None):
     c9.LAB = cwd or DEBUG
-    c9.con(name, cols, lines, x, y)
+    try:
+        c9.con(name, cols, lines, x, y)
+    finally:
+        _reattach()                       # c9.font left this process without a console
+
+
+def _reattach():
+    """Back to our parent's console after FreeConsole. Without a console, every console program started next
+    (ffmpeg, tasklist, taskkill) gets a new console, and Windows Terminal opens a window for it that takes the
+    foreground (found in episode 10's night session)."""
+    k = ctypes.windll.kernel32
+    arr = (ctypes.c_uint32 * 4)()
+    if k.GetConsoleProcessList(arr, 4) == 0:          # 0: no console at all (a pseudo console has no window either)
+        k.AttachConsole(ctypes.c_uint32(-1).value)
 
 
 def _attach(pid):
@@ -490,10 +647,17 @@ def _attach(pid):
     k = ctypes.windll.kernel32
     k.FreeConsole()
     if not k.AttachConsole(int(pid)):
+        _reattach()
         raise OSError("AttachConsole(%s) failed" % pid)
     k.CreateFileW.restype = wintypes.HANDLE
     h = k.CreateFileW("CONIN$", 0xC0000000, 3, None, 3, 0, None)
     return k, h
+
+
+def _detach(k, h):
+    k.CloseHandle(wintypes.HANDLE(h))
+    k.FreeConsole()
+    k.AttachConsole(ctypes.c_uint32(-1).value)
 
 
 class _KEY(ctypes.Structure):
@@ -526,16 +690,67 @@ def con_input(pid, text, enter=True, cps=14.0):
             time.sleep(0.25)
             put("\r", 0x0D)
     finally:
-        k.CloseHandle(wintypes.HANDLE(h))
-        k.FreeConsole()
+        _detach(k, h)
 
 
 def run(name, command):
     con_input(c9.st()[name + "_pid"], command)
 
 
+class _COORD(ctypes.Structure):
+    _fields_ = [("X", wintypes.SHORT), ("Y", wintypes.SHORT)]
+
+
+class _SRECT(ctypes.Structure):
+    _fields_ = [("Left", wintypes.SHORT), ("Top", wintypes.SHORT), ("Right", wintypes.SHORT), ("Bottom", wintypes.SHORT)]
+
+
+class _CSBI(ctypes.Structure):
+    _fields_ = [("dwSize", _COORD), ("dwCursorPosition", _COORD), ("wAttributes", wintypes.WORD),
+                ("srWindow", _SRECT), ("dwMaximumWindowSize", _COORD)]
+
+
+def con_rows(pid):
+    """The rows the console of process pid shows right now (its window on the screen buffer), as text, and the
+    number of columns. Read through the console's own output buffer (no screen, no OCR)."""
+    k = ctypes.windll.kernel32
+    k.CreateFileW.restype = wintypes.HANDLE
+    rows, cols = [], 0
+    k.FreeConsole()
+    try:
+        if k.AttachConsole(int(pid)):
+            h = k.CreateFileW("CONOUT$", 0xC0000000, 3, None, 3, 0, None)
+            info = _CSBI()
+            k.GetConsoleScreenBufferInfo(wintypes.HANDLE(h), ctypes.byref(info))
+            w = info.srWindow
+            cols = w.Right - w.Left + 1
+            for y in range(w.Top, w.Bottom + 1):
+                buf = ctypes.create_unicode_buffer(cols + 1)
+                n = wintypes.DWORD()
+                k.ReadConsoleOutputCharacterW(wintypes.HANDLE(h), buf, cols, _COORD(w.Left, y), ctypes.byref(n))
+                rows.append(buf.value[:n.value].rstrip())
+            k.CloseHandle(wintypes.HANDLE(h))
+    finally:
+        k.FreeConsole()
+        k.AttachConsole(ctypes.c_uint32(-1).value)
+    return rows, cols
+
+
 def conshot(name, out):
+    """A still of the console's client area (RAW/<out>.png), and its text: RAW/<out>.txt (one line per row) and
+    RAW/<out>.json (rows, cols, pixel size), so a build can put marks on rows by their text."""
+    if not show(c9.hw(name)):
+        sys.exit("console %s is covered: no still" % name)
+    park_mouse()
+    time.sleep(0.3)
     c9.shot(name, out)
+    pid = c9.st().get(name + "_pid")
+    if pid:
+        rows, cols = con_rows(pid)
+        open(os.path.join(RAW, out + ".txt"), "w", encoding="utf-8").write("\n".join(rows) + "\n")
+        from PIL import Image
+        w, h = Image.open(os.path.join(RAW, out + ".png")).size
+        json.dump({"rows": len(rows), "cols": cols, "w": w, "h": h}, open(os.path.join(RAW, out + ".json"), "w"))
 
 
 TOOLS = CONFIG["tools"]                  # target.exe, peek.exe ...: a neutral folder
@@ -556,21 +771,37 @@ def kill_pid(pid, tree=True):
         subprocess.run(["taskkill", "/F"] + (["/T"] if tree else []) + ["/PID", str(pid)], capture_output=True)
 
 
-def target(x="0", y="0"):
-    """Episode 10's target.exe (this episode's lab build) in its own classic console, titled exactly "Target".
-    Only a target.exe this session started is ever ended (by its process id)."""
-    kill_pid(c9.st().get("target_pid"))
+def app(key, exe, title, x="0", y="0", cwd=None):
+    """A console program of the episode (a practice target) in its own classic console window: `exe` is a path
+    (relative ones are under <tools>), `title` the exact window title the program sets. Its state keys are
+    <key> (window), <key>_pid, <key>_host. Only a program this session started is ever ended (by its process id)."""
+    kill_pid(c9.st().get(key + "_pid"))
+    kill_pid(c9.st().get(key + "_host"))
     time.sleep(0.5)
-    p = subprocess.Popen(["conhost.exe", os.path.join(TOOLS, "target.exe")], cwd=TOOLS)
+    path = exe if os.path.isabs(exe) else os.path.join(TOOLS, exe)
+    p = subprocess.Popen(["conhost.exe", path], cwd=cwd or os.path.dirname(path))
     time.sleep(1.5)
-    kids = [pid for pid, exe in c9.children(p.pid) if exe.lower() == "target.exe"]
-    print("font", c9.font(kids[0]))
+    kids = [pid for pid, name in c9.children(p.pid) if name.lower() == os.path.basename(path).lower()]
+    try:
+        print("font", c9.font(kids[0]))
+    finally:
+        _reattach()
     time.sleep(0.5)
-    hits = [h for h, t in e.capture.windows() if t == "Target"]
-    h = hits[0]
+    mine = []
+    for h, t in e.capture.windows():
+        wpid = ctypes.c_ulong()
+        u32.GetWindowThreadProcessId(h, ctypes.byref(wpid))
+        if t == title and wpid.value in (p.pid, kids[0]):
+            mine.append(h)
+    h = mine[0] if mine else [h for h, t in e.capture.windows() if t == title][0]
     c9.place(h, int(x), int(y))
-    c9.st(target=h, target_pid=kids[0], target_host=p.pid)
-    print("target", h, e.capture.rect(h), e.capture.rect(h, client=True))
+    c9.st(**{key: h, key + "_pid": kids[0], key + "_host": p.pid})
+    print(key, h, e.capture.rect(h), e.capture.rect(h, client=True))
+
+
+def target(x="0", y="0"):
+    """Episode 10's target.exe (this episode's lab build) in its own classic console, titled exactly "Target"."""
+    app("target", "target.exe", "Target", x, y)
 
 
 def conc(name, cols="64", lines="22", x="900", y="0", cwd=None):
@@ -578,6 +809,12 @@ def conc(name, cols="64", lines="22", x="900", y="0", cwd=None):
     starts its children with Ctrl+C ignored, and that is inherited: SetConsoleCtrlHandler(NULL, FALSE) undoes it)."""
     ctypes.windll.kernel32.SetConsoleCtrlHandler(None, False)
     con(name, cols, lines, x, y, cwd)
+
+
+def endrun(name):
+    """End the programs running in console `name` (the children of its cmd, by process id), e.g. a trainer that
+    waits for its hotkeys. The console stays."""
+    c9.ctrlc(name)
 
 
 def closex(name):
@@ -598,8 +835,7 @@ def ctrlkey(name, key="c"):
         k.GenerateConsoleCtrlEvent(0, 0)
         time.sleep(0.5)
     finally:
-        k.CloseHandle(wintypes.HANDLE(h))
-        k.FreeConsole()
+        _detach(k, h)
         k.SetConsoleCtrlHandler(None, False)
 
 
@@ -813,12 +1049,11 @@ def webshot(name):
 
 def stop():
     """Ends what this session started, by process id only (never by image name, never Cheat Engine)."""
+    unshow()
     s = c9.st()
-    for n in ("trainer", "trainer2", "run", "peek", "target", "target_host", "game", "game_launcher"):
-        for key in (n + "_pid", n):
-            pid = s.get(key)
-            if isinstance(pid, int) and key.endswith(("_pid", "_host", "_launcher")):
-                kill_pid(pid)
+    for key, pid in s.items():           # every console and program of this session's state file (app(), con(), game)
+        if isinstance(pid, int) and key.endswith(("_pid", "_host", "_launcher")) and key not in ("devenv_pid", "chrome_pid"):
+            kill_pid(pid)
     print("stopped consoles")
 
 
@@ -870,7 +1105,8 @@ FUN = dict(vs=vs, vsplace=vsplace, vsfront=vsfront, vsshot=vsshot, settings=sett
            build=build, con=con, conc=conc, run=run, conshot=conshot, target=target, closex=closex,
            ctrlkey=ctrlkey, keys=keys, game=game, gkeys=gkeys, gcmd=gcmd, fire=fire, web=web, webgo=webgo, webjs=webjs,
            webscroll=webscroll, webshot=webshot, webrects=webrects, stop=stop, stopweb=stopweb, stopvs=stopvs,
-           park=park_mouse, hot=hot, runcap=runcap)
+           park=park_mouse, hot=hot, runcap=runcap, app=app, scroll=scroll, goto=goto, zoom=zoom,
+           show=lambda name: print(show(c9.hw(name))), unshow=unshow, endrun=endrun)
 
 if __name__ == "__main__":
     FUN[sys.argv[1]](*sys.argv[2:])

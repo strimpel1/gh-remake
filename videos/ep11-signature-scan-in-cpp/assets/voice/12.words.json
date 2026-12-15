@@ -1,174 +1,262 @@
 {
- "key": "f6aa875ed68157176c6e28327d7878bcf672505f",
- "text": "So why not read it in big pieces? This build, trainer chunks, reads sixty-four K at a time, without asking. The third piece runs past the end of Find Me's two B thousand bytes. Read Process Memory fails: error two nine nine.",
+ "key": "c2999f163b15fa30432652e9521e0c7695ff6851",
+ "text": "W main already takes the command line. Instead of choosing between two constants, this loop goes through the table, each row by reference, so nothing is copied, and keeps a pointer to the row whose name matches the first word. No row matches: say so, and stop. From here on, C arrow E X E reads a field of that row through the pointer.",
  "words": [
   [
-   "So",
-   0.104
+   "W",
+   0.078
   ],
   [
-   "why",
-   0.482
+   "main",
+   0.625
   ],
   [
-   "not",
-   0.69
+   "already",
+   0.859
   ],
   [
-   "read",
-   0.951
-  ],
-  [
-   "it",
-   1.12
-  ],
-  [
-   "in",
-   1.237
-  ],
-  [
-   "big",
-   1.367
-  ],
-  [
-   "pieces",
-   1.589
-  ],
-  [
-   "This",
-   2.576
-  ],
-  [
-   "build",
-   2.862
-  ],
-  [
-   "trainer",
-   3.553
-  ],
-  [
-   "chunks",
-   3.969
-  ],
-  [
-   "reads",
-   4.711
-  ],
-  [
-   "sixty-four",
-   4.985
-  ],
-  [
-   "K",
-   5.623
-  ],
-  [
-   "at",
-   5.883
-  ],
-  [
-   "a",
-   5.987
-  ],
-  [
-   "time",
-   6.04
-  ],
-  [
-   "without",
-   6.886
-  ],
-  [
-   "asking",
-   7.185
-  ],
-  [
-   "The",
-   8.177
-  ],
-  [
-   "third",
-   8.281
-  ],
-  [
-   "piece",
-   8.685
-  ],
-  [
-   "runs",
-   9.01
-  ],
-  [
-   "past",
-   9.349
+   "takes",
+   1.211
   ],
   [
    "the",
-   9.753
+   1.549
   ],
   [
-   "end",
-   9.831
+   "command",
+   1.641
+  ],
+  [
+   "line",
+   2.07
+  ],
+  [
+   "Instead",
+   2.904
   ],
   [
    "of",
-   10.299
+   3.281
   ],
   [
-   "Find",
-   10.482
+   "choosing",
+   3.372
   ],
   [
-   "Me's",
-   10.872
+   "between",
+   3.776
   ],
   [
    "two",
-   11.628
+   4.154
   ],
   [
-   "B",
-   11.94
+   "constants",
+   4.375
   ],
   [
-   "thousand",
-   12.096
+   "this",
+   5.443
   ],
   [
-   "bytes",
-   12.539
+   "loop",
+   5.651
   ],
   [
-   "Read",
-   13.477
+   "goes",
+   5.924
   ],
   [
-   "Process",
-   13.776
+   "through",
+   6.276
   ],
   [
-   "Memory",
+   "the",
+   6.393
+  ],
+  [
+   "table",
+   6.497
+  ],
+  [
+   "each",
+   7.253
+  ],
+  [
+   "row",
+   7.448
+  ],
+  [
+   "by",
+   7.708
+  ],
+  [
+   "reference",
+   7.878
+  ],
+  [
+   "so",
+   8.789
+  ],
+  [
+   "nothing",
+   8.997
+  ],
+  [
+   "is",
+   9.401
+  ],
+  [
+   "copied",
+   9.505
+  ],
+  [
+   "and",
+   10.286
+  ],
+  [
+   "keeps",
+   10.547
+  ],
+  [
+   "a",
+   10.807
+  ],
+  [
+   "pointer",
+   10.859
+  ],
+  [
+   "to",
+   11.237
+  ],
+  [
+   "the",
+   11.341
+  ],
+  [
+   "row",
+   11.445
+  ],
+  [
+   "whose",
+   11.979
+  ],
+  [
+   "name",
+   12.24
+  ],
+  [
+   "matches",
+   12.565
+  ],
+  [
+   "the",
+   13.099
+  ],
+  [
+   "first",
+   13.216
+  ],
+  [
+   "word",
+   13.555
+  ],
+  [
+   "No",
    14.349
   ],
   [
-   "fails",
-   14.779
+   "row",
+   14.661
   ],
   [
-   "error",
-   16.016
+   "matches",
+   14.87
   ],
   [
-   "two",
-   16.367
+   "say",
+   15.755
   ],
   [
-   "nine",
-   16.745
+   "so",
+   16.042
   ],
   [
-   "nine",
-   17.044
+   "and",
+   16.51
+  ],
+  [
+   "stop",
+   16.667
+  ],
+  [
+   "From",
+   17.617
+  ],
+  [
+   "here",
+   17.773
+  ],
+  [
+   "on",
+   18.125
+  ],
+  [
+   "C",
+   18.698
+  ],
+  [
+   "arrow",
+   18.984
+  ],
+  [
+   "E",
+   19.414
+  ],
+  [
+   "X",
+   19.583
+  ],
+  [
+   "E",
+   20.065
+  ],
+  [
+   "reads",
+   20.26
+  ],
+  [
+   "a",
+   20.521
+  ],
+  [
+   "field",
+   20.612
+  ],
+  [
+   "of",
+   21.146
+  ],
+  [
+   "that",
+   21.25
+  ],
+  [
+   "row",
+   21.484
+  ],
+  [
+   "through",
+   21.745
+  ],
+  [
+   "the",
+   21.888
+  ],
+  [
+   "pointer",
+   21.979
   ]
  ]
 }

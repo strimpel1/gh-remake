@@ -1,170 +1,230 @@
 {
- "key": "0e28dee06ff454cc113c21b4f54b4b6ba6f31071",
- "text": "Microsoft's documentation says it plainly: the read fails if it crosses into an area of the process that is inaccessible. Here our signature sat in the first piece, so it was found. In the last forty-four K, nothing would ever be.",
+ "key": "daf8664b11ba201b4864df8d174f50ae9f3992a0",
+ "text": "The usage line names Find Me now, and a signature in quotes. Until the scan is written, code is zero: one line holds its place, with the original bytes next to it. F eight checks code instead of the old test, writes the row's patch, and End puts back original, which the scan will fill in.",
  "words": [
   [
-   "Microsoft's",
-   0.091
+   "The",
+   0.065
   ],
   [
-   "documentation",
-   0.677
+   "usage",
+   0.104
   ],
   [
-   "says",
-   1.549
+   "line",
+   0.638
   ],
   [
-   "it",
-   1.732
+   "names",
+   0.911
   ],
   [
-   "plainly",
-   1.836
+   "Find",
+   1.224
   ],
   [
-   "the",
-   2.969
+   "Me",
+   1.458
   ],
   [
-   "read",
-   3.086
+   "now",
+   1.576
   ],
   [
-   "fails",
-   3.385
+   "and",
+   2.018
   ],
   [
-   "if",
-   3.789
-  ],
-  [
-   "it",
-   3.906
-  ],
-  [
-   "crosses",
-   3.997
-  ],
-  [
-   "into",
-   4.531
-  ],
-  [
-   "an",
-   4.805
-  ],
-  [
-   "area",
-   4.961
-  ],
-  [
-   "of",
-   5.312
-  ],
-  [
-   "the",
-   5.404
-  ],
-  [
-   "process",
-   5.508
-  ],
-  [
-   "that",
-   6.133
-  ],
-  [
-   "is",
-   6.302
-  ],
-  [
-   "inaccessible",
-   6.523
-  ],
-  [
-   "Here",
-   7.799
-  ],
-  [
-   "our",
-   8.034
+   "a",
+   2.331
   ],
   [
    "signature",
-   8.151
-  ],
-  [
-   "sat",
-   8.659
+   2.383
   ],
   [
    "in",
+   2.969
+  ],
+  [
+   "quotes",
+   3.125
+  ],
+  [
+   "Until",
+   4.102
+  ],
+  [
+   "the",
+   4.388
+  ],
+  [
+   "scan",
+   4.466
+  ],
+  [
+   "is",
+   4.857
+  ],
+  [
+   "written",
+   5.013
+  ],
+  [
+   "code",
+   5.833
+  ],
+  [
+   "is",
+   6.185
+  ],
+  [
+   "zero",
+   6.315
+  ],
+  [
+   "one",
+   7.018
+  ],
+  [
+   "line",
+   7.266
+  ],
+  [
+   "holds",
+   7.539
+  ],
+  [
+   "its",
+   7.878
+  ],
+  [
+   "place",
+   8.034
+  ],
+  [
+   "with",
+   8.867
+  ],
+  [
+   "the",
+   9.01
+  ],
+  [
+   "original",
    9.089
   ],
   [
-   "the",
-   9.206
+   "bytes",
+   9.648
   ],
   [
-   "first",
-   9.31
+   "next",
+   10.039
   ],
   [
-   "piece",
-   9.661
-  ],
-  [
-   "so",
-   10.443
+   "to",
+   10.312
   ],
   [
    "it",
-   10.729
+   10.469
   ],
   [
-   "was",
-   10.82
+   "F",
+   11.12
   ],
   [
-   "found",
-   11.003
+   "eight",
+   11.458
   ],
   [
-   "In",
-   11.888
+   "checks",
+   11.68
+  ],
+  [
+   "code",
+   12.018
+  ],
+  [
+   "instead",
+   12.409
+  ],
+  [
+   "of",
+   12.891
   ],
   [
    "the",
-   11.979
+   12.969
   ],
   [
-   "last",
-   12.083
+   "old",
+   13.073
   ],
   [
-   "forty-four",
-   12.539
+   "test",
+   13.294
   ],
   [
-   "K",
-   13.086
+   "writes",
+   14.258
   ],
   [
-   "nothing",
-   13.971
+   "the",
+   14.518
   ],
   [
-   "would",
-   14.44
+   "row's",
+   14.609
   ],
   [
-   "ever",
-   14.648
+   "patch",
+   14.896
   ],
   [
-   "be",
-   14.883
+   "and",
+   15.612
+  ],
+  [
+   "End",
+   15.833
+  ],
+  [
+   "puts",
+   16.094
+  ],
+  [
+   "back",
+   16.354
+  ],
+  [
+   "original",
+   16.602
+  ],
+  [
+   "which",
+   17.318
+  ],
+  [
+   "the",
+   17.5
+  ],
+  [
+   "scan",
+   17.604
+  ],
+  [
+   "will",
+   17.93
+  ],
+  [
+   "fill",
+   18.047
+  ],
+  [
+   "in",
+   18.32
   ]
  ]
 }

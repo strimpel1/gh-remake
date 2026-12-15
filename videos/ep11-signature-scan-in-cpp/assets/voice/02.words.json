@@ -1,210 +1,190 @@
 {
- "key": "068f9be78e46bc3d18ae46b96048086f5889b405",
- "text": "By the end of this video, your trainer will find its own code. Last time, it patched plus C seven three E F because we typed that address in, and an update can move it. Today it searches for the bytes, like Cheat Engine in episode eight, from our own program.",
+ "key": "087a38e7f01f7579c4255f587751f2aca2fcd6d4",
+ "text": "By the end of this video, you will have written that search yourself, in Visual Studio, line by line: turn text into bytes, ask Windows which memory can be read, and search it. And you will know which page of the documentation told us each step.",
  "words": [
   [
    "By",
-   0.104
+   0.091
   ],
   [
    "the",
-   0.273
+   0.234
   ],
   [
    "end",
-   0.378
+   0.312
   ],
   [
    "of",
-   0.599
+   0.534
   ],
   [
    "this",
-   0.677
+   0.599
   ],
   [
    "video",
-   0.872
+   0.781
   ],
   [
-   "your",
-   1.771
-  ],
-  [
-   "trainer",
-   1.875
+   "you",
+   1.419
   ],
   [
    "will",
-   2.409
+   1.497
   ],
   [
-   "find",
-   2.552
+   "have",
+   1.589
   ],
   [
-   "its",
-   2.878
-  ],
-  [
-   "own",
-   3.021
-  ],
-  [
-   "code",
-   3.281
-  ],
-  [
-   "Last",
-   4.127
-  ],
-  [
-   "time",
-   4.465
-  ],
-  [
-   "it",
-   5.311
-  ],
-  [
-   "patched",
-   5.403
-  ],
-  [
-   "plus",
-   5.793
-  ],
-  [
-   "C",
-   6.119
-  ],
-  [
-   "seven",
-   6.34
-  ],
-  [
-   "three",
-   6.731
-  ],
-  [
-   "E",
-   7.017
-  ],
-  [
-   "F",
-   7.134
-  ],
-  [
-   "because",
-   7.499
-  ],
-  [
-   "we",
-   7.851
-  ],
-  [
-   "typed",
-   7.968
+   "written",
+   1.823
   ],
   [
    "that",
-   8.293
+   2.161
   ],
   [
-   "address",
-   8.541
+   "search",
+   2.357
+  ],
+  [
+   "yourself",
+   2.682
   ],
   [
    "in",
-   9.022
+   3.307
   ],
   [
-   "and",
-   9.765
+   "Visual",
+   3.451
   ],
   [
-   "an",
-   10.129
+   "Studio",
+   3.789
   ],
   [
-   "update",
-   10.298
+   "line",
+   4.518
   ],
   [
-   "can",
-   10.715
+   "by",
+   4.779
   ],
   [
-   "move",
-   10.845
+   "line",
+   4.961
   ],
   [
-   "it",
-   11.067
+   "turn",
+   5.911
   ],
   [
-   "Today",
-   11.732
+   "text",
+   6.159
   ],
   [
-   "it",
-   11.979
-  ],
-  [
-   "searches",
-   12.057
-  ],
-  [
-   "for",
-   12.487
-  ],
-  [
-   "the",
-   12.578
+   "into",
+   6.536
   ],
   [
    "bytes",
-   12.682
+   6.732
   ],
   [
-   "like",
-   13.385
+   "ask",
+   7.448
   ],
   [
-   "Cheat",
-   13.75
+   "Windows",
+   7.773
   ],
   [
-   "Engine",
-   14.167
+   "which",
+   8.242
   ],
   [
-   "in",
-   14.596
+   "memory",
+   8.464
   ],
   [
-   "episode",
-   14.753
+   "can",
+   8.932
   ],
   [
-   "eight",
-   15.221
+   "be",
+   9.102
   ],
   [
-   "from",
-   15.742
+   "read",
+   9.245
   ],
   [
-   "our",
-   15.938
+   "and",
+   9.74
   ],
   [
-   "own",
-   16.055
+   "search",
+   9.935
   ],
   [
-   "program",
-   16.25
+   "it",
+   10.273
+  ],
+  [
+   "And",
+   10.911
+  ],
+  [
+   "you",
+   11.549
+  ],
+  [
+   "will",
+   11.667
+  ],
+  [
+   "know",
+   11.836
+  ],
+  [
+   "which",
+   12.109
+  ],
+  [
+   "page",
+   12.396
+  ],
+  [
+   "of",
+   12.904
+  ],
+  [
+   "the",
+   12.982
+  ],
+  [
+   "documentation",
+   13.06
+  ],
+  [
+   "told",
+   13.919
+  ],
+  [
+   "us",
+   14.193
+  ],
+  [
+   "each",
+   14.479
+  ],
+  [
+   "step",
+   14.688
   ]
  ]
 }

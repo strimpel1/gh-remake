@@ -1,182 +1,106 @@
 {
- "key": "a880f1314400bba70270bd0e00db3e4fc0a978ab",
- "text": "Now episode eight's full signature, built into the trainer. Build one: exactly one, at plus one zero two A. F eight writes four NOPs over the sub S S. I press H, twice: hits taken goes up, and the health stays at one hundred.",
+ "key": "b25890196f3a48c4e4b69c763c196ae79b550651",
+ "text": "Anything else should be one byte, in hex. S T D stoul turns text into a number. Let's read its page before we trust it.",
  "words": [
   [
-   "Now",
-   0.091
+   "Anything",
+   0.065
   ],
   [
-   "episode",
-   0.521
+   "else",
+   0.43
   ],
   [
-   "eight's",
-   1.159
+   "should",
+   0.703
   ],
   [
-   "full",
-   1.523
+   "be",
+   0.924
   ],
   [
-   "signature",
-   1.862
+   "one",
+   1.12
   ],
   [
-   "built",
-   2.93
+   "byte",
+   1.458
+  ],
+  [
+   "in",
+   2.005
+  ],
+  [
+   "hex",
+   2.122
+  ],
+  [
+   "S",
+   3.047
+  ],
+  [
+   "T",
+   3.333
+  ],
+  [
+   "D",
+   3.542
+  ],
+  [
+   "stoul",
+   3.724
+  ],
+  [
+   "turns",
+   4.193
+  ],
+  [
+   "text",
+   4.583
   ],
   [
    "into",
-   3.164
+   5.026
   ],
   [
-   "the",
-   3.346
+   "a",
+   5.339
   ],
   [
-   "trainer",
-   3.438
+   "number",
+   5.391
   ],
   [
-   "Build",
-   4.349
+   "Let's",
+   6.198
   ],
   [
-   "one",
-   4.609
+   "read",
+   6.432
   ],
   [
-   "exactly",
-   5.482
+   "its",
+   6.602
   ],
   [
-   "one",
-   5.964
+   "page",
+   6.758
   ],
   [
-   "at",
-   6.693
+   "before",
+   7.24
   ],
   [
-   "plus",
-   6.81
+   "we",
+   7.591
   ],
   [
-   "one",
-   7.188
+   "trust",
+   7.708
   ],
   [
-   "zero",
-   7.5
-  ],
-  [
-   "two",
-   7.969
-  ],
-  [
-   "A",
-   8.346
-  ],
-  [
-   "F",
-   8.984
-  ],
-  [
-   "eight",
-   9.362
-  ],
-  [
-   "writes",
-   9.557
-  ],
-  [
-   "four",
-   9.935
-  ],
-  [
-   "NOPs",
-   10.352
-  ],
-  [
-   "over",
-   11.133
-  ],
-  [
-   "the",
-   11.328
-  ],
-  [
-   "sub",
-   11.432
-  ],
-  [
-   "S",
-   11.706
-  ],
-  [
-   "S",
-   11.862
-  ],
-  [
-   "I",
-   12.721
-  ],
-  [
-   "press",
-   12.852
-  ],
-  [
-   "H",
-   13.294
-  ],
-  [
-   "twice",
-   13.984
-  ],
-  [
-   "hits",
-   15.117
-  ],
-  [
-   "taken",
-   15.339
-  ],
-  [
-   "goes",
-   15.651
-  ],
-  [
-   "up",
-   15.911
-  ],
-  [
-   "and",
-   16.354
-  ],
-  [
-   "the",
-   16.549
-  ],
-  [
-   "health",
-   16.628
-  ],
-  [
-   "stays",
-   16.927
-  ],
-  [
-   "at",
-   17.305
-  ],
-  [
-   "one",
-   17.422
-  ],
-  [
-   "hundred",
-   17.578
+   "it",
+   8.073
   ]
  ]
 }

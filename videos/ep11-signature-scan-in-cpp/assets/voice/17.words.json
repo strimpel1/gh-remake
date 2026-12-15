@@ -1,130 +1,210 @@
 {
- "key": "8c3ae396b4e5a3d8a5b67e5c2b8cbef5d42c7df7",
- "text": "Job four: search. At every position in the region, try a match. Every hit goes into a list, as an address in the other program: the region's start, plus the position.",
+ "key": "6f12bf46b0db079067382bab6b5ac63bf7b0107e",
+ "text": "Why a vector, and not an array? An array's size is fixed when you compile. How many bytes a signature has, we only know once we have read it. A vector grows while the program runs: push back adds a value at the end, and size says how many it holds.",
  "words": [
   [
-   "Job",
-   0.065
-  ],
-  [
-   "four",
-   0.326
-  ],
-  [
-   "search",
-   1.094
-  ],
-  [
-   "At",
-   2.031
-  ],
-  [
-   "every",
-   2.37
-  ],
-  [
-   "position",
-   2.643
-  ],
-  [
-   "in",
-   3.099
-  ],
-  [
-   "the",
-   3.164
-  ],
-  [
-   "region",
-   3.242
-  ],
-  [
-   "try",
-   3.984
+   "Why",
+   0.091
   ],
   [
    "a",
-   4.271
+   0.299
   ],
   [
-   "match",
-   4.323
+   "vector",
+   0.378
   ],
   [
-   "Every",
-   5.43
+   "and",
+   1.185
   ],
   [
-   "hit",
-   5.716
-  ],
-  [
-   "goes",
-   5.977
-  ],
-  [
-   "into",
-   6.302
-  ],
-  [
-   "a",
-   6.576
-  ],
-  [
-   "list",
-   6.628
-  ],
-  [
-   "as",
-   7.305
+   "not",
+   1.354
   ],
   [
    "an",
-   7.474
+   1.576
   ],
   [
-   "address",
-   7.656
+   "array",
+   1.641
   ],
   [
-   "in",
-   8.177
+   "An",
+   2.487
+  ],
+  [
+   "array's",
+   2.578
+  ],
+  [
+   "size",
+   3.008
+  ],
+  [
+   "is",
+   3.385
+  ],
+  [
+   "fixed",
+   3.594
+  ],
+  [
+   "when",
+   4.023
+  ],
+  [
+   "you",
+   4.154
+  ],
+  [
+   "compile",
+   4.245
+  ],
+  [
+   "How",
+   5.286
+  ],
+  [
+   "many",
+   5.456
+  ],
+  [
+   "bytes",
+   5.716
+  ],
+  [
+   "a",
+   6.042
+  ],
+  [
+   "signature",
+   6.107
+  ],
+  [
+   "has",
+   7.096
+  ],
+  [
+   "we",
+   8.099
+  ],
+  [
+   "only",
+   8.281
+  ],
+  [
+   "know",
+   8.581
+  ],
+  [
+   "once",
+   8.867
+  ],
+  [
+   "we",
+   9.089
+  ],
+  [
+   "have",
+   9.206
+  ],
+  [
+   "read",
+   9.388
+  ],
+  [
+   "it",
+   9.596
+  ],
+  [
+   "A",
+   10.26
+  ],
+  [
+   "vector",
+   10.339
+  ],
+  [
+   "grows",
+   10.729
+  ],
+  [
+   "while",
+   11.12
   ],
   [
    "the",
-   8.294
-  ],
-  [
-   "other",
-   8.398
+   11.276
   ],
   [
    "program",
-   8.633
+   11.367
+  ],
+  [
+   "runs",
+   11.823
+  ],
+  [
+   "push",
+   12.76
+  ],
+  [
+   "back",
+   13.008
+  ],
+  [
+   "adds",
+   13.333
+  ],
+  [
+   "a",
+   13.555
+  ],
+  [
+   "value",
+   13.607
+  ],
+  [
+   "at",
+   14.076
   ],
   [
    "the",
-   9.74
+   14.167
   ],
   [
-   "region's",
-   9.857
+   "end",
+   14.245
   ],
   [
-   "start",
-   10.299
+   "and",
+   15.078
   ],
   [
-   "plus",
-   10.977
+   "size",
+   15.286
   ],
   [
-   "the",
-   11.237
+   "says",
+   15.69
   ],
   [
-   "position",
-   11.341
+   "how",
+   16.016
+  ],
+  [
+   "many",
+   16.289
+  ],
+  [
+   "it",
+   16.602
+  ],
+  [
+   "holds",
+   16.654
   ]
  ]
 }

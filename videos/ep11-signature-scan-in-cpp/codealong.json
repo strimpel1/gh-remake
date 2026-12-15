@@ -1,0 +1,11 @@
+{
+  "proj": "C:\\gh\\ep11\\trainer",
+  "file": "trainer.cpp",
+  "sln": "trainer.slnx",
+  "exe": "trainer.exe",
+  "tools": "C:\\gh\\ep11\\lab",
+  "raw": "ep11v2",
+  "hive": "GhRec",
+  "port": 9311,
+  "steps": "lab/steps"
+}

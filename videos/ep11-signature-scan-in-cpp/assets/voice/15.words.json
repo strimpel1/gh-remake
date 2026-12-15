@@ -1,122 +1,186 @@
 {
- "key": "cb645ffc50f679ddf1877ab9a837fe998ae026c6",
- "text": "Virtual Query Ex needs one more right on the handle: process query information, says Microsoft's documentation. That makes five rights, and the comments still say which call needs which.",
+ "key": "e4d0d7c96ed421d69b088caf6f1df0b33a497987",
+ "text": "Now the signature is text, and memory holds bytes. Every word of two hex digits becomes one byte. Two question marks become a zero, as a placeholder. And a mask remembers which bytes count: x, this byte must match; question mark, any byte matches here.",
  "words": [
   [
-   "Virtual",
-   0.051
-  ],
-  [
-   "Query",
-   0.52
-  ],
-  [
-   "Ex",
-   0.936
-  ],
-  [
-   "needs",
-   1.327
-  ],
-  [
-   "one",
-   1.731
-  ],
-  [
-   "more",
-   2.056
-  ],
-  [
-   "right",
-   2.382
-  ],
-  [
-   "on",
-   2.59
+   "Now",
+   0.078
   ],
   [
    "the",
-   2.694
+   0.339
   ],
   [
-   "handle",
-   2.746
+   "signature",
+   0.456
   ],
   [
-   "process",
-   3.658
+   "is",
+   1.016
   ],
   [
-   "query",
-   4.153
-  ],
-  [
-   "information",
-   4.556
-  ],
-  [
-   "says",
-   5.624
-  ],
-  [
-   "Microsoft's",
-   5.976
-  ],
-  [
-   "documentation",
-   6.614
-  ],
-  [
-   "That",
-   7.969
-  ],
-  [
-   "makes",
-   8.138
-  ],
-  [
-   "five",
-   8.424
-  ],
-  [
-   "rights",
-   8.75
+   "text",
+   1.185
   ],
   [
    "and",
-   9.505
+   1.784
   ],
   [
-   "the",
-   9.818
+   "memory",
+   1.992
   ],
   [
-   "comments",
+   "holds",
+   2.474
+  ],
+  [
+   "bytes",
+   2.826
+  ],
+  [
+   "Every",
+   3.789
+  ],
+  [
+   "word",
+   4.076
+  ],
+  [
+   "of",
+   4.479
+  ],
+  [
+   "two",
+   4.961
+  ],
+  [
+   "hex",
+   5.26
+  ],
+  [
+   "digits",
+   5.56
+  ],
+  [
+   "becomes",
+   6.003
+  ],
+  [
+   "one",
+   6.458
+  ],
+  [
+   "byte",
+   6.732
+  ],
+  [
+   "Two",
+   7.474
+  ],
+  [
+   "question",
+   7.708
+  ],
+  [
+   "marks",
+   8.125
+  ],
+  [
+   "become",
+   8.529
+  ],
+  [
+   "a",
+   8.867
+  ],
+  [
+   "zero",
+   8.919
+  ],
+  [
+   "as",
+   9.74
+  ],
+  [
+   "a",
    9.909
   ],
   [
-   "still",
-   10.404
+   "placeholder",
+   9.987
   ],
   [
-   "say",
-   10.651
+   "And",
+   11.12
+  ],
+  [
+   "a",
+   11.315
+  ],
+  [
+   "mask",
+   11.354
+  ],
+  [
+   "remembers",
+   11.823
   ],
   [
    "which",
-   11.367
+   12.357
   ],
   [
-   "call",
-   11.615
+   "bytes",
+   12.604
   ],
   [
-   "needs",
-   11.953
+   "count",
+   12.969
   ],
   [
-   "which",
-   12.24
+   ": x",
+   13.255
+  ],
+  [
+   "this",
+   14.062
+  ],
+  [
+   "byte",
+   14.349
+  ],
+  [
+   "must",
+   14.609
+  ],
+  [
+   "match",
+   14.974
+  ],
+  [
+   "question",
+   15.872
+  ],
+  [
+   "mark",
+   16.276
+  ],
+  [
+   "any",
+   17.096
+  ],
+  [
+   "byte",
+   17.305
+  ],
+  [
+   "matches",
+   17.565
+  ],
+  [
+   "here",
+   18.034
   ]
  ]
 }

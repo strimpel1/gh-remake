@@ -1,186 +1,238 @@
 {
- "key": "843cb3ba1854aa6fe58ee0e6858d261cec0d23e4",
- "text": "Episode eight showed why an address is not enough. Find Me, build one: the sub S S that takes a hit sits at plus one zero two A. Build two added one new function, and the same instruction moved to plus one zero eight A.",
+ "key": "4922cc5307d462c028f5f107eabb9983e385c60b",
+ "text": "Last time, our trainer patched plus C seven three E F, because we typed that address in. Episode eight showed why that breaks. Find Me, build one: the sub S S that takes a hit is at plus one zero two A. Build two added one function, and the same instruction moved to plus one zero eight A.",
  "words": [
   [
-   "Episode",
-   0.078
+   "Last",
+   0.052
   ],
   [
-   "eight",
-   0.664
+   "time",
+   0.403
   ],
   [
-   "showed",
-   0.846
+   "our",
+   1.315
   ],
   [
-   "why",
-   1.276
+   "trainer",
+   1.458
   ],
   [
-   "an",
-   1.654
+   "patched",
+   1.848
   ],
   [
-   "address",
-   1.758
+   "plus",
+   2.213
   ],
   [
-   "is",
-   2.487
+   "C",
+   2.539
   ],
   [
-   "not",
-   2.669
+   "seven",
+   2.773
   ],
   [
-   "enough",
-   2.943
+   "three",
+   3.216
   ],
   [
-   "Find",
-   3.906
+   "E",
+   3.489
   ],
   [
-   "Me",
-   4.154
+   "F",
+   3.632
   ],
   [
-   "build",
-   4.831
+   "because",
+   4.296
   ],
   [
-   "one",
-   5.078
+   "we",
+   4.661
   ],
   [
-   "the",
-   5.911
-  ],
-  [
-   "sub",
-   6.029
-  ],
-  [
-   "S",
-   6.328
-  ],
-  [
-   "S",
-   6.576
+   "typed",
+   4.778
   ],
   [
    "that",
-   6.849
+   5.091
   ],
   [
-   "takes",
-   7.005
+   "address",
+   5.273
   ],
   [
-   "a",
-   7.24
+   "in",
+   5.69
   ],
   [
-   "hit",
-   7.305
-  ],
-  [
-   "sits",
-   7.565
-  ],
-  [
-   "at",
-   7.852
-  ],
-  [
-   "plus",
-   8.034
-  ],
-  [
-   "one",
-   8.372
-  ],
-  [
-   "zero",
-   8.659
-  ],
-  [
-   "two",
-   9.036
-  ],
-  [
-   "A",
-   9.388
-  ],
-  [
-   "Build",
-   10.273
-  ],
-  [
-   "two",
-   10.586
-  ],
-  [
-   "added",
-   10.938
-  ],
-  [
-   "one",
-   11.315
-  ],
-  [
-   "new",
-   11.536
-  ],
-  [
-   "function",
-   11.693
-  ],
-  [
-   "and",
-   12.565
-  ],
-  [
-   "the",
-   12.682
-  ],
-  [
-   "same",
-   12.773
-  ],
-  [
-   "instruction",
-   13.086
-  ],
-  [
-   "moved",
-   13.633
-  ],
-  [
-   "to",
-   13.919
-  ],
-  [
-   "plus",
-   14.01
-  ],
-  [
-   "one",
-   14.362
-  ],
-  [
-   "zero",
-   14.661
+   "Episode",
+   6.38
   ],
   [
    "eight",
-   15.299
+   6.966
+  ],
+  [
+   "showed",
+   7.161
+  ],
+  [
+   "why",
+   7.656
+  ],
+  [
+   "that",
+   7.904
+  ],
+  [
+   "breaks",
+   8.138
+  ],
+  [
+   "Find",
+   9.128
+  ],
+  [
+   "Me",
+   9.401
+  ],
+  [
+   "build",
+   10.091
+  ],
+  [
+   "one",
+   10.339
+  ],
+  [
+   "the",
+   11.198
+  ],
+  [
+   "sub",
+   11.302
+  ],
+  [
+   "S",
+   11.602
+  ],
+  [
+   "S",
+   11.862
+  ],
+  [
+   "that",
+   12.135
+  ],
+  [
+   "takes",
+   12.292
+  ],
+  [
+   "a",
+   12.539
+  ],
+  [
+   "hit",
+   12.604
+  ],
+  [
+   "is",
+   12.995
+  ],
+  [
+   "at",
+   13.138
+  ],
+  [
+   "plus",
+   13.281
+  ],
+  [
+   "one",
+   13.607
+  ],
+  [
+   "zero",
+   13.867
+  ],
+  [
+   "two",
+   14.219
   ],
   [
    "A",
-   15.482
+   14.583
+  ],
+  [
+   "Build",
+   15.43
+  ],
+  [
+   "two",
+   15.742
+  ],
+  [
+   "added",
+   16.12
+  ],
+  [
+   "one",
+   16.471
+  ],
+  [
+   "function",
+   16.667
+  ],
+  [
+   "and",
+   17.539
+  ],
+  [
+   "the",
+   17.643
+  ],
+  [
+   "same",
+   17.734
+  ],
+  [
+   "instruction",
+   18.034
+  ],
+  [
+   "moved",
+   18.568
+  ],
+  [
+   "to",
+   18.906
+  ],
+  [
+   "plus",
+   18.984
+  ],
+  [
+   "one",
+   19.349
+  ],
+  [
+   "zero",
+   19.661
+  ],
+  [
+   "eight",
+   20.247
+  ],
+  [
+   "A",
+   20.43
   ]
  ]
 }

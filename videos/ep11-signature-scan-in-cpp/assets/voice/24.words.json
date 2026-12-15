@@ -1,178 +1,126 @@
 {
- "key": "1bb33b8a14b941460e41d768e32991ab0cebe9fd",
- "text": "Now the game. Episode eight's six bytes: F F zero eight, the dec at the address in E A X, then eight D, four four, two four, one C, the L E A after it. In Cheat Engine, they found exactly one place.",
+ "key": "a712fcd02e8a264378be585b3eeb9347cb4d579d",
+ "text": "Build. It fails. Open the Output window and read the first error the compiler printed: wstring is not a member of S T D. The others follow from that one.",
  "words": [
   [
-   "Now",
+   "Build",
    0.078
   ],
   [
+   "It",
+   0.872
+  ],
+  [
+   "fails",
+   1.016
+  ],
+  [
+   "Open",
+   2.148
+  ],
+  [
    "the",
-   0.404
+   2.409
   ],
   [
-   "game",
-   0.521
+   "Output",
+   2.513
   ],
   [
-   "Episode",
-   1.445
+   "window",
+   2.904
   ],
   [
-   "eight's",
-   2.005
+   "and",
+   3.372
   ],
   [
-   "six",
-   2.292
+   "read",
+   3.646
   ],
   [
-   "bytes",
-   2.526
-  ],
-  [
-   "F",
-   3.581
-  ],
-  [
-   "F",
+   "the",
    3.893
   ],
   [
-   "zero",
-   4.102
+   "first",
+   4.01
   ],
   [
-   "eight",
-   4.57
+   "error",
+   4.531
   ],
   [
    "the",
-   5.182
+   4.87
   ],
   [
-   "dec",
-   5.286
+   "compiler",
+   4.974
   ],
   [
-   "at",
+   "printed",
    5.534
   ],
   [
-   "the",
-   5.612
+   "wstring",
+   6.576
   ],
   [
-   "address",
-   5.703
+   "is",
+   7.122
   ],
   [
-   "in",
-   6.211
+   "not",
+   7.279
   ],
   [
-   "E",
-   6.393
+   "a",
+   7.513
   ],
   [
-   "A",
-   6.562
+   "member",
+   7.565
   ],
   [
-   "X",
-   6.693
+   "of",
+   7.956
   ],
   [
-   "then",
-   7.318
+   "S",
+   8.177
   ],
   [
-   "eight",
-   7.63
+   "T",
+   8.398
   ],
   [
    "D",
-   7.812
-  ],
-  [
-   "four",
-   8.359
-  ],
-  [
-   "four",
    8.568
   ],
   [
-   "two",
+   "The",
    9.284
   ],
   [
-   "four",
-   9.505
+   "others",
+   9.57
+  ],
+  [
+   "follow",
+   9.909
+  ],
+  [
+   "from",
+   10.286
+  ],
+  [
+   "that",
+   10.521
   ],
   [
    "one",
-   10.195
-  ],
-  [
-   "C",
-   10.443
-  ],
-  [
-   "the",
-   11.094
-  ],
-  [
-   "L",
-   11.211
-  ],
-  [
-   "E",
-   11.628
-  ],
-  [
-   "A",
-   11.797
-  ],
-  [
-   "after",
-   11.953
-  ],
-  [
-   "it",
-   12.305
-  ],
-  [
-   "In",
-   12.891
-  ],
-  [
-   "Cheat",
-   13.047
-  ],
-  [
-   "Engine",
-   13.372
-  ],
-  [
-   "they",
-   14.023
-  ],
-  [
-   "found",
-   14.18
-  ],
-  [
-   "exactly",
-   14.57
-  ],
-  [
-   "one",
-   15.13
-  ],
-  [
-   "place",
-   15.365
+   10.781
   ]
  ]
 }

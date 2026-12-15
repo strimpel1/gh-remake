@@ -1,162 +1,126 @@
 {
- "key": "8694401cf2ea52c24c953ebc2f805aa0e9bf0d12",
- "text": "Here is that rule at work: the short pattern, on Find Me. Two results. Plus one zero two A, and plus one zero seven A: the sub S S of sprint, which subtracts the same way. Nothing is patched.",
+ "key": "4d77d8345d8c7b5b1b2cc4e6c3fa2b2a39847e7a",
+ "text": "Two question marks: push a zero as a placeholder, add a question mark to the mask, and continue. Continue jumps straight to the next word, and skips everything below it.",
  "words": [
   [
-   "Here",
-   0.143
-  ],
-  [
-   "is",
-   0.547
-  ],
-  [
-   "that",
-   0.703
-  ],
-  [
-   "rule",
-   0.938
-  ],
-  [
-   "at",
-   1.211
-  ],
-  [
-   "work",
-   1.341
-  ],
-  [
-   "the",
-   2.422
-  ],
-  [
-   "short",
-   2.487
-  ],
-  [
-   "pattern",
-   2.904
-  ],
-  [
-   "on",
-   3.385
-  ],
-  [
-   "Find",
-   3.568
-  ],
-  [
-   "Me",
-   3.88
-  ],
-  [
    "Two",
-   4.544
+   0.104
   ],
   [
-   "results",
-   4.753
+   "question",
+   0.326
   ],
   [
-   "Plus",
-   5.768
+   "marks",
+   0.729
   ],
   [
-   "one",
-   6.094
+   "push",
+   1.602
+  ],
+  [
+   "a",
+   1.81
   ],
   [
    "zero",
-   6.393
+   1.888
   ],
   [
-   "two",
-   6.732
+   "as",
+   2.383
   ],
   [
-   "A",
-   7.031
+   "a",
+   2.526
+  ],
+  [
+   "placeholder",
+   2.591
+  ],
+  [
+   "add",
+   3.685
+  ],
+  [
+   "a",
+   3.854
+  ],
+  [
+   "question",
+   3.906
+  ],
+  [
+   "mark",
+   4.336
+  ],
+  [
+   "to",
+   4.557
+  ],
+  [
+   "the",
+   4.661
+  ],
+  [
+   "mask",
+   4.766
   ],
   [
    "and",
-   7.37
+   5.339
   ],
   [
-   "plus",
-   7.604
+   "continue",
+   5.638
   ],
   [
-   "one",
-   7.969
+   "Continue",
+   6.68
   ],
   [
-   "zero",
-   8.294
+   "jumps",
+   7.135
   ],
   [
-   "seven",
-   8.633
+   "straight",
+   7.448
   ],
   [
-   "A",
-   9.01
-  ],
-  [
-   "the",
-   9.805
-  ],
-  [
-   "sub",
-   9.935
-  ],
-  [
-   "S",
-   10.221
-  ],
-  [
-   "S",
-   10.391
-  ],
-  [
-   "of",
-   10.547
-  ],
-  [
-   "sprint",
-   10.612
-  ],
-  [
-   "which",
-   11.432
-  ],
-  [
-   "subtracts",
-   11.693
+   "to",
+   7.734
   ],
   [
    "the",
-   12.24
+   7.812
   ],
   [
-   "same",
-   12.357
+   "next",
+   7.891
   ],
   [
-   "way",
-   12.734
+   "word",
+   8.203
   ],
   [
-   "Nothing",
-   13.503
+   "and",
+   8.789
   ],
   [
-   "is",
-   13.893
+   "skips",
+   9.023
   ],
   [
-   "patched",
-   14.036
+   "everything",
+   9.609
+  ],
+  [
+   "below",
+   10.052
+  ],
+  [
+   "it",
+   10.456
   ]
  ]
 }

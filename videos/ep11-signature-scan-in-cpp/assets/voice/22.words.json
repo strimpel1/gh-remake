@@ -1,222 +1,190 @@
 {
- "key": "f4d2860f423cdbb2523ebca1139e276debafde85",
- "text": "Now the update: build two. The same trainer dot E X E, not rebuilt, not one line changed. Exactly one again, this time at plus one zero eight A. F eight: four NOPs again, now at the new place. H, and H again: hits taken goes up, and the health stays at one hundred.",
+ "key": "a90045e130d5c3fd7d1678b5c889de1de886d986",
+ "text": "And its Exceptions: invalid argument, if no conversion could be performed. A word like Z Z has no hex digit at all, and stoul would throw. So the call sits in a try block, and catch with three dots catches any exception: then used stays zero.",
  "words": [
   [
-   "Now",
-   0.091
+   "And",
+   0.104
   ],
   [
-   "the",
-   0.365
+   "its",
+   0.508
   ],
   [
-   "update",
-   0.482
+   "Exceptions",
+   0.638
   ],
   [
-   "build",
-   1.497
+   "invalid",
+   1.849
   ],
   [
-   "two",
-   1.823
+   "argument",
+   2.279
   ],
   [
-   "The",
-   2.669
+   "if",
+   3.06
   ],
   [
-   "same",
-   2.773
+   "no",
+   3.242
   ],
   [
-   "trainer",
-   3.177
+   "conversion",
+   3.568
   ],
   [
-   "dot",
-   3.659
+   "could",
+   4.193
   ],
   [
-   "E",
-   3.958
+   "be",
+   4.323
   ],
   [
-   "X",
-   4.023
-  ],
-  [
-   "E",
-   4.375
-  ],
-  [
-   "not",
-   4.857
-  ],
-  [
-   "rebuilt",
-   5.091
-  ],
-  [
-   "not",
-   5.859
-  ],
-  [
-   "one",
-   6.185
-  ],
-  [
-   "line",
-   6.497
-  ],
-  [
-   "changed",
-   6.81
-  ],
-  [
-   "Exactly",
-   7.878
-  ],
-  [
-   "one",
-   8.411
-  ],
-  [
-   "again",
-   8.594
-  ],
-  [
-   "this",
-   9.44
-  ],
-  [
-   "time",
-   9.635
-  ],
-  [
-   "at",
-   9.961
-  ],
-  [
-   "plus",
-   10.091
-  ],
-  [
-   "one",
-   10.404
-  ],
-  [
-   "zero",
-   10.729
-  ],
-  [
-   "eight",
-   11.146
+   "performed",
+   4.44
   ],
   [
    "A",
-   11.354
+   5.56
   ],
   [
-   "F",
-   11.862
+   "word",
+   5.651
   ],
   [
-   "eight",
-   12.161
+   "like",
+   5.964
   ],
   [
-   "four",
-   12.956
+   "Z",
+   6.367
   ],
   [
-   "NOPs",
-   13.164
+   "Z",
+   6.732
   ],
   [
-   "again",
-   13.594
+   "has",
+   7.083
   ],
   [
-   "now",
-   14.414
+   "no",
+   7.318
+  ],
+  [
+   "hex",
+   7.708
+  ],
+  [
+   "digit",
+   8.034
   ],
   [
    "at",
-   14.74
+   8.307
   ],
   [
-   "the",
-   14.922
-  ],
-  [
-   "new",
-   15.0
-  ],
-  [
-   "place",
-   15.195
-  ],
-  [
-   "H",
-   16.133
+   "all",
+   8.411
   ],
   [
    "and",
-   16.536
+   8.971
   ],
   [
-   "H",
-   16.745
+   "stoul",
+   9.128
   ],
   [
-   "again",
-   16.953
+   "would",
+   9.505
   ],
   [
-   "hits",
-   17.344
+   "throw",
+   9.648
   ],
   [
-   "taken",
-   17.669
-  ],
-  [
-   "goes",
-   17.982
-  ],
-  [
-   "up",
-   18.281
-  ],
-  [
-   "and",
-   18.685
+   "So",
+   10.469
   ],
   [
    "the",
-   18.867
+   10.638
   ],
   [
-   "health",
-   18.945
+   "call",
+   10.729
+  ],
+  [
+   "sits",
+   11.055
+  ],
+  [
+   "in",
+   11.302
+  ],
+  [
+   "a",
+   11.393
+  ],
+  [
+   "try",
+   11.458
+  ],
+  [
+   "block",
+   11.745
+  ],
+  [
+   "and",
+   12.305
+  ],
+  [
+   "catch",
+   12.474
+  ],
+  [
+   "with",
+   12.878
+  ],
+  [
+   "three",
+   13.073
+  ],
+  [
+   "dots",
+   13.424
+  ],
+  [
+   "catches",
+   13.724
+  ],
+  [
+   "any",
+   14.271
+  ],
+  [
+   "exception",
+   14.44
+  ],
+  [
+   "then",
+   15.547
+  ],
+  [
+   "used",
+   15.729
   ],
   [
    "stays",
-   19.258
+   15.977
   ],
   [
-   "at",
-   19.661
-  ],
-  [
-   "one",
-   19.779
-  ],
-  [
-   "hundred",
-   19.935
+   "zero",
+   16.263
   ]
  ]
 }

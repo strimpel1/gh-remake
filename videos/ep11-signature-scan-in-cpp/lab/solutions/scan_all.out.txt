@@ -1,0 +1,13 @@
+# lab/solutions/scan_all.out.txt: real runs of solutions\scan_all.exe (practice level 2) on 2026-12-14, findme.exe build 1 running.
+
+> solutions\scan_all.exe findme.exe "F3 0F 5C C8 ?? ??"
+application memory: 10000 to 7FFFFFFEFFFF
+  region 7FF685B11000, size 18000, type 1000000: 2 found
+61 readable regions searched
+2 found in the whole process, 2 of them inside findme.exe
+
+> solutions\scan_all.exe findme.exe "F3 0F 5C C8 0F 28 C1 48 8B 44 24 08 F3 0F 11 40 04 8B 05 ?? ?? ?? ??"
+application memory: 10000 to 7FFFFFFEFFFF
+  region 7FF685B11000, size 18000, type 1000000: 1 found
+59 readable regions searched
+1 found in the whole process, 1 of them inside findme.exe

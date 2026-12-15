@@ -1,186 +1,166 @@
 {
- "key": "aebf1a41727747cb2d360d479411377c73a26a77",
- "text": "So: parse the text into bytes and a known list. Take the module's base and size. Ask Virtual Query Ex region by region, and read only what is readable. Try every position. Patch only on exactly one result, and put the bytes back on End.",
+ "key": "de8133f911d8ad6737ed3112d16678fdf82e9a85",
+ "text": "Now three mistakes on purpose. Zero G: stoul read the zero, stopped at G, used was one: not a byte. Z Z: stoul threw, and catch kept the program alive. And four digits without a space: not a byte either.",
  "words": [
   [
-   "So",
-   0.104
+   "Now",
+   0.091
   ],
   [
-   "parse",
-   1.133
+   "three",
+   0.534
   ],
   [
-   "the",
-   1.432
+   "mistakes",
+   0.885
   ],
   [
-   "text",
-   1.536
+   "on",
+   1.406
   ],
   [
-   "into",
-   1.901
+   "purpose",
+   1.562
   ],
   [
-   "bytes",
-   2.122
+   "Zero",
+   2.537
   ],
   [
-   "and",
-   2.63
+   "G",
+   2.928
   ],
   [
-   "a",
-   2.982
-  ],
-  [
-   "known",
-   3.021
-  ],
-  [
-   "list",
-   3.451
-  ],
-  [
-   "Take",
-   4.349
-  ],
-  [
-   "the",
-   4.583
-  ],
-  [
-   "module's",
-   4.674
-  ],
-  [
-   "base",
-   5.286
-  ],
-  [
-   "and",
-   5.794
-  ],
-  [
-   "size",
-   6.081
-  ],
-  [
-   "Ask",
-   7.109
-  ],
-  [
-   "Virtual",
-   7.461
-  ],
-  [
-   "Query",
-   7.891
-  ],
-  [
-   "Ex",
-   8.255
-  ],
-  [
-   "region",
-   8.529
-  ],
-  [
-   "by",
-   8.854
-  ],
-  [
-   "region",
-   9.036
-  ],
-  [
-   "and",
-   9.948
+   "stoul",
+   3.839
   ],
   [
    "read",
-   10.182
-  ],
-  [
-   "only",
-   10.612
-  ],
-  [
-   "what",
-   10.964
-  ],
-  [
-   "is",
-   11.12
-  ],
-  [
-   "readable",
-   11.25
-  ],
-  [
-   "Try",
-   12.188
-  ],
-  [
-   "every",
-   12.799
-  ],
-  [
-   "position",
-   13.151
-  ],
-  [
-   "Patch",
-   14.167
-  ],
-  [
-   "only",
-   14.674
-  ],
-  [
-   "on",
-   15.078
-  ],
-  [
-   "exactly",
-   15.326
-  ],
-  [
-   "one",
-   15.859
-  ],
-  [
-   "result",
-   16.068
-  ],
-  [
-   "and",
-   16.784
-  ],
-  [
-   "put",
-   16.979
+   4.334
   ],
   [
    "the",
-   17.188
+   4.542
   ],
   [
-   "bytes",
-   17.279
+   "zero",
+   4.62
   ],
   [
-   "back",
-   17.578
+   "stopped",
+   5.297
   ],
   [
-   "on",
-   17.839
+   "at",
+   5.675
   ],
   [
-   "End",
-   17.982
+   "G",
+   5.779
+  ],
+  [
+   "used",
+   6.56
+  ],
+  [
+   "was",
+   6.821
+  ],
+  [
+   "one",
+   6.977
+  ],
+  [
+   "not",
+   7.862
+  ],
+  [
+   "a",
+   8.045
+  ],
+  [
+   "byte",
+   8.11
+  ],
+  [
+   "Z",
+   8.852
+  ],
+  [
+   "Z",
+   9.073
+  ],
+  [
+   "stoul",
+   9.933
+  ],
+  [
+   "threw",
+   10.323
+  ],
+  [
+   "and",
+   11.118
+  ],
+  [
+   "catch",
+   11.339
+  ],
+  [
+   "kept",
+   11.743
+  ],
+  [
+   "the",
+   11.951
+  ],
+  [
+   "program",
+   12.029
+  ],
+  [
+   "alive",
+   12.459
+  ],
+  [
+   "And",
+   13.451
+  ],
+  [
+   "four",
+   13.607
+  ],
+  [
+   "digits",
+   13.997
+  ],
+  [
+   "without",
+   14.466
+  ],
+  [
+   "a",
+   14.753
+  ],
+  [
+   "space",
+   14.792
+  ],
+  [
+   "not",
+   15.638
+  ],
+  [
+   "a",
+   15.911
+  ],
+  [
+   "byte",
+   16.003
+  ],
+  [
+   "either",
+   16.328
   ]
  ]
 }

@@ -1,6 +1,6 @@
 {
- "key": "81d3c1f2bae86b69c377198b4682503ba166fd76",
- "text": "The address moved. The bytes did not: F three, zero F, five C, C eight, in both builds. So episode eight searched for the bytes: the instruction and the lines after it, twenty-three bytes, with four wildcards where the code holds the distance to a global counter.",
+ "key": "8c64433b81f314bf69e642bd928798185d0b4abe",
+ "text": "The address moved. The bytes did not: F three, zero F, five C, C eight, in both builds. So Cheat Engine searched for the bytes: twenty-three of them, with four wildcards where the code holds a distance that changed.",
  "words": [
   [
    "The",
@@ -8,43 +8,43 @@
   ],
   [
    "address",
-   0.286
+   0.312
   ],
   [
    "moved",
-   0.781
+   0.742
   ],
   [
    "The",
-   1.641
+   1.628
   ],
   [
    "bytes",
-   1.719
+   1.706
   ],
   [
    "did",
-   2.07
+   2.057
   ],
   [
    "not",
-   2.201
+   2.174
   ],
   [
    "F",
-   3.112
+   3.125
   ],
   [
    "three",
-   3.359
+   3.372
   ],
   [
    "zero",
-   4.245
+   4.232
   ],
   [
    "F",
-   4.635
+   4.648
   ],
   [
    "five",
@@ -52,7 +52,7 @@
   ],
   [
    "C",
-   5.547
+   5.586
   ],
   [
    "C",
@@ -60,135 +60,103 @@
   ],
   [
    "eight",
-   6.484
+   6.51
   ],
   [
    "in",
-   6.797
+   6.823
   ],
   [
    "both",
-   6.914
+   6.953
   ],
   [
    "builds",
-   7.214
+   7.24
   ],
   [
    "So",
-   8.19
+   8.255
   ],
   [
-   "episode",
-   8.529
+   "Cheat",
+   8.555
   ],
   [
-   "eight",
-   9.154
+   "Engine",
+   8.971
   ],
   [
    "searched",
-   9.349
+   9.31
   ],
   [
    "for",
-   9.727
+   9.674
   ],
   [
    "the",
-   9.818
+   9.766
   ],
   [
    "bytes",
-   9.922
-  ],
-  [
-   "the",
-   10.833
-  ],
-  [
-   "instruction",
-   10.924
-  ],
-  [
-   "and",
-   11.693
-  ],
-  [
-   "the",
-   11.823
-  ],
-  [
-   "lines",
-   11.914
-  ],
-  [
-   "after",
-   12.318
-  ],
-  [
-   "it",
-   12.63
+   9.857
   ],
   [
    "twenty-three",
-   13.112
+   10.924
   ],
   [
-   "bytes",
-   13.659
+   "of",
+   11.406
+  ],
+  [
+   "them",
+   11.497
   ],
   [
    "with",
-   14.479
+   12.109
   ],
   [
    "four",
-   14.701
+   12.292
   ],
   [
    "wildcards",
-   15.065
+   12.63
   ],
   [
    "where",
-   15.742
+   13.346
   ],
   [
    "the",
-   15.885
+   13.477
   ],
   [
    "code",
-   15.99
+   13.568
   ],
   [
    "holds",
-   16.432
-  ],
-  [
-   "the",
-   16.758
-  ],
-  [
-   "distance",
-   16.888
-  ],
-  [
-   "to",
-   17.617
+   13.971
   ],
   [
    "a",
-   17.734
+   14.284
   ],
   [
-   "global",
-   17.799
+   "distance",
+   14.388
   ],
   [
-   "counter",
-   18.203
+   "that",
+   14.948
+  ],
+  [
+   "changed",
+   15.156
   ]
  ]
 }

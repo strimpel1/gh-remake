@@ -1,210 +1,166 @@
 {
- "key": "8ee4f1c21332560843bfa907df501c498c74d92d",
- "text": "Virtual Query Ex asks Windows about one address, and fills in a memory basic information: where its region starts, how big it is, whether it is committed, and its protection. We read it only if it is committed and readable, in one read, then jump to its end and ask again.",
+ "key": "0f69d3bda0939ad8cd4f450166527b15b11cad25",
+ "text": "Build, and run it from a terminal in the output folder, X sixty-four, Debug. No arguments: how to use it. A program the table does not know: no signature for it. The trainer knows which signature it is looking for.",
  "words": [
   [
-   "Virtual",
-   0.052
-  ],
-  [
-   "Query",
-   0.481
-  ],
-  [
-   "Ex",
-   0.924
-  ],
-  [
-   "asks",
-   1.197
-  ],
-  [
-   "Windows",
-   1.562
-  ],
-  [
-   "about",
-   2.031
-  ],
-  [
-   "one",
-   2.317
-  ],
-  [
-   "address",
-   2.604
+   "Build",
+   0.104
   ],
   [
    "and",
-   3.528
+   0.729
   ],
   [
-   "fills",
-   3.697
+   "run",
+   0.951
   ],
   [
-   "in",
-   4.114
+   "it",
+   1.172
+  ],
+  [
+   "from",
+   1.289
   ],
   [
    "a",
-   4.205
+   1.471
   ],
   [
-   "memory",
-   4.27
-  ],
-  [
-   "basic",
-   4.778
-  ],
-  [
-   "information",
-   5.208
-  ],
-  [
-   "where",
-   6.393
-  ],
-  [
-   "its",
-   6.51
-  ],
-  [
-   "region",
-   6.666
-  ],
-  [
-   "starts",
-   7.018
-  ],
-  [
-   "how",
-   7.747
-  ],
-  [
-   "big",
-   7.916
-  ],
-  [
-   "it",
-   8.164
-  ],
-  [
-   "is",
-   8.242
-  ],
-  [
-   "whether",
-   8.802
-  ],
-  [
-   "it",
-   9.088
-  ],
-  [
-   "is",
-   9.166
-  ],
-  [
-   "committed",
-   9.283
-  ],
-  [
-   "and",
-   10.182
-  ],
-  [
-   "its",
-   10.494
-  ],
-  [
-   "protection",
-   10.624
-  ],
-  [
-   "We",
-   11.693
-  ],
-  [
-   "read",
-   11.901
-  ],
-  [
-   "it",
-   12.083
-  ],
-  [
-   "only",
-   12.331
-  ],
-  [
-   "if",
-   12.617
-  ],
-  [
-   "it",
-   12.773
-  ],
-  [
-   "is",
-   12.852
-  ],
-  [
-   "committed",
-   12.995
-  ],
-  [
-   "and",
-   13.594
-  ],
-  [
-   "readable",
-   13.815
+   "terminal",
+   1.536
   ],
   [
    "in",
-   14.74
+   2.018
   ],
   [
-   "one",
-   14.922
+   "the",
+   2.148
   ],
   [
-   "read",
-   15.195
+   "output",
+   2.253
   ],
   [
-   "then",
-   15.951
+   "folder",
+   2.63
   ],
   [
-   "jump",
-   16.185
+   "X",
+   3.555
+  ],
+  [
+   "sixty-four",
+   3.763
+  ],
+  [
+   "Debug",
+   4.688
+  ],
+  [
+   "No",
+   5.612
+  ],
+  [
+   "arguments",
+   5.911
+  ],
+  [
+   "how",
+   6.979
   ],
   [
    "to",
-   16.432
+   7.096
   ],
   [
-   "its",
-   16.576
+   "use",
+   7.174
   ],
   [
-   "end",
-   16.81
+   "it",
+   7.461
   ],
   [
-   "and",
-   17.604
+   "A",
+   8.073
   ],
   [
-   "ask",
-   17.826
+   "program",
+   8.138
   ],
   [
-   "again",
-   18.125
+   "the",
+   8.555
+  ],
+  [
+   "table",
+   8.646
+  ],
+  [
+   "does",
+   9.01
+  ],
+  [
+   "not",
+   9.193
+  ],
+  [
+   "know",
+   9.453
+  ],
+  [
+   "no",
+   10.352
+  ],
+  [
+   "signature",
+   10.56
+  ],
+  [
+   "for",
+   11.12
+  ],
+  [
+   "it",
+   11.315
+  ],
+  [
+   "The",
+   11.901
+  ],
+  [
+   "trainer",
+   11.992
+  ],
+  [
+   "knows",
+   12.409
+  ],
+  [
+   "which",
+   12.799
+  ],
+  [
+   "signature",
+   13.034
+  ],
+  [
+   "it",
+   13.529
+  ],
+  [
+   "is",
+   13.62
+  ],
+  [
+   "looking",
+   13.75
+  ],
+  [
+   "for",
+   14.049
   ]
  ]
 }

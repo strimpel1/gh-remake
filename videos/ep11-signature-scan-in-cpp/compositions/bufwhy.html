@@ -1,0 +1,71 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background-color: #E4F2EC;
+      background-image:
+        linear-gradient(#9CCFC0 3px, transparent 3px), linear-gradient(90deg, #9CCFC0 3px, transparent 3px),
+        linear-gradient(#C4E3D9 1px, transparent 1px), linear-gradient(90deg, #C4E3D9 1px, transparent 1px);
+      background-size: 60px 60px, 60px 60px, 20px 20px, 20px 20px; }
+
+    .s56-stage { position: absolute; inset: 0; }
+    .s56-h { position: absolute; font-family: 'Archivo Black', sans-serif; font-size: 96px; line-height: 1.05; letter-spacing: -0.01em; color: #0B2A30; }
+    .s56-m { position: absolute; font-family: 'IBM Plex Mono', monospace; font-weight: 700; font-size: 54px; line-height: 1.15; color: #2E6B63; }
+    .s56-acc { color: #E8490F; }
+    .s56-dim { color: #6A9188; }
+    .s56-cell { position: absolute; background: #fff; border: 8px solid #0B2A30; box-shadow: 10px 10px 0 #0B2A30;
+      font-family: 'IBM Plex Mono', monospace; font-weight: 700; text-align: center; color: #0B2A30; }
+    .s56-cell.on { background: #FF5A1F; color: #fff; }
+    .s56-tile { position: absolute; background: #FF5A1F; color: #fff; border: 12px solid #0B2A30; box-shadow: 16px 16px 0 #0B2A30;
+      font-family: 'IBM Plex Mono', monospace; font-weight: 700; text-align: center; }
+    .s56-card { position: absolute; background: #fff; color: #0B2A30; border: 8px solid #0B2A30; box-shadow: 10px 10px 0 #0B2A30;
+      font-family: 'IBM Plex Mono', monospace; font-weight: 700; text-align: center; }
+    .s56-card.on { background: #FF5A1F; color: #fff; }
+    .s56-card.soft { background: #CFE9DF; }
+    .s56-bar { position: absolute; background: #0B2A30; }
+    .s56-shot { position: absolute; overflow: hidden; background: #fff; border: 8px solid #0B2A30; box-shadow: 12px 12px 0 #0B2A30; }
+    .s56-shot img, .s56-shot video { position: absolute; display: block; max-width: none; }
+    .s56-mark { position: absolute; border: 8px solid #FF5A1F; border-radius: 12px; box-shadow: 0 0 0 6px rgba(255, 90, 31, 0.28); }
+    .s56-tag { position: absolute; background: #FF5A1F; color: #fff; border: 6px solid #0B2A30; box-shadow: 8px 8px 0 #0B2A30;
+      font-family: 'IBM Plex Mono', monospace; font-weight: 700; padding: 6px 22px; white-space: nowrap; }
+    .s56-term { position: absolute; background: #0B2A30; border: 8px solid #0B2A30; box-shadow: 12px 12px 0 #2E6B63; padding: 26px 34px;
+      font-family: 'IBM Plex Mono', monospace; font-weight: 500; color: #E4F2EC; white-space: pre; }
+    .s56-term .hi { color: #FF9A6B; font-weight: 700; }
+    .s56-term .dimc { color: #7FB5A8; }
+    .s56-media { position: absolute; inset: 0; }
+  </style>
+  <div id="root" data-composition-id="bufwhy" data-width="1920" data-height="1080">
+    <div id="s56-stage" class="clip s56-stage" data-start="0" data-duration="18.7">
+      <div id="s56-t" class="s56-h" style="left: 80px; top: 40px; font-size: 72px">why the buffer is a vector</div>
+      <div id="s56-a" class="s56-card soft" style="left: 80px; top: 210px; width: 860px; height: 130px; line-height: 114px; font-size: 42px">size: known only at run time</div>
+      <div id="s56-b" class="s56-card on" style="left: 80px; top: 400px; width: 860px; height: 130px; line-height: 114px; font-size: 42px">the game's code: 124000 hex</div>
+      <div id="s56-bl" class="s56-m" style="left: 80px; top: 550px; font-size: 36px">= 1,196,032 bytes, over a megabyte</div>
+      <div id="s56-c" class="s56-card soft" style="left: 1000px; top: 210px; width: 840px; height: 130px; line-height: 114px; font-size: 48px">the stack: 1 MB</div>
+      <div id="s56-cl" class="s56-m" style="left: 1000px; top: 360px; font-size: 32px; color: #6A9188">a program from Visual Studio, by default</div>
+      <div id="s56-d" class="s56-card on" style="left: 1000px; top: 400px; width: 840px; height: 130px; line-height: 114px; font-size: 46px">a vector: on the heap</div>
+      <div id="s56-e" class="s56-m" style="left: 80px; top: 720px; font-size: 38px; color: #6A9188">an array that big, inside a function, would not fit on the stack</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const blurIn = (sel, t, d = 0.2) =>
+      tl.fromTo(sel, { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: d, ease: "power2.out" }, t);
+    const blurOut = (sel, t, d = 0.2) => tl.to(sel, { opacity: 0, filter: "blur(8px)", duration: d, ease: "power2.in" }, t);
+    const land = (sel, t, from = 1.3, d = 0.35) =>
+      tl.fromTo(sel, { opacity: 0, scale: from }, { opacity: 1, scale: 1, duration: d, ease: "expo.out" }, t);
+    const each = (sel, t, gap = 0.12, from = 1.3) =>
+      tl.fromTo(sel, { opacity: 0, scale: from }, { opacity: 1, scale: 1, duration: 0.3, ease: "expo.out", stagger: gap }, t);
+    const wipe = (sel, t, d = 0.3) =>
+      tl.fromTo(sel, { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: d, ease: "power2.out" }, t);
+    const dim = (sel, t, to = 0.3) => tl.to(sel, { opacity: to, duration: 0.3, ease: "power2.inOut" }, t);
+    blurIn("#s56-stage", 0, 0.25);
+
+    wipe("#s56-t", 0.3, 0.5);
+    land("#s56-a", 1.0);
+    land("#s56-b", 5.52); blurIn("#s56-bl", 9.05);
+    land("#s56-c", 11.75); blurIn("#s56-cl", 14.2);
+    blurIn("#s56-e", 14.6);
+    land("#s56-d", 17.18);
+
+    blurOut("#s56-stage", 18.4, 0.25);
+    window.__timelines["bufwhy"] = tl;
+  </script>
+</template>

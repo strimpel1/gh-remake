@@ -1,0 +1,191 @@
+#include <cstdio>
+#include <cstdint>
+#include <wchar.h>
+#include <Windows.h>
+#include <tlhelp32.h>
+#pragma comment(lib, "user32")    // GetAsyncKeyState: Requirements, Library User32.lib
+
+// job 1: find the process by its file name
+DWORD find_pid(const wchar_t* exe)
+{
+    HANDLE snap = CreateToolhelp32Snapshot(TH32CS_SNAPPROCESS, 0);
+    if (snap == INVALID_HANDLE_VALUE) return 0;
+
+    PROCESSENTRY32W pe = {};
+    pe.dwSize = sizeof(pe);
+    DWORD pid = 0;
+    if (Process32FirstW(snap, &pe)) {
+        do {
+            if (_wcsicmp(pe.szExeFile, exe) == 0) {
+                pid = pe.th32ProcessID;
+                break;
+            }
+        } while (Process32NextW(snap, &pe));
+    }
+    CloseHandle(snap);
+    return pid;
+}
+
+// when a call fails: the error code, and Windows' own words for it
+void print_error(const char* what)
+{
+    DWORD err = GetLastError();
+    wchar_t text[256] = {};
+    FormatMessageW(FORMAT_MESSAGE_FROM_SYSTEM | FORMAT_MESSAGE_IGNORE_INSERTS,
+                   nullptr, err, 0, text, 256, nullptr);
+    printf("%s failed: error %lu: %ls", what, err, text);
+}
+
+// job 3: where is the module loaded in that process?
+uintptr_t module_base(DWORD pid, const wchar_t* name)
+{
+    HANDLE snap = CreateToolhelp32Snapshot(TH32CS_SNAPMODULE | TH32CS_SNAPMODULE32, pid);
+    if (snap == INVALID_HANDLE_VALUE) return 0;
+
+    MODULEENTRY32W me = {};
+    me.dwSize = sizeof(me);
+    uintptr_t base = 0;
+    if (Module32FirstW(snap, &me)) {
+        do {
+            if (_wcsicmp(me.szModule, name) == 0) {
+                base = (uintptr_t)me.modBaseAddr;
+                break;
+            }
+        } while (Module32NextW(snap, &me));
+    }
+    CloseHandle(snap);
+    return base;
+}
+
+// job 4: copy size bytes from their address into our variable
+bool read(HANDLE h, uintptr_t address, void* out, SIZE_T size)
+{
+    if (ReadProcessMemory(h, (LPCVOID)address, out, size, nullptr)) return true;
+    print_error("ReadProcessMemory");
+    return false;
+}
+
+// what the trainer knows about one program: what its code looks like, not where it is
+struct Cheat {
+    const wchar_t* exe;          // the process's file name
+    const wchar_t* signature;    // hex bytes, ?? = any byte (episode 8)
+    uint8_t patch[4];            // what to write where the signature starts
+    SIZE_T size;                 // how many bytes of patch
+};
+
+const Cheat CHEATS[] = {
+    // hit()'s subss and the lines after it: 4 NOPs, a hit costs nothing
+    { L"findme.exe",
+      L"F3 0F 5C C8 0F 28 C1 48 8B 44 24 08 F3 0F 11 40 04 8B 05 ?? ?? ?? ??",
+      { 0x90, 0x90, 0x90, 0x90 }, 4 },
+    // dec [eax] and the lea after it: 2 NOPs, no round is taken
+    { L"ac_client.exe", L"FF 08 8D 44 24 1C", { 0x90, 0x90 }, 2 },
+};
+
+// "F3 0F ?? C8" -> bytes F3 0F 00 C8, mask "xx?x" (x: must match, ?: any byte)
+bool parse_signature(const std::wstring& text, std::vector<uint8_t>& bytes, std::string& mask)
+{
+    size_t i = 0;
+
+// true once per press: the key is down now, and was not down the last time we looked
+bool pressed(int vk)
+{
+    static bool was_down[256] = {};
+    bool down = (GetAsyncKeyState(vk) & 0x8000) != 0;
+    bool hit = down && !was_down[vk];
+    was_down[vk] = down;
+    return hit;
+}
+
+// two bytes into the target's code: make the page writable, write, old protection back, flush
+bool write_code(HANDLE h, uintptr_t at, const BYTE* bytes)
+{
+    DWORD old = 0;
+    if (!VirtualProtectEx(h, (LPVOID)at, 2, PAGE_EXECUTE_READWRITE, &old)) {
+        print_error("VirtualProtectEx");
+        return false;
+    }
+    printf("  protection was %lX, now 40\n", old);
+    bool ok = WriteProcessMemory(h, (LPVOID)at, bytes, 2, nullptr);
+    if (!ok) print_error("WriteProcessMemory");
+    DWORD was = 0;
+    VirtualProtectEx(h, (LPVOID)at, 2, old, &was);     // the old protection back
+    printf("  protection back to %lX\n", old);
+    FlushInstructionCache(h, (LPCVOID)at, 2);          // the CPU may hold the old code
+    BYTE now[2] = {};
+    read(h, at, now, 2);
+    printf("  the code now reads %02X %02X\n", now[0], now[1]);
+    return ok;
+}
+
+int wmain(int argc, wchar_t* argv[])
+{
+    if (argc < 2) {
+        printf("usage: trainer.exe findme.exe, or ac_client.exe [\"signature\"]\n");
+        return 1;
+    }
+    const Cheat* c = nullptr;                 // the row for the program on the command line
+    for (const Cheat& row : CHEATS)
+        if (_wcsicmp(argv[1], row.exe) == 0) c = &row;
+    if (c == nullptr) {
+        printf("no signature for %ls\n", argv[1]);
+        return 1;
+    }
+    DWORD pid = find_pid(argv[1]);
+    if (pid == 0) {
+        printf("%ls is not running\n", argv[1]);
+        return 1;
+    }
+    printf("%ls: process id %lu\n", argv[1], pid);
+
+    DWORD rights = PROCESS_VM_READ                      // ReadProcessMemory
+                 | PROCESS_VM_WRITE                     // WriteProcessMemory
+                 | PROCESS_VM_OPERATION                 // WriteProcessMemory, VirtualProtectEx
+                 | PROCESS_QUERY_LIMITED_INFORMATION;   // GetExitCodeProcess
+    HANDLE h = OpenProcess(rights, FALSE, pid);
+    if (h == nullptr) {
+        print_error("OpenProcess");
+        return 1;
+    }
+    printf("opened with rights %lX\n", rights);
+
+    uintptr_t base = module_base(pid, argv[1]);
+    printf("%ls is loaded at %llX\n", argv[1], base);
+
+    uintptr_t code = 0;                       // where the signature is: the scan will tell us
+    BYTE original[4] = {};                    // what is there, to put it back on End
+
+    printf("F8 NOP   End: put it back and quit\n");
+    bool patched = false;
+    for (;;) {
+        DWORD status = 0;
+        if (!GetExitCodeProcess(h, &status)) {
+            print_error("GetExitCodeProcess");
+            break;
+        }
+        if (status != STILL_ACTIVE) {
+            printf("%ls has closed: nothing to put back\n", argv[1]);
+            break;
+        }
+
+        if (pressed(VK_F8) && code != 0) {
+            if (!patched) {
+                printf("F8: NOP\n");
+                patched = write_code(h, code, c->patch);
+            } else {
+                printf("F8: original bytes back\n");
+                patched = !write_code(h, code, original);
+            }
+        }
+        if (pressed(VK_END)) {
+            if (patched) {
+                printf("End: original bytes back\n");
+                write_code(h, code, original);
+            }
+            printf("End: bye\n");
+            break;
+        }
+        Sleep(100);
+    }
+    CloseHandle(h);
+}

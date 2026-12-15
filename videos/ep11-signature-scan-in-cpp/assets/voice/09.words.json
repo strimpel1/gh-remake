@@ -1,130 +1,130 @@
 {
- "key": "a25cd9f889ae7a22180eaf3da7e94ffb96a66ec9",
- "text": "Matching at one place is a short loop over the signature. A known byte must be equal. A wildcard is skipped: it matches anything. One difference, and this place is out.",
+ "key": "0595412aaa782952cc42d7bc0172584e75d93b27",
+ "text": "First, a table. A struct groups what the trainer knows about one program: its file name, its signature as text, the bytes to write where the signature starts, and how many.",
  "words": [
   [
-   "Matching",
-   0.051
-  ],
-  [
-   "at",
-   0.546
-  ],
-  [
-   "one",
-   0.676
-  ],
-  [
-   "place",
-   0.949
-  ],
-  [
-   "is",
-   1.496
+   "First",
+   0.182
   ],
   [
    "a",
-   1.627
+   0.573
   ],
   [
-   "short",
-   1.692
+   "table",
+   0.664
   ],
   [
-   "loop",
-   2.095
+   "A",
+   1.719
   ],
   [
-   "over",
-   2.46
+   "struct",
+   1.836
+  ],
+  [
+   "groups",
+   2.24
+  ],
+  [
+   "what",
+   2.591
   ],
   [
    "the",
-   2.668
+   2.721
+  ],
+  [
+   "trainer",
+   2.799
+  ],
+  [
+   "knows",
+   3.177
+  ],
+  [
+   "about",
+   3.477
+  ],
+  [
+   "one",
+   3.763
+  ],
+  [
+   "program",
+   3.971
+  ],
+  [
+   "its",
+   5.026
+  ],
+  [
+   "file",
+   5.195
+  ],
+  [
+   "name",
+   5.534
+  ],
+  [
+   "its",
+   6.25
   ],
   [
    "signature",
-   2.759
+   6.406
   ],
   [
-   "A",
-   3.802
+   "as",
+   6.966
   ],
   [
-   "known",
-   3.854
+   "text",
+   7.122
   ],
   [
-   "byte",
-   4.284
+   "the",
+   7.904
   ],
   [
-   "must",
-   4.583
+   "bytes",
+   8.008
   ],
   [
-   "be",
-   4.87
+   "to",
+   8.398
   ],
   [
-   "equal",
-   5.117
+   "write",
+   8.607
   ],
   [
-   "A",
-   6.042
+   "where",
+   8.919
   ],
   [
-   "wildcard",
-   6.133
+   "the",
+   9.049
   ],
   [
-   "is",
-   6.849
+   "signature",
+   9.141
   ],
   [
-   "skipped",
-   6.979
-  ],
-  [
-   "it",
-   8.06
-  ],
-  [
-   "matches",
-   8.151
-  ],
-  [
-   "anything",
-   8.841
-  ],
-  [
-   "One",
-   9.831
-  ],
-  [
-   "difference",
-   10.065
+   "starts",
+   9.635
   ],
   [
    "and",
-   10.82
+   10.326
   ],
   [
-   "this",
-   11.133
+   "how",
+   10.703
   ],
   [
-   "place",
-   11.341
-  ],
-  [
-   "is",
-   11.628
-  ],
-  [
-   "out",
-   11.771
+   "many",
+   10.951
   ]
  ]
 }

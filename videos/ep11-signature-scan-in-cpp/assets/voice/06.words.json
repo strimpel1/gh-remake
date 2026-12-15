@@ -1,6 +1,6 @@
 {
- "key": "0a17996ab1044662097af96c2bed208ba2a28fba",
- "text": "Cheat Engine did four jobs for that search. Turn the text into bytes. Find the module in memory. Read it, region by region. And search it, keeping only an answer of exactly one. Today, each job is a few lines of our trainer.",
+ "key": "88cf95eca93def95d1fd53767d4fb3a66194182a",
+ "text": "Cheat Engine did four things for us. Turn the text into bytes. Find the module, and how big it is. Read its memory, without tripping over pages that cannot be read. And search it, keeping only an answer of exactly one. Today, each of them is code we write.",
  "words": [
   [
    "Cheat",
@@ -8,171 +8,195 @@
   ],
   [
    "Engine",
-   0.495
+   0.521
   ],
   [
    "did",
-   0.99
+   1.003
   ],
   [
    "four",
-   1.198
+   1.25
   ],
   [
-   "jobs",
-   1.497
+   "things",
+   1.549
   ],
   [
    "for",
    1.901
   ],
   [
-   "that",
-   1.992
-  ],
-  [
-   "search",
-   2.188
+   "us",
+   2.057
   ],
   [
    "Turn",
-   3.099
+   2.826
   ],
   [
    "the",
-   3.372
+   3.073
   ],
   [
    "text",
-   3.451
+   3.164
   ],
   [
    "into",
-   3.997
+   3.62
   ],
   [
    "bytes",
-   4.232
+   3.828
   ],
   [
    "Find",
-   5.339
+   4.87
   ],
   [
    "the",
-   5.56
+   5.091
   ],
   [
    "module",
-   5.625
+   5.156
   ],
   [
-   "in",
-   6.172
+   "and",
+   5.755
   ],
   [
-   "memory",
-   6.302
+   "how",
+   5.938
   ],
   [
-   "Read",
-   7.174
-  ],
-  [
-   "it",
-   7.499
-  ],
-  [
-   "region",
-   7.89
-  ],
-  [
-   "by",
-   8.307
-  ],
-  [
-   "region",
-   8.489
-  ],
-  [
-   "And",
-   9.44
-  ],
-  [
-   "search",
-   9.609
+   "big",
+   6.198
   ],
   [
    "it",
-   9.987
-  ],
-  [
-   "keeping",
-   10.495
-  ],
-  [
-   "only",
-   10.938
-  ],
-  [
-   "an",
-   11.237
-  ],
-  [
-   "answer",
-   11.38
-  ],
-  [
-   "of",
-   11.914
-  ],
-  [
-   "exactly",
-   12.044
-  ],
-  [
-   "one",
-   12.552
-  ],
-  [
-   "Today",
-   13.333
-  ],
-  [
-   "each",
-   13.984
-  ],
-  [
-   "job",
-   14.271
+   6.419
   ],
   [
    "is",
-   14.74
+   6.497
   ],
   [
-   "a",
-   14.87
+   "Read",
+   7.357
   ],
   [
-   "few",
-   14.948
+   "its",
+   7.656
   ],
   [
-   "lines",
-   15.326
+   "memory",
+   7.799
+  ],
+  [
+   "without",
+   8.711
+  ],
+  [
+   "tripping",
+   9.062
+  ],
+  [
+   "over",
+   9.453
+  ],
+  [
+   "pages",
+   9.701
+  ],
+  [
+   "that",
+   10.312
+  ],
+  [
+   "cannot",
+   10.508
+  ],
+  [
+   "be",
+   10.898
+  ],
+  [
+   "read",
+   11.055
+  ],
+  [
+   "And",
+   11.875
+  ],
+  [
+   "search",
+   12.044
+  ],
+  [
+   "it",
+   12.435
+  ],
+  [
+   "keeping",
+   12.93
+  ],
+  [
+   "only",
+   13.398
+  ],
+  [
+   "an",
+   13.698
+  ],
+  [
+   "answer",
+   13.841
   ],
   [
    "of",
-   15.768
+   14.388
   ],
   [
-   "our",
-   15.846
+   "exactly",
+   14.492
   ],
   [
-   "trainer",
-   15.964
+   "one",
+   15.0
+  ],
+  [
+   "Today",
+   15.794
+  ],
+  [
+   "each",
+   16.224
+  ],
+  [
+   "of",
+   16.445
+  ],
+  [
+   "them",
+   16.497
+  ],
+  [
+   "is",
+   16.745
+  ],
+  [
+   "code",
+   16.901
+  ],
+  [
+   "we",
+   17.227
+  ],
+  [
+   "write",
+   17.37
   ]
  ]
 }

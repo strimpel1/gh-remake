@@ -1,82 +1,354 @@
 {
- "key": "1fd8f494ab86c58ebb3f18cdc99d7efbb22f16f4",
- "text": "End: the original bytes are back at plus one zero eight A, and the next hit costs twenty-five again.",
+ "key": "4152c3ce7b65464c55081ba7af1bcf89a94114e0",
+ "text": "If the word is not exactly two characters, or stoul did not use both, it is not a byte. Two bars mean or: either one is enough. And once the left side is true, the right side is never evaluated. Say which word: C underscore S T R hands printf the text as a plain W char pointer. Return false. Otherwise, push the value, cast to U int eight T, and an x. After the loop: true, if at least one byte came out of the text.",
  "words": [
   [
-   "End",
+   "If",
    0.091
   ],
   [
    "the",
-   1.198
+   0.234
   ],
   [
-   "original",
-   1.289
+   "word",
+   0.352
   ],
   [
-   "bytes",
-   1.771
+   "is",
+   0.677
   ],
   [
-   "are",
-   2.096
+   "not",
+   0.807
   ],
   [
-   "back",
-   2.253
+   "exactly",
+   1.029
   ],
   [
-   "at",
-   2.617
+   "two",
+   1.523
   ],
   [
-   "plus",
-   2.747
+   "characters",
+   1.732
   ],
   [
-   "one",
+   "or",
+   2.383
+  ],
+  [
+   "stoul",
+   2.63
+  ],
+  [
+   "did",
    3.099
   ],
   [
-   "zero",
-   3.398
+   "not",
+   3.242
   ],
   [
-   "eight",
-   4.062
+   "use",
+   3.464
   ],
   [
-   "A",
+   "both",
+   3.672
+  ],
+  [
+   "it",
    4.258
   ],
   [
-   "and",
-   4.883
+   "is",
+   4.336
   ],
   [
-   "the",
-   5.026
+   "not",
+   4.453
   ],
   [
-   "next",
-   5.104
+   "a",
+   4.648
   ],
   [
-   "hit",
-   5.417
+   "byte",
+   4.701
   ],
   [
-   "costs",
-   5.56
+   "Two",
+   5.456
   ],
   [
-   "twenty-five",
+   "bars",
+   5.677
+  ],
+  [
+   "mean",
    6.068
   ],
   [
-   "again",
+   "or",
    6.576
+  ],
+  [
+   "either",
+   7.227
+  ],
+  [
+   "one",
+   7.5
+  ],
+  [
+   "is",
+   7.695
+  ],
+  [
+   "enough",
+   7.826
+  ],
+  [
+   "And",
+   8.776
+  ],
+  [
+   "once",
+   9.154
+  ],
+  [
+   "the",
+   9.453
+  ],
+  [
+   "left",
+   9.57
+  ],
+  [
+   "side",
+   9.818
+  ],
+  [
+   "is",
+   10.117
+  ],
+  [
+   "true",
+   10.273
+  ],
+  [
+   "the",
+   11.276
+  ],
+  [
+   "right",
+   11.367
+  ],
+  [
+   "side",
+   11.667
+  ],
+  [
+   "is",
+   12.188
+  ],
+  [
+   "never",
+   12.422
+  ],
+  [
+   "evaluated",
+   12.878
+  ],
+  [
+   "Say",
+   13.997
+  ],
+  [
+   "which",
+   14.362
+  ],
+  [
+   "word",
+   14.596
+  ],
+  [
+   "C",
+   15.534
+  ],
+  [
+   "underscore",
+   15.755
+  ],
+  [
+   "S",
+   16.341
+  ],
+  [
+   "T",
+   16.536
+  ],
+  [
+   "R",
+   16.94
+  ],
+  [
+   "hands",
+   17.253
+  ],
+  [
+   "printf",
+   17.708
+  ],
+  [
+   "the",
+   18.164
+  ],
+  [
+   "text",
+   18.255
+  ],
+  [
+   "as",
+   18.893
+  ],
+  [
+   "a",
+   19.023
+  ],
+  [
+   "plain",
+   19.102
+  ],
+  [
+   "W",
+   19.544
+  ],
+  [
+   "char",
+   19.948
+  ],
+  [
+   "pointer",
+   20.247
+  ],
+  [
+   "Return",
+   21.106
+  ],
+  [
+   "false",
+   21.51
+  ],
+  [
+   "Otherwise",
+   22.526
+  ],
+  [
+   "push",
+   23.398
+  ],
+  [
+   "the",
+   23.633
+  ],
+  [
+   "value",
+   23.724
+  ],
+  [
+   "cast",
+   24.661
+  ],
+  [
+   "to",
+   24.987
+  ],
+  [
+   "U",
+   25.065
+  ],
+  [
+   "int",
+   25.195
+  ],
+  [
+   "eight",
+   25.456
+  ],
+  [
+   "T",
+   25.664
+  ],
+  [
+   "and",
+   26.276
+  ],
+  [
+   "an",
+   26.484
+  ],
+  [
+   "x",
+   26.615
+  ],
+  [
+   "After",
+   27.5
+  ],
+  [
+   "the",
+   27.826
+  ],
+  [
+   "loop",
+   27.943
+  ],
+  [
+   "true",
+   28.62
+  ],
+  [
+   "if",
+   29.062
+  ],
+  [
+   "at",
+   29.245
+  ],
+  [
+   "least",
+   29.362
+  ],
+  [
+   "one",
+   29.661
+  ],
+  [
+   "byte",
+   29.948
+  ],
+  [
+   "came",
+   30.26
+  ],
+  [
+   "out",
+   30.521
+  ],
+  [
+   "of",
+   30.625
+  ],
+  [
+   "the",
+   30.677
+  ],
+  [
+   "text",
+   30.755
   ]
  ]
 }

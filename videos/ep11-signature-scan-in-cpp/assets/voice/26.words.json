@@ -1,214 +1,122 @@
 {
- "key": "fb519aa12ed223e1bae3d5aa9dbf07ea0f991a37",
- "text": "Now all six bytes. One B nine thousand bytes, in five regions: the header, then the sections from episode four's table. Two neighbours with the same protection share one region. The code is at plus one thousand. One result: plus C seven three E F, the address we typed in last time.",
+ "key": "a516d1e5e5c8c4189a0240958fcac2e5558ebd3d",
+ "text": "And the vector page: defined in header vector. It also says the elements are stored contiguously: one block of memory, like an array. That will matter in a minute.",
  "words": [
   [
-   "Now",
-   0.078
-  ],
-  [
-   "all",
-   0.651
-  ],
-  [
-   "six",
-   0.99
-  ],
-  [
-   "bytes",
-   1.315
-  ],
-  [
-   "One",
-   2.305
-  ],
-  [
-   "B",
-   2.63
-  ],
-  [
-   "nine",
-   2.799
-  ],
-  [
-   "thousand",
-   3.138
-  ],
-  [
-   "bytes",
-   3.542
-  ],
-  [
-   "in",
-   4.362
-  ],
-  [
-   "five",
-   4.557
-  ],
-  [
-   "regions",
-   4.935
+   "And",
+   0.104
   ],
   [
    "the",
-   6.003
+   0.378
+  ],
+  [
+   "vector",
+   0.456
+  ],
+  [
+   "page",
+   0.846
+  ],
+  [
+   "defined",
+   1.823
+  ],
+  [
+   "in",
+   2.448
   ],
   [
    "header",
-   6.094
+   2.617
   ],
   [
-   "then",
-   6.992
+   "vector",
+   2.943
   ],
   [
-   "the",
-   7.148
+   "It",
+   3.828
   ],
   [
-   "sections",
-   7.24
+   "also",
+   3.919
   ],
   [
-   "from",
-   7.786
-  ],
-  [
-   "episode",
-   8.125
-  ],
-  [
-   "four's",
-   8.594
-  ],
-  [
-   "table",
-   9.01
-  ],
-  [
-   "Two",
-   9.896
-  ],
-  [
-   "neighbours",
-   10.143
-  ],
-  [
-   "with",
-   10.677
+   "says",
+   4.245
   ],
   [
    "the",
-   10.82
+   4.505
   ],
   [
-   "same",
-   10.924
+   "elements",
+   4.583
   ],
   [
-   "protection",
-   11.289
+   "are",
+   5.026
   ],
   [
-   "share",
-   11.888
+   "stored",
+   5.221
+  ],
+  [
+   "contiguously",
+   5.651
   ],
   [
    "one",
-   12.344
+   6.979
   ],
   [
-   "region",
-   12.591
+   "block",
+   7.253
   ],
   [
-   "The",
-   13.49
+   "of",
+   7.552
   ],
   [
-   "code",
-   13.581
+   "memory",
+   7.682
   ],
   [
-   "is",
-   14.049
+   "like",
+   8.281
   ],
   [
-   "at",
-   14.258
+   "an",
+   8.451
   ],
   [
-   "plus",
-   14.427
+   "array",
+   8.516
   ],
   [
-   "one",
-   14.831
+   "That",
+   9.375
   ],
   [
-   "thousand",
-   15.091
+   "will",
+   9.596
   ],
   [
-   "One",
-   16.081
-  ],
-  [
-   "result",
-   16.302
-  ],
-  [
-   "plus",
-   17.24
-  ],
-  [
-   "C",
-   17.591
-  ],
-  [
-   "seven",
-   17.839
-  ],
-  [
-   "three",
-   18.268
-  ],
-  [
-   "E",
-   18.594
-  ],
-  [
-   "F",
-   18.737
-  ],
-  [
-   "the",
-   19.414
-  ],
-  [
-   "address",
-   19.596
-  ],
-  [
-   "we",
-   20.078
-  ],
-  [
-   "typed",
-   20.208
+   "matter",
+   9.753
   ],
   [
    "in",
-   20.612
+   10.286
   ],
   [
-   "last",
-   20.781
+   "a",
+   10.43
   ],
   [
-   "time",
-   21.081
+   "minute",
+   10.469
   ]
  ]
 }

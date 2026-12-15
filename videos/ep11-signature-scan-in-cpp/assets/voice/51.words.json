@@ -1,0 +1,58 @@
+{
+ "key": "3d7debdea97e3f7f28f6e18c6192a14f1429d9f9",
+ "text": "In main, call scan from base to base plus size. Build, and run.",
+ "words": [
+  [
+   "In",
+   0.078
+  ],
+  [
+   "main",
+   0.221
+  ],
+  [
+   "call",
+   0.625
+  ],
+  [
+   "scan",
+   0.872
+  ],
+  [
+   "from",
+   1.302
+  ],
+  [
+   "base",
+   1.536
+  ],
+  [
+   "to",
+   1.914
+  ],
+  [
+   "base",
+   2.057
+  ],
+  [
+   "plus",
+   2.396
+  ],
+  [
+   "size",
+   2.682
+  ],
+  [
+   "Build",
+   3.633
+  ],
+  [
+   "and",
+   4.023
+  ],
+  [
+   "run",
+   4.193
+  ]
+ ]
+}

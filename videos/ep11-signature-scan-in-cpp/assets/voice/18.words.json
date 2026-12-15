@@ -1,162 +1,226 @@
 {
- "key": "c8aa4b46d258c4a5ead7e73ec3c66e5e478c91a1",
- "text": "Then episode eight's rule: exactly one result. Zero means the code has changed. Two or more means the signature is not unique, and the trainer cannot know which is the right one. Anything but one, and it touches nothing.",
+ "key": "46afbe747946a5b16e5854f96e2cca9bd3bb2c11",
+ "text": "The loop walks the text with an index, I. A space: skip it. Anything else starts a word. Find looks for the next space from I: that is where the word ends. If there is none, find returns N pos, and the word runs to the end. Sub S T R cuts the word out.",
  "words": [
   [
-   "Then",
-   0.065
+   "The",
+   0.091
   ],
   [
-   "episode",
-   0.352
+   "loop",
+   0.169
   ],
   [
-   "eight's",
-   0.872
-  ],
-  [
-   "rule",
-   1.133
-  ],
-  [
-   "exactly",
-   1.979
-  ],
-  [
-   "one",
-   2.565
-  ],
-  [
-   "result",
-   2.799
-  ],
-  [
-   "Zero",
-   3.724
-  ],
-  [
-   "means",
-   4.557
+   "walks",
+   0.495
   ],
   [
    "the",
-   4.87
+   0.859
   ],
   [
-   "code",
-   4.948
+   "text",
+   0.964
   ],
   [
-   "has",
-   5.299
+   "with",
+   1.341
   ],
   [
-   "changed",
-   5.469
+   "an",
+   1.458
   ],
   [
-   "Two",
-   6.51
+   "index",
+   1.549
   ],
   [
-   "or",
-   7.37
+   "I",
+   2.227
   ],
   [
-   "more",
-   7.604
+   "A",
+   3.06
   ],
   [
-   "means",
-   7.917
+   "space",
+   3.151
   ],
   [
-   "the",
-   8.216
-  ],
-  [
-   "signature",
-   8.32
-  ],
-  [
-   "is",
-   8.828
-  ],
-  [
-   "not",
-   9.062
-  ],
-  [
-   "unique",
-   9.336
-  ],
-  [
-   "and",
-   10.247
-  ],
-  [
-   "the",
-   10.417
-  ],
-  [
-   "trainer",
-   10.495
-  ],
-  [
-   "cannot",
-   10.924
-  ],
-  [
-   "know",
-   11.315
-  ],
-  [
-   "which",
-   11.549
-  ],
-  [
-   "is",
-   11.875
-  ],
-  [
-   "the",
-   11.979
-  ],
-  [
-   "right",
-   12.07
-  ],
-  [
-   "one",
-   12.344
-  ],
-  [
-   "Anything",
-   13.073
-  ],
-  [
-   "but",
-   13.581
-  ],
-  [
-   "one",
-   13.776
-  ],
-  [
-   "and",
-   14.74
+   "skip",
+   4.154
   ],
   [
    "it",
-   14.896
+   4.401
   ],
   [
-   "touches",
-   15.0
+   "Anything",
+   4.987
   ],
   [
-   "nothing",
-   15.43
+   "else",
+   5.391
+  ],
+  [
+   "starts",
+   5.638
+  ],
+  [
+   "a",
+   5.924
+  ],
+  [
+   "word",
+   6.003
+  ],
+  [
+   "Find",
+   6.953
+  ],
+  [
+   "looks",
+   7.201
+  ],
+  [
+   "for",
+   7.448
+  ],
+  [
+   "the",
+   7.552
+  ],
+  [
+   "next",
+   7.63
+  ],
+  [
+   "space",
+   7.904
+  ],
+  [
+   "from",
+   8.255
+  ],
+  [
+   "I",
+   8.438
+  ],
+  [
+   "that",
+   9.154
+  ],
+  [
+   "is",
+   9.323
+  ],
+  [
+   "where",
+   9.44
+  ],
+  [
+   "the",
+   9.583
+  ],
+  [
+   "word",
+   9.674
+  ],
+  [
+   "ends",
+   9.935
+  ],
+  [
+   "If",
+   10.846
+  ],
+  [
+   "there",
+   10.99
+  ],
+  [
+   "is",
+   11.12
+  ],
+  [
+   "none",
+   11.276
+  ],
+  [
+   "find",
+   12.305
+  ],
+  [
+   "returns",
+   12.617
+  ],
+  [
+   "N",
+   13.138
+  ],
+  [
+   "pos",
+   13.333
+  ],
+  [
+   "and",
+   14.323
+  ],
+  [
+   "the",
+   14.453
+  ],
+  [
+   "word",
+   14.557
+  ],
+  [
+   "runs",
+   14.844
+  ],
+  [
+   "to",
+   15.234
+  ],
+  [
+   "the",
+   15.339
+  ],
+  [
+   "end",
+   15.443
+  ],
+  [
+   "Sub",
+   16.302
+  ],
+  [
+   "S",
+   16.615
+  ],
+  [
+   "T",
+   16.862
+  ],
+  [
+   "R",
+   17.227
+  ],
+  [
+   "cuts",
+   17.435
+  ],
+  [
+   "the",
+   17.747
+  ],
+  [
+   "word",
+   17.852
+  ],
+  [
+   "out",
+   18.06
   ]
  ]
 }

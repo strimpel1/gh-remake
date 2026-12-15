@@ -1,210 +1,138 @@
 {
- "key": "6c2b8e17960a904fc0f23734a23dfd27ae3be209",
- "text": "Look at the trainer's table now. There is no address in it: only what the code looks like, and what to write there. If the game is rebuilt and the code moves, the scan finds it in its new place. If the bytes themselves change, it finds zero, and patches nothing.",
+ "key": "84e4b6c458699299aa165428e2020960a71c3378",
+ "text": "Trainer findme dot E X E: twenty-three bytes. The four wildcards came out as zeros, and the mask ends in four question marks. Find Me is not running yet, so it stops there.",
  "words": [
   [
-   "Look",
-   0.078
+   "Trainer",
+   0.091
   ],
   [
-   "at",
-   0.299
+   "findme",
+   0.547
   ],
   [
-   "the",
-   0.404
+   "dot",
+   1.094
   ],
   [
-   "trainer's",
-   0.495
+   "E",
+   1.589
   ],
   [
-   "table",
-   1.055
+   "X",
+   1.68
   ],
   [
-   "now",
-   1.38
+   "E",
+   2.188
   ],
   [
-   "There",
-   2.148
-  ],
-  [
-   "is",
-   2.279
-  ],
-  [
-   "no",
-   2.409
-  ],
-  [
-   "address",
-   2.812
-  ],
-  [
-   "in",
-   3.294
-  ],
-  [
-   "it",
-   3.385
-  ],
-  [
-   "only",
-   4.219
-  ],
-  [
-   "what",
-   4.44
-  ],
-  [
-   "the",
-   4.583
-  ],
-  [
-   "code",
-   4.688
-  ],
-  [
-   "looks",
-   5.091
-  ],
-  [
-   "like",
-   5.339
-  ],
-  [
-   "and",
-   5.768
-  ],
-  [
-   "what",
-   5.99
-  ],
-  [
-   "to",
-   6.146
-  ],
-  [
-   "write",
-   6.276
-  ],
-  [
-   "there",
-   6.536
-  ],
-  [
-   "If",
-   7.279
-  ],
-  [
-   "the",
-   7.409
-  ],
-  [
-   "game",
-   7.5
-  ],
-  [
-   "is",
-   7.786
-  ],
-  [
-   "rebuilt",
-   7.93
-  ],
-  [
-   "and",
-   8.594
-  ],
-  [
-   "the",
-   8.737
-  ],
-  [
-   "code",
-   8.815
-  ],
-  [
-   "moves",
-   9.154
-  ],
-  [
-   "the",
-   9.922
-  ],
-  [
-   "scan",
-   10.039
-  ],
-  [
-   "finds",
-   10.365
-  ],
-  [
-   "it",
-   10.755
-  ],
-  [
-   "in",
-   10.911
-  ],
-  [
-   "its",
-   11.029
-  ],
-  [
-   "new",
-   11.172
-  ],
-  [
-   "place",
-   11.341
-  ],
-  [
-   "If",
-   12.292
-  ],
-  [
-   "the",
-   12.435
+   "twenty-three",
+   3.099
   ],
   [
    "bytes",
-   12.552
+   3.594
   ],
   [
-   "themselves",
-   12.865
+   "The",
+   4.57
   ],
   [
-   "change",
-   13.464
+   "four",
+   4.674
   ],
   [
-   "it",
-   14.232
+   "wildcards",
+   5.026
   ],
   [
-   "finds",
-   14.323
+   "came",
+   5.677
   ],
   [
-   "zero",
-   14.648
+   "out",
+   5.924
+  ],
+  [
+   "as",
+   6.081
+  ],
+  [
+   "zeros",
+   6.185
   ],
   [
    "and",
-   15.378
+   7.044
   ],
   [
-   "patches",
-   15.794
+   "the",
+   7.214
   ],
   [
-   "nothing",
-   16.315
+   "mask",
+   7.292
+  ],
+  [
+   "ends",
+   7.865
+  ],
+  [
+   "in",
+   8.216
+  ],
+  [
+   "four",
+   8.411
+  ],
+  [
+   "question",
+   8.698
+  ],
+  [
+   "marks",
+   9.076
+  ],
+  [
+   "Find",
+   10.013
+  ],
+  [
+   "Me",
+   10.26
+  ],
+  [
+   "is",
+   10.391
+  ],
+  [
+   "not",
+   10.508
+  ],
+  [
+   "running",
+   10.755
+  ],
+  [
+   "yet",
+   11.029
+  ],
+  [
+   "so",
+   11.354
+  ],
+  [
+   "it",
+   11.706
+  ],
+  [
+   "stops",
+   11.823
+  ],
+  [
+   "there",
+   12.292
   ]
  ]
 }

@@ -1,66 +1,62 @@
 {
- "key": "f1644c941973f36f9103e3a6ea4054f8735b2747",
- "text": "This is AssaultCube, offline, and I am holding the trigger. The magazine stays at twenty. My trainer was never told where the code that takes a round is. It was given six bytes, searched the game for them, and found exactly one place.",
+ "key": "dec1a46bca1a4bd75523f78e946cace6b04afcb6",
+ "text": "This is AssaultCube, offline. I hold the trigger, and the magazine stays at twenty. My trainer was never told where the code that takes a round is. It was given six bytes, searched the game's memory for them, and found exactly one place.",
  "words": [
   [
    "This",
-   0.078
+   0.091
   ],
   [
    "is",
-   0.286
+   0.352
   ],
   [
    "AssaultCube",
-   0.404
+   0.456
   ],
   [
    "offline",
-   1.185
-  ],
-  [
-   "and",
-   1.992
+   1.289
   ],
   [
    "I",
-   2.174
+   2.292
   ],
   [
-   "am",
-   2.357
-  ],
-  [
-   "holding",
-   2.513
+   "hold",
+   2.474
   ],
   [
    "the",
-   2.852
+   2.76
   ],
   [
    "trigger",
-   2.917
+   2.826
   ],
   [
-   "The",
-   3.815
+   "and",
+   3.581
+  ],
+  [
+   "the",
+   3.867
   ],
   [
    "magazine",
-   3.893
+   3.945
   ],
   [
    "stays",
-   4.57
+   4.583
   ],
   [
    "at",
-   4.961
+   4.935
   ],
   [
    "twenty",
-   5.078
+   5.052
   ],
   [
    "My",
@@ -68,111 +64,115 @@
   ],
   [
    "trainer",
-   6.055
+   6.081
   ],
   [
    "was",
-   6.51
+   6.562
   ],
   [
    "never",
-   6.68
+   6.745
   ],
   [
    "told",
-   7.044
+   7.148
   ],
   [
    "where",
-   7.448
+   7.513
   ],
   [
    "the",
-   7.591
+   7.643
   ],
   [
    "code",
-   7.695
+   7.76
   ],
   [
    "that",
-   8.333
+   8.242
   ],
   [
    "takes",
-   8.503
+   8.398
   ],
   [
    "a",
-   8.763
+   8.672
   ],
   [
    "round",
-   8.828
+   8.711
   ],
   [
    "is",
-   9.219
+   9.128
   ],
   [
    "It",
-   10.052
+   10.0
   ],
   [
    "was",
-   10.117
+   10.078
   ],
   [
    "given",
-   10.273
+   10.234
   ],
   [
    "six",
-   10.56
+   10.521
   ],
   [
    "bytes",
-   10.872
+   10.82
   ],
   [
    "searched",
-   11.693
+   11.667
   ],
   [
    "the",
-   12.005
+   12.018
   ],
   [
-   "game",
-   12.07
+   "game's",
+   12.096
+  ],
+  [
+   "memory",
+   12.435
   ],
   [
    "for",
-   12.344
+   12.812
   ],
   [
    "them",
-   12.474
+   12.969
   ],
   [
    "and",
-   12.943
+   13.659
   ],
   [
    "found",
-   13.294
+   13.893
   ],
   [
    "exactly",
-   13.776
+   14.349
   ],
   [
    "one",
-   14.388
+   14.974
   ],
   [
    "place",
-   14.648
+   15.208
   ]
  ]
 }

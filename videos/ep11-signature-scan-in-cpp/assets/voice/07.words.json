@@ -1,182 +1,162 @@
 {
- "key": "117114803c85135bdb19929dcbb9803c75f2fdf1",
- "text": "Job one: parse. Take a short pattern: F three, zero F, five C, C eight, and two wildcards. Each pair of hex digits becomes a byte. Each pair of question marks becomes a placeholder, and a second list, known, remembers which bytes must match.",
+ "key": "9e90897facd1fa77da85aafc7608314da264ee84",
+ "text": "Episode ten's project, copied to a new folder: a console app, x64, Debug, Unicode. This is where we left it. Find the process, open it with the rights we need, find the module's base, read and write its memory.",
  "words": [
   [
-   "Job",
-   0.104
+   "Episode",
+   0.078
   ],
   [
-   "one",
-   0.365
+   "ten's",
+   0.573
   ],
   [
-   "parse",
-   1.107
+   "project",
+   0.911
   ],
   [
-   "Take",
-   1.979
+   "copied",
+   1.745
   ],
   [
-   "a",
-   2.135
-  ],
-  [
-   "short",
-   2.174
-  ],
-  [
-   "pattern",
-   2.526
-  ],
-  [
-   "F",
-   3.542
-  ],
-  [
-   "three",
-   3.763
-  ],
-  [
-   "zero",
-   4.635
-  ],
-  [
-   "F",
-   5.052
-  ],
-  [
-   "five",
-   5.703
-  ],
-  [
-   "C",
-   5.964
-  ],
-  [
-   "C",
-   6.771
-  ],
-  [
-   "eight",
-   7.044
-  ],
-  [
-   "and",
-   7.565
-  ],
-  [
-   "two",
-   7.826
-  ],
-  [
-   "wildcards",
-   8.138
-  ],
-  [
-   "Each",
-   9.362
-  ],
-  [
-   "pair",
-   9.701
-  ],
-  [
-   "of",
-   10.156
-  ],
-  [
-   "hex",
-   10.286
-  ],
-  [
-   "digits",
-   10.586
-  ],
-  [
-   "becomes",
-   11.081
+   "to",
+   2.214
   ],
   [
    "a",
+   2.344
+  ],
+  [
+   "new",
+   2.422
+  ],
+  [
+   "folder",
+   2.695
+  ],
+  [
+   "a",
+   3.581
+  ],
+  [
+   "console",
+   3.633
+  ],
+  [
+   "app",
+   4.219
+  ],
+  [
+   "x64",
+   4.961
+  ],
+  [
+   "Debug",
+   6.172
+  ],
+  [
+   "Unicode",
+   6.849
+  ],
+  [
+   "This",
+   7.865
+  ],
+  [
+   "is",
+   8.112
+  ],
+  [
+   "where",
+   8.255
+  ],
+  [
+   "we",
+   8.424
+  ],
+  [
+   "left",
+   8.542
+  ],
+  [
+   "it",
+   8.88
+  ],
+  [
+   "Find",
+   9.609
+  ],
+  [
+   "the",
+   9.818
+  ],
+  [
+   "process",
+   9.883
+  ],
+  [
+   "open",
+   11.133
+  ],
+  [
+   "it",
+   11.393
+  ],
+  [
+   "with",
    11.51
   ],
   [
-   "byte",
-   11.562
+   "the",
+   11.602
   ],
   [
-   "Each",
-   12.37
+   "rights",
+   11.68
   ],
   [
-   "pair",
-   12.656
+   "we",
+   11.992
   ],
   [
-   "of",
+   "need",
+   12.122
+  ],
+  [
+   "find",
    12.93
   ],
   [
-   "question",
-   13.034
+   "the",
+   13.19
   ],
   [
-   "marks",
-   13.438
+   "module's",
+   13.255
   ],
   [
-   "becomes",
-   13.763
+   "base",
+   13.789
   ],
   [
-   "a",
-   14.167
-  ],
-  [
-   "placeholder",
-   14.219
+   "read",
+   14.193
   ],
   [
    "and",
-   15.208
+   14.909
   ],
   [
-   "a",
-   15.365
+   "write",
+   15.117
   ],
   [
-   "second",
-   15.417
+   "its",
+   15.312
   ],
   [
-   "list",
-   15.768
-  ],
-  [
-   "known",
-   16.185
-  ],
-  [
-   "remembers",
-   17.122
-  ],
-  [
-   "which",
-   17.734
-  ],
-  [
-   "bytes",
-   18.034
-  ],
-  [
-   "must",
-   18.464
-  ],
-  [
-   "match",
-   18.867
+   "memory",
+   15.456
   ]
  ]
 }
