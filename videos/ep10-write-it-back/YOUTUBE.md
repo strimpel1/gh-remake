@@ -11,13 +11,13 @@
 Game Hacking from Scratch, Episode 10. Last time our C++ program could only read a game. Today it writes, and you type every line with me. Every Windows function the trainer calls gets its Requirements table on Microsoft Learn: the header and the library. For the five new ones (WriteProcessMemory, GetAsyncKeyState, VirtualProtectEx, FlushInstructionCache, GetExitCodeProcess) we also read the syntax, every [in] and [out] parameter, the return value and the access rights. We freeze the ammo, patch the game's code, and put every byte back on quit: first on Target, a practice program that prints its own numbers, then on an open-source game, offline.
 
 📚 IN THIS EPISODE
-✅ A struct per target, const values, and walk(): the pointer chain read fresh every time
-✅ WriteProcessMemory from its page; error 5 and the access rights it really needs
+✅ A struct per target, const values, and walk(): the pointer chain, read fresh
+✅ WriteProcessMemory from its page; error 5 and the rights it needs
 ✅ GetAsyncKeyState: the top bit (0x8000), virtual-key codes, one press per toggle
-✅ bool, static, & and && explained the first time they are typed
+✅ bool, static, & and && explained as they are typed
 ✅ Why it linked: a project's default libraries; the real LNK2019 with plain cl, and both fixes: user32.lib on the command line, or #pragma comment(lib, "user32")
 ✅ The freeze, and its weakness
-✅ Episode 7's patch from C++ with VirtualProtectEx, the old protection back, FlushInstructionCache
+✅ Episode 7's patch in C++: VirtualProtectEx, old protection back, FlushInstructionCache
 ✅ End puts the bytes back; GetExitCodeProcess notices the game closing
 
 🧪 PRACTICE (three levels)
@@ -25,7 +25,6 @@ Game Hacking from Scratch, Episode 10. Last time our C++ program could only read
 2. Make F7 beep: a high tone for on, a low one for off, with Beep. We never read its page: find its header, library and DLL yourself. Answer: lab/solutions/trainer_beep.cpp
 3. In the game, add F6 to freeze the reserve ammo at player+11C. Reload: the reserve must stay. Answer: lab/solutions/trainer_reserve.cpp
 https://github.com/strimpel1/gh-remake/blob/main/videos/ep10-write-it-back/lab/trainer.cpp
-https://github.com/strimpel1/gh-remake/blob/main/videos/ep10-write-it-back/lab/target.cpp
 The lab folder (build.bat, solutions, real outputs):
 https://github.com/strimpel1/gh-remake/tree/main/videos/ep10-write-it-back/lab
 
