@@ -216,6 +216,19 @@ before its first episode is made.
   PROGRESS.md after every finished step, with exact next commands and every verified number. A fresh agent reads
   PROGRESS.md and EPISODES.md, not the previous transcript.
 - Crop every capture to the tool's own window and **look at it** before use. Nothing else on the desktop may appear.
+- **The Visual Studio account picture is in every VS recording, whatever the hive** (found in the ep10 v2 review,
+  2026-12-15). A `/rootsuffix` hive (GhRec, Gh12, `codealong.py`'s `Gh<NN>`) has its own settings but not its own
+  sign-in: the account comes from the per-user keychain that every hive shares (`%LOCALAPPDATA%\.IdentityService`,
+  `GitHubV3AccountStore.json`, and `HKCU\Software\Microsoft\VSCommon\ConnectedUser\GitHubUser`), so the GitHub
+  account signed in to the owner's own Visual Studio shows as its picture at the top right of the title bar, left of
+  the minimize button. Episode 9 v2 had it in its raw takes too and hid it with a mask in its build (`MASK` in
+  ep09's build.py); ep10 v2 did not, and was sent back. Signing out inside a recording hive would sign the owner's own
+  Visual Studio out as well, so that is the owner's call, never the producer's. Before recording: take one VS still and
+  look at the top right. Always: paint it over in the clip prep, on the raw take before any crop or zoom, with the
+  title-bar colour `#1B1B1B` (ep10 `prep_clips.py` `AVATAR`/`MASK`: x 1704, y 2, 40 x 38 for a 1920-wide VS window at
+  125 %; the picture itself is x 1711-1736, y 7-32, measured by scanning every take), VS stills included. Then scan
+  every take for bright pixels in that corner and look at a rendered frame of each VS scene, zoomed ones too. The
+  "GHREC" settings-hive badge may stay.
 - Bots: starting a bot match from the command line has not worked reliably. If a scene needs the health to drop and you
   cannot get bots, use the ammo counter (firing) as the changing value, and say so.
 
@@ -294,6 +307,19 @@ before its first episode is made.
 
 - **A highlight box sized to exact text gets 4-6 px padding** before it is drawn, or its border covers the first and
   last letter (ep09 v2 docs stills).
+
+- **Look at the top-right corner of every Visual Studio capture for an account avatar** (ep10 v2: the owner's GitHub
+  identicon in about 40 scenes). A signed-in account shows its picture in the VS title bar in every hive; mask it in
+  the clip prep and check a rendered frame of every VS scene (see Captures).
+- **`&&` and `||` get their words in the scene where they are first typed, short-circuit included** (ep10 v2: `if (at != 0
+  && read(...))` was typed with no words, and `&&` was explained 28 scenes later). Say "both must be true" / "either
+  one", and that the right side is never evaluated once the left decides the answer; that is why `at != 0` comes first.
+  A later use says "as before", not a first explanation.
+- **Stacked highlight boxes on a syntax block are shown one at a time**: rows are closer together than a box is tall,
+  so a second box's border runs over the first (ep10 v2 wpm_params, vpe_syntax). `docpieces(..., single=True)`.
+- **A docs excerpt starts at the start of its sentence**, ideally its paragraph, with no sliver of the line above
+  (ep10 v2: four crops started mid-sentence, one hid the "Important" heading the voice named). Measure the paragraph's
+  text rows on the page image and crop to them.
 
 ## Before you call it done
 

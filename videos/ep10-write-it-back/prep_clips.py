@@ -7,7 +7,10 @@
 - the docs search (lab/ep10_docs_hl.py search): one PNG per key, shown for its logged time -> assets/clips/search.mp4
 - stills: copied to assets/shots/
 
-Nothing is sped up or altered here; build.py cuts the clips to the narration (typing may be sped up there, never a run).
+Nothing is sped up here; build.py cuts the clips to the narration (typing may be sped up there, never a run). The one
+change: the Visual Studio account picture at the top right of the title bar is painted over with the title bar's colour
+(AVATAR) in every VS take and VS still, as episode 9 did. The recording hive shows the GitHub account signed in to Visual
+Studio on this PC (the account lives in HKCU\Software\Microsoft\VSCommon\ConnectedUser, shared by every hive).
 The steps logs (<name>.steps.txt) are copied next to the clips: build.py places the narration on them.
 """
 import json
@@ -22,6 +25,10 @@ CLIPS, SHOTS = HERE / "assets" / "clips", HERE / "assets" / "shots"
 CLIPS.mkdir(parents=True, exist_ok=True)
 SHOTS.mkdir(parents=True, exist_ok=True)
 VS_STATUS = 34          # Visual Studio's status bar at the bottom of its window (physical pixels at 125 %)
+# the account picture in a VS take (raw pixels of the 1920-wide window: x 1711-1736, y 7-32, the same in every take and
+# still, measured with a scan of every take), covered with a margin; the title bar is #1B1B1B there
+AVATAR = (1704, 2, 40, 38)
+MASK = "drawbox=x=%d:y=%d:w=%d:h=%d:color=0x1B1B1B:t=fill" % AVATAR
 SUFFIX = {"target": "tg", "wt": "wt", "game": "game", "con": "con", "dev": "dev"}
 
 
@@ -39,7 +46,7 @@ def vs_take(name):
     src = RAW / f"{name}.mp4"
     w, h = map(int, subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height", "-of",
                                     "csv=p=0", str(src)], capture_output=True, text=True).stdout.strip().split(","))
-    ff(src, CLIPS / f"vs_{name}.mp4", f"crop={even(w)}:{even(h - VS_STATUS)}:0:0")
+    ff(src, CLIPS / f"vs_{name}.mp4", f"crop={even(w)}:{even(h - VS_STATUS)}:0:0,{MASK}")
     shutil.copy(RAW / f"{name}.steps.txt", CLIPS / f"vs_{name}.steps.txt")
 
 
@@ -87,5 +94,11 @@ if __name__ == "__main__":
     for p in RAW.glob("*.png"):
         if not p.name.startswith("_"):
             shutil.copy(p, SHOTS / p.name)
+            if p.name.startswith("vs_"):           # a Visual Studio still: the same account picture
+                from PIL import Image, ImageDraw
+                im = Image.open(SHOTS / p.name).convert("RGB")
+                x, y, w, h = AVATAR
+                ImageDraw.Draw(im).rectangle((x, y, x + w - 1, y + h - 1), fill=(0x1B, 0x1B, 0x1B))
+                im.save(SHOTS / p.name)
     for old in (CLIPS / "cut").glob("*.mp4") if (CLIPS / "cut").exists() else []:
         old.unlink()            # cuts of clips that may have changed

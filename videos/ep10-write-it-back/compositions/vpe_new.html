@@ -40,14 +40,14 @@
   <div id="root" data-composition-id="vpe_new" data-width="1920" data-height="1080">
     <div id="s74-stage" class="clip s74-stage" data-start="0" data-duration="16.4">
       <div id="s74-t" class="s74-h" style="left: 80px; top: 36px; font-size: 56px">VirtualProtectEx (memoryapi.h)</div>
-      <div id="s74-d0" class="s74-shot" style="left: 80px; top: 140px; width: 1760px; height: 123px"><img src="assets/shots/docs/vpe.png" style="left: -694.4px; top: -1519.5px; width: 3100.4px; height: 7807.6px"></div>
-      <div id="s74-m00" class="s74-mark" style="left: 174px; top: 148px; width: 509px; height: 60px"></div>
-      <div id="s74-m01" class="s74-mark" style="left: 174px; top: 194px; width: 529px; height: 60px"></div>
-      <div id="s74-d1" class="s74-shot" style="left: 80px; top: 297px; width: 1760px; height: 87px"><img src="assets/shots/docs/vpe.png" style="left: -694.4px; top: -3357.2px; width: 3100.4px; height: 7807.6px"></div>
-      <div id="s74-m10" class="s74-mark" style="left: 1227px; top: 305px; width: 529px; height: 70px"></div>
-      <div id="s74-d2" class="s74-shot" style="left: 80px; top: 418px; width: 1760px; height: 155px"><img src="assets/shots/docs/vpe.png" style="left: -694.4px; top: -3812.6px; width: 3100.4px; height: 7807.6px"></div>
-      <div id="s74-m20" class="s74-mark" style="left: 555px; top: 426px; width: 1142px; height: 70px"></div>
-      <div id="s74-m20-1" class="s74-mark" style="left: 106px; top: 494px; width: 253px; height: 70px"></div>
+      <div id="s74-d0" class="s74-shot" style="left: 80px; top: 140px; width: 1760px; height: 116px"><img src="assets/shots/docs/vpe.png" style="left: -694.4px; top: -1522.8px; width: 3100.4px; height: 7807.6px"></div>
+      <div id="s74-m00" class="s74-mark" style="left: 174px; top: 145px; width: 509px; height: 60px"></div>
+      <div id="s74-m01" class="s74-mark" style="left: 174px; top: 190px; width: 529px; height: 60px"></div>
+      <div id="s74-d1" class="s74-shot" style="left: 80px; top: 290px; width: 1760px; height: 81px"><img src="assets/shots/docs/vpe.png" style="left: -694.4px; top: -3360.4px; width: 3100.4px; height: 7807.6px"></div>
+      <div id="s74-m10" class="s74-mark" style="left: 1227px; top: 295px; width: 529px; height: 70px"></div>
+      <div id="s74-d2" class="s74-shot" style="left: 80px; top: 405px; width: 1760px; height: 213px"><img src="assets/shots/docs/vpe.png" style="left: -694.4px; top: -3751.2px; width: 3100.4px; height: 7807.6px"></div>
+      <div id="s74-m21" class="s74-mark" style="left: 555px; top: 475px; width: 1142px; height: 70px"></div>
+      <div id="s74-m21-1" class="s74-mark" style="left: 106px; top: 543px; width: 253px; height: 70px"></div>
     </div>
   </div>
   <script>
@@ -67,8 +67,9 @@
     land("#s74-d0", 0.3, 1.02, 0.4);
     land("#s74-m00", 1.17, 1.05);
     land("#s74-m01", 6.26, 1.05);
+    tl.to("#s74-m00", { opacity: 0, duration: 0.15 }, 6.26);
     land("#s74-m10", 3.64, 1.05);
-    land("#s74-m20, #s74-m20-1", 12.34, 1.05);
+    land("#s74-m21, #s74-m21-1", 12.34, 1.05);
     land("#s74-d1", 0.3, 1.02, 0.4);
     land("#s74-d2", 9.83, 1.02, 0.4);
 

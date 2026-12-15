@@ -63,7 +63,9 @@
     land("#s29-d0", 0.3, 1.02, 0.4);
     land("#s29-m00", 2.46, 1.05);
     land("#s29-m01", 6.78, 1.05);
+    tl.to("#s29-m00", { opacity: 0, duration: 0.15 }, 6.78);
     land("#s29-m05", 8.11, 1.05);
+    tl.to("#s29-m01", { opacity: 0, duration: 0.15 }, 8.11);
 
     blurOut("#s29-stage", 11.3, 0.25);
     window.__timelines["wpm_syntax"] = tl;

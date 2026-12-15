@@ -3,7 +3,33 @@
 Handoff file: read first, update after every finished step (see PROGRESS_TEMPLATE.md).
 
 ## Phase
-DONE 2026-12-15 (rendered, packaged; waiting for the reviewer)
+REMAKE 1 (review 2026-12-15, D:\AI\studio\autopilot\reviews\game-hacking__ep10-write-it-back.md): fixes in the spec done,
+re-rendering. No new captures were needed (no screen use, no screen lock taken).
+
+## Remake 1 (2026-12-15, night)
+- Must 1, avatar: the VS account picture (raw x 1711-1736, y 7-32 in every VS take and both VS stills, found by a scan of
+  every take at 0.5 fps) is painted over with #1B1B1B in prep_clips.py (AVATAR/MASK, x 1704 y 2 40x38) on the raw take,
+  before any crop or zoom, and in the vs_*.png stills. Re-prepped all 22 VS takes; the scan now finds nothing in that
+  corner. Cause: every VS hive shares the per-user account keychain (%LOCALAPPDATA%\.IdentityService,
+  HKCU\Software\Microsoft\VSCommon\ConnectedUser\GitHubUser); ep09 v2's raw takes have the picture too, ep09's build
+  masked it. Noted in EPISODES.md (Captures).
+- Must 2, gvals: [[[ac_client.exe+17E0A8]+364]+14]+0.
+- Must 3, loop1: new narration explains && (both must be true, the left side first, at == 0 means the read is never
+  tried, that is why the check comes first) and a note "&&: both must be true / at is 0: the read is never even tried"
+  at "both". The take runs whole (Sleep and the closing brace on screen) at 1.8x from raw 1.0 with an 8.9 s hold after
+  the && line (raw 19.1). pressed4 now says "the double and again, as in the loop", note "as in the loop".
+  cut()/vs() got an exact speed= option (the derived speed counts holds as raw time and would cut the end).
+- Must 4, props2: typing in the Macros search runs at 1.8x, so the list is filtered by ~2.8 s; the box on its first row
+  lands at max(<<kernel>>, filter time). Checked on frames 840.1-843.6: box only on the filtered CoreLibraryDependencies row.
+- Should: one box at a time (docpieces single=True) in wpm_syntax, wpm_params, gaks_syntax, vpe_syntax, vpe_new, fic,
+  gecp_page. Whole paragraphs (dbox "y:<top>-<bottom>", rows measured on the page images) for gaks_lsb, vpe_syntax dwSize,
+  vpe_new lpflOldProtect, vpe_remark flush, gecp_imp (Important heading + paragraph). freezeidea starts at raw 1.2 and
+  holds the selected test lines 1.0 s and the deleted state 1.2 s. gend holds the quiet frame before the burst 2.8 s.
+  walk3 note says "for example" (009358C8 is the player pointer of an earlier game run in lab/README.md, not this episode).
+- Length 25:16 (1516.0 s, was 24:56: loop1 +18.4 s, pressed4 +1.6 s). YOUTUBE.md chapters regenerated (19 move by
+  19-20 s), description still 4650 bytes before packaging.
+- npm run check: 0 errors (same deliberate-still warnings). Frames of every changed scene looked at (snapshots).
+
 
 ## Done (verified)
 - narration.py: 98 scenes (static build 24:39), voiced. build.py works in static mode (`GH_STATIC=1 python build.py`),

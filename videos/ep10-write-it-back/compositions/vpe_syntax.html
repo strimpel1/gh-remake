@@ -40,17 +40,17 @@
   <div id="root" data-composition-id="vpe_syntax" data-width="1920" data-height="1080">
     <div id="s73-stage" class="clip s73-stage" data-start="0" data-duration="19.9">
       <div id="s73-t" class="s73-h" style="left: 80px; top: 36px; font-size: 56px">VirtualProtectEx (memoryapi.h)</div>
-      <div id="s73-d0" class="s73-shot" style="left: 80px; top: 140px; width: 1760px; height: 326px"><img src="assets/shots/docs/vpe.png" style="left: -694.4px; top: -1325.8px; width: 3100.4px; height: 7807.6px"></div>
-      <div id="s73-m00" class="s73-mark" style="left: 137px; top: 158px; width: 435px; height: 60px"></div>
-      <div id="s73-m01" class="s73-mark" style="left: 174px; top: 203px; width: 435px; height: 60px"></div>
-      <div id="s73-m02" class="s73-mark" style="left: 174px; top: 250px; width: 454px; height: 60px"></div>
-      <div id="s73-m03" class="s73-mark" style="left: 174px; top: 295px; width: 398px; height: 60px"></div>
-      <div id="s73-d1" class="s73-shot" style="left: 80px; top: 500px; width: 1760px; height: 242px"><img src="assets/shots/docs/vpe.png" style="left: -694.4px; top: -1991.1px; width: 3100.4px; height: 7807.6px"></div>
-      <div id="s73-m10" class="s73-mark" style="left: 1285px; top: 518px; width: 467px; height: 70px"></div>
-      <div id="s73-m10-1" class="s73-mark" style="left: 106px; top: 586px; width: 710px; height: 70px"></div>
-      <div id="s73-d2" class="s73-shot" style="left: 80px; top: 776px; width: 1760px; height: 174px"><img src="assets/shots/docs/vpe.png" style="left: -694.4px; top: -3066.5px; width: 3100.4px; height: 7807.6px"></div>
-      <div id="s73-m20" class="s73-mark" style="left: 977px; top: 794px; width: 760px; height: 70px"></div>
-      <div id="s73-m20-1" class="s73-mark" style="left: 106px; top: 862px; width: 1073px; height: 70px"></div>
+      <div id="s73-d0" class="s73-shot" style="left: 80px; top: 140px; width: 1552px; height: 289px"><img src="assets/shots/docs/vpe.png" style="left: -611.6px; top: -1167.6px; width: 2730.7px; height: 6876.4px"></div>
+      <div id="s73-m00" class="s73-mark" style="left: 130px; top: 156px; width: 385px; height: 55px"></div>
+      <div id="s73-m01" class="s73-mark" style="left: 163px; top: 196px; width: 385px; height: 55px"></div>
+      <div id="s73-m02" class="s73-mark" style="left: 163px; top: 237px; width: 402px; height: 55px"></div>
+      <div id="s73-m03" class="s73-mark" style="left: 163px; top: 277px; width: 352px; height: 55px"></div>
+      <div id="s73-d1" class="s73-shot" style="left: 80px; top: 463px; width: 1552px; height: 215px"><img src="assets/shots/docs/vpe.png" style="left: -611.6px; top: -1753.6px; width: 2730.7px; height: 6876.4px"></div>
+      <div id="s73-m10" class="s73-mark" style="left: 1142px; top: 479px; width: 413px; height: 63px"></div>
+      <div id="s73-m10-1" class="s73-mark" style="left: 103px; top: 539px; width: 626px; height: 63px"></div>
+      <div id="s73-d2" class="s73-shot" style="left: 80px; top: 712px; width: 1552px; height: 278px"><img src="assets/shots/docs/vpe.png" style="left: -611.6px; top: -2584.2px; width: 2730.7px; height: 6876.4px"></div>
+      <div id="s73-m21" class="s73-mark" style="left: 870px; top: 845px; width: 670px; height: 63px"></div>
+      <div id="s73-m21-1" class="s73-mark" style="left: 103px; top: 905px; width: 946px; height: 63px"></div>
     </div>
   </div>
   <script>
@@ -70,10 +70,13 @@
     land("#s73-d0", 0.3, 1.02, 0.4);
     land("#s73-m00", 1.69, 1.05);
     land("#s73-m01", 4.06, 1.05);
+    tl.to("#s73-m00", { opacity: 0, duration: 0.15 }, 4.06);
     land("#s73-m02", 9.14, 1.05);
+    tl.to("#s73-m01", { opacity: 0, duration: 0.15 }, 9.14);
     land("#s73-m03", 10.45, 1.05);
+    tl.to("#s73-m02", { opacity: 0, duration: 0.15 }, 10.45);
     land("#s73-m10, #s73-m10-1", 6.61, 1.05);
-    land("#s73-m20, #s73-m20-1", 16.62, 1.05);
+    land("#s73-m21, #s73-m21-1", 16.62, 1.05);
     land("#s73-d1", 5.26, 1.02, 0.4);
     land("#s73-d2", 13.86, 1.02, 0.4);
 

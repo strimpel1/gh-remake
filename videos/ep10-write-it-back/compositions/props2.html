@@ -39,7 +39,7 @@
   </style>
   <div id="root" data-composition-id="props2" data-width="1920" data-height="1080">
     <div id="s56-media" class="s56-media">
-      <div id="s56-v" class="s56-shot" style="left: 78px; top: 150px; width: 1764px; height: 881px"><video id="s56-v-v" class="clip" src="assets/clips/cut/vs_props__r31.2-40.68_8.3_1.14.mp4" muted playsinline data-start="0" data-duration="8.3" data-media-start="0" data-track-index="2" style="left: -1409.1px; top: -793.7px; width: 3424.7px; height: 1758.7px"></video></div>
+      <div id="s56-v" class="s56-shot" style="left: 78px; top: 150px; width: 1764px; height: 881px"><video id="s56-v-v" class="clip" src="assets/clips/cut/vs_props__r31.2-40.68_8.3_1.80.mp4" muted playsinline data-start="0" data-duration="8.3" data-media-start="0" data-track-index="2" style="left: -1409.1px; top: -793.7px; width: 3424.7px; height: 1758.7px"></video></div>
     </div>
     <div id="s56-stage" class="clip s56-stage" data-start="0" data-duration="8.3">
       <div id="s56-m1" class="s56-mark" style="left: 119px; top: 746px; width: 351px; height: 48px"></div>
@@ -60,7 +60,7 @@
     const dim = (sel, t, to = 0.3) => tl.to(sel, { opacity: to, duration: 0.3, ease: "power2.inOut" }, t);
     blurIn("#s56-stage, #s56-media", 0, 0.25);
 
-    land("#s56-m1", 0.3); land("#s56-m2", 3.02);
+    land("#s56-m1", 0.3); land("#s56-m2", Math.max(3.02, 2.94));
 
     blurOut("#s56-stage, #s56-media", 8.0, 0.25);
     window.__timelines["props2"] = tl;

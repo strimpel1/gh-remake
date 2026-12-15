@@ -39,10 +39,11 @@
   </style>
   <div id="root" data-composition-id="loop1" data-width="1920" data-height="1080">
     <div id="s24-media" class="s24-media">
-      <div id="s24-v" class="s24-shot" style="left: 32px; top: 26px; width: 1856px; height: 961px"><video id="s24-v-v" class="clip" src="assets/clips/cut/vs_loop__0.0_42.13_15.8_1.80.mp4" muted playsinline data-start="0" data-duration="15.8" data-media-start="0" data-track-index="2" style="left: 0.0px; top: 0.0px; width: 1840.0px; height: 944.9px"></video></div>
+      <div id="s24-v" class="s24-shot" style="left: 32px; top: 26px; width: 1856px; height: 961px"><video id="s24-v-v" class="clip" src="assets/clips/cut/vs_loop__1.0_42.13_34.2_1.80_h19.1-8.9.mp4" muted playsinline data-start="0" data-duration="34.2" data-media-start="0" data-track-index="2" style="left: 0.0px; top: 0.0px; width: 1840.0px; height: 944.9px"></video></div>
     </div>
-    <div id="s24-stage" class="clip s24-stage" data-start="0" data-duration="15.8">
-      <div id="s24-a" class="s24-note" style="left: 1240px; top: 700px; width: 600px; font-size: 36px"><span class="k">for (;;)</span>: forever</div>
+    <div id="s24-stage" class="clip s24-stage" data-start="0" data-duration="34.2">
+      <div id="s24-a" class="s24-note" style="left: 1240px; top: 760px; width: 600px; font-size: 36px"><span class="k">for (;;)</span>: forever</div>
+      <div id="s24-b" class="s24-note" style="left: 1240px; top: 440px; width: 600px; font-size: 34px"><span class="k">&amp;&amp;</span>: both must be true<br>at is 0: <span class="d">the read is</span><br><span class="d">never even tried</span></div>
     </div>
   </div>
   <script>
@@ -59,9 +60,10 @@
     const dim = (sel, t, to = 0.3) => tl.to(sel, { opacity: to, duration: 0.3, ease: "power2.inOut" }, t);
     blurIn("#s24-stage, #s24-media", 0, 0.25);
 
-    land("#s24-a", 0.57);
+    land("#s24-a", 2.98);
+    land("#s24-b", 8.77);
 
-    blurOut("#s24-stage, #s24-media", 15.5, 0.25);
+    blurOut("#s24-stage, #s24-media", 33.9, 0.25);
     window.__timelines["loop1"] = tl;
   </script>
 </template>

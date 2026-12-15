@@ -119,8 +119,8 @@
   },
   {
    "id": "24",
-   "duration": 14.681,
-   "text": "The loop. Walk the chain, fresh, every time. If that worked, read four bytes of ammo at the end of it. Print the address when it changes, and the ammo when it changes. Sleep a tenth of a second, and again."
+   "duration": 33.114,
+   "text": "The loop. Walk the chain, fresh, every time. If that worked, read four bytes of ammo at the end of it. The double and means both must be true: at is not zero, and the read worked. C plus plus checks the left side first. If at is zero, the read is never even tried, because the answer is already false. That is why the check comes first. Print the address when it changes, and the ammo when it changes, and remember both for the next pass. Sleep a tenth of a second, and again."
   },
   {
    "id": "25",
@@ -259,8 +259,8 @@
   },
   {
    "id": "52",
-   "duration": 15.342,
-   "text": "Hit: down now, and not down last time. The double and means both must be true. The exclamation mark means not. Save the state, return hit. One press is one true, however long the key is held."
+   "duration": 16.761,
+   "text": "Hit: down now, and not down last time. The double and again, as in the loop: both must be true. The exclamation mark means not. Save the state, return hit. One press is one true, however long the key is held."
   },
   {
    "id": "53",

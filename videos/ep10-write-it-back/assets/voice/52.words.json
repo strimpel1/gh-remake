@@ -1,154 +1,170 @@
 {
- "key": "0c9056e43d61ac2cfbff6c015cd54ed5d34b79a3",
- "text": "Hit: down now, and not down last time. The double and means both must be true. The exclamation mark means not. Save the state, return hit. One press is one true, however long the key is held.",
+ "key": "bd04d47ca6889a9889971c9636a4655b7a2ec772",
+ "text": "Hit: down now, and not down last time. The double and again, as in the loop: both must be true. The exclamation mark means not. Save the state, return hit. One press is one true, however long the key is held.",
  "words": [
   [
    "Hit",
-   0.13
+   0.065
   ],
   [
    "down",
-   0.938
+   0.846
   ],
   [
    "now",
-   1.237
+   1.133
   ],
   [
    "and",
-   1.615
+   1.51
   ],
   [
    "not",
-   1.81
+   1.719
   ],
   [
    "down",
-   2.044
+   1.953
   ],
   [
    "last",
-   2.279
+   2.214
   ],
   [
    "time",
-   2.526
+   2.487
   ],
   [
    "The",
-   3.281
+   3.242
   ],
   [
    "double",
-   3.372
+   3.346
   ],
   [
    "and",
-   3.958
+   3.828
   ],
   [
-   "means",
-   4.102
+   "again",
+   3.945
   ],
   [
-   "both",
-   4.427
+   "as",
+   4.883
   ],
   [
-   "must",
-   4.779
-  ],
-  [
-   "be",
+   "in",
    5.052
   ],
   [
+   "the",
+   5.13
+  ],
+  [
+   "loop",
+   5.208
+  ],
+  [
+   "both",
+   6.185
+  ],
+  [
+   "must",
+   6.523
+  ],
+  [
+   "be",
+   6.784
+  ],
+  [
    "true",
-   5.169
+   6.901
   ],
   [
    "The",
-   6.068
+   7.773
   ],
   [
    "exclamation",
-   6.133
+   7.839
   ],
   [
    "mark",
-   6.888
+   8.607
   ],
   [
    "means",
-   7.396
+   9.154
   ],
   [
    "not",
-   7.721
+   9.453
   ],
   [
    "Save",
-   8.593
+   10.352
   ],
   [
    "the",
-   9.01
+   10.677
   ],
   [
    "state",
-   9.088
+   10.768
   ],
   [
    "return",
-   9.947
+   11.458
   ],
   [
    "hit",
-   10.338
+   11.81
   ],
   [
    "One",
-   11.042
+   12.565
   ],
   [
    "press",
-   11.354
+   12.878
   ],
   [
    "is",
-   11.901
+   13.451
   ],
   [
    "one",
-   12.057
+   13.607
   ],
   [
    "true",
-   12.344
+   13.88
   ],
   [
    "however",
-   13.203
+   14.714
   ],
   [
    "long",
-   13.62
+   15.091
   ],
   [
    "the",
-   13.958
+   15.417
   ],
   [
    "key",
-   14.049
+   15.508
   ],
   [
    "is",
-   14.453
+   15.885
   ],
   [
    "held",
-   14.609
+   16.029
   ]
  ]
 }

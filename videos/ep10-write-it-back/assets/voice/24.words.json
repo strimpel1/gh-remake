@@ -1,6 +1,6 @@
 {
- "key": "ca595a5d696172dff9ee2fad39855e5ff997778a",
- "text": "The loop. Walk the chain, fresh, every time. If that worked, read four bytes of ammo at the end of it. Print the address when it changes, and the ammo when it changes. Sleep a tenth of a second, and again.",
+ "key": "c044c20c5ec15185830c58ddc5ab72bd39aea33e",
+ "text": "The loop. Walk the chain, fresh, every time. If that worked, read four bytes of ammo at the end of it. The double and means both must be true: at is not zero, and the read worked. C plus plus checks the left side first. If at is zero, the read is never even tried, because the answer is already false. That is why the check comes first. Print the address when it changes, and the ammo when it changes, and remember both for the next pass. Sleep a tenth of a second, and again.",
  "words": [
   [
    "The",
@@ -8,11 +8,11 @@
   ],
   [
    "loop",
-   0.169
+   0.182
   ],
   [
    "Walk",
-   0.949
+   0.963
   ],
   [
    "the",
@@ -20,151 +20,367 @@
   ],
   [
    "chain",
-   1.353
+   1.327
   ],
   [
    "fresh",
-   1.822
+   2.004
   ],
   [
    "every",
-   2.395
+   2.577
   ],
   [
    "time",
-   2.642
+   2.785
   ],
   [
    "If",
-   3.555
+   3.633
   ],
   [
    "that",
-   3.711
+   3.802
   ],
   [
    "worked",
-   3.919
+   4.036
   ],
   [
    "read",
-   4.844
+   4.674
   ],
   [
    "four",
-   5.104
+   4.948
   ],
   [
    "bytes",
-   5.43
+   5.247
   ],
   [
    "of",
-   5.703
+   5.508
   ],
   [
    "ammo",
-   5.885
+   5.677
   ],
   [
    "at",
-   6.315
+   6.107
   ],
   [
    "the",
-   6.458
+   6.224
   ],
   [
    "end",
-   6.523
+   6.289
   ],
   [
    "of",
-   6.719
+   6.497
   ],
   [
    "it",
-   6.81
+   6.589
   ],
   [
-   "Print",
-   7.474
+   "The",
+   7.253
   ],
   [
-   "the",
-   7.747
+   "double",
+   7.357
   ],
   [
-   "address",
-   7.826
+   "and",
+   7.878
   ],
   [
-   "when",
+   "means",
+   8.073
+  ],
+  [
+   "both",
    8.372
   ],
   [
-   "it",
-   8.49
+   "must",
+   8.737
   ],
   [
-   "changes",
-   8.581
+   "be",
+   8.997
+  ],
+  [
+   "true",
+   9.115
+  ],
+  [
+   "at",
+   10.052
+  ],
+  [
+   "is",
+   10.169
+  ],
+  [
+   "not",
+   10.286
+  ],
+  [
+   "zero",
+   10.586
   ],
   [
    "and",
-   9.206
+   11.341
   ],
   [
    "the",
-   9.518
+   11.51
   ],
   [
-   "ammo",
-   9.688
+   "read",
+   11.589
+  ],
+  [
+   "worked",
+   11.901
+  ],
+  [
+   "C",
+   12.734
+  ],
+  [
+   "plus",
+   13.008
+  ],
+  [
+   "plus",
+   13.372
+  ],
+  [
+   "checks",
+   13.867
+  ],
+  [
+   "the",
+   14.232
+  ],
+  [
+   "left",
+   14.336
+  ],
+  [
+   "side",
+   14.57
+  ],
+  [
+   "first",
+   14.857
+  ],
+  [
+   "If",
+   15.729
+  ],
+  [
+   "at",
+   16.029
+  ],
+  [
+   "is",
+   16.159
+  ],
+  [
+   "zero",
+   16.276
+  ],
+  [
+   "the",
+   17.018
+  ],
+  [
+   "read",
+   17.148
+  ],
+  [
+   "is",
+   17.539
+  ],
+  [
+   "never",
+   17.708
+  ],
+  [
+   "even",
+   18.203
+  ],
+  [
+   "tried",
+   18.464
+  ],
+  [
+   "because",
+   19.089
+  ],
+  [
+   "the",
+   19.427
+  ],
+  [
+   "answer",
+   19.557
+  ],
+  [
+   "is",
+   20.026
+  ],
+  [
+   "already",
+   20.352
+  ],
+  [
+   "false",
+   20.716
+  ],
+  [
+   "That",
+   21.667
+  ],
+  [
+   "is",
+   21.849
+  ],
+  [
+   "why",
+   22.018
+  ],
+  [
+   "the",
+   22.435
+  ],
+  [
+   "check",
+   22.565
+  ],
+  [
+   "comes",
+   22.917
+  ],
+  [
+   "first",
+   23.229
+  ],
+  [
+   "Print",
+   24.167
+  ],
+  [
+   "the",
+   24.453
+  ],
+  [
+   "address",
+   24.531
   ],
   [
    "when",
-   10.508
+   25.052
   ],
   [
    "it",
-   10.638
+   25.182
   ],
   [
    "changes",
-   10.742
-  ],
-  [
-   "Sleep",
-   11.835
-  ],
-  [
-   "a",
-   12.252
-  ],
-  [
-   "tenth",
-   12.382
-  ],
-  [
-   "of",
-   12.786
-  ],
-  [
-   "a",
-   12.877
-  ],
-  [
-   "second",
-   12.955
+   25.286
   ],
   [
    "and",
-   13.489
+   26.003
+  ],
+  [
+   "the",
+   26.146
+  ],
+  [
+   "ammo",
+   26.289
+  ],
+  [
+   "when",
+   26.667
+  ],
+  [
+   "it",
+   26.771
+  ],
+  [
+   "changes",
+   26.862
+  ],
+  [
+   "and",
+   27.656
+  ],
+  [
+   "remember",
+   27.917
+  ],
+  [
+   "both",
+   28.385
+  ],
+  [
+   "for",
+   28.698
+  ],
+  [
+   "the",
+   28.815
+  ],
+  [
+   "next",
+   28.906
+  ],
+  [
+   "pass",
+   29.206
+  ],
+  [
+   "Sleep",
+   30.078
+  ],
+  [
+   "a",
+   30.456
+  ],
+  [
+   "tenth",
+   30.573
+  ],
+  [
+   "of",
+   31.016
+  ],
+  [
+   "a",
+   31.094
+  ],
+  [
+   "second",
+   31.159
+  ],
+  [
+   "and",
+   31.901
   ],
   [
    "again",
-   13.789
+   32.24
   ]
  ]
 }

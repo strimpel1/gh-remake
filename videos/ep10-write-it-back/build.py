@@ -95,12 +95,14 @@ def at(name, needle, k=0, done=False):
     return t
 
 
-def cut(name, a, b, dur, maxspeed=1.0, holds=()):
+def cut(name, a, b, dur, maxspeed=1.0, holds=(), speed=None):
     """Raw clip assets/clips/<name>.mp4 from a to b, made exactly dur long: typing may run up to maxspeed times faster
     (never a game or a program's output: those are only paused, holds = [(raw time, seconds)]), and the last frame is
-    held if it is shorter. Cached by its parameters."""
+    held if it is shorter. speed: an exact typing speed instead (for a take with holds: (b - a) / speed + holds = dur).
+    Cached by its parameters."""
     a, b = round(a, 2), round(b, 2)
-    speed = min(maxspeed, max(1.0, (b - a + sum(h for _, h in holds)) / dur)) if maxspeed > 1 else 1.0
+    if speed is None:
+        speed = min(maxspeed, max(1.0, (b - a + sum(h for _, h in holds)) / dur)) if maxspeed > 1 else 1.0
     tag_ = f"{a}_{b}_{dur}_{speed:.2f}" + "".join(f"_h{t}-{h}" for t, h in holds)
     out = CL / "cut" / f"{name}__{tag_}.mp4"
     if not out.exists():
@@ -150,11 +152,11 @@ class Clip:
         self.size = vsize(CL / f"{name}.mp4")
         self.shot = Shot(id, CL / f"{name}.mp4", x, y, w, crop=crop, size=self.size)
 
-    def media(self, a, b, maxspeed=1.0, holds=()):
+    def media(self, a, b, maxspeed=1.0, holds=(), speed=None):
         def m(dur):
             if STATIC and not (CL / f"{self.name}.mp4").exists():
                 return ""
-            p = cut(self.name, a, b, dur, maxspeed, holds)
+            p = cut(self.name, a, b, dur, maxspeed, holds, speed)
             self.shot.path, self.shot.src = p, "assets/clips/cut/" + p.name
             return self.shot.video(0, dur)
         return m
@@ -184,12 +186,12 @@ def both(*ms):
 VX, VY, VW = 32, 26, 1856          # the VS window (cropped above its status bar) fills the frame
 
 
-def vs(take, a=None, b=None, maxspeed=1.8, holds=()):
+def vs(take, a=None, b=None, maxspeed=1.8, holds=(), speed=None):
     """Visual Studio while a take is typed: from step/line `a` to `b` (needles in its log, or raw seconds)."""
     c = Clip("@p-v", f"vs_{take}", VX, VY, VW)
     ta = a if isinstance(a, (int, float)) else (at(f"vs_{take}", a) - 0.4 if a else 0.0)
     tb = b if isinstance(b, (int, float)) else (at(f"vs_{take}", b) + 0.2 if b else log(f"vs_{take}")[-1][0] + 1.0)
-    return c, c.media(ta, tb, maxspeed, holds)
+    return c, c.media(ta, tb, maxspeed, holds, speed)
 
 
 def png(name):
@@ -223,6 +225,11 @@ def lines_of(name, phrase):
 
 
 def dbox(name, phrase):
+    """The box of a phrase (page pixels). "y:<top>-<bottom>" is a span of page rows instead: a whole paragraph, measured
+    on the page image (its text rows), so a crop starts at its first line and never shows a sliver of the line above."""
+    if phrase.startswith("y:"):
+        a, b = map(int, phrase[2:].split("-"))
+        return 0, a, 0, b - a
     ls = lines_of(name, phrase)
     x0, y0 = min(r[0] for r in ls), min(r[1] for r in ls)
     return x0, y0, max(r[0] + r[2] for r in ls) - x0, max(r[1] + r[3] for r in ls) - y0
@@ -245,9 +252,10 @@ def doc(name, top, h=500, x=80, y=150, w=1760, cx=430, cw=1080, id="@p-d"):
     return Shot(id, DOCS / f"{name}.png", x, y, w, crop=(cx, y0, cw, h))
 
 
-def docpieces(name, pieces, y=140, bottom=990, cx=430, cw=1080, x=80, maxw=1760, pad=12, gap=34, maxs=2.4):
+def docpieces(name, pieces, y=140, bottom=990, cx=430, cw=1080, x=80, maxw=1760, pad=12, gap=34, maxs=2.4, single=False):
     """Pieces of one page stacked top to bottom. pieces: [[(phrase, word or None), ...], ...]; each piece is cropped to
-    its phrases (+pad); a word puts a mark on its phrase at that word. Returns (body, js)."""
+    its phrases (+pad); a word puts a mark on its phrase at that word. single: within a piece, a mark goes when the next
+    one lands (rows of a syntax block are closer than a mark is tall). Returns (body, js)."""
     spans = []
     for pc in pieces:
         bx = [dbox(name, ph) for ph, _ in pc]
@@ -260,11 +268,15 @@ def docpieces(name, pieces, y=140, bottom=990, cx=430, cw=1080, x=80, maxw=1760,
         sh = Shot(f"@p-d{i}", DOCS / f"{name}.png", x, yy, w, crop=(cx, a, cw, b - a))
         body += sh.html()
         js += f'    land("#@p-d{i}", {0.3 if i == 0 else 0.3 + i * 0.0}, 1.02, 0.4);\n' if i == 0 else ""
+        prev = None
         for j, (ph, word) in enumerate(pc):
             if word:
                 h, sel = dmark(sh, f"@p-m{i}{j}", name, ph)
                 body += h
                 js += f'    land("{sel}", <<{word}>>, 1.05);\n'
+                if single and prev:
+                    js += f'    tl.to("{prev}", {{ opacity: 0, duration: 0.15 }}, <<{word}>>);\n'
+                prev = sel
         yy += sh.h + gap
     return body, js, yy
 
@@ -469,7 +481,7 @@ def scenes2():
     land("#@p-s", <<screen-0.8>>, 1.02, 0.4); land("#@p-g", <<screen-0.6>>);
 """, media=m, early=False))
     c, m = vs("consts", "> const Target GAME")
-    add(S("gvals", note("@p-a", 1240, 640, 600, f"[[[{k('ac_client.exe+17E0A8')}<br>+364]+14]+0<br>{d('episode 6')}", fs=34), """
+    add(S("gvals", note("@p-a", 1240, 640, 600, f"[[[{k('ac_client.exe+17E0A8')}]<br>+364]+14]+0<br>{d('episode 6')}", fs=34), """
     land("#@p-a", <<chain>>);
 """, media=m, early=False))
 
@@ -483,7 +495,7 @@ def scenes2():
     land("#@p-a", <<dot>>);
 """, media=m, early=False))
     c, m = vs("walk", "> uintptr_t p = 0;", "> address = p + t.offsets[i];")
-    add(S("walk3", note("@p-a", 1240, 640, 600, f"p: 8 bytes<br>{k('C8 58 93 00')} 00 00 00 00<br>{d('read 4: the low half')}", fs=34), """
+    add(S("walk3", note("@p-a", 1240, 640, 600, f"p: 8 bytes, {d('for example')}<br>{k('C8 58 93 00')} 00 00 00 00<br>{d('read 4: the low half')}", fs=34), """
     land("#@p-a", <<four>>);
 """, media=m, early=False))
     c, m = vs("walk", "> address = p + t.offsets[i];")
@@ -495,9 +507,15 @@ def scenes2():
     add(S("main1", note("@p-a", 1240, 640, 600, f"t = GAME;<br>{d('copies every field')}", fs=36), """
     land("#@p-a", <<copied>>);
 """, media=m, early=False))
-    c, m = vs("loop")
-    add(S("loop1", note("@p-a", 1240, 700, 600, f"{k('for (;;)')}: forever", fs=36), """
-    land("#@p-a", <<loop>>);
+    # the whole take, to Sleep and the closing brace: typing at 1.8x from raw 1.0 (the first second is idle), paused for
+    # 8.9 s once the && line is typed (raw 19.1, before the next line), so that line is on screen while && and its
+    # short-circuit are explained, and the print, last_at/last_ammo and Sleep lines are typed when they are named.
+    # (41.1 s raw / 1.8 + 8.9 s = 31.7 s; the finished block then holds to the end of the 34.2 s scene.)
+    c, m = vs("loop", 1.0, None, holds=((19.1, 8.9),), speed=1.8)
+    add(S("loop1", note("@p-a", 1240, 760, 600, f"{k('for (;;)')}: forever", fs=36)
+          + note("@p-b", 1240, 440, 600, f"{k('&&')}: both must be true<br>at is 0: {d('the read is')}<br>{d('never even tried')}", fs=34), """
+    land("#@p-a", <<every>>);
+    land("#@p-b", <<both>>);
 """, media=m, early=False))
 
     c, m = vs("args")
@@ -513,9 +531,10 @@ def scenes2():
     land("#@p-g", 0.3);
 """, media=c.media(0.0, 10.2, maxspeed=1.3), early=False))
     W = "WriteProcessMemory (memoryapi.h)"
-    add(docscene("wpm_syntax", "wpm", W, [[("BOOL WriteProcessMemory(", "bool"), ("[in]  HANDLE  hProcess,", "in#2"), ("[in]  LPVOID  lpBaseAddress,", None), ("[in]  LPCVOID lpBuffer,", None), ("[in]  SIZE_T  nSize,", None), ("[out] SIZE_T  *lpNumberOfBytesWritten", "out#2")]], cx=440, cw=720, y=170))
+    add(docscene("wpm_syntax", "wpm", W, [[("BOOL WriteProcessMemory(", "bool"), ("[in]  HANDLE  hProcess,", "in#2"), ("[in]  LPVOID  lpBaseAddress,", None), ("[in]  LPCVOID lpBuffer,", None), ("[in]  SIZE_T  nSize,", None), ("[out] SIZE_T  *lpNumberOfBytesWritten", "out#2")]], cx=440, cw=720, y=170, single=True))
     add(docscene("wpm_params", "wpm", W, [[("BOOL WriteProcessMemory(", None), ("[in]  HANDLE  hProcess,", "handle"), ("[in]  LPVOID  lpBaseAddress,", "base"), ("[in]  LPCVOID lpBuffer,", "buffer"), ("[in]  SIZE_T  nSize,", "size"), ("[out] SIZE_T  *lpNumberOfBytesWritten", "written")],
-                 [("If lpNumberOfBytesWritten is NULL, the parameter is ignored.", "ignored")]], cx=440, cw=1000, y=150, later={1: "null"}))
+                 [("If lpNumberOfBytesWritten is NULL, the parameter is ignored.", "ignored")]], cx=440, cw=1000, y=150, later={1: "null"},
+                 single=True))
     r = doc("rpm", "BOOL ReadProcessMemory(", 230, x=80, y=230, w=860, cx=440, cw=520, id="@p-r")
     w2 = doc("wpm", "BOOL WriteProcessMemory(", 230, x=980, y=230, w=860, cx=440, cw=520, id="@p-w")
     m1, s1 = dmark(r, "@p-m1", "rpm", "[in]  LPCVOID lpBaseAddress,")
@@ -564,7 +583,7 @@ def scenes2():
     add(S("bothrights", "", "", media=m, early=False))
 
     # ---------------------------------------------------------------- the hotkey
-    c, m = vs("pressed", None, "> // true once per press")
+    c, m = vs("pressed", 1.2, "> // true once per press", holds=((2.45, 1.0), (2.77, 1.2)))
     add(S("freezeidea", "", "", media=m, early=False))
     add(S("focus", txt("@p-t", 80, 50, "the game has the focus", "h", fs=80)
           + card("@p-a", 80, 260, 820, 130, "keys go to the game", 46, "soft") + card("@p-b", 980, 260, 820, 130, "our console sees nothing", 40, "soft")
@@ -574,7 +593,7 @@ def scenes2():
 """))
     G = "GetAsyncKeyState (winuser.h)"
     add(docscene("gaks_syntax", "gaks", G, [[("SHORT GetAsyncKeyState(", "short"), ("[in] int vKey", "int")],
-                 [("Virtual Key Codes", "links")]], cx=440, cw=760, y=160))
+                 [("Virtual Key Codes", "links")]], cx=440, cw=760, y=160, single=True))
     vb, vj, _ = docpieces("vk", [[("VK_F7", "seven"), ("0x76", "seventy-six"), ("VK_F8", "eight"), ("0x77", "seventy-seven")],
                                  [("VK_END", "End"), ("0x23", "twenty-three")]], cx=440, cw=760, y=160)
     add(S("vk", txt("@p-t", 80, 36, "Virtual-Key Codes (winuser.h)", "h", fs=56) + vb, """
@@ -585,7 +604,7 @@ def scenes2():
                  extra=note("@p-a", 80, 760, 1760, f"16 bits: {k('1')}000 0000 0000 0000 = 0x{k('8')}000", fs=44),
                  extra_js='    land("#@p-a", <<top>>);\n'))
     add(docscene("gaks_lsb", "gaks", G, [[("For backward compatibility,", None), ("but the value is unreliable", "unreliable")],
-                 [("should not be relied upon", "relied")]], later={1: "remarks"}))
+                 [("y:2575-2821", None), ("should not be relied upon", "relied")]], later={1: "remarks"}))   # the whole LSB remark
     add(docscene("gaks_req", "gaks", G, [[("Minimum supported client", None), ("winuser.h (include Windows.h)", "header"), ("User32.lib", "library"),
                  ("User32.dll", None)]]))
 
@@ -602,7 +621,7 @@ def scenes2():
     land("#@p-a", <<single>>);
 """, media=m, early=False))
     c, m = vs("pressed", "> bool hit =")
-    add(S("pressed4", note("@p-a", 1240, 640, 600, f"{k('&&')}: both true<br>{k('!')}: not", fs=36), """
+    add(S("pressed4", note("@p-a", 1240, 640, 600, f"{k('&&')}: both true<br>{d('as in the loop')}<br>{k('!')}: not", fs=36), """
     land("#@p-a", <<double>>);
 """, media=m, early=False))
     c, m = vs("freezecode")
@@ -621,9 +640,11 @@ def scenes2():
     land("#@p-m1", <<Additional>>); land("#@p-m2", <<Inherited>>);
 """, media=pa.media_ranges([(at("vs_props", "props_open") - 0.3, r0), (r1, r2 - 0.3)], speed=1.5), early=False))
     pb = Clip("@p-v", "vs_props", 78, 150, 1764, crop=(790, 445, 980, 485))
-    add(S("props2", pb.mark("@p-m1", 812, 778, 190, 20) + pb.mark("@p-m2", 1470, 562, 285, 20), """
-    land("#@p-m1", 0.3); land("#@p-m2", <<kernel>>);
-""", media=pb.media_ranges([(r2 - 0.3, at("vs_props", 'props_button("Cancel", "Additional', done=False) - 0.2)], maxspeed=1.8),
+    p2a = r2 - 0.3
+    p2f = round((at("vs_props", "deps_search", done=True) + 0.45 - p2a) / 1.8 + 0.1, 2)   # the list is filtered (checked on frames)
+    add(S("props2", pb.mark("@p-m1", 812, 778, 190, 20) + pb.mark("@p-m2", 1470, 562, 285, 20), f"""
+    land("#@p-m1", 0.3); land("#@p-m2", Math.max(<<kernel>>, {p2f}));
+""", media=pb.media_ranges([(p2a, at("vs_props", 'props_button("Cancel", "Additional', done=False) - 0.2)], speed=1.8),
           early=False))
     LIBS = (LAB / "corelibs.out.txt").read_text().strip().split(";")      # msbuild -getProperty: real output
     add(S("corelibs", txt("@p-t", 80, 40, "what a new project links", "h", fs=64)
@@ -697,25 +718,29 @@ def scenes2():
                  ("[in]  SIZE_T dwSize,", "size"), ("[in]  DWORD  flNewProtect,", None), ("[out] PDWORD lpflOldProtect", None)],
                  [("The handle must have the PROCESS_VM_OPERATION access right.", "operation"),
                   ("For more information, see Process Security and Access Rights.", None)],
-                 [("a 2-byte range straddling a page boundary causes the protection attributes of both pages to be changed", "boundary")]],
-                 later={1: "must", 2: "changes"}))
+                 [("y:1829-1989", None),        # the whole dwSize paragraph
+                  ("a 2-byte range straddling a page boundary causes the protection attributes of both pages to be changed", "boundary")]],
+                 later={1: "must", 2: "changes"}, single=True))
     add(docscene("vpe_new", "vpe", V, [[("[in]  DWORD  flNewProtect,", "new"), ("[out] PDWORD lpflOldProtect", "old")],
                  [("memory protection constants", "constants")],
-                 [("If this parameter is NULL or does not point to a valid variable, the function fails.", "null")]], later={2: "receives"}, pad=6))
+                 [("y:2327-2439", None),        # the whole lpflOldProtect paragraph, from "A pointer to a variable"
+                  ("If this parameter is NULL or does not point to a valid variable, the function fails.", "null")]], later={2: "receives"}, pad=4,   # pad 4: the dwSize row above ends 6 px over flNewProtect
+                 single=True))
     add(docscene("memprot", "memprot", "Memory Protection Constants (WinNT.h)", [[("PAGE_EXECUTE_READ", "read#1"), ("0x20", "twenty"),
                  ("An attempt to write to the committed region results in an access violation.##2", "violation"),
                  ("PAGE_EXECUTE_READWRITE", "write#2"), ("0x40", "forty#1"),
                  ("Enables execute, read-only, or read/write access to the committed region of pages.", "three")]]))
     add(docscene("vpe_remark", "vpe", V, [[("If the function succeeds, the return value is nonzero.", "nonzero"),
                  ("If the function fails, the return value is zero. To get extended error information, call GetLastError.", "zero")],
-                 [("FlushInstructionCache once the code has been set in place", "flush")],
+                 [("y:3255-3409", None), ("FlushInstructionCache once the code has been set in place", "flush")],   # the whole paragraph
                  [("Minimum supported client", None), ("memoryapi.h (include Windows.h, Memoryapi.h)", "same"), ("onecore.lib", None)]],
                  later={1: "remarks", 2: "requirements"}))
     add(docscene("fic", "fic", "FlushInstructionCache (processthreadsapi.h)", [[("BOOL FlushInstructionCache(", None), ("[in] HANDLE  hProcess,", "handle"),
                  ("[in] LPCVOID lpBaseAddress,", "address"), ("[in] SIZE_T  dwSize", "size")],
                  [("If the function succeeds, the return value is nonzero.", "nonzero")],
                  [("Applications should call", None), ("The CPU cannot detect the change, and may execute the old code it cached.", "cpu")],
-                 [("processthreadsapi.h (include Windows.h)", "header"), ("Kernel32.lib", "library")]], later={1: "nonzero", 2: "remarks", 3: "header"}))
+                 [("processthreadsapi.h (include Windows.h)", "header"), ("Kernel32.lib", "library")]], later={1: "nonzero", 2: "remarks", 3: "header"},
+                 single=True))
 
     c, m = vs("writecode", None, "> DWORD old = 0;")
     add(S("wc1", note("@p-a", 1240, 640, 600, f"an array argument<br>arrives as a pointer:<br>{k('const BYTE*')}", fs=34), """
@@ -746,7 +771,8 @@ def scenes2():
 """))
     c, m = vs("endkey")
     add(S("endkey", "", "", media=m, early=False))
-    g, c, m = run_g("g_patch", at("g_patch", "hot:END") - 1.0, at("g_patch", "hot:END") + 8.0)
+    g, c, m = run_g("g_patch", at("g_patch", "hot:END") - 1.0, at("g_patch", "hot:END") + 8.0,
+                    holds=((round(at("g_patch", "fire", 1) - 0.15, 2), 2.8),))
     add(S("gend", "", "", media=m, early=False))
 
     # ---------------------------------------------------------------- the game closes first
@@ -761,8 +787,9 @@ def scenes2():
                  [("If the function succeeds, the return value is nonzero.", "nonzero")],
                  [("PROCESS_QUERY_INFORMATION or PROCESS_QUERY_LIMITED_INFORMATION", "must")],
                  [("This function returns immediately.", None), ("the status returned is STILL_ACTIVE", "still")]],
-                 later={1: "nonzero", 2: "must", 3: "remarks"}))
-    add(docscene("gecp_imp", "gecp", E, [[("should not use STILL_ACTIVE (259) as an error code", "important")],
+                 later={1: "nonzero", 2: "must", 3: "remarks"}, single=True))
+    add(docscene("gecp_imp", "gecp", E, [[("y:2306-2667", None),     # the Important box: its heading and its whole paragraph
+                  ("should not use STILL_ACTIVE (259) as an error code", "important")],
                  [("Minimum supported client", None), ("processthreadsapi.h (include Windows.h on", "threads"), ("Kernel32.lib", "kernel")]],
                  later={1: "requirements"}))
     c, m = vs("gecp")

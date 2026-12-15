@@ -53,25 +53,25 @@ Everything in this series is practiced on open-source games, offline, and on pro
 2:55 A struct for each target
 4:39 walk(): follow the pointer chain
 5:45 The loop, and the first run
-6:52 Reading the WriteProcessMemory docs
-8:31 First write: error 5, access denied
-9:09 Access rights: VM_WRITE and VM_OPERATION
-10:19 A hotkey: GetAsyncKeyState docs
-11:54 pressed(): bool, static, & 0x8000
-13:16 Why did it link? user32.lib and LNK2019
-15:06 The freeze, on Target and in the game
-15:48 Patching the code: two NOPs
-17:04 What the page does not explain
-17:21 VirtualProtectEx and the protection constants
-18:46 FlushInstructionCache
-19:07 write_code(): an out parameter
-20:27 The patch, on Target and in the game
-20:57 Freeze or patch?
-21:17 End: put the bytes back
-21:38 GetExitCodeProcess: the game closed first
-23:30 How to do it yourself: a checklist
-23:52 Practice, three levels
-24:34 Next: find code by its bytes
+7:11 Reading the WriteProcessMemory docs
+8:49 First write: error 5, access denied
+9:28 Access rights: VM_WRITE and VM_OPERATION
+10:38 A hotkey: GetAsyncKeyState docs
+12:13 pressed(): bool, static, & 0x8000
+13:36 Why did it link? user32.lib and LNK2019
+15:26 The freeze, on Target and in the game
+16:08 Patching the code: two NOPs
+17:23 What the page does not explain
+17:40 VirtualProtectEx and the protection constants
+19:06 FlushInstructionCache
+19:27 write_code(): an out parameter
+20:47 The patch, on Target and in the game
+21:17 Freeze or patch?
+21:37 End: put the bytes back
+21:58 GetExitCodeProcess: the game closed first
+23:50 How to do it yourself: a checklist
+24:12 Practice, three levels
+24:54 Next: find code by its bytes
 
 ▶️ New to C++? Start with the full C++ course on this channel.
 🤖 Created with AI assistance.
