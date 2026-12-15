@@ -1,0 +1,6 @@
+   0.00 after printf("%ls is loaded at %llX\n", argv[1], base); || @test   (done 20.44)
+   0.45   > 
+   0.45   >     uintptr_t test = walk(h, base, t);    // a test: write 99 into the
+   8.13   >     int full = 99;
+  10.23   >     if (!WriteProcessMemory(h, (LPVOID)test, &full, sizeof(full), null
+  20.44 key ctrl+s   (done 20.52)

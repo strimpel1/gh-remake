@@ -1,0 +1,13 @@
+   0.00 cps 18   (done 0.00)
+   0.00 after const Target GAME = || @nops   (done 3.46)
+   0.43   > 
+   0.43   > const BYTE NOPS[2] = { 0x90, 0x90 };
+   3.46 after printf("%ls is loaded at %llX\n", argv[1], base); || @check   (done 26.68)
+   3.92   > 
+   3.92   >     uintptr_t code = base + t.code;
+   6.93   >     BYTE now[2] = {};
+   8.81   >     read(h, code, now, 2);
+  11.16   >     bool code_ok = now[0] == t.original[0] && now[1] == t.original[1];
+  16.66   >     printf("+%llX reads %02X %02X\n", t.code, now[0], now[1]);
+  21.49   >     if (!code_ok) printf("not the bytes we expect: F8 stays off\n");
+  26.68 key ctrl+s   (done 26.74)

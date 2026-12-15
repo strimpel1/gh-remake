@@ -1,0 +1,13 @@
+   0.00 after return false; >> } || @struct   (done 47.27)
+   0.45   > 
+   0.45   > // what the trainer knows about one target
+   4.55   > struct Target {
+   6.14   >     const wchar_t* exe;    // the process's file name
+  11.04   >     uintptr_t pointer;     // exe+pointer: where the chain starts
+  17.50   >     uintptr_t offsets[3];  // one offset per pair of brackets
+  23.45   >     int count;             // how many offsets it has
+  28.78   >     SIZE_T ptr_size;       // pointer size: 8 (64-bit) or 4 (32-bit)
+  35.28   >     uintptr_t code;        // exe+code: the instruction that takes a r
+  42.29   >     BYTE original[2];      // its two bytes
+  46.77   > };
+  47.27 key ctrl+s   (done 47.35)

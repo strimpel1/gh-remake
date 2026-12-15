@@ -1,0 +1,137 @@
+{
+ "url": "https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getasynckeystate",
+ "title": "GetAsyncKeyState function (winuser.h) - Win32 apps | Microsoft Learn",
+ "dpr": 1.5,
+ "boxes": {
+  "SHORT GetAsyncKeyState(": [
+   [
+    468,
+    833,
+    69,
+    26
+   ],
+   [
+    537,
+    833,
+    185,
+    26
+   ],
+   [
+    537,
+    833,
+    185,
+    26
+   ],
+   [
+    722,
+    833,
+    12,
+    26
+   ]
+  ],
+  "[in] int vKey": [
+   [
+    491,
+    861,
+    58,
+    26
+   ],
+   [
+    549,
+    861,
+    35,
+    26
+   ],
+   [
+    549,
+    861,
+    35,
+    26
+   ],
+   [
+    583,
+    861,
+    58,
+    26
+   ]
+  ],
+  "Virtual Key Codes": [
+   [
+    955,
+    1197,
+    186,
+    32
+   ]
+  ],
+  "The most significant bit of the return value is set if the specified key is currently down.": [
+   [
+    449,
+    1535,
+    907,
+    32
+   ]
+  ],
+  "but the value is unreliable": [
+   [
+    1334,
+    1685,
+    77,
+    32
+   ],
+   [
+    449,
+    1727,
+    189,
+    32
+   ]
+  ],
+  "should not be relied upon": [
+   [
+    1033,
+    2743,
+    275,
+    32
+   ]
+  ],
+  "For backward compatibility,": [
+   [
+    449,
+    1643,
+    291,
+    32
+   ]
+  ],
+  "winuser.h (include Windows.h)": [
+   [
+    849,
+    4783,
+    281,
+    29
+   ]
+  ],
+  "User32.lib": [
+   [
+    849,
+    4840,
+    91,
+    29
+   ]
+  ],
+  "User32.dll": [
+   [
+    849,
+    4897,
+    91,
+    29
+   ]
+  ],
+  "Minimum supported client": [
+   [
+    462,
+    4612,
+    254,
+    29
+   ]
+  ]
+ }
+}

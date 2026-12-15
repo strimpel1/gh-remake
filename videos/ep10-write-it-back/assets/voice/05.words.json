@@ -1,66 +1,190 @@
 {
- "key": "78fb848155f1bd30b0b4d0aa506f53612f4e2336",
- "text": "Two targets again. First Target, episode nine's practice program, with one change. Then the game.",
+ "key": "82e876309b10631da0e7264fccf699195d45aa29",
+ "text": "Cheat Engine showed us two ways to keep the ammo. Episode five froze the value: it wrote the old number back, again and again. Episode seven changed the code: the instruction that takes a round became two NOPs. Today, we do both from C plus plus.",
  "words": [
   [
-   "Two",
-   0.078
+   "Cheat",
+   0.091
   ],
   [
-   "targets",
-   0.352
+   "Engine",
+   0.469
   ],
   [
-   "again",
-   0.833
+   "showed",
+   0.872
   ],
   [
-   "First",
-   1.758
+   "us",
+   1.133
   ],
   [
-   "Target",
-   2.005
+   "two",
+   1.302
   ],
   [
-   "episode",
-   2.852
+   "ways",
+   1.562
   ],
   [
-   "nine's",
-   3.346
+   "to",
+   1.94
   ],
   [
-   "practice",
-   3.75
-  ],
-  [
-   "program",
-   4.167
-  ],
-  [
-   "with",
-   4.831
-  ],
-  [
-   "one",
-   5.026
-  ],
-  [
-   "change",
-   5.352
-  ],
-  [
-   "Then",
-   6.328
+   "keep",
+   2.031
   ],
   [
    "the",
-   6.615
+   2.227
   ],
   [
-   "game",
-   6.693
+   "ammo",
+   2.344
+  ],
+  [
+   "Episode",
+   3.19
+  ],
+  [
+   "five",
+   3.724
+  ],
+  [
+   "froze",
+   4.206
+  ],
+  [
+   "the",
+   4.557
+  ],
+  [
+   "value",
+   4.648
+  ],
+  [
+   "it",
+   5.716
+  ],
+  [
+   "wrote",
+   5.846
+  ],
+  [
+   "the",
+   6.081
+  ],
+  [
+   "old",
+   6.25
+  ],
+  [
+   "number",
+   6.471
+  ],
+  [
+   "back",
+   6.719
+  ],
+  [
+   "again",
+   7.526
+  ],
+  [
+   "and",
+   8.177
+  ],
+  [
+   "again",
+   8.372
+  ],
+  [
+   "Episode",
+   9.219
+  ],
+  [
+   "seven",
+   9.74
+  ],
+  [
+   "changed",
+   10.208
+  ],
+  [
+   "the",
+   10.612
+  ],
+  [
+   "code",
+   10.677
+  ],
+  [
+   "the",
+   11.589
+  ],
+  [
+   "instruction",
+   11.667
+  ],
+  [
+   "that",
+   12.292
+  ],
+  [
+   "takes",
+   12.461
+  ],
+  [
+   "a",
+   12.747
+  ],
+  [
+   "round",
+   12.799
+  ],
+  [
+   "became",
+   13.164
+  ],
+  [
+   "two",
+   13.62
+  ],
+  [
+   "NOPs",
+   13.971
+  ],
+  [
+   "Today",
+   15.195
+  ],
+  [
+   "we",
+   15.638
+  ],
+  [
+   "do",
+   15.794
+  ],
+  [
+   "both",
+   15.99
+  ],
+  [
+   "from",
+   16.341
+  ],
+  [
+   "C",
+   16.602
+  ],
+  [
+   "plus",
+   16.875
+  ],
+  [
+   "plus",
+   17.214
   ]
  ]
 }

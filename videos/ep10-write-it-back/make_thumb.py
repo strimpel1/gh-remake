@@ -1,7 +1,7 @@
 """thumbnail.png for episode 10 (1920x1080), same look as the earlier episodes: a darkened real game frame, big white and
 orange words, a badge. The title says what (infinite ammo from your own C++ program, WriteProcessMemory); the thumbnail
 says the other half: it is done by changing two bytes of the game's code, shown as the trainer's real output from the
-live run (lab/trainer.out.txt, run 6: F8 at ac_client.exe+C73EF, read back 90 90).
+live run (lab/trainer.out.txt, run 11: +C73EF reads FF 08, then after F8 the code reads 90 90).
    Run: python make_thumb.py"""
 from pathlib import Path
 
@@ -17,7 +17,7 @@ def font(path, size):
     return ImageFont.truetype(path, size)
 
 
-bg = Image.open(D / "assets/shots/g_firing.png").convert("RGB")     # the game firing with the patch on (prep_clips.py)
+bg = Image.open(D / "assets/shots/g_firing.png").convert("RGB")     # g_patch run, 12.2 s into the game clip: firing, patch on, HUD 20
 s = max(1920 / bg.width, 1080 / bg.height)
 bg = bg.resize((round(bg.width * s), round(bg.height * s)), Image.LANCZOS)
 bg = bg.crop(((bg.width - 1920) // 2, (bg.height - 1080) // 2, (bg.width - 1920) // 2 + 1920, (bg.height - 1080) // 2 + 1080))
@@ -37,12 +37,12 @@ def box(x, y, w, h, fill, text, f, color, shadow=14):
 d.text((80, 70), "TWO BYTES", font=font(BLACK, 170), fill=(255, 255, 255))
 d.text((80, 260), "OF CODE.", font=font(BLACK, 170), fill=ORANGE)
 
-# A console panel with two real lines of the trainer's output from the live run (lab/trainer.out.txt, run 6).
+# A console panel with two real lines of the trainer's output from the live run (lab/trainer.out.txt, run 11).
 x, y, w, h = 90, 540, 1340, 220
 d.rectangle([x + 14, y + 14, x + w + 14, y + h + 14], fill=INK)
 d.rectangle([x, y, x + w, y + h], fill=CON, outline=INK, width=10)
 mono = font(MONO, 58)
-lines = ("F8: ac_client.exe+C73EF FF 08 -> 90 90", "  ac_client.exe+C73EF now reads 90 90")
+lines = ("+C73EF reads FF 08", "  the code now reads 90 90")
 for i, line in enumerate(lines):
     d.text((x + 40, y + 34 + i * 84), line, font=mono, fill=ORANGE if i == 1 else (230, 230, 230))
 assert d.textlength(lines[0], font=mono) < w - 60

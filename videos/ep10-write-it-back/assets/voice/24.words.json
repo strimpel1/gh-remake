@@ -1,202 +1,170 @@
 {
- "key": "ec877facb206e5e6a3d168310e4bae8e68dda5fb",
- "text": "A freeze leaves the code alone, but the value is wrong for a moment, and the loop runs as long as you play. The patch is written once, and the round is never taken. But that instruction serves every player: episode seven showed the bots going through it too.",
+ "key": "ca595a5d696172dff9ee2fad39855e5ff997778a",
+ "text": "The loop. Walk the chain, fresh, every time. If that worked, read four bytes of ammo at the end of it. Print the address when it changes, and the ammo when it changes. Sleep a tenth of a second, and again.",
  "words": [
   [
-   "A",
-   0.078
-  ],
-  [
-   "freeze",
-   0.169
-  ],
-  [
-   "leaves",
-   0.677
-  ],
-  [
-   "the",
-   0.964
-  ],
-  [
-   "code",
-   1.055
-  ],
-  [
-   "alone",
-   1.315
-  ],
-  [
-   "but",
-   2.201
-  ],
-  [
-   "the",
-   2.344
-  ],
-  [
-   "value",
-   2.422
-  ],
-  [
-   "is",
-   2.878
-  ],
-  [
-   "wrong",
-   3.086
-  ],
-  [
-   "for",
-   3.451
-  ],
-  [
-   "a",
-   3.607
-  ],
-  [
-   "moment",
-   3.646
-  ],
-  [
-   "and",
-   4.518
-  ],
-  [
-   "the",
-   4.661
+   "The",
+   0.091
   ],
   [
    "loop",
-   4.753
+   0.169
   ],
   [
-   "runs",
-   5.065
-  ],
-  [
-   "as",
-   5.326
-  ],
-  [
-   "long",
-   5.443
-  ],
-  [
-   "as",
-   5.651
-  ],
-  [
-   "you",
-   5.742
-  ],
-  [
-   "play",
-   5.833
-  ],
-  [
-   "The",
-   6.667
-  ],
-  [
-   "patch",
-   6.745
-  ],
-  [
-   "is",
-   7.214
-  ],
-  [
-   "written",
-   7.396
-  ],
-  [
-   "once",
-   7.695
-  ],
-  [
-   "and",
-   8.451
+   "Walk",
+   0.949
   ],
   [
    "the",
-   8.62
+   1.249
   ],
   [
-   "round",
-   8.685
+   "chain",
+   1.353
   ],
   [
-   "is",
-   9.206
-  ],
-  [
-   "never",
-   9.518
-  ],
-  [
-   "taken",
-   9.922
-  ],
-  [
-   "But",
-   10.846
-  ],
-  [
-   "that",
-   11.016
-  ],
-  [
-   "instruction",
-   11.198
-  ],
-  [
-   "serves",
-   11.836
+   "fresh",
+   1.822
   ],
   [
    "every",
-   12.266
+   2.395
   ],
   [
-   "player",
-   12.565
+   "time",
+   2.642
   ],
   [
-   "episode",
-   13.62
+   "If",
+   3.555
   ],
   [
-   "seven",
-   14.023
+   "that",
+   3.711
   ],
   [
-   "showed",
-   14.453
+   "worked",
+   3.919
+  ],
+  [
+   "read",
+   4.844
+  ],
+  [
+   "four",
+   5.104
+  ],
+  [
+   "bytes",
+   5.43
+  ],
+  [
+   "of",
+   5.703
+  ],
+  [
+   "ammo",
+   5.885
+  ],
+  [
+   "at",
+   6.315
   ],
   [
    "the",
-   14.805
+   6.458
   ],
   [
-   "bots",
-   14.883
+   "end",
+   6.523
   ],
   [
-   "going",
-   15.195
-  ],
-  [
-   "through",
-   15.456
+   "of",
+   6.719
   ],
   [
    "it",
-   15.625
+   6.81
   ],
   [
-   "too",
-   15.729
+   "Print",
+   7.474
+  ],
+  [
+   "the",
+   7.747
+  ],
+  [
+   "address",
+   7.826
+  ],
+  [
+   "when",
+   8.372
+  ],
+  [
+   "it",
+   8.49
+  ],
+  [
+   "changes",
+   8.581
+  ],
+  [
+   "and",
+   9.206
+  ],
+  [
+   "the",
+   9.518
+  ],
+  [
+   "ammo",
+   9.688
+  ],
+  [
+   "when",
+   10.508
+  ],
+  [
+   "it",
+   10.638
+  ],
+  [
+   "changes",
+   10.742
+  ],
+  [
+   "Sleep",
+   11.835
+  ],
+  [
+   "a",
+   12.252
+  ],
+  [
+   "tenth",
+   12.382
+  ],
+  [
+   "of",
+   12.786
+  ],
+  [
+   "a",
+   12.877
+  ],
+  [
+   "second",
+   12.955
+  ],
+  [
+   "and",
+   13.489
+  ],
+  [
+   "again",
+   13.789
   ]
  ]
 }

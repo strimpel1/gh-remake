@@ -1,0 +1,14 @@
+   0.00 after const Target GAME = || @walk   (done 41.18)
+   0.43   > 
+   0.43   > // follow the chain, one read per pair of brackets: the ammo's address
+   7.54   > uintptr_t walk(HANDLE h, uintptr_t base, Target t)
+  12.17   > {
+  12.70   >     uintptr_t address = base + t.pointer;
+  16.85   >     for (int i = 0; i < t.count; i++) {
+  20.86   >         uintptr_t p = 0;    // 8 bytes of zeros: a 4-byte pointer fill
+  28.77   >         if (!read(h, address, &p, t.ptr_size)) return 0;
+  34.20   >         address = p + t.offsets[i];
+  37.74   >     }
+  38.66   >     return address;
+  40.74   > }
+  41.18 key ctrl+s   (done 41.27)

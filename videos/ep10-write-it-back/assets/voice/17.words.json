@@ -1,206 +1,190 @@
 {
- "key": "83ac49dce26729710534d866c42517be2ad0b20b",
- "text": "That is the weakness of a freeze. The game's code still takes the round; the loop only undoes it afterwards, ten times a second, for as long as it runs. In between, the value is wrong: the H U D showed it. Better: stop the game from taking the round.",
+ "key": "e7519602a009d7316c5fe31168ca98ba05718397",
+ "text": "Target: the static pointer at plus two three B nine zero, then one offset, one four. Offsets has room for three: the two we leave out are zero. Eight-byte pointers. And F F C eight, at plus one zero zero D. All from Target's own screen.",
  "words": [
   [
-   "That",
-   0.052
-  ],
-  [
-   "is",
-   0.299
+   "Target",
+   0.091
   ],
   [
    "the",
-   0.482
+   0.846
   ],
   [
-   "weakness",
-   0.625
+   "static",
+   0.951
   ],
   [
-   "of",
-   1.172
+   "pointer",
+   1.367
   ],
   [
-   "a",
-   1.263
+   "at",
+   1.836
   ],
   [
-   "freeze",
-   1.328
+   "plus",
+   1.953
   ],
   [
-   "The",
-   2.422
+   "two",
+   2.344
   ],
   [
-   "game's",
-   2.513
+   "three",
+   2.76
   ],
   [
-   "code",
-   2.93
+   "B",
+   3.138
   ],
   [
-   "still",
-   3.32
+   "nine",
+   3.346
   ],
   [
-   "takes",
-   3.62
+   "zero",
+   3.672
   ],
   [
-   "the",
-   3.906
+   "then",
+   4.518
   ],
   [
-   "round",
-   4.01
+   "one",
+   4.727
   ],
   [
-   "the",
-   4.974
+   "offset",
+   4.961
   ],
   [
-   "loop",
-   5.078
+   "one",
+   5.56
   ],
   [
-   "only",
-   5.521
+   "four",
+   5.794
   ],
   [
-   "undoes",
-   5.846
+   "Offsets",
+   6.628
   ],
   [
-   "it",
-   6.224
+   "has",
+   7.122
   ],
   [
-   "afterwards",
-   6.302
-  ],
-  [
-   "ten",
-   7.214
-  ],
-  [
-   "times",
-   7.461
-  ],
-  [
-   "a",
-   7.747
-  ],
-  [
-   "second",
-   7.812
+   "room",
+   7.331
   ],
   [
    "for",
-   8.529
+   7.552
   ],
   [
-   "as",
-   8.633
+   "three",
+   7.695
   ],
   [
-   "long",
-   8.75
+   "the",
+   8.763
   ],
   [
-   "as",
-   9.076
+   "two",
+   8.88
   ],
   [
-   "it",
+   "we",
    9.167
   ],
   [
-   "runs",
+   "leave",
    9.297
   ],
   [
-   "In",
-   10.234
+   "out",
+   9.544
   ],
   [
-   "between",
-   10.365
+   "are",
+   9.831
   ],
   [
-   "the",
-   11.341
+   "zero",
+   10.013
   ],
   [
-   "value",
+   "Eight-byte",
+   10.977
+  ],
+  [
+   "pointers",
    11.406
   ],
   [
-   "is",
-   11.914
+   "And",
+   12.461
   ],
   [
-   "wrong",
-   12.109
+   "F",
+   12.76
   ],
   [
-   "the",
-   12.799
+   "F",
+   13.086
   ],
   [
-   "H",
-   12.982
-  ],
-  [
-   "U",
+   "C",
    13.294
   ],
   [
-   "D",
-   13.398
+   "eight",
+   13.594
   ],
   [
-   "showed",
-   13.542
+   "at",
+   14.375
   ],
   [
-   "it",
-   13.854
+   "plus",
+   14.531
   ],
   [
-   "Better",
-   14.453
+   "one",
+   14.896
   ],
   [
-   "stop",
+   "zero",
    15.247
   ],
   [
-   "the",
-   15.573
+   "zero",
+   15.885
   ],
   [
-   "game",
-   15.664
+   "D",
+   16.289
+  ],
+  [
+   "All",
+   17.044
   ],
   [
    "from",
-   16.016
+   17.292
   ],
   [
-   "taking",
-   16.224
+   "Target's",
+   17.526
   ],
   [
-   "the",
-   16.549
+   "own",
+   18.047
   ],
   [
-   "round",
-   16.628
+   "screen",
+   18.294
   ]
  ]
 }

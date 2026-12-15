@@ -1,0 +1,13 @@
+   0.00 cps 18   (done 0.00)
+   0.00 repl bool freeze = false; || "bool freeze = false;" || "bool freeze =    (done 3.66)
+   0.96   > bool freeze = false, patched = false;
+   3.66 del WriteProcessMemory(h, (LPVOID)code, NOPS, 2, nullptr); || WritePro   (done 4.77)
+   4.77 after if (pressed(VK_F8) && code_ok) { || @f8   (done 27.06)
+   5.19   >             if (!patched) {
+   7.35   >                 printf("F8: NOP\n");
+  10.25   >                 patched = write_code(h, code, NOPS);
+  14.35   >             } else {
+  16.46   >                 printf("F8: original bytes back\n");
+  20.72   >                 patched = !write_code(h, code, t.original);
+  25.55   >             }
+  27.06 key ctrl+s   (done 27.13)

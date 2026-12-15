@@ -1,0 +1,123 @@
+{
+ "url": "https://learn.microsoft.com/en-us/windows/win32/api/memoryapi/nf-memoryapi-readprocessmemory",
+ "title": "ReadProcessMemory function (memoryapi.h) - Win32 apps | Microsoft Learn",
+ "dpr": 1.5,
+ "boxes": {
+  "BOOL ReadProcessMemory(": [
+   [
+    468,
+    725,
+    58,
+    26
+   ],
+   [
+    526,
+    725,
+    196,
+    26
+   ],
+   [
+    526,
+    725,
+    196,
+    26
+   ],
+   [
+    722,
+    725,
+    12,
+    26
+   ]
+  ],
+  "[in]  LPCVOID lpBaseAddress,": [
+   [
+    491,
+    782,
+    323,
+    26
+   ]
+  ],
+  "[out] LPVOID  lpBuffer,": [
+   [
+    491,
+    810,
+    266,
+    26
+   ]
+  ],
+  "req:table": [
+   [
+    449,
+    2752,
+    1023,
+    401
+   ]
+  ],
+  "req:Requirement": [
+   [
+    449,
+    2753,
+    1022,
+    57
+   ]
+  ],
+  "req:Minimum supported client": [
+   [
+    449,
+    2810,
+    1022,
+    57
+   ]
+  ],
+  "req:Minimum supported server": [
+   [
+    449,
+    2867,
+    1022,
+    57
+   ]
+  ],
+  "req:Target Platform": [
+   [
+    449,
+    2924,
+    1022,
+    57
+   ]
+  ],
+  "req:Header": [
+   [
+    449,
+    2981,
+    1022,
+    57
+   ]
+  ],
+  "req:Library": [
+   [
+    449,
+    3038,
+    1022,
+    57
+   ]
+  ],
+  "req:DLL": [
+   [
+    449,
+    3095,
+    1022,
+    57
+   ]
+  ]
+ },
+ "req": {
+  "req:table": "",
+  "req:Requirement": "Value",
+  "req:Minimum supported client": "Windows XP [desktop apps only]",
+  "req:Minimum supported server": "Windows Server 2003 [desktop apps only]",
+  "req:Target Platform": "Windows",
+  "req:Header": "memoryapi.h (include Windows.h)",
+  "req:Library": "onecore.lib",
+  "req:DLL": "Kernel32.dll"
+ }
+}

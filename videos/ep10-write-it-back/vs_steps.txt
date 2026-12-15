@@ -1,0 +1,331 @@
+# The code-along, as typed into Visual Studio by lab/ep10_vs.py (one "== take" per recording).
+# The file starts as episode 9's reader (vs_s0.cpp); every take changes it; the last take gives lab/trainer.cpp.
+# Anchors are text on exactly one line of the file at that moment ("A >> B": the first line with B at or after
+# line A; "+1": the line after). Blocks are typed exactly as written: auto indent, brace completion, member lists
+# and formatting are off in the recording hive.
+
+<<struct
+
+// what the trainer knows about one target
+struct Target {
+    const wchar_t* exe;    // the process's file name
+    uintptr_t pointer;     // exe+pointer: where the chain starts
+    uintptr_t offsets[3];  // one offset per pair of brackets
+    int count;             // how many offsets it has
+    SIZE_T ptr_size;       // pointer size: 8 (64-bit) or 4 (32-bit)
+    uintptr_t code;        // exe+code: the instruction that takes a round
+    BYTE original[2];      // its two bytes
+};
+>>
+
+<<consts
+
+// [target.exe+23B90]+14. fire()'s dec eax, FF C8, at target.exe+100D
+const Target TARGET = { L"target.exe", 0x23B90, { 0x14 }, 1, 8, 0x100D, { 0xFF, 0xC8 } };
+// [[[ac_client.exe+17E0A8]+364]+14]. dec [eax], FF 08, at ac_client.exe+C73EF
+const Target GAME = { L"ac_client.exe", 0x17E0A8, { 0x364, 0x14, 0 }, 3, 4, 0xC73EF, { 0xFF, 0x08 } };
+>>
+
+<<walk
+
+// follow the chain, one read per pair of brackets: the ammo's address, or 0
+uintptr_t walk(HANDLE h, uintptr_t base, Target t)
+{
+    uintptr_t address = base + t.pointer;
+    for (int i = 0; i < t.count; i++) {
+        uintptr_t p = 0;    // 8 bytes of zeros: a 4-byte pointer fills the low 4
+        if (!read(h, address, &p, t.ptr_size)) return 0;
+        address = p + t.offsets[i];
+    }
+    return address;
+}
+>>
+
+<<pick
+    Target t = TARGET;
+    if (_wcsicmp(argv[1], GAME.exe) == 0) t = GAME;
+>>
+
+<<loop1
+    uintptr_t last_at = 0;
+    int last_ammo = -1;
+    for (;;) {
+        uintptr_t at = walk(h, base, t);    // fresh, every time
+        int ammo = 0;
+        if (at != 0 && read(h, at, &ammo, sizeof(ammo))) {
+            if (at != last_at) printf("ammo is at %llX\n", at);
+            if (ammo != last_ammo) {
+                printf("  ammo %d\n", ammo);
+            }
+            last_at = at;
+            last_ammo = ammo;
+        }
+        Sleep(100);
+    }
+>>
+
+<<test
+
+    uintptr_t test = walk(h, base, t);    // a test: write 99 into the ammo, once
+    int full = 99;
+    if (!WriteProcessMemory(h, (LPVOID)test, &full, sizeof(full), nullptr)) print_error("WriteProcessMemory");
+>>
+
+<<rights
+    DWORD rights = PROCESS_VM_READ                      // ReadProcessMemory
+                 | PROCESS_VM_WRITE                     // WriteProcessMemory
+                 | PROCESS_VM_OPERATION;                // WriteProcessMemory, VirtualProtectEx
+    HANDLE h = OpenProcess(rights, FALSE, pid);
+>>
+
+<<pressed
+
+// true once per press: the key is down now, and was not down the last time we looked
+bool pressed(int vk)
+{
+    static bool was_down[256] = {};
+    bool down = (GetAsyncKeyState(vk) & 0x8000) != 0;
+    bool hit = down && !was_down[vk];
+    was_down[vk] = down;
+    return hit;
+}
+>>
+
+<<freeze1
+            if (freeze && ammo != held) {
+                if (WriteProcessMemory(h, (LPVOID)at, &held, sizeof(held), nullptr)) {
+                    printf("  ammo %d, wrote %d\n", ammo, held);
+                } else {
+                    print_error("WriteProcessMemory");
+                }
+                ammo = held;
+>>
+
+<<freeze2
+
+        if (pressed(VK_F7)) {
+            freeze = !freeze;
+            held = last_ammo;
+            if (freeze) printf("F7: freeze on, holding %d\n", held);
+            else printf("F7: freeze off\n");
+        }
+>>
+
+<<help
+    printf("F7 freeze   F8 NOP   End: put it back and quit\n");
+    bool freeze = false;
+    int held = 0;
+>>
+
+<<pragma
+#pragma comment(lib, "user32")    // GetAsyncKeyState: Requirements, Library User32.lib
+>>
+
+<<nops
+
+const BYTE NOPS[2] = { 0x90, 0x90 };
+>>
+
+<<check
+
+    uintptr_t code = base + t.code;
+    BYTE now[2] = {};
+    read(h, code, now, 2);
+    bool code_ok = now[0] == t.original[0] && now[1] == t.original[1];
+    printf("+%llX reads %02X %02X\n", t.code, now[0], now[1]);
+    if (!code_ok) printf("not the bytes we expect: F8 stays off\n");
+>>
+
+<<plain
+        if (pressed(VK_F8) && code_ok) {
+            WriteProcessMemory(h, (LPVOID)code, NOPS, 2, nullptr);
+        }
+>>
+
+<<writecode
+
+// two bytes into the target's code: make the page writable, write, old protection back, flush
+bool write_code(HANDLE h, uintptr_t at, const BYTE* bytes)
+{
+    DWORD old = 0;
+    if (!VirtualProtectEx(h, (LPVOID)at, 2, PAGE_EXECUTE_READWRITE, &old)) {
+        print_error("VirtualProtectEx");
+        return false;
+    }
+    printf("  protection was %lX, now 40\n", old);
+    bool ok = WriteProcessMemory(h, (LPVOID)at, bytes, 2, nullptr);
+    if (!ok) print_error("WriteProcessMemory");
+    DWORD was = 0;
+    VirtualProtectEx(h, (LPVOID)at, 2, old, &was);     // the old protection back
+    printf("  protection back to %lX\n", old);
+    FlushInstructionCache(h, (LPCVOID)at, 2);          // the CPU may hold the old code
+    BYTE now[2] = {};
+    read(h, at, now, 2);
+    printf("  the code now reads %02X %02X\n", now[0], now[1]);
+    return ok;
+}
+>>
+
+<<f8
+            if (!patched) {
+                printf("F8: NOP\n");
+                patched = write_code(h, code, NOPS);
+            } else {
+                printf("F8: original bytes back\n");
+                patched = !write_code(h, code, t.original);
+            }
+>>
+
+<<endkey
+        if (pressed(VK_END)) {
+            if (patched) {
+                printf("End: original bytes back\n");
+                write_code(h, code, t.original);
+            }
+            printf("End: bye\n");
+            break;
+        }
+>>
+
+<<gecp
+        DWORD status = 0;
+        if (!GetExitCodeProcess(h, &status)) {
+            print_error("GetExitCodeProcess");
+            break;
+        }
+        if (status != STILL_ACTIVE) {
+            printf("%ls has closed: nothing to put back\n", argv[1]);
+            break;
+        }
+
+>>
+
+== take keep
+model D:/AI/gh-remake/videos/ep10-write-it-back/vs_s0.cpp
+repl usage: reader.exe name.exe || "usage: reader.exe name.exe" || "usage: trainer.exe target.exe, or ac_client.exe"
+del uint32_t player = 0; || printf("magazine at %X\n", mag_at); +1
+del int last_health = -1, last_ammo = -1; || int last_health = -1 >> Sleep(100); >> }
+key ctrl+s
+
+== take struct
+after return false; >> } || @struct
+key ctrl+s
+
+== take consts
+after BYTE original[2]; >> }; || @consts
+key ctrl+s
+
+== take walk
+after const Target GAME = || @walk
+key ctrl+s
+
+== take pick
+after usage: trainer.exe >> } || @pick
+key ctrl+s
+
+== take loop
+cps 18
+after printf("%ls is loaded at %llX\n", argv[1], base); +1 || @loop1
+key ctrl+s
+
+== take args
+cmd props_open()
+wait 1.2
+cmd props_select("Configuration Properties", "Debugging")
+wait 1.5
+cmd props_select("Command Arguments")
+wait 3
+cmd props_button("OK")
+wait 1
+
+== take trywrite
+after printf("%ls is loaded at %llX\n", argv[1], base); || @test
+key ctrl+s
+
+== take onlywrite
+repl OpenProcess(PROCESS_VM_READ, FALSE, pid); || "PROCESS_VM_READ, FALSE" || "PROCESS_VM_READ | PROCESS_VM_WRITE, FALSE"
+repl printf("opened with PROCESS_VM_READ || "opened with PROCESS_VM_READ" || "opened with PROCESS_VM_READ | PROCESS_VM_WRITE"
+key ctrl+s
+
+== take bothrights
+cps 18
+del OpenProcess(PROCESS_VM_READ | PROCESS_VM_WRITE, FALSE, pid); || OpenProcess(PROCESS_VM_READ | PROCESS_VM_WRITE, FALSE, pid);
+before if (h == nullptr) { || @rights
+repl printf("opened with PROCESS_VM_READ || "opened with PROCESS_VM_READ | PROCESS_VM_WRITE" || "opened with rights %lX"
+repl printf("opened with rights %lX || "");" || "", rights);"
+key ctrl+s
+
+== take pressed
+del printf("%ls is loaded at %llX\n", argv[1], base); +1 || if (!WriteProcessMemory(h, (LPVOID)test
+after const Target GAME = >> return address; >> } || @pressed
+key ctrl+s
+
+== take freezecode
+cps 18
+repl if (ammo != last_ammo) { || "if (ammo != last_ammo) {" || "} else if (ammo != last_ammo) {"
+before } else if (ammo != last_ammo) { || @freeze1
+after last_ammo = ammo; >> } || @freeze2
+before uintptr_t last_at = 0; || @help
+key ctrl+s
+
+== take build
+cmd dte().ExecuteCommand("Build.BuildSolution")
+wait 8
+
+== take props
+cmd props_open()
+wait 1.2
+cmd props_select("Configuration Properties", "Linker", "Input")
+wait 1.5
+cmd props_select("Additional Dependencies")
+wait 2
+cmd props_edit_deps()
+wait 3
+cmd props_button("Macros>>", "Additional Dependencies")
+wait 1.5
+cmd deps_search("CoreLibraryDependencies")
+wait 5
+cmd props_button("Cancel", "Additional Dependencies")
+wait 0.8
+cmd props_button("Cancel")
+wait 1
+
+== take pragma
+after #include <tlhelp32.h> || @pragma
+key ctrl+s
+
+== take nops
+cps 18
+after const Target GAME = || @nops
+after printf("%ls is loaded at %llX\n", argv[1], base); || @check
+key ctrl+s
+
+== take tryplain
+after else printf("F7: freeze off\n"); >> } || @plain
+key ctrl+s
+
+== take writecode
+cps 18
+after bool hit = down && !was_down[vk]; >> } || @writecode
+key ctrl+s
+
+== take f8
+cps 18
+repl bool freeze = false; || "bool freeze = false;" || "bool freeze = false, patched = false;"
+del WriteProcessMemory(h, (LPVOID)code, NOPS, 2, nullptr); || WriteProcessMemory(h, (LPVOID)code, NOPS, 2, nullptr);
+after if (pressed(VK_F8) && code_ok) { || @f8
+key ctrl+s
+
+== take endkey
+after patched = !write_code(h, code, t.original); +2 || @endkey
+key ctrl+s
+
+== take gecp
+cps 18
+after for (;;) { || @gecp
+key ctrl+s
+
+== take gecpright
+repl | PROCESS_VM_OPERATION; || "PROCESS_VM_OPERATION;" || "PROCESS_VM_OPERATION "
+after | PROCESS_VM_OPERATION || "                 | PROCESS_QUERY_LIMITED_INFORMATION;   // GetExitCodeProcess"
+key ctrl+s

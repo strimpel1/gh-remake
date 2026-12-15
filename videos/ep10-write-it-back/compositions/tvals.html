@@ -1,0 +1,70 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background-color: #E4F2EC;
+      background-image:
+        linear-gradient(#9CCFC0 3px, transparent 3px), linear-gradient(90deg, #9CCFC0 3px, transparent 3px),
+        linear-gradient(#C4E3D9 1px, transparent 1px), linear-gradient(90deg, #C4E3D9 1px, transparent 1px);
+      background-size: 60px 60px, 60px 60px, 20px 20px, 20px 20px; }
+
+    .s17-stage { position: absolute; inset: 0; }
+    .s17-h { position: absolute; font-family: 'Archivo Black', sans-serif; font-size: 96px; line-height: 1.05; letter-spacing: -0.01em; color: #0B2A30; }
+    .s17-m { position: absolute; font-family: 'IBM Plex Mono', monospace; font-weight: 700; font-size: 54px; line-height: 1.15; color: #2E6B63; }
+    .s17-acc { color: #E8490F; }
+    .s17-dim { color: #6A9188; }
+    .s17-cell { position: absolute; background: #fff; border: 8px solid #0B2A30; box-shadow: 10px 10px 0 #0B2A30;
+      font-family: 'IBM Plex Mono', monospace; font-weight: 700; text-align: center; color: #0B2A30; }
+    .s17-cell.on { background: #FF5A1F; color: #fff; }
+    .s17-tile { position: absolute; background: #FF5A1F; color: #fff; border: 12px solid #0B2A30; box-shadow: 16px 16px 0 #0B2A30;
+      font-family: 'IBM Plex Mono', monospace; font-weight: 700; text-align: center; }
+    .s17-card { position: absolute; background: #fff; color: #0B2A30; border: 8px solid #0B2A30; box-shadow: 10px 10px 0 #0B2A30;
+      font-family: 'IBM Plex Mono', monospace; font-weight: 700; text-align: center; }
+    .s17-card.on { background: #FF5A1F; color: #fff; }
+    .s17-card.soft { background: #CFE9DF; }
+    .s17-bar { position: absolute; background: #0B2A30; }
+    .s17-shot { position: absolute; overflow: hidden; background: #fff; border: 8px solid #0B2A30; box-shadow: 12px 12px 0 #0B2A30; }
+    .s17-shot img, .s17-shot video { position: absolute; display: block; max-width: none; }
+    .s17-mark { position: absolute; border: 8px solid #FF5A1F; border-radius: 12px; box-shadow: 0 0 0 6px rgba(255, 90, 31, 0.28); }
+    .s17-tag { position: absolute; background: #FF5A1F; color: #fff; border: 6px solid #0B2A30; box-shadow: 8px 8px 0 #0B2A30;
+      font-family: 'IBM Plex Mono', monospace; font-weight: 700; padding: 6px 22px; white-space: nowrap; }
+    .s17-term { position: absolute; background: #0B2A30; border: 8px solid #0B2A30; box-shadow: 12px 12px 0 #2E6B63; padding: 26px 34px;
+      font-family: 'IBM Plex Mono', monospace; font-weight: 500; color: #E4F2EC; white-space: pre; }
+    .s17-term .hi { color: #FF9A6B; font-weight: 700; }
+    .s17-term .dimc { color: #7FB5A8; }
+    .s17-media { position: absolute; inset: 0; }
+
+    .s17-note { position: absolute; background: #fff; color: #0B2A30; border: 6px solid #0B2A30; box-shadow: 8px 8px 0 #0B2A30;
+      font-family: 'IBM Plex Mono', monospace; font-weight: 700; padding: 14px 22px; line-height: 1.3; }
+    .s17-note .k { color: #E8490F; }
+    .s17-note .d { color: #6A9188; font-weight: 500; }
+  </style>
+  <div id="root" data-composition-id="tvals" data-width="1920" data-height="1080">
+    <div id="s17-media" class="s17-media">
+      <div id="s17-v" class="s17-shot" style="left: 32px; top: 26px; width: 1856px; height: 961px"><video id="s17-v-v" class="clip" src="assets/clips/cut/vs_consts__7.92_24.35_20.2_1.00.mp4" muted playsinline data-start="0" data-duration="20.2" data-media-start="0" data-track-index="2" style="left: 0.0px; top: 0.0px; width: 1840.0px; height: 944.9px"></video></div>
+    </div>
+    <div id="s17-stage" class="clip s17-stage" data-start="0" data-duration="20.2">
+      <div id="s17-s" class="s17-shot" style="left: 1240px; top: 560px; width: 620px; height: 418px"><img src="assets/shots/t_start.png" style="left: 0.0px; top: 0.0px; width: 604.0px; height: 402.4px"></div>
+      <div id="s17-g" class="s17-tag" style="left: 1240px; top: 490px; font-size: 28px">Target's own screen</div>
+      <div id="s17-a" class="s17-note" style="left: 1240px; top: 330px; width: 600px; font-size: 32px"><span class="k">{ 0x14 }</span>: the other<br>two offsets are 0</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const blurIn = (sel, t, d = 0.2) =>
+      tl.fromTo(sel, { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: d, ease: "power2.out" }, t);
+    const blurOut = (sel, t, d = 0.2) => tl.to(sel, { opacity: 0, filter: "blur(8px)", duration: d, ease: "power2.in" }, t);
+    const land = (sel, t, from = 1.3, d = 0.35) =>
+      tl.fromTo(sel, { opacity: 0, scale: from }, { opacity: 1, scale: 1, duration: d, ease: "expo.out" }, t);
+    const each = (sel, t, gap = 0.12, from = 1.3) =>
+      tl.fromTo(sel, { opacity: 0, scale: from }, { opacity: 1, scale: 1, duration: 0.3, ease: "expo.out", stagger: gap }, t);
+    const wipe = (sel, t, d = 0.3) =>
+      tl.fromTo(sel, { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: d, ease: "power2.out" }, t);
+    const dim = (sel, t, to = 0.3) => tl.to(sel, { opacity: to, duration: 0.3, ease: "power2.inOut" }, t);
+    blurIn("#s17-stage, #s17-media", 0, 0.25);
+
+    land("#s17-a", 7.73);
+    land("#s17-s", 17.89, 1.02, 0.4); land("#s17-g", 18.09);
+
+    blurOut("#s17-stage, #s17-media", 19.9, 0.25);
+    window.__timelines["tvals"] = tl;
+  </script>
+</template>

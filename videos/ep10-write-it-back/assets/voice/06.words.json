@@ -1,174 +1,78 @@
 {
- "key": "975c56d2c59937a3f4b5a006202bfc0250d8b728",
- "text": "Firing now goes through a small function, fire. Its middle: read the ammo, dec E A X, write it back. Dec E A X is two bytes, F F C eight, and Target prints where they are: plus one zero zero D.",
+ "key": "4683a6713b5b8bd282b128a71be68f17d62a4000",
+ "text": "Two targets, as before. First Target, our practice program, which prints every number we need. Then the game.",
  "words": [
   [
-   "Firing",
-   0.195
+   "Two",
+   0.091
   ],
   [
-   "now",
-   0.573
+   "targets",
+   0.326
   ],
   [
-   "goes",
-   0.859
+   "as",
+   0.924
   ],
   [
-   "through",
-   1.276
+   "before",
+   1.172
   ],
   [
-   "a",
-   1.458
-  ],
-  [
-   "small",
-   1.51
-  ],
-  [
-   "function",
-   1.953
-  ],
-  [
-   "fire",
-   2.76
-  ],
-  [
-   "Its",
-   3.659
-  ],
-  [
-   "middle",
-   3.841
-  ],
-  [
-   "read",
-   4.805
-  ],
-  [
-   "the",
-   5.0
-  ],
-  [
-   "ammo",
-   5.091
-  ],
-  [
-   "dec",
-   5.755
-  ],
-  [
-   "E",
-   6.12
-  ],
-  [
-   "A",
-   6.263
-  ],
-  [
-   "X",
-   6.406
-  ],
-  [
-   "write",
-   7.044
-  ],
-  [
-   "it",
-   7.24
-  ],
-  [
-   "back",
-   7.344
-  ],
-  [
-   "Dec",
-   8.177
-  ],
-  [
-   "E",
-   8.411
-  ],
-  [
-   "A",
-   8.607
-  ],
-  [
-   "X",
-   8.802
-  ],
-  [
-   "is",
-   9.271
-  ],
-  [
-   "two",
-   9.57
-  ],
-  [
-   "bytes",
-   9.857
-  ],
-  [
-   "F",
-   10.638
-  ],
-  [
-   "F",
-   10.938
-  ],
-  [
-   "C",
-   11.133
-  ],
-  [
-   "eight",
-   11.432
-  ],
-  [
-   "and",
-   12.096
+   "First",
+   2.24
   ],
   [
    "Target",
-   12.357
+   2.474
+  ],
+  [
+   "our",
+   3.151
+  ],
+  [
+   "practice",
+   3.307
+  ],
+  [
+   "program",
+   3.698
+  ],
+  [
+   "which",
+   4.375
   ],
   [
    "prints",
-   12.721
+   4.583
   ],
   [
-   "where",
-   13.073
+   "every",
+   5.026
   ],
   [
-   "they",
-   13.19
+   "number",
+   5.312
   ],
   [
-   "are",
-   13.346
+   "we",
+   5.612
   ],
   [
-   "plus",
-   14.049
+   "need",
+   5.742
   ],
   [
-   "one",
-   14.427
+   "Then",
+   6.549
   ],
   [
-   "zero",
-   14.779
+   "the",
+   6.745
   ],
   [
-   "zero",
-   15.182
-  ],
-  [
-   "D",
-   15.573
+   "game",
+   6.81
   ]
  ]
 }

@@ -1,0 +1,219 @@
+{
+ "url": "https://learn.microsoft.com/en-us/windows/win32/api/processthreadsapi/nf-processthreadsapi-flushinstructioncache",
+ "title": "FlushInstructionCache function (processthreadsapi.h) - Win32 apps | Microsoft Learn",
+ "dpr": 1.5,
+ "boxes": {
+  "BOOL FlushInstructionCache(": [
+   [
+    468,
+    791,
+    58,
+    26
+   ],
+   [
+    526,
+    791,
+    242,
+    26
+   ],
+   [
+    526,
+    791,
+    242,
+    26
+   ],
+   [
+    768,
+    791,
+    12,
+    26
+   ]
+  ],
+  "[in] HANDLE  hProcess,": [
+   [
+    491,
+    819,
+    254,
+    26
+   ]
+  ],
+  "[in] LPCVOID lpBaseAddress,": [
+   [
+    491,
+    848,
+    312,
+    26
+   ]
+  ],
+  "[in] SIZE_T  dwSize": [
+   [
+    491,
+    876,
+    219,
+    26
+   ]
+  ],
+  "The CPU cannot detect the change, and may execute the old code it cached.": [
+   [
+    1417,
+    1804,
+    39,
+    32
+   ],
+   [
+    449,
+    1846,
+    759,
+    32
+   ]
+  ],
+  "If the function succeeds, the return value is nonzero.": [
+   [
+    449,
+    1574,
+    551,
+    32
+   ]
+  ],
+  "If the function fails, the return value is zero. To get extended error information, call GetLastError.": [
+   [
+    449,
+    1640,
+    876,
+    32
+   ],
+   [
+    1324,
+    1640,
+    130,
+    32
+   ],
+   [
+    1324,
+    1640,
+    130,
+    32
+   ],
+   [
+    1454,
+    1640,
+    5,
+    32
+   ]
+  ],
+  "Applications should call": [
+   [
+    449,
+    1804,
+    250,
+    32
+   ]
+  ],
+  "processthreadsapi.h (include Windows.h)": [
+   [
+    842,
+    2314,
+    377,
+    29
+   ]
+  ],
+  "Kernel32.lib": [
+   [
+    842,
+    2371,
+    108,
+    29
+   ]
+  ],
+  "Kernel32.dll": [
+   [
+    842,
+    2428,
+    108,
+    29
+   ]
+  ],
+  "Minimum supported client": [
+   [
+    462,
+    2143,
+    254,
+    29
+   ]
+  ],
+  "req:table": [
+   [
+    449,
+    2071,
+    1023,
+    401
+   ]
+  ],
+  "req:Requirement": [
+   [
+    449,
+    2072,
+    1022,
+    57
+   ]
+  ],
+  "req:Minimum supported client": [
+   [
+    449,
+    2129,
+    1022,
+    57
+   ]
+  ],
+  "req:Minimum supported server": [
+   [
+    449,
+    2186,
+    1022,
+    57
+   ]
+  ],
+  "req:Target Platform": [
+   [
+    449,
+    2243,
+    1022,
+    57
+   ]
+  ],
+  "req:Header": [
+   [
+    449,
+    2300,
+    1022,
+    57
+   ]
+  ],
+  "req:Library": [
+   [
+    449,
+    2357,
+    1022,
+    57
+   ]
+  ],
+  "req:DLL": [
+   [
+    449,
+    2414,
+    1022,
+    57
+   ]
+  ]
+ },
+ "req": {
+  "req:table": "",
+  "req:Requirement": "Value",
+  "req:Minimum supported client": "Windows XP [desktop apps | UWP apps]",
+  "req:Minimum supported server": "Windows Server 2003 [desktop apps | UWP apps]",
+  "req:Target Platform": "Windows",
+  "req:Header": "processthreadsapi.h (include Windows.h)",
+  "req:Library": "Kernel32.lib",
+  "req:DLL": "Kernel32.dll"
+ }
+}

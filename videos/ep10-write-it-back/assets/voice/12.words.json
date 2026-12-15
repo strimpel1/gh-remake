@@ -1,154 +1,142 @@
 {
- "key": "c3217bea2376b12a5d4600d4a9545904437f3f66",
- "text": "Leave one out, and Windows says no. This build forgets V M operation, on purpose. F eight: Virtual Protect Ex fails, error five, access is denied. F seven: Write Process Memory fails too, even on the magazine.",
+ "key": "1c4dd2f5e45e7339bd92c21fd6ac4867d292fa9d",
+ "text": "The same for Open Process, and for Sleep, which comes back in the loop. Read Process Memory names one core dot lib, and as episode nine showed, kernel thirty-two dot lib has it too.",
  "words": [
   [
-   "Leave",
-   0.078
+   "The",
+   0.052
   ],
   [
-   "one",
-   0.352
+   "same",
+   0.169
   ],
   [
-   "out",
-   0.534
+   "for",
+   0.598
   ],
   [
-   "and",
-   1.289
-  ],
-  [
-   "Windows",
-   1.458
-  ],
-  [
-   "says",
-   1.875
-  ],
-  [
-   "no",
-   2.109
-  ],
-  [
-   "This",
-   2.917
-  ],
-  [
-   "build",
-   3.177
-  ],
-  [
-   "forgets",
-   3.477
-  ],
-  [
-   "V",
-   3.919
-  ],
-  [
-   "M",
-   4.128
-  ],
-  [
-   "operation",
-   4.375
-  ],
-  [
-   "on",
-   5.039
-  ],
-  [
-   "purpose",
-   5.208
-  ],
-  [
-   "F",
-   6.276
-  ],
-  [
-   "eight",
-   6.615
-  ],
-  [
-   "Virtual",
-   7.578
-  ],
-  [
-   "Protect",
-   7.956
-  ],
-  [
-   "Ex",
-   8.346
-  ],
-  [
-   "fails",
-   8.568
-  ],
-  [
-   "error",
-   9.57
-  ],
-  [
-   "five",
-   9.844
-  ],
-  [
-   "access",
-   10.703
-  ],
-  [
-   "is",
-   11.341
-  ],
-  [
-   "denied",
-   11.458
-  ],
-  [
-   "F",
-   12.448
-  ],
-  [
-   "seven",
-   12.643
-  ],
-  [
-   "Write",
-   13.594
+   "Open",
+   0.872
   ],
   [
    "Process",
-   13.789
+   1.106
   ],
   [
-   "Memory",
-   14.544
+   "and",
+   1.757
   ],
   [
-   "fails",
-   14.987
+   "for",
+   2.005
   ],
   [
-   "too",
-   15.443
+   "Sleep",
+   2.148
   ],
   [
-   "even",
-   16.328
+   "which",
+   2.604
   ],
   [
-   "on",
-   16.562
+   "comes",
+   2.812
+  ],
+  [
+   "back",
+   3.098
+  ],
+  [
+   "in",
+   3.372
   ],
   [
    "the",
-   16.654
+   3.45
   ],
   [
-   "magazine",
-   16.719
+   "loop",
+   3.515
+  ],
+  [
+   "Read",
+   4.271
+  ],
+  [
+   "Process",
+   4.531
+  ],
+  [
+   "Memory",
+   5.026
+  ],
+  [
+   "names",
+   5.443
+  ],
+  [
+   "one",
+   5.781
+  ],
+  [
+   "core",
+   6.094
+  ],
+  [
+   "dot",
+   6.393
+  ],
+  [
+   "lib",
+   6.615
+  ],
+  [
+   "and",
+   7.266
+  ],
+  [
+   "as",
+   7.461
+  ],
+  [
+   "episode",
+   7.656
+  ],
+  [
+   "nine",
+   8.073
+  ],
+  [
+   "showed",
+   8.359
+  ],
+  [
+   "kernel",
+   9.049
+  ],
+  [
+   "thirty-two",
+   9.375
+  ],
+  [
+   "dot",
+   9.987
+  ],
+  [
+   "lib",
+   10.104
+  ],
+  [
+   "has",
+   10.26
+  ],
+  [
+   "it",
+   10.456
+  ],
+  [
+   "too",
+   10.547
   ]
  ]
 }

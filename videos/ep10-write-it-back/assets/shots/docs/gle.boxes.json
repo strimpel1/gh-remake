@@ -1,0 +1,81 @@
+{
+ "url": "https://learn.microsoft.com/en-us/windows/win32/api/errhandlingapi/nf-errhandlingapi-getlasterror",
+ "title": "GetLastError function (errhandlingapi.h) - Win32 apps | Microsoft Learn",
+ "dpr": 1.5,
+ "boxes": {
+  "req:table": [
+   [
+    449,
+    2614,
+    1023,
+    401
+   ]
+  ],
+  "req:Requirement": [
+   [
+    449,
+    2615,
+    1022,
+    57
+   ]
+  ],
+  "req:Minimum supported client": [
+   [
+    449,
+    2672,
+    1022,
+    57
+   ]
+  ],
+  "req:Minimum supported server": [
+   [
+    449,
+    2729,
+    1022,
+    57
+   ]
+  ],
+  "req:Target Platform": [
+   [
+    449,
+    2786,
+    1022,
+    57
+   ]
+  ],
+  "req:Header": [
+   [
+    449,
+    2843,
+    1022,
+    57
+   ]
+  ],
+  "req:Library": [
+   [
+    449,
+    2900,
+    1022,
+    57
+   ]
+  ],
+  "req:DLL": [
+   [
+    449,
+    2957,
+    1022,
+    57
+   ]
+  ]
+ },
+ "req": {
+  "req:table": "",
+  "req:Requirement": "Value",
+  "req:Minimum supported client": "Windows XP [desktop apps | UWP apps]",
+  "req:Minimum supported server": "Windows Server 2003 [desktop apps | UWP apps]",
+  "req:Target Platform": "Windows",
+  "req:Header": "errhandlingapi.h (include Windows.h)",
+  "req:Library": "Kernel32.lib",
+  "req:DLL": "Kernel32.dll"
+ }
+}

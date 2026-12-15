@@ -1,0 +1,13 @@
+   0.00 cps 18   (done 0.00)
+   0.00 after for (;;) { || @gecp   (done 24.78)
+   0.44   >         DWORD status = 0;
+   2.42   >         if (!GetExitCodeProcess(h, &status)) {
+   6.14   >             print_error("GetExitCodeProcess");
+   9.68   >             break;
+  11.69   >         }
+  12.84   >         if (status != STILL_ACTIVE) {
+  15.94   >             printf("%ls has closed: nothing to put back\n", argv[1]);
+  21.55   >             break;
+  23.34   >         }
+  24.44   > 
+  24.78 key ctrl+s   (done 24.86)

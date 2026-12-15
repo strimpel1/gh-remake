@@ -1,194 +1,162 @@
 {
- "key": "78ccee29901cc652a9dcd3aa618fbf95194734a7",
- "text": "Episode three found that instruction: dec, at the address in E A X, at plus C seven three E F. Two bytes, F F zero eight, read here from this game before any write. Two NOPs, nine zero nine zero, are the same size, and do nothing.",
+ "key": "c0623c4d13c2ecb4c0e2943c4549c33759ff1824",
+ "text": "The game: episode six's chain. Plus one seven E zero A eight, then three six four, one four, and zero: three offsets. Four-byte pointers. And episode three's instruction: F F zero eight, at plus C seven three E F.",
  "words": [
   [
-   "Episode",
-   0.078
-  ],
-  [
-   "three",
-   0.703
-  ],
-  [
-   "found",
-   1.068
-  ],
-  [
-   "that",
-   1.38
-  ],
-  [
-   "instruction",
-   1.497
-  ],
-  [
-   "dec",
-   2.747
-  ],
-  [
-   "at",
-   3.594
-  ],
-  [
-   "the",
-   3.711
-  ],
-  [
-   "address",
-   3.815
-  ],
-  [
-   "in",
-   4.362
-  ],
-  [
-   "E",
-   4.622
-  ],
-  [
-   "A",
-   4.805
-  ],
-  [
-   "X",
-   4.974
-  ],
-  [
-   "at",
-   5.807
-  ],
-  [
-   "plus",
-   5.977
-  ],
-  [
-   "C",
-   6.406
-  ],
-  [
-   "seven",
-   6.68
-  ],
-  [
-   "three",
-   7.188
-  ],
-  [
-   "E",
-   7.565
-  ],
-  [
-   "F",
-   7.682
-  ],
-  [
-   "Two",
-   8.529
-  ],
-  [
-   "bytes",
-   8.789
-  ],
-  [
-   "F",
-   9.727
-  ],
-  [
-   "F",
-   10.026
-  ],
-  [
-   "zero",
-   10.221
-  ],
-  [
-   "eight",
-   10.703
-  ],
-  [
-   "read",
-   11.523
-  ],
-  [
-   "here",
-   11.732
-  ],
-  [
-   "from",
-   12.005
-  ],
-  [
-   "this",
-   12.174
+   "The",
+   0.091
   ],
   [
    "game",
-   12.37
+   0.169
   ],
   [
-   "before",
-   12.982
+   "episode",
+   1.146
   ],
   [
-   "any",
-   13.568
+   "six's",
+   1.667
   ],
   [
-   "write",
-   13.776
+   "chain",
+   2.031
   ],
   [
-   "Two",
-   14.544
+   "Plus",
+   2.865
   ],
   [
-   "NOPs",
-   14.818
+   "one",
+   3.164
   ],
   [
-   "nine",
-   15.508
+   "seven",
+   3.49
   ],
   [
-   "zero",
-   15.833
-  ],
-  [
-   "nine",
-   16.133
+   "E",
+   3.867
   ],
   [
    "zero",
-   16.406
+   4.01
   ],
   [
-   "are",
-   17.083
+   "A",
+   4.518
   ],
   [
-   "the",
-   17.214
+   "eight",
+   4.74
   ],
   [
-   "same",
-   17.318
+   "then",
+   5.508
   ],
   [
-   "size",
-   17.656
+   "three",
+   5.768
+  ],
+  [
+   "six",
+   6.12
+  ],
+  [
+   "four",
+   6.445
+  ],
+  [
+   "one",
+   6.992
+  ],
+  [
+   "four",
+   7.214
   ],
   [
    "and",
-   18.151
+   7.826
   ],
   [
-   "do",
-   18.32
+   "zero",
+   7.969
   ],
   [
-   "nothing",
-   18.49
+   "three",
+   8.984
+  ],
+  [
+   "offsets",
+   9.219
+  ],
+  [
+   "Four-byte",
+   10.326
+  ],
+  [
+   "pointers",
+   10.755
+  ],
+  [
+   "And",
+   11.875
+  ],
+  [
+   "episode",
+   12.174
+  ],
+  [
+   "three's",
+   12.734
+  ],
+  [
+   "instruction",
+   13.138
+  ],
+  [
+   "F",
+   14.349
+  ],
+  [
+   "F",
+   14.661
+  ],
+  [
+   "zero",
+   14.922
+  ],
+  [
+   "eight",
+   15.404
+  ],
+  [
+   "at",
+   16.185
+  ],
+  [
+   "plus",
+   16.341
+  ],
+  [
+   "C",
+   16.745
+  ],
+  [
+   "seven",
+   17.005
+  ],
+  [
+   "three",
+   17.461
+  ],
+  [
+   "E",
+   17.812
+  ],
+  [
+   "F",
+   17.93
   ]
  ]
 }

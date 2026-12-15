@@ -1,0 +1,379 @@
+{
+ "url": "https://learn.microsoft.com/en-us/windows/win32/api/memoryapi/nf-memoryapi-virtualprotectex",
+ "title": "VirtualProtectEx function (memoryapi.h) - Win32 apps | Microsoft Learn",
+ "dpr": 1.5,
+ "boxes": {
+  "VirtualProtectEx function (memoryapi.h)": [
+   [
+    449,
+    279,
+    682,
+    80
+   ],
+   [
+    449,
+    357,
+    401,
+    80
+   ]
+  ],
+  "Changes the protection on a region of committed pages in the virtual address space of a specified process.": [
+   [
+    449,
+    559,
+    937,
+    32
+   ],
+   [
+    449,
+    601,
+    186,
+    32
+   ]
+  ],
+  "BOOL VirtualProtectEx(": [
+   [
+    468,
+    833,
+    58,
+    26
+   ],
+   [
+    526,
+    833,
+    185,
+    26
+   ],
+   [
+    526,
+    833,
+    185,
+    26
+   ],
+   [
+    710,
+    833,
+    12,
+    26
+   ]
+  ],
+  "[in]  HANDLE hProcess,": [
+   [
+    491,
+    861,
+    254,
+    26
+   ]
+  ],
+  "[in]  LPVOID lpAddress,": [
+   [
+    491,
+    890,
+    266,
+    26
+   ]
+  ],
+  "[in]  SIZE_T dwSize,": [
+   [
+    491,
+    918,
+    231,
+    26
+   ]
+  ],
+  "[in]  DWORD  flNewProtect,": [
+   [
+    491,
+    947,
+    300,
+    26
+   ]
+  ],
+  "[out] PDWORD lpflOldProtect": [
+   [
+    491,
+    975,
+    312,
+    26
+   ]
+  ],
+  "The handle must have the PROCESS_VM_OPERATION access right.": [
+   [
+    1179,
+    1245,
+    274,
+    32
+   ],
+   [
+    449,
+    1287,
+    289,
+    32
+   ],
+   [
+    449,
+    1287,
+    289,
+    32
+   ],
+   [
+    737,
+    1287,
+    136,
+    32
+   ]
+  ],
+  "For more information, see Process Security and Access Rights.": [
+   [
+    879,
+    1287,
+    280,
+    32
+   ],
+   [
+    1160,
+    1287,
+    294,
+    32
+   ],
+   [
+    449,
+    1329,
+    66,
+    32
+   ],
+   [
+    1160,
+    1287,
+    294,
+    32
+   ],
+   [
+    449,
+    1329,
+    66,
+    32
+   ],
+   [
+    515,
+    1329,
+    5,
+    32
+   ]
+  ],
+  "a 2-byte range straddling a page boundary causes the protection attributes of both pages to be changed": [
+   [
+    988,
+    1911,
+    455,
+    32
+   ],
+   [
+    449,
+    1953,
+    649,
+    32
+   ]
+  ],
+  "memory protection constants": [
+   [
+    1143,
+    2085,
+    312,
+    32
+   ]
+  ],
+  "If this parameter is NULL or does not point to a valid variable, the function fails.": [
+   [
+    727,
+    2367,
+    203,
+    32
+   ],
+   [
+    930,
+    2367,
+    59,
+    32
+   ],
+   [
+    930,
+    2367,
+    59,
+    32
+   ],
+   [
+    989,
+    2367,
+    430,
+    32
+   ],
+   [
+    449,
+    2409,
+    141,
+    32
+   ]
+  ],
+  "FlushInstructionCache once the code has been set in place": [
+   [
+    998,
+    3295,
+    232,
+    32
+   ],
+   [
+    1230,
+    3295,
+    200,
+    32
+   ],
+   [
+    449,
+    3337,
+    179,
+    32
+   ]
+  ],
+  "If the function succeeds, the return value is nonzero.": [
+   [
+    449,
+    2573,
+    551,
+    32
+   ]
+  ],
+  "If the function fails, the return value is zero. To get extended error information, call GetLastError.": [
+   [
+    449,
+    2639,
+    876,
+    32
+   ],
+   [
+    1324,
+    2639,
+    130,
+    32
+   ],
+   [
+    1324,
+    2639,
+    130,
+    32
+   ],
+   [
+    1454,
+    2639,
+    5,
+    32
+   ]
+  ],
+  "memoryapi.h (include Windows.h, Memoryapi.h)": [
+   [
+    842,
+    3847,
+    447,
+    29
+   ]
+  ],
+  "onecore.lib": [
+   [
+    842,
+    3904,
+    103,
+    29
+   ]
+  ],
+  "Kernel32.dll": [
+   [
+    842,
+    3961,
+    108,
+    29
+   ]
+  ],
+  "Minimum supported client": [
+   [
+    462,
+    3676,
+    254,
+    29
+   ]
+  ],
+  "req:table": [
+   [
+    449,
+    3604,
+    1023,
+    401
+   ]
+  ],
+  "req:Requirement": [
+   [
+    449,
+    3605,
+    1022,
+    57
+   ]
+  ],
+  "req:Minimum supported client": [
+   [
+    449,
+    3662,
+    1022,
+    57
+   ]
+  ],
+  "req:Minimum supported server": [
+   [
+    449,
+    3719,
+    1022,
+    57
+   ]
+  ],
+  "req:Target Platform": [
+   [
+    449,
+    3776,
+    1022,
+    57
+   ]
+  ],
+  "req:Header": [
+   [
+    449,
+    3833,
+    1022,
+    57
+   ]
+  ],
+  "req:Library": [
+   [
+    449,
+    3890,
+    1022,
+    57
+   ]
+  ],
+  "req:DLL": [
+   [
+    449,
+    3947,
+    1022,
+    57
+   ]
+  ]
+ },
+ "req": {
+  "req:table": "",
+  "req:Requirement": "Value",
+  "req:Minimum supported client": "Windows XP [desktop apps | UWP apps]",
+  "req:Minimum supported server": "Windows Server 2003 [desktop apps | UWP apps]",
+  "req:Target Platform": "Windows",
+  "req:Header": "memoryapi.h (include Windows.h, Memoryapi.h)",
+  "req:Library": "onecore.lib",
+  "req:DLL": "Kernel32.dll"
+ }
+}

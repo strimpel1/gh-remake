@@ -1,174 +1,214 @@
 {
- "key": "55d643a8201c6da17b8c9ad76b6d7ffc5dc491c4",
- "text": "On Target: F seven, holding thirty. I fire three times: Target's screen stays at thirty. F seven off, and the next shots count down: twenty-nine, twenty-eight. Only the trainer's log saw the dips: three times it found twenty-nine, and wrote thirty back.",
+ "key": "e6d90159cf2f26593b2d9f23d6aef14d3c8150cb",
+ "text": "Pointer size: eight in a sixty-four bit program, four in the game. Code: where the instruction that takes a round sits. Original: its two bytes. BYTE is Windows' name for an unsigned char: one byte, zero to two fifty-five. And after the closing brace, a semicolon: a struct must end with one.",
  "words": [
   [
-   "On",
-   0.104
+   "Pointer",
+   0.091
   ],
   [
-   "Target",
-   0.312
+   "size",
+   0.43
   ],
   [
-   "F",
-   1.484
+   "eight",
+   1.523
   ],
   [
-   "seven",
-   1.68
+   "in",
+   1.81
   ],
   [
-   "holding",
-   2.526
+   "a",
+   1.94
   ],
   [
-   "thirty",
-   2.865
+   "sixty-four",
+   2.018
   ],
   [
-   "I",
-   3.724
+   "bit",
+   2.812
   ],
   [
-   "fire",
-   3.906
+   "program",
+   2.982
   ],
   [
-   "three",
-   4.518
+   "four",
+   3.711
   ],
   [
-   "times",
-   4.792
-  ],
-  [
-   "Target's",
-   5.781
-  ],
-  [
-   "screen",
-   6.172
-  ],
-  [
-   "stays",
-   6.549
-  ],
-  [
-   "at",
-   6.875
-  ],
-  [
-   "thirty",
-   7.005
-  ],
-  [
-   "F",
-   7.812
-  ],
-  [
-   "seven",
-   8.021
-  ],
-  [
-   "off",
-   8.372
-  ],
-  [
-   "and",
-   8.932
+   "in",
+   3.854
   ],
   [
    "the",
-   9.206
+   3.919
   ],
   [
-   "next",
-   9.284
+   "game",
+   3.997
   ],
   [
-   "shots",
-   9.609
+   "Code",
+   4.87
   ],
   [
-   "count",
-   10.0
-  ],
-  [
-   "down",
-   10.273
-  ],
-  [
-   "twenty-nine",
-   11.159
-  ],
-  [
-   "twenty-eight",
-   12.161
-  ],
-  [
-   "Only",
-   13.177
+   "where",
+   6.003
   ],
   [
    "the",
-   13.438
+   6.133
   ],
   [
-   "trainer's",
-   13.555
+   "instruction",
+   6.198
   ],
   [
-   "log",
-   14.076
+   "that",
+   6.914
   ],
   [
-   "saw",
-   14.414
+   "takes",
+   7.083
   ],
   [
-   "the",
-   14.688
+   "a",
+   7.344
   ],
   [
-   "dips",
-   14.831
+   "round",
+   7.383
   ],
   [
-   "three",
-   15.768
+   "sits",
+   7.76
   ],
   [
-   "times",
-   16.029
+   "Original",
+   8.646
   ],
   [
-   "it",
-   16.445
+   "its",
+   9.661
   ],
   [
-   "found",
-   16.549
+   "two",
+   9.883
   ],
   [
-   "twenty-nine",
+   "bytes",
+   10.182
+  ],
+  [
+   "BYTE",
+   11.185
+  ],
+  [
+   "is",
+   11.484
+  ],
+  [
+   "Windows'",
+   11.628
+  ],
+  [
+   "name",
+   12.057
+  ],
+  [
+   "for",
+   12.357
+  ],
+  [
+   "an",
+   12.5
+  ],
+  [
+   "unsigned",
+   12.578
+  ],
+  [
+   "char",
+   13.151
+  ],
+  [
+   "one",
+   13.789
+  ],
+  [
+   "byte",
+   13.997
+  ],
+  [
+   "zero",
+   14.753
+  ],
+  [
+   "to",
+   15.26
+  ],
+  [
+   "two",
+   15.404
+  ],
+  [
+   "fifty-five",
+   15.729
+  ],
+  [
+   "And",
    16.888
   ],
   [
-   "and",
-   17.917
+   "after",
+   17.174
   ],
   [
-   "wrote",
-   18.086
+   "the",
+   17.448
   ],
   [
-   "thirty",
-   18.346
+   "closing",
+   17.539
   ],
   [
-   "back",
-   18.607
+   "brace",
+   18.008
+  ],
+  [
+   "a",
+   18.451
+  ],
+  [
+   "semicolon",
+   18.516
+  ],
+  [
+   "a",
+   19.74
+  ],
+  [
+   "struct",
+   19.792
+  ],
+  [
+   "must",
+   20.378
+  ],
+  [
+   "end",
+   20.859
+  ],
+  [
+   "with",
+   21.068
+  ],
+  [
+   "one",
+   21.224
   ]
  ]
 }

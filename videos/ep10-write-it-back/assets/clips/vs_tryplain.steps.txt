@@ -1,0 +1,5 @@
+   0.00 after else printf("F7: freeze off\n"); >> } || @plain   (done 9.54)
+   0.44   >         if (pressed(VK_F8) && code_ok) {
+   3.46   >             WriteProcessMemory(h, (LPVOID)code, NOPS, 2, nullptr);
+   8.39   >         }
+   9.54 key ctrl+s   (done 9.60)

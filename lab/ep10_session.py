@@ -33,6 +33,14 @@ sys.path.insert(0, D)
 sys.path.insert(0, os.path.join(D, "..", "videos", "tools"))
 import capture  # noqa: E402
 import ep10_input as I  # noqa: E402
+
+
+def _vs_front():
+    import ep10_vs
+    ep10_vs.front()
+
+
+I.FALLBACK[0] = _vs_front
 import ep06_cap as e  # noqa: E402
 import ep09_cap as c9  # noqa: E402  (children(), font(), place(), gkeys(); importing ends nothing)
 
@@ -45,6 +53,15 @@ ENV = {k: v for k, v in os.environ.items() if k.lower() != "nodefaultcurrentdire
 u = ctypes.windll.user32
 VKS = {"F6": 0x75, "F7": 0x76, "F8": 0x77, "END": 0x23}
 
+
+
+def _font(*a, **kw):
+    """ep09_cap.font, then back to our parent's console: font() frees ours, and without a console every console
+    program we start next (ffmpeg, tasklist) gets a new one, which Windows Terminal shows as a window."""
+    try:
+        return c9.font(*a, **kw)
+    finally:
+        ctypes.windll.kernel32.AttachConsole(ctypes.c_uint32(-1).value)
 
 def st(**kw):
     d = json.load(open(STATE)) if os.path.exists(STATE) else {}
@@ -62,7 +79,7 @@ def remember(key, pid):
 
 
 def pids_of(image):
-    out = subprocess.run(["tasklist", "/FI", f"IMAGENAME eq {image}", "/FO", "CSV", "/NH"], capture_output=True, text=True).stdout
+    out = subprocess.run(["tasklist", "/FI", f"IMAGENAME eq {image}", "/FO", "CSV", "/NH"], capture_output=True, text=True, creationflags=0x08000000).stdout
     return {int(l.split('","')[1]) for l in out.splitlines() if l.startswith('"')}
 
 
@@ -110,7 +127,7 @@ def target(x="0", y="0", fy="28"):
     kids = [pid for pid, exe in c9.children(p.pid) if exe.lower() == "target.exe"]
     remember("conhost_target", p.pid)
     remember("target", kids[0])
-    print("font", c9.font(kids[0], int(fy)))
+    print("font", _font(kids[0], int(fy)))
     time.sleep(0.8)
     h = None
     for q in (p.pid, kids[0]):
@@ -120,7 +137,7 @@ def target(x="0", y="0", fy="28"):
             break
     if not h:
         h = capture.find("Target")
-    c9.place(h, int(x), int(y))
+    place(h, int(x), int(y), 760, 530)       # all of Target's screen, nothing scrolled out (font 28)
     own("target", h)
     print("target pid", kids[0], h, capture.rect(h), "client", capture.rect(h, client=True))
 
@@ -128,7 +145,7 @@ def target(x="0", y="0", fy="28"):
 def game():
     if pids_of("ac_client.exe"):
         sys.exit("an AssaultCube is already running: not ours, not touched")
-    subprocess.Popen([r"C:\Program Files\Git\bin\bash.exe", os.path.join(D, "ep07_run_ac.sh")])
+    subprocess.Popen([r"C:\Program Files\Git\bin\bash.exe", os.path.join(D, "ep07_run_ac.sh")], creationflags=0x08000000)
     for _ in range(60):
         time.sleep(0.5)
         if pids_of("ac_client.exe") and any("AssaultCube" in t for _, t in capture.windows()):
@@ -153,7 +170,7 @@ def con(name, cwd, x="1000", y="0", cols="60", lines="22", fy="28"):
     kids = [pid for pid, exe in c9.children(p.pid) if exe.lower() == "cmd.exe"]
     remember("conhost_" + name, p.pid)
     remember(name, kids[0])
-    print("font", c9.font(kids[0], int(fy)))
+    print("font", _font(kids[0], int(fy)))
     time.sleep(0.5)
     hs = win_of_pid(p.pid, "ConsoleWindowClass") or win_of_pid(kids[0], "ConsoleWindowClass")
     h = hs[0] if hs else capture.find(name)
@@ -247,6 +264,8 @@ def gkeys(text, hold="0.06"):
         else:
             r = u.VkKeyScanExW(ord(ch), hkl)
             vk, shift = r & 0xFF, bool(r & 0x100)
+            if ch.isalpha() and u.GetKeyState(0x14) & 1:
+                shift = not shift              # Caps Lock is on (the owner's setting, left as it is)
         I.key(vk, allowed, f"game key {ch!r}", hold=float(hold), mods=(0x10,) if shift else ())
 
 
@@ -259,7 +278,7 @@ def gcmd(text, wait="1"):
 
 def do(s):
     """w:<s>  hot:F7  fire:<s>  gk:<game keys>  gcmd:<cmd_with_underscores>  tk:<keys into Target>
-       front:<target|game|wt|vs>  f5  type:<console>:<text_with_underscores>  mark:<label>"""
+       front:<target|game|wt|vs>  f5  type:<console>:<text, ~ for a space>  mark:<label>"""
     op, _, arg = s.partition(":")
     if op == "w":
         time.sleep(float(arg))
@@ -283,7 +302,7 @@ def do(s):
         f5()
     elif op == "type":
         name, text = arg.split(":", 1)
-        I.conin(st()[name], text.replace("_", " "), cps=12.0, enter=True)
+        I.conin(st()[name], text.replace("~", " "), cps=12.0, enter=True)    # ~ = space (file names have _)
 
 
 def st_vs_pid():
@@ -342,13 +361,13 @@ def truth():
 def kill(key):
     pid = st().get(key)
     if pid:
-        subprocess.run(["taskkill", "/F", "/T", "/PID", str(pid)], capture_output=True)
+        subprocess.run(["taskkill", "/F", "/T", "/PID", str(pid)], capture_output=True, creationflags=0x08000000)
         print("ended", key, pid)
 
 
 def stop():
     for pid in reversed(st().get("pids", [])):
-        r = subprocess.run(["taskkill", "/F", "/T", "/PID", str(pid)], capture_output=True, text=True)
+        r = subprocess.run(["taskkill", "/F", "/T", "/PID", str(pid)], capture_output=True, text=True, creationflags=0x08000000)
         print(pid, (r.stdout or r.stderr).strip()[:80])
     st(pids=[])
 

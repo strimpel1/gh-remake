@@ -1,0 +1,26 @@
+   0.00 cps 18   (done 0.00)
+   0.00 repl if (ammo != last_ammo) { || "if (ammo != last_ammo) {" || "} else   (done 3.20)
+   0.94   > } else if (ammo != last_ammo) {
+   3.20 before } else if (ammo != last_ammo) { || @freeze1   (done 30.40)
+   3.56   >             if (freeze && ammo != held) {
+   6.76   >                 if (WriteProcessMemory(h, (LPVOID)at, &held, sizeof(he
+  13.35   >                     printf("  ammo %d, wrote %d\n", ammo, held);
+  18.81   >                 } else {
+  21.31   >                     print_error("WriteProcessMemory");
+  25.75   >                 }
+  27.39   >                 ammo = held;
+  30.09   > 
+  30.40 after last_ammo = ammo; >> } || @freeze2   (done 48.82)
+  30.82   > 
+  30.82   >         if (pressed(VK_F7)) {
+  33.46   >             freeze = !freeze;
+  36.09   >             held = last_ammo;
+  38.60   >             if (freeze) printf("F7: freeze on, holding %d\n", held);
+  44.10   >             else printf("F7: freeze off\n");
+  47.74   >         }
+  48.82 before uintptr_t last_at = 0; || @help   (done 57.80)
+  49.19   >     printf("F7 freeze   F8 NOP   End: put it back and quit\n");
+  53.84   >     bool freeze = false;
+  55.95   >     int held = 0;
+  57.52   > 
+  57.80 key ctrl+s   (done 57.88)

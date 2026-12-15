@@ -1,0 +1,81 @@
+{
+ "url": "https://learn.microsoft.com/en-us/windows/win32/api/handleapi/nf-handleapi-closehandle",
+ "title": "CloseHandle function (handleapi.h) - Win32 apps | Microsoft Learn",
+ "dpr": 1.5,
+ "boxes": {
+  "req:table": [
+   [
+    449,
+    4734,
+    1023,
+    401
+   ]
+  ],
+  "req:Requirement": [
+   [
+    449,
+    4735,
+    1022,
+    57
+   ]
+  ],
+  "req:Minimum supported client": [
+   [
+    449,
+    4792,
+    1022,
+    57
+   ]
+  ],
+  "req:Minimum supported server": [
+   [
+    449,
+    4849,
+    1022,
+    57
+   ]
+  ],
+  "req:Target Platform": [
+   [
+    449,
+    4906,
+    1022,
+    57
+   ]
+  ],
+  "req:Header": [
+   [
+    449,
+    4963,
+    1022,
+    57
+   ]
+  ],
+  "req:Library": [
+   [
+    449,
+    5020,
+    1022,
+    57
+   ]
+  ],
+  "req:DLL": [
+   [
+    449,
+    5077,
+    1022,
+    57
+   ]
+  ]
+ },
+ "req": {
+  "req:table": "",
+  "req:Requirement": "Value",
+  "req:Minimum supported client": "Windows 2000 Professional [desktop apps | UWP apps]",
+  "req:Minimum supported server": "Windows 2000 Server [desktop apps | UWP apps]",
+  "req:Target Platform": "Windows",
+  "req:Header": "handleapi.h (include Windows.h)",
+  "req:Library": "Kernel32.lib",
+  "req:DLL": "Kernel32.dll"
+ }
+}

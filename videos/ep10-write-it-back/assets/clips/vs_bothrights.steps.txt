@@ -1,0 +1,13 @@
+   0.00 cps 18   (done 0.00)
+   0.00 del OpenProcess(PROCESS_VM_READ | PROCESS_VM_WRITE, FALSE, pid); || Op   (done 1.12)
+   1.12 before if (h == nullptr) { || @rights   (done 25.27)
+   1.47   >     DWORD rights = PROCESS_VM_READ                      // ReadProcess
+   7.09   >                  | PROCESS_VM_WRITE                     // WriteProces
+  13.41   >                  | PROCESS_VM_OPERATION;                // WriteProces
+  21.02   >     HANDLE h = OpenProcess(rights, FALSE, pid);
+  24.82   > 
+  25.27 repl printf("opened with PROCESS_VM_READ || "opened with PROCESS_VM_RE   (done 27.80)
+  26.20   > opened with rights %lX
+  27.80 repl printf("opened with rights %lX || "");" || "", rights);"   (done 29.52)
+  28.72   > ", rights);
+  29.52 key ctrl+s   (done 29.58)

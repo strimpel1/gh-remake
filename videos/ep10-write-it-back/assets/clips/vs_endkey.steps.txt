@@ -1,0 +1,10 @@
+   0.00 after patched = !write_code(h, code, t.original); +2 || @endkey   (done 25.24)
+   0.44   >         if (pressed(VK_END)) {
+   3.23   >             if (patched) {
+   6.12   >                 printf("End: original bytes back\n");
+  11.33   >                 write_code(h, code, t.original);
+  16.47   >             }
+  18.13   >             printf("End: bye\n");
+  21.71   >             break;
+  24.06   >         }
+  25.24 key ctrl+s   (done 25.31)

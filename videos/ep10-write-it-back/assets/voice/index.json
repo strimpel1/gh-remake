@@ -4,153 +4,503 @@
  "lines": [
   {
    "id": "01",
-   "duration": 13.984,
-   "text": "This is AssaultCube, offline, and I am holding the trigger. The magazine stays at twenty. The window on the right is my own C plus plus program. It turned the two bytes of code that take a round into two NOPs."
+   "duration": 16.397,
+   "text": "This is AssaultCube, offline, and I am holding the trigger. The magazine stays at twenty. The console on the right is a program we write today in Visual Studio. It changed two bytes of the game's code. When I press End, it puts them back."
   },
   {
    "id": "02",
-   "duration": 12.604,
-   "text": "By the end of this video, you will have written it. Episode nine's reader could only read. Today it writes: a value, then the game's own code, and when it quits, it puts every byte back."
+   "duration": 14.012,
+   "text": "By the end of this video, you will have written it yourself, line by line. And before every new Windows call, we read Microsoft's own page for it: what to pass, what comes back, which header, and which library."
   },
   {
    "id": "03",
-   "duration": 6.356,
-   "text": "This is Game Hacking from Scratch. Episode ten: infinite ammo from your own program."
+   "duration": 5.091,
+   "text": "This is Game Hacking from Scratch. Episode ten: write it back."
   },
   {
    "id": "04",
-   "duration": 16.973,
-   "text": "Cheat Engine showed us two ways to keep the ammo. Episode five froze the value: write it back, over and over. Episode seven changed the code: the instruction that takes the round became two NOPs. Today, both, from C plus plus."
+   "duration": 15.411,
+   "text": "Last time, our reader did Cheat Engine's four jobs: it found the game by its file name, opened it with process V M read, found where its E X E sits in memory, and read the magazine through episode six's chain. It could only read."
   },
   {
    "id": "05",
-   "duration": 7.449,
-   "text": "Two targets again. First Target, episode nine's practice program, with one change. Then the game."
+   "duration": 18.024,
+   "text": "Cheat Engine showed us two ways to keep the ammo. Episode five froze the value: it wrote the old number back, again and again. Episode seven changed the code: the instruction that takes a round became two NOPs. Today, we do both from C plus plus."
   },
   {
    "id": "06",
-   "duration": 16.219,
-   "text": "Firing now goes through a small function, fire. Its middle: read the ammo, dec E A X, write it back. Dec E A X is two bytes, F F C eight, and Target prints where they are: plus one zero zero D."
+   "duration": 7.648,
+   "text": "Two targets, as before. First Target, our practice program, which prints every number we need. Then the game."
   },
   {
    "id": "07",
-   "duration": 20.564,
-   "text": "Each target is a few numbers. Target: the static pointer at plus two five B eight zero, one offset, eight-byte pointers, the code at plus one zero zero D. The game: episode six's chain, three offsets, four-byte pointers, the dec at plus C seven three E F."
+   "duration": 22.173,
+   "text": "Target is episode nine's practice program with two changes. It redraws itself ten times a second, so we see a value change the moment it changes. And firing goes through a small function, fire. In its middle is dec E A X: two bytes, F F C eight. Target prints where they are, and what they are right now."
   },
   {
    "id": "08",
-   "duration": 16.868,
-   "text": "Walk turns the chain into an address, fresh every time. From the base plus the static pointer, for each offset: read a pointer, add the offset. One read per pair of brackets. P has room for eight bytes; for the game, it reads four."
+   "duration": 10.796,
+   "text": "The project is a C plus plus console app, x sixty-four, Debug, as in episode nine. I made a fresh one called trainer, and pasted in the reader."
   },
   {
    "id": "09",
-   "duration": 19.233,
-   "text": "Four zero zero zero zero zero plus one seven E zero A eight holds the player: nine three five eight C eight. Plus three six four: the weapon. Plus one four: nine three five A zero eight, the magazine, twenty. The address the trainer printed."
+   "duration": 14.82,
+   "text": "We keep four functions from episode nine: find P I D, print error, module base, and read. In main, we keep the first three jobs: find, open, base. The reading part goes. We write it again."
   },
   {
    "id": "10",
-   "duration": 19.126,
-   "text": "Why fresh? The chain's middle can change. I press two: the pistol, and a new address. One: the rifle, the old one back. An address walked once, at the start, would have missed the switch: the pistol's magazine is at nine three five nine F four."
+   "duration": 18.498,
+   "text": "Every Windows call inside those four has a Requirements table, and none of them asks for anything new. Create Toolhelp thirty-two Snapshot, and the four Process and Module thirty-two functions: header T L help thirty-two dot h, which we include. Library: kernel thirty-two dot lib."
   },
   {
    "id": "11",
-   "duration": 20.889,
-   "text": "Now the handle: four rights, and the comments say why. V M read, to walk the chain and read bytes back. V M write and V M operation: Write Process Memory needs both, says Microsoft's documentation, and Virtual Protect Ex needs operation. Synchronize, to wait on the process."
+   "duration": 8.129,
+   "text": "Close Handle, Get Last Error and Format Message: headers that Windows dot h brings in, and kernel thirty-two dot lib."
   },
   {
    "id": "12",
-   "duration": 17.701,
-   "text": "Leave one out, and Windows says no. This build forgets V M operation, on purpose. F eight: Virtual Protect Ex fails, error five, access is denied. F seven: Write Process Memory fails too, even on the magazine."
+   "duration": 11.238,
+   "text": "The same for Open Process, and for Sleep, which comes back in the loop. Read Process Memory names one core dot lib, and as episode nine showed, kernel thirty-two dot lib has it too."
   },
   {
    "id": "13",
-   "duration": 16.696,
-   "text": "Write Process Memory is Read Process Memory the other way round: the handle, their address, our variable, a size. Every pass of the loop walks the chain and reads the ammo. If the freeze is on and the ammo changed, it writes the held number back."
+   "duration": 12.687,
+   "text": "First, what the trainer must know about one target. A struct groups named values into one new type. Exe: the process's file name, a wide string, as in episode nine."
   },
   {
    "id": "14",
-   "duration": 18.753,
-   "text": "The game has the focus, so our console never sees the keys. Get Async Key State asks Windows if a key is down right now, whatever has the focus. Pressed keeps the last answer: one press, one toggle. F seven and F eight are keys AssaultCube leaves free."
+   "duration": 13.063,
+   "text": "Pointer: where the chain starts, counted from the module's base. Offsets: an array of three numbers, one per pair of brackets. Count: how many of them this target uses."
   },
   {
    "id": "15",
-   "duration": 19.342,
-   "text": "On Target: F seven, holding thirty. I fire three times: Target's screen stays at thirty. F seven off, and the next shots count down: twenty-nine, twenty-eight. Only the trainer's log saw the dips: three times it found twenty-nine, and wrote thirty back."
+   "duration": 21.93,
+   "text": "Pointer size: eight in a sixty-four bit program, four in the game. Code: where the instruction that takes a round sits. Original: its two bytes. BYTE is Windows' name for an unsigned char: one byte, zero to two fifty-five. And after the closing brace, a semicolon: a struct must end with one."
   },
   {
    "id": "16",
-   "duration": 20.016,
-   "text": "In the game: F seven. I hold the trigger: the H U D flickers, nineteen, twenty, and the log fills: nineteen, wrote twenty. F seven off: the magazine runs down to thirteen. The game took every round; the loop put it back, up to a tenth of a second later."
+   "duration": 12.087,
+   "text": "Now the two targets, as constants. Const means the program can never change them: the compiler refuses. The values go in braces, in the order of the struct's fields."
   },
   {
    "id": "17",
-   "duration": 17.43,
-   "text": "That is the weakness of a freeze. The game's code still takes the round; the loop only undoes it afterwards, ten times a second, for as long as it runs. In between, the value is wrong: the H U D showed it. Better: stop the game from taking the round."
+   "duration": 19.112,
+   "text": "Target: the static pointer at plus two three B nine zero, then one offset, one four. Offsets has room for three: the two we leave out are zero. Eight-byte pointers. And F F C eight, at plus one zero zero D. All from Target's own screen."
   },
   {
    "id": "18",
-   "duration": 19.223,
-   "text": "Episode three found that instruction: dec, at the address in E A X, at plus C seven three E F. Two bytes, F F zero eight, read here from this game before any write. Two NOPs, nine zero nine zero, are the same size, and do nothing."
+   "duration": 18.67,
+   "text": "The game: episode six's chain. Plus one seven E zero A eight, then three six four, one four, and zero: three offsets. Four-byte pointers. And episode three's instruction: F F zero eight, at plus C seven three E F."
   },
   {
    "id": "19",
-   "duration": 15.071,
-   "text": "But the code's page is marked Execute Read: episode four saw it in the section table. Virtual Protect Ex asks for forty, page execute read write, and hands back the old protection: twenty, page execute read."
+   "duration": 10.725,
+   "text": "Walk turns a chain into an address. It returns a U int pointer T: a number the size of an address. It takes the handle, the base, and a target."
   },
   {
    "id": "20",
-   "duration": 15.749,
-   "text": "Then Write Process Memory puts the two bytes in, and the old protection goes back. Flush Instruction Cache: Microsoft's documentation asks for it once new code is in place. Then the trainer reads the bytes back, to show what is really there."
+   "duration": 16.778,
+   "text": "Start at the base plus t dot pointer: the dot picks one field of the struct. Then, for each offset: read a pointer there, and add the offset. The for loop counts I from zero, while I is less than count. I plus plus adds one after each pass."
   },
   {
    "id": "21",
-   "duration": 19.235,
-   "text": "On Target first. F eight. Now I fire, twice: the ammo stays at twenty-eight, and Target's own screen reads nine zero nine zero. The trainer printed every step: protection twenty to forty, two bytes, protection back, flush, and the bytes read back."
+   "duration": 15.706,
+   "text": "P is eight bytes, all zero. For the game, read copies only four: the pointer size. They land in the low half, because the low byte comes first: little endian, episode one. The high half stays zero."
   },
   {
    "id": "22",
-   "duration": 16.698,
-   "text": "This build leaves Virtual Protect Ex out. F eight: on this PC, Write Process Memory alone changed the code, nine zero nine zero, read back. Microsoft's documentation does not promise that, so the trainer does it the documented way."
+   "duration": 18.178,
+   "text": "The next address: the pointer we just read, plus offsets bracket I: number I of the array, counting from zero. After the loop, return the address. If a read fails, walk returns zero instead: no address. Whoever calls it must check for that."
   },
   {
    "id": "23",
-   "duration": 15.568,
-   "text": "Now the game. F eight: F F zero eight becomes nine zero nine zero. I hold the trigger: the gun fires, and the magazine stays at twenty. No loop fights the game: the instruction that took the round is gone."
+   "duration": 15.028,
+   "text": "Main. Without an argument, it says how to use it. T starts as Target. If the argument is A C client dot E X E, it becomes the game: a struct is copied whole, with one equals sign."
   },
   {
    "id": "24",
-   "duration": 16.438,
-   "text": "A freeze leaves the code alone, but the value is wrong for a moment, and the loop runs as long as you play. The patch is written once, and the round is never taken. But that instruction serves every player: episode seven showed the bots going through it too."
+   "duration": 14.681,
+   "text": "The loop. Walk the chain, fresh, every time. If that worked, read four bytes of ammo at the end of it. Print the address when it changes, and the ammo when it changes. Sleep a tenth of a second, and again."
   },
   {
    "id": "25",
-   "duration": 17.842,
-   "text": "When the trainer quits, the game must be left as it was. End checks whether the code is patched, puts the original bytes back the same careful way, and reads them back. Only then does it stop. This trainer restores only on End: other ways out are for episode twelve."
+   "duration": 6.954,
+   "text": "Debugging, command arguments: target dot E X E. Then run, with control F5."
   },
   {
    "id": "26",
-   "duration": 11.344,
-   "text": "In the game: End, and F F zero eight is back. I fire: the magazine drops again, to thirteen. The trainer said bye, and the game is as it was."
+   "duration": 8.908,
+   "text": "Process I D, base, and ammo thirty: the same numbers Target prints on its own screen. Walk found the ammo through its pointer."
   },
   {
    "id": "27",
-   "duration": 21.986,
-   "text": "And if the game closes first? Wait For Single Object with a timeout of zero asks: has it ended? That needs synchronize. I patched the code, then typed quit in the game's console: the trainer noticed, and stopped. The patch lived only in memory: the file on disk has the same SHA two fifty-six before and after."
+   "duration": 16.155,
+   "text": "Now the game. The magazine: twenty. I press two: the pistol. Walk finds a new address. One: the rifle, and the old address is back. A chain read once, at the start, would still be watching the rifle."
   },
   {
    "id": "28",
-   "duration": 17.999,
-   "text": "So: walk the chain fresh, one read per pair of brackets. Open with the rights you use. Freeze with Write Process Memory in a loop, or patch the code: protect, write, protect back, flush, read back. And before you go, put every byte back."
+   "duration": 7.579,
+   "text": "Now we write. On Microsoft Learn, search for Write Process Memory. The first result is its page."
   },
   {
    "id": "29",
-   "duration": 21.262,
-   "text": "Your practice: the files are in the description. Build with build dot bat, start Target, then trainer target dot E X E. Try F seven and F eight: Target's screen shows every step. Then add F six, to freeze the health at player plus one zero. Press H in Target: it must stay at one hundred."
+   "duration": 10.474,
+   "text": "The syntax. It returns a BOOL. Five parameters, each marked in or out. In: we give it. Out: it fills something in for us."
   },
   {
    "id": "30",
-   "duration": 18.864,
-   "text": "Next time: the trainer knows plus C seven three E F only because episode seven told it, and an update can move it. Episode eleven finds code by its bytes, from your own program. Freeze or patch: which would you use for the health, and why? Tell me in the comments."
+   "duration": 19.44,
+   "text": "The handle. L p base address: where to write, in the other process. L p buffer: our bytes. N size: how many. And the number of bytes written: an out pointer. If it is NULL, the page says, it is ignored. We pass null P T R."
+  },
+  {
+   "id": "31",
+   "duration": 15.681,
+   "text": "Compare with Read Process Memory. There, their address was the L P C VOID: C for const, only read. Here, their address is the L P VOID, and our buffer is const. Whatever gets written is never const."
+  },
+  {
+   "id": "32",
+   "duration": 10.623,
+   "text": "Now read the handle's text. It must have process V M write and process V M operation access to the process. Two rights. Our handle has neither."
+  },
+  {
+   "id": "33",
+   "duration": 6.825,
+   "text": "Return value: nonzero if it worked. Zero if it failed, and then Get Last Error says why."
+  },
+  {
+   "id": "34",
+   "duration": 20.334,
+   "text": "Requirements, at the bottom. Header: memory A P I dot h, include Windows dot h. We have that. Library: onecore dot lib. D L L: kernel thirty-two. As with Read Process Memory last time, kernel thirty-two dot lib has it too, and every project links that one already."
+  },
+  {
+   "id": "35",
+   "duration": 10.382,
+   "text": "Watch what happens with the handle we have. One test, before the loop: walk to the ammo, and write ninety-nine there. If it fails, print error says why."
+  },
+  {
+   "id": "36",
+   "duration": 14.265,
+   "text": "Test is a number. Write Process Memory wants a pointer, an L P VOID: the type in brackets, a cast, makes the number into one. And and full: the address of our variable, where the bytes come from."
+  },
+  {
+   "id": "37",
+   "duration": 10.685,
+   "text": "Run. Write Process Memory failed: error five, access is denied. The handle is our ticket into the process, and this one only says read."
+  },
+  {
+   "id": "38",
+   "duration": 19.482,
+   "text": "The rights have their own page: process security and access rights. V M write: required to write to memory in a process using Write Process Memory. V M operation: required to perform an operation on the address space of a process, see Virtual Protect Ex and Write Process Memory."
+  },
+  {
+   "id": "39",
+   "duration": 9.397,
+   "text": "Watch what happens if we add only V M write. The bar joins two rights. Run. Error five again. The page meant both."
+  },
+  {
+   "id": "40",
+   "duration": 23.244,
+   "text": "Each right is one bit in a DWORD. V M read is hex ten, V M write twenty, V M operation eight. The bar is bitwise or: the result has every bit that is set on either side. I collect them in a variable, rights, one per line, with the call that needs it. The print shows it with percent L X: a DWORD, in hex."
+  },
+  {
+   "id": "41",
+   "duration": 13.51,
+   "text": "Run. Opened with rights thirty-eight: ten, plus twenty, plus eight. No error. And Target's own screen says ninety-nine. Our first bytes, written into another program."
+  },
+  {
+   "id": "42",
+   "duration": 9.773,
+   "text": "That was a test, so it goes. The freeze is the same write, inside the loop: when it is on, and the ammo is not the held value, write the held value back."
+  },
+  {
+   "id": "43",
+   "duration": 14.345,
+   "text": "To switch it on, a hotkey. But while we play, the game has the keyboard focus, so our console never sees a key. We need to ask Windows whether a key is down, whatever window has the focus: Get Async Key State."
+  },
+  {
+   "id": "44",
+   "duration": 10.783,
+   "text": "It returns a SHORT: a sixteen-bit number. It takes one int: the virtual-key code. Which number is F seven? The parameter links to the list."
+  },
+  {
+   "id": "45",
+   "duration": 14.301,
+   "text": "Virtual-key codes. V K F seven is hex seventy-six. F eight, seventy-seven. End, twenty-three. Windows dot h defines these names, so we write the name, not the number."
+  },
+  {
+   "id": "46",
+   "duration": 11.644,
+   "text": "Back on the page: the return value. The most significant bit is set if the specified key is currently down. In a sixteen-bit number, the top bit is hex eight thousand."
+  },
+  {
+   "id": "47",
+   "duration": 11.395,
+   "text": "The least significant bit, pressed since the previous call, the page calls unreliable, and the Remarks say it should not be relied upon. So we remember the last state ourselves."
+  },
+  {
+   "id": "48",
+   "duration": 14.797,
+   "text": "Requirements. Header: win user dot h, include Windows dot h. Library: user thirty-two dot lib. That one is new: every call so far lived in kernel thirty-two. Remember it."
+  },
+  {
+   "id": "49",
+   "duration": 10.659,
+   "text": "The function, pressed. It returns a bool: true or false. That is C plus plus's own type, not the Windows BOOL. It takes the key's code."
+  },
+  {
+   "id": "50",
+   "duration": 11.552,
+   "text": "Static: this array is made once, and keeps its values from one call to the next. Two hundred fifty-six bools, one per key code, all false at the start."
+  },
+  {
+   "id": "51",
+   "duration": 16.67,
+   "text": "Down: Get Async Key State, and hex eight thousand. A single and between two numbers keeps only the bits set in both: here, just the top bit. Not zero means down. That and is not the and of address-of: between two values, it tests bits."
+  },
+  {
+   "id": "52",
+   "duration": 15.342,
+   "text": "Hit: down now, and not down last time. The double and means both must be true. The exclamation mark means not. Save the state, return hit. One press is one true, however long the key is held."
+  },
+  {
+   "id": "53",
+   "duration": 22.283,
+   "text": "Now the freeze, in the loop. When it is on, and the ammo is not the held value, Write Process Memory puts the held value back, and the loop prints both. Otherwise, else if, the old print. Below: F seven flips freeze, and holds the last ammo we read. And before the loop: the two new variables, and a line that lists the keys."
+  },
+  {
+   "id": "54",
+   "duration": 9.369,
+   "text": "Build. It compiles, and it links. But the page said user thirty-two dot lib, and we added nothing. So why did it link?"
+  },
+  {
+   "id": "55",
+   "duration": 10.907,
+   "text": "Project, Properties. Linker, Input, Additional Dependencies, and Edit. Inherited values: one macro, core library dependencies."
+  },
+  {
+   "id": "56",
+   "duration": 7.202,
+   "text": "The Macros list shows what it holds: kernel thirty-two dot lib, user thirty-two dot lib, and more."
+  },
+  {
+   "id": "57",
+   "duration": 10.862,
+   "text": "M S Build prints all of it. A new project links twelve libraries already, kernel thirty-two and user thirty-two among them. That is why our build linked."
+  },
+  {
+   "id": "58",
+   "duration": 10.666,
+   "text": "Outside Visual Studio, nobody adds them for you. This is the plain compiler, C L, in the developer command prompt, on the same file. Watch the linker."
+  },
+  {
+   "id": "59",
+   "duration": 17.108,
+   "text": "L N K twenty nineteen: unresolved external symbol, underscore underscore imp underscore Get Async Key State, referenced in function pressed. The compiler found its declaration in win user dot h. The linker never found the function itself."
+  },
+  {
+   "id": "60",
+   "duration": 12.649,
+   "text": "Fix one: name the library on the command line, after the file. User thirty-two dot lib. Now it links. In Visual Studio, that list is the Additional Dependencies box we just saw."
+  },
+  {
+   "id": "61",
+   "duration": 11.973,
+   "text": "Fix two lives in the source. One line at the top: pragma comment lib, user thirty-two. It tells the linker to add user thirty-two dot lib, from inside the file."
+  },
+  {
+   "id": "62",
+   "duration": 9.278,
+   "text": "And the plain command again, without the library: no error, because the pragma asked for it. The pragma travels with the file, so I keep it."
+  },
+  {
+   "id": "63",
+   "duration": 12.806,
+   "text": "On Target. First R, a reload: thirty. F seven: freeze on, holding thirty. I fire in Target. Each time the trainer sees twenty-nine, and writes thirty back."
+  },
+  {
+   "id": "64",
+   "duration": 11.473,
+   "text": "In the game. F seven, and I hold the trigger. The lines fill up: nineteen, wrote twenty. F seven again: off, and the magazine runs down."
+  },
+  {
+   "id": "65",
+   "duration": 13.839,
+   "text": "That is the weakness of a freeze. The game's code still takes the round. Our loop puts it back, up to a tenth of a second later. In between, the value is wrong. Better: stop the game from taking it."
+  },
+  {
+   "id": "66",
+   "duration": 17.569,
+   "text": "Episode three found that instruction: dec, at the address in E A X, at plus C seven three E F. Two bytes: F F zero eight. Episode seven made them two NOPs, nine zero nine zero, in Cheat Engine."
+  },
+  {
+   "id": "67",
+   "duration": 9.576,
+   "text": "Two NOPs as data: a const BYTE array. Square brackets, two: two bytes. In braces, their values."
+  },
+  {
+   "id": "68",
+   "duration": 25.21,
+   "text": "But never write over code you have not looked at. After the base, read the two bytes at the code's address, into now. No ampersand: an array's name already is the address of its first element. Code OK is true only if both match the original. Percent zero two X prints a byte as two hex digits. If they do not match, F eight stays off."
+  },
+  {
+   "id": "69",
+   "duration": 10.788,
+   "text": "Now, watch what happens if we write the code the way we wrote the ammo. F eight: Write Process Memory, the two NOPs, two bytes. Nothing else."
+  },
+  {
+   "id": "70",
+   "duration": 7.22,
+   "text": "On Target. F eight. Target's own screen: nine zero nine zero. It worked."
+  },
+  {
+   "id": "71",
+   "duration": 15.862,
+   "text": "But episode four showed the code as execute and read: not write. And Write Process Memory's page says it checks that the memory can be written, and fails if not. Here, it did not fail. The page does not say why, so we do not build on it."
+  },
+  {
+   "id": "72",
+   "duration": 9.604,
+   "text": "The documented way: first make the memory writable. That is Virtual Protect Ex: it changes the protection of memory in another process."
+  },
+  {
+   "id": "73",
+   "duration": 18.835,
+   "text": "The syntax: a BOOL, and five parameters. The handle: it must have process V M operation. We have that now. The address. And the size: every page that holds one of those bytes changes. Two bytes across a page boundary change two pages."
+  },
+  {
+   "id": "74",
+   "duration": 15.329,
+   "text": "F l new protect: one of the memory protection constants. And L p f l old protect, out: a pointer to a DWORD that receives the old protection. If it is NULL, the page says, the function fails."
+  },
+  {
+   "id": "75",
+   "duration": 16.283,
+   "text": "The constants. Page execute read, hex twenty: run or read, and a write is an access violation. Page execute read write, hex forty: all three. We ask for forty, and put the old one back afterwards."
+  },
+  {
+   "id": "76",
+   "duration": 19.819,
+   "text": "Return value: nonzero if it worked, zero if not, and then Get Last Error. In the Remarks, one line is for us: when the memory will run as code, call Flush Instruction Cache once the code is in place. Requirements: the same as Write Process Memory. Nothing to add."
+  },
+  {
+   "id": "77",
+   "duration": 20.378,
+   "text": "Flush Instruction Cache: the handle, the address, the size. Nonzero if it worked. Remarks: the CPU cannot detect the change, and may execute the old code it cached. Header: process threads A P I dot h, from Windows dot h. Library: kernel thirty-two dot lib."
+  },
+  {
+   "id": "78",
+   "duration": 13.765,
+   "text": "Write code: a function that returns a bool, whether it worked. It takes the handle, where, and the bytes. An array passed to a function arrives as a pointer to its first element: a const BYTE pointer."
+  },
+  {
+   "id": "79",
+   "duration": 16.795,
+   "text": "A DWORD, old, set to zero. Virtual Protect Ex, page execute read write, and and old: the address of our variable, so Windows can fill it in. That is an out parameter. If it fails, say why, and return false."
+  },
+  {
+   "id": "80",
+   "duration": 18.174,
+   "text": "Then the write. It returns a BOOL, and in a bool, nonzero becomes true. Then Virtual Protect Ex again, with old, to put the protection back. That call also hands back the one it replaced, and NULL would fail, so it gets a variable too: was. Then the flush."
+  },
+  {
+   "id": "81",
+   "duration": 8.193,
+   "text": "Last, read the two bytes back, and print them: proof of what is really in the other program now. Return whether the write worked."
+  },
+  {
+   "id": "82",
+   "duration": 17.548,
+   "text": "F eight now calls write code: the NOPs if the code is original, the original bytes if it is patched. Patched remembers which. After the NOPs, it is whether that worked. After the bytes go back, the exclamation mark turns it around: false, if that worked."
+  },
+  {
+   "id": "83",
+   "duration": 13.932,
+   "text": "On Target. F eight. Every step is printed: protection was twenty, now forty, back to twenty, and the code now reads nine zero nine zero. I fire: the ammo does not move."
+  },
+  {
+   "id": "84",
+   "duration": 13.505,
+   "text": "In the game. F eight: F F zero eight becomes nine zero nine zero. I hold the trigger: the gun fires, and the magazine stays at twenty. No loop is fighting the game."
+  },
+  {
+   "id": "85",
+   "duration": 19.195,
+   "text": "Freeze or patch? A freeze leaves the code alone, but the value is wrong for moments, and the loop must run as long as you play. The patch is written once. But code is shared: in episode seven, one bot fired four rounds through the same instruction, and its magazine stayed at twenty."
+  },
+  {
+   "id": "86",
+   "duration": 10.739,
+   "text": "Leaving. On End: if the code is patched, put the original bytes back, the same careful way. Then break: out of the loop, close the handle, done."
+  },
+  {
+   "id": "87",
+   "duration": 7.744,
+   "text": "In the game. End. F F zero eight is back, the trainer says bye, and the next burst takes rounds again."
+  },
+  {
+   "id": "88",
+   "duration": 12.541,
+   "text": "And if the game closes first? Our loop does not stop when a read fails: it just tries again, ten times a second. We need to ask whether the process has ended: Get Exit Code Process."
+  },
+  {
+   "id": "89",
+   "duration": 19.033,
+   "text": "The handle, and a pointer to a DWORD: out, the exit status. It returns nonzero if it worked. The handle must have process query information, or process query limited information. Remarks: while the process has not ended, the status is still active."
+  },
+  {
+   "id": "90",
+   "duration": 17.32,
+   "text": "The Important box: do not use still active, two fifty-nine, as an error code. A program that really ends with two fifty-nine would look as if it were still running. Requirements: process threads A P I dot h, kernel thirty-two dot lib."
+  },
+  {
+   "id": "91",
+   "duration": 15.933,
+   "text": "At the top of the loop: Get Exit Code Process, with and status: an out parameter again. If the call fails, say why, and stop. If the status is not still active, the process has ended: say so, and stop."
+  },
+  {
+   "id": "92",
+   "duration": 9.169,
+   "text": "Run it on Target, and quit Target with Q. The trainer notices, and stops. On this PC, that worked without the right the page names."
+  },
+  {
+   "id": "93",
+   "duration": 13.665,
+   "text": "But the page asks for it, and the rights page says the same: process query limited information, hex one thousand, required to retrieve certain information about a process. See Get Exit Code Process."
+  },
+  {
+   "id": "94",
+   "duration": 4.337,
+   "text": "So it joins rights, on its own line, with the call that needs it."
+  },
+  {
+   "id": "95",
+   "duration": 11.552,
+   "text": "I patch the code, then type quit in the game's own console. The trainer notices, and stops. Nothing to put back: the patch lived only in that process's memory."
+  },
+  {
+   "id": "96",
+   "duration": 20.792,
+   "text": "How to do this yourself, with any Windows function. Search its page. Read every parameter, in and out. Read the return value: what failure looks like. Check the access rights it names. Take the header and the library from Requirements. And when a call fails, ask Get Last Error."
+  },
+  {
+   "id": "97",
+   "duration": 13.299,
+   "text": "Your practice has three levels. One: an empty project, the docs open, and write this trainer again, without my file. Check it on Target: F seven, F eight, End."
+  },
+  {
+   "id": "98",
+   "duration": 16.122,
+   "text": "Two: when F seven switches, make a sound. A high tone for on, a low one for off, with the function Beep. We never read its page: find its header, library and D L L yourself. My answer is in the lab folder."
+  },
+  {
+   "id": "99",
+   "duration": 9.183,
+   "text": "Three, in the game: add F six, to freeze the reserve ammo at player plus one one C. Reload: the reserve must stay."
+  },
+  {
+   "id": "100",
+   "duration": 18.743,
+   "text": "Next time: the trainer knows plus C seven three E F only because episode three found it, and an update can move it. Episode eleven finds code by its bytes, from your own program. Freeze or patch: which would you use for the health, and why? Tell me in the comments."
   }
  ]
 }

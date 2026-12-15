@@ -1,0 +1,72 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background-color: #E4F2EC;
+      background-image:
+        linear-gradient(#9CCFC0 3px, transparent 3px), linear-gradient(90deg, #9CCFC0 3px, transparent 3px),
+        linear-gradient(#C4E3D9 1px, transparent 1px), linear-gradient(90deg, #C4E3D9 1px, transparent 1px);
+      background-size: 60px 60px, 60px 60px, 20px 20px, 20px 20px; }
+
+    .s47-stage { position: absolute; inset: 0; }
+    .s47-h { position: absolute; font-family: 'Archivo Black', sans-serif; font-size: 96px; line-height: 1.05; letter-spacing: -0.01em; color: #0B2A30; }
+    .s47-m { position: absolute; font-family: 'IBM Plex Mono', monospace; font-weight: 700; font-size: 54px; line-height: 1.15; color: #2E6B63; }
+    .s47-acc { color: #E8490F; }
+    .s47-dim { color: #6A9188; }
+    .s47-cell { position: absolute; background: #fff; border: 8px solid #0B2A30; box-shadow: 10px 10px 0 #0B2A30;
+      font-family: 'IBM Plex Mono', monospace; font-weight: 700; text-align: center; color: #0B2A30; }
+    .s47-cell.on { background: #FF5A1F; color: #fff; }
+    .s47-tile { position: absolute; background: #FF5A1F; color: #fff; border: 12px solid #0B2A30; box-shadow: 16px 16px 0 #0B2A30;
+      font-family: 'IBM Plex Mono', monospace; font-weight: 700; text-align: center; }
+    .s47-card { position: absolute; background: #fff; color: #0B2A30; border: 8px solid #0B2A30; box-shadow: 10px 10px 0 #0B2A30;
+      font-family: 'IBM Plex Mono', monospace; font-weight: 700; text-align: center; }
+    .s47-card.on { background: #FF5A1F; color: #fff; }
+    .s47-card.soft { background: #CFE9DF; }
+    .s47-bar { position: absolute; background: #0B2A30; }
+    .s47-shot { position: absolute; overflow: hidden; background: #fff; border: 8px solid #0B2A30; box-shadow: 12px 12px 0 #0B2A30; }
+    .s47-shot img, .s47-shot video { position: absolute; display: block; max-width: none; }
+    .s47-mark { position: absolute; border: 8px solid #FF5A1F; border-radius: 12px; box-shadow: 0 0 0 6px rgba(255, 90, 31, 0.28); }
+    .s47-tag { position: absolute; background: #FF5A1F; color: #fff; border: 6px solid #0B2A30; box-shadow: 8px 8px 0 #0B2A30;
+      font-family: 'IBM Plex Mono', monospace; font-weight: 700; padding: 6px 22px; white-space: nowrap; }
+    .s47-term { position: absolute; background: #0B2A30; border: 8px solid #0B2A30; box-shadow: 12px 12px 0 #2E6B63; padding: 26px 34px;
+      font-family: 'IBM Plex Mono', monospace; font-weight: 500; color: #E4F2EC; white-space: pre; }
+    .s47-term .hi { color: #FF9A6B; font-weight: 700; }
+    .s47-term .dimc { color: #7FB5A8; }
+    .s47-media { position: absolute; inset: 0; }
+
+    .s47-note { position: absolute; background: #fff; color: #0B2A30; border: 6px solid #0B2A30; box-shadow: 8px 8px 0 #0B2A30;
+      font-family: 'IBM Plex Mono', monospace; font-weight: 700; padding: 14px 22px; line-height: 1.3; }
+    .s47-note .k { color: #E8490F; }
+    .s47-note .d { color: #6A9188; font-weight: 500; }
+  </style>
+  <div id="root" data-composition-id="gaks_lsb" data-width="1920" data-height="1080">
+    <div id="s47-stage" class="clip s47-stage" data-start="0" data-duration="12.5">
+      <div id="s47-t" class="s47-h" style="left: 80px; top: 36px; font-size: 56px">GetAsyncKeyState (winuser.h)</div>
+      <div id="s47-d0" class="s47-shot" style="left: 80px; top: 140px; width: 1760px; height: 242px"><img src="assets/shots/docs/gaks.png" style="left: -694.4px; top: -2633.8px; width: 3100.4px; height: 9193.1px"></div>
+      <div id="s47-m01" class="s47-mark" style="left: 1535px; top: 226px; width: 149px; height: 70px"></div>
+      <div id="s47-m01-1" class="s47-mark" style="left: 106px; top: 294px; width: 330px; height: 70px"></div>
+      <div id="s47-d1" class="s47-shot" style="left: 80px; top: 416px; width: 1760px; height: 106px"><img src="assets/shots/docs/gaks.png" style="left: -694.4px; top: -4410.1px; width: 3100.4px; height: 9193.1px"></div>
+      <div id="s47-m10" class="s47-mark" style="left: 1049px; top: 434px; width: 469px; height: 70px"></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const blurIn = (sel, t, d = 0.2) =>
+      tl.fromTo(sel, { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: d, ease: "power2.out" }, t);
+    const blurOut = (sel, t, d = 0.2) => tl.to(sel, { opacity: 0, filter: "blur(8px)", duration: d, ease: "power2.in" }, t);
+    const land = (sel, t, from = 1.3, d = 0.35) =>
+      tl.fromTo(sel, { opacity: 0, scale: from }, { opacity: 1, scale: 1, duration: d, ease: "expo.out" }, t);
+    const each = (sel, t, gap = 0.12, from = 1.3) =>
+      tl.fromTo(sel, { opacity: 0, scale: from }, { opacity: 1, scale: 1, duration: 0.3, ease: "expo.out", stagger: gap }, t);
+    const wipe = (sel, t, d = 0.3) =>
+      tl.fromTo(sel, { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: d, ease: "power2.out" }, t);
+    const dim = (sel, t, to = 0.3) => tl.to(sel, { opacity: to, duration: 0.3, ease: "power2.inOut" }, t);
+    blurIn("#s47-stage", 0, 0.25);
+    wipe("#s47-t", 0.3, 0.4);
+    land("#s47-d0", 0.3, 1.02, 0.4);
+    land("#s47-m01, #s47-m01-1", 4.91, 1.05);
+    land("#s47-m10", 8.0, 1.05);
+    land("#s47-d1", 6.51, 1.02, 0.4);
+
+    blurOut("#s47-stage", 12.2, 0.25);
+    window.__timelines["gaks_lsb"] = tl;
+  </script>
+</template>

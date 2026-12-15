@@ -1,0 +1,55 @@
+{
+ "url": "https://learn.microsoft.com/en-us/windows/win32/inputdev/virtual-key-codes",
+ "title": "Virtual-Key Codes (Winuser.h) - Win32 apps | Microsoft Learn",
+ "dpr": 1.5,
+ "boxes": {
+  "VK_END": [
+   [
+    466,
+    2817,
+    59,
+    21
+   ]
+  ],
+  "VK_F7": [
+   [
+    466,
+    7287,
+    49,
+    21
+   ]
+  ],
+  "VK_F8": [
+   [
+    466,
+    7346,
+    49,
+    21
+   ]
+  ],
+  "0x23": [
+   [
+    827,
+    2811,
+    44,
+    29
+   ]
+  ],
+  "0x76": [
+   [
+    827,
+    7281,
+    44,
+    29
+   ]
+  ],
+  "0x77": [
+   [
+    827,
+    7340,
+    44,
+    29
+   ]
+  ]
+ }
+}

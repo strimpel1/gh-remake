@@ -1,0 +1,127 @@
+[
+ {
+  "png": "search_000.png",
+  "what": "windows app development docs",
+  "hold": 1.2
+ },
+ {
+  "png": "search_001.png",
+  "what": "the search button",
+  "hold": 0.6
+ },
+ {
+  "png": "search_002.png",
+  "what": "search box",
+  "hold": 0.5
+ },
+ {
+  "png": "search_003.png",
+  "what": "typed W",
+  "hold": 0.11
+ },
+ {
+  "png": "search_004.png",
+  "what": "typed r",
+  "hold": 0.11
+ },
+ {
+  "png": "search_005.png",
+  "what": "typed i",
+  "hold": 0.11
+ },
+ {
+  "png": "search_006.png",
+  "what": "typed t",
+  "hold": 0.11
+ },
+ {
+  "png": "search_007.png",
+  "what": "typed e",
+  "hold": 0.11
+ },
+ {
+  "png": "search_008.png",
+  "what": "typed P",
+  "hold": 0.11
+ },
+ {
+  "png": "search_009.png",
+  "what": "typed r",
+  "hold": 0.11
+ },
+ {
+  "png": "search_010.png",
+  "what": "typed o",
+  "hold": 0.11
+ },
+ {
+  "png": "search_011.png",
+  "what": "typed c",
+  "hold": 0.11
+ },
+ {
+  "png": "search_012.png",
+  "what": "typed e",
+  "hold": 0.11
+ },
+ {
+  "png": "search_013.png",
+  "what": "typed s",
+  "hold": 0.11
+ },
+ {
+  "png": "search_014.png",
+  "what": "typed s",
+  "hold": 0.11
+ },
+ {
+  "png": "search_015.png",
+  "what": "typed M",
+  "hold": 0.11
+ },
+ {
+  "png": "search_016.png",
+  "what": "typed e",
+  "hold": 0.11
+ },
+ {
+  "png": "search_017.png",
+  "what": "typed m",
+  "hold": 0.11
+ },
+ {
+  "png": "search_018.png",
+  "what": "typed o",
+  "hold": 0.11
+ },
+ {
+  "png": "search_019.png",
+  "what": "typed r",
+  "hold": 0.11
+ },
+ {
+  "png": "search_020.png",
+  "what": "typed y",
+  "hold": 0.11
+ },
+ {
+  "png": "search_021.png",
+  "what": "suggestions",
+  "hold": 0.8
+ },
+ {
+  "png": "search_022.png",
+  "what": "results",
+  "hold": 2.0
+ },
+ {
+  "png": "search_023.png",
+  "what": "hover first result",
+  "hold": 0.6
+ },
+ {
+  "png": "search_024.png",
+  "what": "the page",
+  "hold": 2.0
+ }
+]

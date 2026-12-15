@@ -1,190 +1,126 @@
 {
- "key": "7dfc5d88636eb2166817246a302bbbad0279da9d",
- "text": "Write Process Memory is Read Process Memory the other way round: the handle, their address, our variable, a size. Every pass of the loop walks the chain and reads the ammo. If the freeze is on and the ammo changed, it writes the held number back.",
+ "key": "8b190e2f1f735bea00e1de3092f8f56b779befa2",
+ "text": "First, what the trainer must know about one target. A struct groups named values into one new type. Exe: the process's file name, a wide string, as in episode nine.",
  "words": [
   [
-   "Write",
-   0.052
+   "First",
+   0.182
   ],
   [
-   "Process",
-   0.299
-  ],
-  [
-   "Memory",
-   0.768
-  ],
-  [
-   "is",
-   1.223
-  ],
-  [
-   "Read",
-   1.406
-  ],
-  [
-   "Process",
-   1.718
-  ],
-  [
-   "Memory",
-   2.33
+   "what",
+   0.846
   ],
   [
    "the",
-   2.799
+   0.977
   ],
   [
-   "other",
-   2.916
+   "trainer",
+   1.068
   ],
   [
-   "way",
-   3.111
+   "must",
+   1.549
   ],
   [
-   "round",
-   3.281
+   "know",
+   1.862
+  ],
+  [
+   "about",
+   2.161
+  ],
+  [
+   "one",
+   2.474
+  ],
+  [
+   "target",
+   2.76
+  ],
+  [
+   "A",
+   3.724
+  ],
+  [
+   "struct",
+   3.789
+  ],
+  [
+   "groups",
+   4.206
+  ],
+  [
+   "named",
+   4.583
+  ],
+  [
+   "values",
+   4.87
+  ],
+  [
+   "into",
+   5.521
+  ],
+  [
+   "one",
+   5.898
+  ],
+  [
+   "new",
+   6.211
+  ],
+  [
+   "type",
+   6.38
+  ],
+  [
+   "Exe",
+   7.214
   ],
   [
    "the",
-   4.335
+   8.359
   ],
   [
-   "handle",
-   4.427
+   "process's",
+   8.464
   ],
   [
-   "their",
-   5.169
+   "file",
+   9.062
   ],
   [
-   "address",
-   5.416
-  ],
-  [
-   "our",
-   6.184
-  ],
-  [
-   "variable",
-   6.341
-  ],
-  [
-   "a",
-   7.2
-  ],
-  [
-   "size",
-   7.239
-  ],
-  [
-   "Every",
-   8.242
-  ],
-  [
-   "pass",
-   8.529
-  ],
-  [
-   "of",
-   8.919
-  ],
-  [
-   "the",
-   8.997
-  ],
-  [
-   "loop",
-   9.076
-  ],
-  [
-   "walks",
+   "name",
    9.362
   ],
   [
-   "the",
-   9.661
+   "a",
+   10.065
   ],
   [
-   "chain",
-   9.766
+   "wide",
+   10.117
   ],
   [
-   "and",
-   10.651
+   "string",
+   10.456
   ],
   [
-   "reads",
-   10.833
+   "as",
+   11.12
   ],
   [
-   "the",
-   11.107
+   "in",
+   11.354
   ],
   [
-   "ammo",
-   11.211
+   "episode",
+   11.523
   ],
   [
-   "If",
-   12.122
-  ],
-  [
-   "the",
-   12.253
-  ],
-  [
-   "freeze",
-   12.357
-  ],
-  [
-   "is",
-   12.799
-  ],
-  [
-   "on",
-   12.93
-  ],
-  [
-   "and",
-   13.281
-  ],
-  [
-   "the",
-   13.411
-  ],
-  [
-   "ammo",
-   13.516
-  ],
-  [
-   "changed",
-   13.854
-  ],
-  [
-   "it",
-   14.922
-  ],
-  [
-   "writes",
-   15.065
-  ],
-  [
-   "the",
-   15.339
-  ],
-  [
-   "held",
-   15.417
-  ],
-  [
-   "number",
-   15.703
-  ],
-  [
-   "back",
-   15.951
+   "nine",
+   11.966
   ]
  ]
 }

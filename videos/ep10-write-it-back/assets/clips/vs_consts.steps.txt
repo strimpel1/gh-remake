@@ -1,0 +1,7 @@
+   0.00 after BYTE original[2]; >> }; || @consts   (done 32.25)
+   0.43   > 
+   0.43   > // [target.exe+23B90]+14. fire()'s dec eax, FF C8, at target.exe+100D
+   6.82   > const Target TARGET = { L"target.exe", 0x23B90, { 0x14 }, 1, 8, 0x100D
+  15.38   > // [[[ac_client.exe+17E0A8]+364]+14]. dec [eax], FF 08, at ac_client.e
+  22.65   > const Target GAME = { L"ac_client.exe", 0x17E0A8, { 0x364, 0x14, 0 }, 
+  32.25 key ctrl+s   (done 32.31)

@@ -23,3 +23,5 @@ lab/locks/
 videos/*/_snaps*/
 videos/*/_sheets/
 videos/*/_snapdir.txt
+# episode cut cache (build.py cut_ranges / Clip.media; rebuilt from the source clips)
+videos/*/assets/clips/cut/

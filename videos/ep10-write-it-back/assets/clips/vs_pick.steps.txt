@@ -1,0 +1,4 @@
+   0.00 after usage: trainer.exe >> } || @pick   (done 7.49)
+   0.43   >     Target t = TARGET;
+   2.56   >     if (_wcsicmp(argv[1], GAME.exe) == 0) t = GAME;
+   7.49 key ctrl+s   (done 7.56)

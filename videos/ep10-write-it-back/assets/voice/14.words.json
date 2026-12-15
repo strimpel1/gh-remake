@@ -1,198 +1,122 @@
 {
- "key": "6b35e35280305570a3df03b8cc7207f7b70dadc3",
- "text": "The game has the focus, so our console never sees the keys. Get Async Key State asks Windows if a key is down right now, whatever has the focus. Pressed keeps the last answer: one press, one toggle. F seven and F eight are keys AssaultCube leaves free.",
+ "key": "296fb83d8da8fca67a56416b324853364c00d018",
+ "text": "Pointer: where the chain starts, counted from the module's base. Offsets: an array of three numbers, one per pair of brackets. Count: how many of them this target uses.",
  "words": [
   [
-   "The",
-   0.078
+   "Pointer",
+   0.091
   ],
   [
-   "game",
-   0.182
-  ],
-  [
-   "has",
-   0.495
+   "where",
+   1.055
   ],
   [
    "the",
-   0.742
+   1.185
   ],
   [
-   "focus",
-   0.833
+   "chain",
+   1.289
   ],
   [
-   "so",
-   1.758
+   "starts",
+   1.68
   ],
   [
-   "our",
-   2.044
+   "counted",
+   2.461
   ],
   [
-   "console",
-   2.24
-  ],
-  [
-   "never",
-   2.76
-  ],
-  [
-   "sees",
-   3.047
+   "from",
+   2.891
   ],
   [
    "the",
-   3.385
+   3.073
   ],
   [
-   "keys",
-   3.477
+   "module's",
+   3.151
   ],
   [
-   "Get",
-   4.531
+   "base",
+   3.724
   ],
   [
-   "Async",
-   4.909
+   "Offsets",
+   4.688
   ],
   [
-   "Key",
-   5.43
+   "an",
+   5.833
   ],
   [
-   "State",
-   5.69
+   "array",
+   5.898
   ],
   [
-   "asks",
-   6.029
+   "of",
+   6.341
   ],
   [
-   "Windows",
-   6.367
+   "three",
+   6.628
   ],
   [
-   "if",
-   6.875
+   "numbers",
+   6.979
   ],
   [
-   "a",
-   6.966
-  ],
-  [
-   "key",
-   7.044
-  ],
-  [
-   "is",
-   7.448
-  ],
-  [
-   "down",
-   7.591
-  ],
-  [
-   "right",
+   "one",
    7.891
   ],
   [
-   "now",
-   8.086
+   "per",
+   8.216
   ],
   [
-   "whatever",
-   8.88
+   "pair",
+   8.372
   ],
   [
-   "has",
-   9.193
+   "of",
+   8.594
   ],
   [
-   "the",
-   9.362
+   "brackets",
+   8.698
   ],
   [
-   "focus",
-   9.44
+   "Count",
+   9.701
   ],
   [
-   "Pressed",
-   10.508
+   "how",
+   10.677
   ],
   [
-   "keeps",
-   10.911
+   "many",
+   10.833
   ],
   [
-   "the",
-   11.198
+   "of",
+   11.133
   ],
   [
-   "last",
-   11.302
+   "them",
+   11.224
   ],
   [
-   "answer",
-   11.706
+   "this",
+   11.602
   ],
   [
-   "one",
-   12.695
+   "target",
+   11.784
   ],
   [
-   "press",
-   12.917
-  ],
-  [
-   "one",
-   13.62
-  ],
-  [
-   "toggle",
-   13.88
-  ],
-  [
-   "F",
-   14.831
-  ],
-  [
-   "seven",
-   15.026
-  ],
-  [
-   "and",
-   15.521
-  ],
-  [
-   "F",
-   15.716
-  ],
-  [
-   "eight",
-   16.003
-  ],
-  [
-   "are",
-   16.393
-  ],
-  [
-   "keys",
-   16.602
-  ],
-  [
-   "AssaultCube",
-   16.979
-  ],
-  [
-   "leaves",
-   17.734
-  ],
-  [
-   "free",
-   18.021
+   "uses",
+   12.135
   ]
  ]
 }

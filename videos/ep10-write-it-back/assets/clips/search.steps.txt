@@ -1,0 +1,25 @@
+   0.00 windows app development docs
+   1.20 the search button
+   1.80 search box
+   2.30 typed W
+   2.41 typed r
+   2.52 typed i
+   2.63 typed t
+   2.74 typed e
+   2.85 typed P
+   2.96 typed r
+   3.07 typed o
+   3.18 typed c
+   3.29 typed e
+   3.40 typed s
+   3.51 typed s
+   3.62 typed M
+   3.73 typed e
+   3.84 typed m
+   3.95 typed o
+   4.06 typed r
+   4.17 typed y
+   4.28 suggestions
+   5.08 results
+   7.08 hover first result
+   7.68 the page

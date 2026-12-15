@@ -1,230 +1,102 @@
 {
- "key": "80da29b3a3df861a2643b98b887de3531c4c8bb5",
- "text": "Your practice: the files are in the description. Build with build dot bat, start Target, then trainer target dot E X E. Try F seven and F eight: Target's screen shows every step. Then add F six, to freeze the health at player plus one zero. Press H in Target: it must stay at one hundred.",
+ "key": "9f5a52f98142129f7c4bae962ce76dab77cdaff9",
+ "text": "The syntax. It returns a BOOL. Five parameters, each marked in or out. In: we give it. Out: it fills something in for us.",
  "words": [
   [
-   "Your",
-   0.052
+   "The",
+   0.104
   ],
   [
-   "practice",
+   "syntax",
    0.195
   ],
   [
-   "the",
-   1.171
+   "It",
+   1.432
   ],
   [
-   "files",
-   1.302
+   "returns",
+   1.523
   ],
   [
-   "are",
-   1.835
+   "a",
+   1.966
   ],
   [
-   "in",
-   2.005
+   "BOOL",
+   2.057
   ],
   [
-   "the",
-   2.07
+   "Five",
+   3.021
   ],
   [
-   "description",
-   2.148
+   "parameters",
+   3.281
   ],
   [
-   "Build",
-   3.242
+   "each",
+   4.401
   ],
   [
-   "with",
-   3.516
-  ],
-  [
-   "build",
-   3.711
-  ],
-  [
-   "dot",
-   4.023
-  ],
-  [
-   "bat",
-   4.115
-  ],
-  [
-   "start",
-   4.909
-  ],
-  [
-   "Target",
-   5.169
-  ],
-  [
-   "then",
-   5.872
-  ],
-  [
-   "trainer",
-   6.094
-  ],
-  [
-   "target",
-   6.497
-  ],
-  [
-   "dot",
-   6.875
-  ],
-  [
-   "E",
-   7.266
-  ],
-  [
-   "X",
-   7.344
-  ],
-  [
-   "E",
-   7.786
-  ],
-  [
-   "Try",
-   8.268
-  ],
-  [
-   "F",
-   8.555
-  ],
-  [
-   "seven",
-   8.737
-  ],
-  [
-   "and",
-   9.245
-  ],
-  [
-   "F",
-   9.414
-  ],
-  [
-   "eight",
-   9.674
-  ],
-  [
-   "Target's",
-   10.56
-  ],
-  [
-   "screen",
-   10.964
-  ],
-  [
-   "shows",
-   11.315
-  ],
-  [
-   "every",
-   11.914
-  ],
-  [
-   "step",
-   12.201
-  ],
-  [
-   "Then",
-   13.034
-  ],
-  [
-   "add",
-   13.346
-  ],
-  [
-   "F",
-   13.516
-  ],
-  [
-   "six",
-   13.685
-  ],
-  [
-   "to",
-   14.596
-  ],
-  [
-   "freeze",
-   14.688
-  ],
-  [
-   "the",
-   15.104
-  ],
-  [
-   "health",
-   15.182
-  ],
-  [
-   "at",
-   15.547
-  ],
-  [
-   "player",
-   15.729
-  ],
-  [
-   "plus",
-   16.094
-  ],
-  [
-   "one",
-   16.419
-  ],
-  [
-   "zero",
-   16.719
-  ],
-  [
-   "Press",
-   17.643
-  ],
-  [
-   "H",
-   18.047
+   "marked",
+   4.661
   ],
   [
    "in",
-   18.294
+   5.078
   ],
   [
-   "Target",
-   18.385
+   "or",
+   5.443
+  ],
+  [
+   "out",
+   5.664
+  ],
+  [
+   "In",
+   6.38
+  ],
+  [
+   "we",
+   6.771
+  ],
+  [
+   "give",
+   6.901
   ],
   [
    "it",
-   19.453
+   7.122
   ],
   [
-   "must",
-   19.57
+   "Out",
+   7.708
   ],
   [
-   "stay",
-   19.883
+   "it",
+   8.659
   ],
   [
-   "at",
-   20.247
+   "fills",
+   8.776
   ],
   [
-   "one",
-   20.43
+   "something",
+   9.167
   ],
   [
-   "hundred",
-   20.547
+   "in",
+   9.492
+  ],
+  [
+   "for",
+   9.622
+  ],
+  [
+   "us",
+   9.792
   ]
  ]
 }

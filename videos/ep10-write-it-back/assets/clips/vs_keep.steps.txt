@@ -1,0 +1,6 @@
+   0.00 model D:/AI/gh-remake/videos/ep10-write-it-back/vs_s0.cpp   (done 0.00)
+   0.00 repl usage: reader.exe name.exe || "usage: reader.exe name.exe" || "us   (done 5.07)
+   0.94   > usage: trainer.exe target.exe, or ac_client.exe
+   5.07 del uint32_t player = 0; || printf("magazine at %X\n", mag_at); +1   (done 6.80)
+   6.80 del int last_health = -1, last_ammo = -1; || int last_health = -1 >> S   (done 8.63)
+   8.63 key ctrl+s   (done 8.70)

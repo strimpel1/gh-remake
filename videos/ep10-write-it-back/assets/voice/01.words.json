@@ -1,6 +1,6 @@
 {
- "key": "93aa0c9def78b70b148499881bb5b427fc6cd81b",
- "text": "This is AssaultCube, offline, and I am holding the trigger. The magazine stays at twenty. The window on the right is my own C plus plus program. It turned the two bytes of code that take a round into two NOPs.",
+ "key": "d6901474e33220a1e57b016d1f659108a22211cc",
+ "text": "This is AssaultCube, offline, and I am holding the trigger. The magazine stays at twenty. The console on the right is a program we write today in Visual Studio. It changed two bytes of the game's code. When I press End, it puts them back.",
  "words": [
   [
    "This",
@@ -8,163 +8,179 @@
   ],
   [
    "is",
-   0.286
+   0.339
   ],
   [
    "AssaultCube",
-   0.391
+   0.43
   ],
   [
    "offline",
-   1.315
+   1.393
   ],
   [
    "and",
-   2.188
+   2.227
   ],
   [
    "I",
-   2.396
+   2.474
   ],
   [
    "am",
-   2.578
+   2.669
   ],
   [
    "holding",
-   2.721
+   2.812
   ],
   [
    "the",
-   3.034
+   3.151
   ],
   [
    "trigger",
-   3.112
+   3.229
   ],
   [
    "The",
-   4.01
+   4.115
   ],
   [
    "magazine",
-   4.089
+   4.193
   ],
   [
    "stays",
-   4.74
+   4.87
   ],
   [
    "at",
-   5.104
+   5.234
   ],
   [
    "twenty",
-   5.208
+   5.352
   ],
   [
    "The",
-   6.107
+   6.185
   ],
   [
-   "window",
-   6.198
+   "console",
+   6.263
   ],
   [
    "on",
-   6.536
+   6.849
   ],
   [
    "the",
-   6.628
+   6.979
   ],
   [
    "right",
-   6.693
+   7.031
   ],
   [
    "is",
-   7.109
-  ],
-  [
-   "my",
-   7.266
-  ],
-  [
-   "own",
-   7.552
-  ],
-  [
-   "C",
-   7.852
-  ],
-  [
-   "plus",
-   8.164
-  ],
-  [
-   "plus",
-   8.477
-  ],
-  [
-   "program",
-   8.724
-  ],
-  [
-   "It",
-   9.635
-  ],
-  [
-   "turned",
-   9.74
-  ],
-  [
-   "the",
-   9.974
-  ],
-  [
-   "two",
-   10.065
-  ],
-  [
-   "bytes",
-   10.378
-  ],
-  [
-   "of",
-   10.651
-  ],
-  [
-   "code",
-   10.755
-  ],
-  [
-   "that",
-   11.198
-  ],
-  [
-   "take",
-   11.328
+   7.5
   ],
   [
    "a",
-   11.536
+   7.604
   ],
   [
-   "round",
-   11.589
+   "program",
+   7.695
   ],
   [
-   "into",
-   12.096
+   "we",
+   8.164
+  ],
+  [
+   "write",
+   8.281
+  ],
+  [
+   "today",
+   8.49
+  ],
+  [
+   "in",
+   8.945
+  ],
+  [
+   "Visual",
+   9.154
+  ],
+  [
+   "Studio",
+   9.479
+  ],
+  [
+   "It",
+   10.495
+  ],
+  [
+   "changed",
+   10.625
   ],
   [
    "two",
-   12.448
+   11.211
   ],
   [
-   "NOPs",
-   12.826
+   "bytes",
+   11.523
+  ],
+  [
+   "of",
+   11.94
+  ],
+  [
+   "the",
+   12.031
+  ],
+  [
+   "game's",
+   12.122
+  ],
+  [
+   "code",
+   12.5
+  ],
+  [
+   "When",
+   13.32
+  ],
+  [
+   "I",
+   13.477
+  ],
+  [
+   "press",
+   13.581
+  ],
+  [
+   "End",
+   14.115
+  ],
+  [
+   "it",
+   15.052
+  ],
+  [
+   "puts",
+   15.169
+  ],
+  [
+   "them",
+   15.43
+  ],
+  [
+   "back",
+   15.599
   ]
  ]
 }

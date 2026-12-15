@@ -1,162 +1,178 @@
 {
- "key": "d72819e80220aeb896b477ddeba222d319d6c012",
- "text": "This build leaves Virtual Protect Ex out. F eight: on this PC, Write Process Memory alone changed the code, nine zero nine zero, read back. Microsoft's documentation does not promise that, so the trainer does it the documented way.",
+ "key": "ae8797d81f2d231e8b318e3bd9172b826f7b09fb",
+ "text": "The next address: the pointer we just read, plus offsets bracket I: number I of the array, counting from zero. After the loop, return the address. If a read fails, walk returns zero instead: no address. Whoever calls it must check for that.",
  "words": [
   [
-   "This",
-   0.065
+   "The",
+   0.091
   ],
   [
-   "build",
-   0.417
+   "next",
+   0.156
   ],
   [
-   "leaves",
-   0.755
-  ],
-  [
-   "Virtual",
-   1.185
-  ],
-  [
-   "Protect",
-   1.667
-  ],
-  [
-   "Ex",
-   2.07
-  ],
-  [
-   "out",
-   2.266
-  ],
-  [
-   "F",
-   3.021
-  ],
-  [
-   "eight",
-   3.438
-  ],
-  [
-   "on",
-   4.219
-  ],
-  [
-   "this",
-   4.336
-  ],
-  [
-   "PC",
-   4.492
-  ],
-  [
-   "Write",
-   5.508
-  ],
-  [
-   "Process",
-   5.703
-  ],
-  [
-   "Memory",
-   6.224
-  ],
-  [
-   "alone",
-   6.628
-  ],
-  [
-   "changed",
-   7.07
+   "address",
+   0.508
   ],
   [
    "the",
-   7.461
+   1.628
   ],
   [
-   "code",
-   7.552
+   "pointer",
+   1.732
   ],
   [
-   "nine",
-   8.398
+   "we",
+   2.109
   ],
   [
-   "zero",
-   8.737
-  ],
-  [
-   "nine",
-   9.232
-  ],
-  [
-   "zero",
-   9.583
+   "just",
+   2.227
   ],
   [
    "read",
-   10.273
+   2.487
   ],
   [
-   "back",
-   10.482
+   "plus",
+   3.112
   ],
   [
-   "Microsoft's",
-   11.276
+   "offsets",
+   3.477
   ],
   [
-   "documentation",
-   11.836
+   "bracket",
+   3.971
   ],
   [
-   "does",
-   12.643
+   "I",
+   4.349
   ],
   [
-   "not",
-   12.786
+   "number",
+   5.195
   ],
   [
-   "promise",
-   13.034
+   "I",
+   5.482
   ],
   [
-   "that",
-   13.555
-  ],
-  [
-   "so",
-   14.141
+   "of",
+   5.742
   ],
   [
    "the",
-   14.349
+   5.82
   ],
   [
-   "trainer",
-   14.453
+   "array",
+   5.911
   ],
   [
-   "does",
-   14.987
+   "counting",
+   6.38
+  ],
+  [
+   "from",
+   6.745
+  ],
+  [
+   "zero",
+   6.914
+  ],
+  [
+   "After",
+   7.839
+  ],
+  [
+   "the",
+   8.138
+  ],
+  [
+   "loop",
+   8.216
+  ],
+  [
+   "return",
+   9.036
+  ],
+  [
+   "the",
+   9.401
+  ],
+  [
+   "address",
+   9.479
+  ],
+  [
+   "If",
+   10.573
+  ],
+  [
+   "a",
+   10.703
+  ],
+  [
+   "read",
+   10.794
+  ],
+  [
+   "fails",
+   11.133
+  ],
+  [
+   "walk",
+   12.07
+  ],
+  [
+   "returns",
+   12.409
+  ],
+  [
+   "zero",
+   12.839
+  ],
+  [
+   "instead",
+   13.281
+  ],
+  [
+   "no",
+   14.427
+  ],
+  [
+   "address",
+   14.727
+  ],
+  [
+   "Whoever",
+   15.794
+  ],
+  [
+   "calls",
+   16.172
   ],
   [
    "it",
-   15.247
+   16.641
   ],
   [
-   "the",
-   15.352
+   "must",
+   16.836
   ],
   [
-   "documented",
-   15.456
+   "check",
+   17.135
   ],
   [
-   "way",
-   16.016
+   "for",
+   17.37
+  ],
+  [
+   "that",
+   17.461
   ]
  ]
 }

@@ -47,6 +47,10 @@ def guard(allowed, what):
                         f"{sorted(allowed)}. Nothing was sent.")
 
 
+FALLBACK = [None]      # set by ep10_session: our VS to the front through its automation model
+_IN_FB = [False]
+
+
 def front(h, allowed_now=None):
     """Our window to the front. allowed_now: if given, the current foreground must already be one of ours
     (inside a take we switch only between our own windows; we never take focus back from someone else)."""
@@ -54,18 +58,31 @@ def front(h, allowed_now=None):
         guard(allowed_now, f"switching to window {h}")
     if win32gui.IsIconic(h):
         win32gui.ShowWindow(h, 9)
-    fh = u.GetForegroundWindow()
-    me = k32.GetCurrentThreadId()
-    other = u.GetWindowThreadProcessId(fh, None) if fh else 0
-    if other and other != me:
-        u.AttachThreadInput(me, other, True)
-    try:
-        u.BringWindowToTop(h)
-        u.SetForegroundWindow(h)
-    finally:
+    for _attempt in range(2):          # Windows sometimes refuses the first switch; nothing is sent either way
+        fh = u.GetForegroundWindow()
+        if fh == h:
+            break
+        me = k32.GetCurrentThreadId()
+        other = u.GetWindowThreadProcessId(fh, None) if fh else 0
         if other and other != me:
-            u.AttachThreadInput(me, other, False)
-    time.sleep(0.5)
+            u.AttachThreadInput(me, other, True)
+        try:
+            u.BringWindowToTop(h)
+            u.SetForegroundWindow(h)
+        finally:
+            if other and other != me:
+                u.AttachThreadInput(me, other, False)
+        time.sleep(0.5)
+    if u.GetForegroundWindow() != h and FALLBACK[0] and not _IN_FB[0]:
+        # from our consoles Windows refuses the switch (AttachThreadInput to conhost fails with error 87):
+        # go through our Visual Studio (it checks that the foreground is one of our windows), then on from there
+        _IN_FB[0] = True
+        try:
+            FALLBACK[0]()
+            if h != u.GetForegroundWindow():
+                return front(h)
+        finally:
+            _IN_FB[0] = False
     if u.GetForegroundWindow() != h:
         raise FocusLost(f"STOPPED: could not bring window {h} to the front")
 
@@ -140,3 +157,6 @@ def conin(pid, text, cps=12.0, enter=True):
         k32.CloseHandle(wintypes.HANDLE(h))
     finally:
         k32.FreeConsole()
+        # back to our parent's console: without one, every console program we start next (ffmpeg, tasklist) gets
+        # a new console, and Windows Terminal opens a window for it that takes the foreground
+        k32.AttachConsole(ctypes.c_uint32(-1).value)

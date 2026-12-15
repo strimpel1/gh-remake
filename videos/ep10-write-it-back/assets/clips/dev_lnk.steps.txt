@@ -1,0 +1,4 @@
+   0.00 front:dev   (done 0.53)
+   0.53 w:1   (done 1.54)
+   1.54 type:dev:cl~/nologo~trainer.cpp   (done 3.91)
+   3.91 w:8   (done 11.91)

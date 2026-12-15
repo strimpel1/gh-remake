@@ -1,0 +1,8 @@
+   0.00 cmd props_open()   (done 0.41)
+   0.41 wait 1.2   (done 1.63)
+   1.63 cmd props_select("Configuration Properties", "Debugging")   (done 3.64)
+   3.64 wait 1.5   (done 5.15)
+   5.15 cmd props_select("Command Arguments")   (done 6.14)
+   6.14 wait 3   (done 9.16)
+   9.16 cmd props_button("OK")   (done 9.96)
+   9.96 wait 1   (done 10.97)

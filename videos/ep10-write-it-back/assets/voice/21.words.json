@@ -1,174 +1,154 @@
 {
- "key": "6c3b38f8ad4ab0f2fb04bbb8a7eb7427c349bd1f",
- "text": "On Target first. F eight. Now I fire, twice: the ammo stays at twenty-eight, and Target's own screen reads nine zero nine zero. The trainer printed every step: protection twenty to forty, two bytes, protection back, flush, and the bytes read back.",
+ "key": "19b837c8bba4e20d793ef20cde0d5468245a3d2f",
+ "text": "P is eight bytes, all zero. For the game, read copies only four: the pointer size. They land in the low half, because the low byte comes first: little endian, episode one. The high half stays zero.",
  "words": [
   [
-   "On",
-   0.078
+   "P",
+   0.104
   ],
   [
-   "Target",
-   0.273
-  ],
-  [
-   "first",
-   0.729
-  ],
-  [
-   "F",
-   1.654
+   "is",
+   0.352
   ],
   [
    "eight",
-   2.057
+   0.638
   ],
   [
-   "Now",
-   2.799
+   "bytes",
+   0.846
   ],
   [
-   "I",
-   2.969
+   "all",
+   1.602
   ],
   [
-   "fire",
+   "zero",
+   1.888
+  ],
+  [
+   "For",
+   2.904
+  ],
+  [
+   "the",
+   2.982
+  ],
+  [
+   "game",
    3.073
   ],
   [
-   "twice",
-   3.88
+   "read",
+   3.945
+  ],
+  [
+   "copies",
+   4.18
+  ],
+  [
+   "only",
+   4.87
+  ],
+  [
+   "four",
+   5.182
   ],
   [
    "the",
-   4.909
+   6.094
   ],
   [
-   "ammo",
-   5.091
+   "pointer",
+   6.185
   ],
   [
-   "stays",
-   5.391
+   "size",
+   6.562
   ],
   [
-   "at",
-   5.716
+   "They",
+   7.539
   ],
   [
-   "twenty-eight",
-   5.807
+   "land",
+   7.708
   ],
   [
-   "and",
-   6.589
+   "in",
+   8.099
   ],
   [
-   "Target's",
-   6.81
+   "the",
+   8.177
   ],
   [
-   "own",
-   7.279
+   "low",
+   8.255
   ],
   [
-   "screen",
-   7.552
+   "half",
+   8.49
   ],
   [
-   "reads",
-   7.995
-  ],
-  [
-   "nine",
-   8.359
-  ],
-  [
-   "zero",
-   8.789
-  ],
-  [
-   "nine",
+   "because",
    9.219
   ],
   [
-   "zero",
+   "the",
    9.57
   ],
   [
+   "low",
+   9.714
+  ],
+  [
+   "byte",
+   10.078
+  ],
+  [
+   "comes",
+   10.391
+  ],
+  [
+   "first",
+   10.716
+  ],
+  [
+   "little",
+   11.654
+  ],
+  [
+   "endian",
+   11.979
+  ],
+  [
+   "episode",
+   12.604
+  ],
+  [
+   "one",
+   13.034
+  ],
+  [
    "The",
-   10.469
+   13.724
   ],
   [
-   "trainer",
-   10.547
+   "high",
+   13.789
   ],
   [
-   "printed",
-   11.016
+   "half",
+   14.128
   ],
   [
-   "every",
-   11.523
+   "stays",
+   14.492
   ],
   [
-   "step",
-   11.836
-  ],
-  [
-   "protection",
-   12.721
-  ],
-  [
-   "twenty",
-   13.294
-  ],
-  [
-   "to",
-   13.594
-  ],
-  [
-   "forty",
-   13.698
-  ],
-  [
-   "two",
-   14.648
-  ],
-  [
-   "bytes",
-   14.896
-  ],
-  [
-   "protection",
-   15.586
-  ],
-  [
-   "back",
-   16.094
-  ],
-  [
-   "flush",
-   16.745
-  ],
-  [
-   "and",
-   17.552
-  ],
-  [
-   "the",
-   17.773
-  ],
-  [
-   "bytes",
-   17.865
-  ],
-  [
-   "read",
-   18.255
-  ],
-  [
-   "back",
-   18.516
+   "zero",
+   14.883
   ]
  ]
 }

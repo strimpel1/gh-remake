@@ -1,150 +1,126 @@
 {
- "key": "d4cf62c0859fab571a484f11d9617d11472a273e",
- "text": "But the code's page is marked Execute Read: episode four saw it in the section table. Virtual Protect Ex asks for forty, page execute read write, and hands back the old protection: twenty, page execute read.",
+ "key": "989800006591489ffa4ea0fc397a9fab4f468744",
+ "text": "Walk turns a chain into an address. It returns a U int pointer T: a number the size of an address. It takes the handle, the base, and a target.",
  "words": [
   [
-   "But",
-   0.078
+   "Walk",
+   0.091
+  ],
+  [
+   "turns",
+   0.391
+  ],
+  [
+   "a",
+   0.885
+  ],
+  [
+   "chain",
+   1.003
+  ],
+  [
+   "into",
+   1.484
+  ],
+  [
+   "an",
+   1.771
+  ],
+  [
+   "address",
+   1.875
+  ],
+  [
+   "It",
+   2.93
+  ],
+  [
+   "returns",
+   3.06
+  ],
+  [
+   "a",
+   3.659
+  ],
+  [
+   "U",
+   3.841
+  ],
+  [
+   "int",
+   4.076
+  ],
+  [
+   "pointer",
+   4.258
+  ],
+  [
+   "T",
+   4.635
+  ],
+  [
+   "a",
+   5.417
+  ],
+  [
+   "number",
+   5.456
   ],
   [
    "the",
-   0.195
+   5.768
   ],
   [
-   "code's",
-   0.273
+   "size",
+   5.872
   ],
   [
-   "page",
-   0.677
+   "of",
+   6.367
   ],
   [
-   "is",
-   1.211
+   "an",
+   6.458
   ],
   [
-   "marked",
-   1.406
+   "address",
+   6.615
   ],
   [
-   "Execute",
-   1.797
+   "It",
+   7.682
   ],
   [
-   "Read",
-   2.266
-  ],
-  [
-   "episode",
-   3.216
-  ],
-  [
-   "four",
-   3.672
-  ],
-  [
-   "saw",
-   3.945
-  ],
-  [
-   "it",
-   4.219
-  ],
-  [
-   "in",
-   4.31
+   "takes",
+   7.799
   ],
   [
    "the",
-   4.375
+   8.099
   ],
   [
-   "section",
-   4.466
+   "handle",
+   8.19
   ],
   [
-   "table",
-   4.844
+   "the",
+   8.945
   ],
   [
-   "Virtual",
-   5.676
-  ],
-  [
-   "Protect",
-   6.067
-  ],
-  [
-   "Ex",
-   6.561
-  ],
-  [
-   "asks",
-   6.796
-  ],
-  [
-   "for",
-   7.16
-  ],
-  [
-   "forty",
-   7.317
-  ],
-  [
-   "page",
-   8.267
-  ],
-  [
-   "execute",
-   8.723
-  ],
-  [
-   "read",
-   9.244
-  ],
-  [
-   "write",
-   9.452
+   "base",
+   9.102
   ],
   [
    "and",
-   10.22
+   9.557
   ],
   [
-   "hands",
-   10.39
+   "a",
+   9.792
   ],
   [
-   "back",
-   10.819
-  ],
-  [
-   "the",
-   11.132
-  ],
-  [
-   "old",
-   11.353
-  ],
-  [
-   "protection",
-   11.588
-  ],
-  [
-   "twenty",
-   12.72
-  ],
-  [
-   "page",
-   13.384
-  ],
-  [
-   "execute",
-   13.905
-  ],
-  [
-   "read",
-   14.4
+   "target",
+   9.844
   ]
  ]
 }

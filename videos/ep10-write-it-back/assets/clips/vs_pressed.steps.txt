@@ -1,0 +1,13 @@
+   0.00 del printf("%ls is loaded at %llX\n", argv[1], base); +1 || if (!Write   (done 1.32)
+   1.32 after const Target GAME = >> return address; >> } || @pressed   (done 29.60)
+   1.77   > 
+   1.77   > // true once per press: the key is down now, and was not down the last
+   9.59   > bool pressed(int vk)
+  11.67   > {
+  12.13   >     static bool was_down[256] = {};
+  15.91   >     bool down = (GetAsyncKeyState(vk) & 0x8000) != 0;
+  21.13   >     bool hit = down && !was_down[vk];
+  24.73   >     was_down[vk] = down;
+  27.44   >     return hit;
+  29.09   > }
+  29.60 key ctrl+s   (done 29.68)

@@ -1,0 +1,327 @@
+{
+ "url": "https://learn.microsoft.com/en-us/windows/win32/api/memoryapi/nf-memoryapi-writeprocessmemory",
+ "title": "WriteProcessMemory function (memoryapi.h) - Win32 apps | Microsoft Learn",
+ "dpr": 1.5,
+ "boxes": {
+  "WriteProcessMemory function (memoryapi.h)": [
+   [
+    449,
+    279,
+    828,
+    80
+   ],
+   [
+    449,
+    357,
+    401,
+    80
+   ]
+  ],
+  "BOOL WriteProcessMemory(": [
+   [
+    468,
+    833,
+    58,
+    26
+   ],
+   [
+    526,
+    833,
+    208,
+    26
+   ],
+   [
+    526,
+    833,
+    208,
+    26
+   ],
+   [
+    734,
+    833,
+    12,
+    26
+   ]
+  ],
+  "[in]  HANDLE  hProcess,": [
+   [
+    491,
+    861,
+    266,
+    26
+   ]
+  ],
+  "[in]  LPVOID  lpBaseAddress,": [
+   [
+    491,
+    890,
+    323,
+    26
+   ]
+  ],
+  "[in]  LPCVOID lpBuffer,": [
+   [
+    491,
+    918,
+    266,
+    26
+   ]
+  ],
+  "[in]  SIZE_T  nSize,": [
+   [
+    491,
+    947,
+    231,
+    26
+   ]
+  ],
+  "[out] SIZE_T  *lpNumberOfBytesWritten": [
+   [
+    491,
+    975,
+    427,
+    26
+   ]
+  ],
+  "The handle must have PROCESS_VM_WRITE and PROCESS_VM_OPERATION access to the process.": [
+   [
+    969,
+    1245,
+    462,
+    32
+   ],
+   [
+    449,
+    1287,
+    564,
+    32
+   ]
+  ],
+  "If lpNumberOfBytesWritten is NULL, the parameter is ignored.": [
+   [
+    735,
+    1983,
+    20,
+    32
+   ],
+   [
+    756,
+    1983,
+    262,
+    32
+   ],
+   [
+    756,
+    1983,
+    262,
+    32
+   ],
+   [
+    1018,
+    1983,
+    29,
+    32
+   ],
+   [
+    1047,
+    1983,
+    59,
+    32
+   ],
+   [
+    1047,
+    1983,
+    59,
+    32
+   ],
+   [
+    1105,
+    1983,
+    279,
+    32
+   ]
+  ],
+  "If the function succeeds, the return value is nonzero.": [
+   [
+    449,
+    2147,
+    551,
+    32
+   ]
+  ],
+  "If the function fails, the return value is 0 (zero). To get extended error information, call GetLastError.": [
+   [
+    449,
+    2213,
+    903,
+    32
+   ],
+   [
+    449,
+    2255,
+    130,
+    32
+   ],
+   [
+    449,
+    2255,
+    130,
+    32
+   ],
+   [
+    579,
+    2255,
+    5,
+    32
+   ]
+  ],
+  "The function fails if the requested write operation crosses into an area of the process that is inaccessible.": [
+   [
+    590,
+    2255,
+    807,
+    32
+   ],
+   [
+    449,
+    2297,
+    288,
+    32
+   ]
+  ],
+  "Before data transfer occurs, the system verifies that all data in the base address and memory of the specified size is accessible for write access, and if it is not accessible, the function fails.": [
+   [
+    1280,
+    1419,
+    122,
+    32
+   ],
+   [
+    449,
+    1461,
+    1016,
+    32
+   ],
+   [
+    449,
+    1503,
+    806,
+    32
+   ]
+  ],
+  "memoryapi.h (include Windows.h)": [
+   [
+    879,
+    3163,
+    314,
+    29
+   ]
+  ],
+  "onecore.lib": [
+   [
+    879,
+    3220,
+    103,
+    29
+   ]
+  ],
+  "Kernel32.dll": [
+   [
+    879,
+    3277,
+    108,
+    29
+   ]
+  ],
+  "Minimum supported client": [
+   [
+    462,
+    2992,
+    254,
+    29
+   ]
+  ],
+  "A handle to the process memory to be modified.": [
+   [
+    449,
+    1245,
+    514,
+    32
+   ]
+  ],
+  "req:table": [
+   [
+    449,
+    2920,
+    1023,
+    401
+   ]
+  ],
+  "req:Requirement": [
+   [
+    449,
+    2921,
+    1022,
+    57
+   ]
+  ],
+  "req:Minimum supported client": [
+   [
+    449,
+    2978,
+    1022,
+    57
+   ]
+  ],
+  "req:Minimum supported server": [
+   [
+    449,
+    3035,
+    1022,
+    57
+   ]
+  ],
+  "req:Target Platform": [
+   [
+    449,
+    3092,
+    1022,
+    57
+   ]
+  ],
+  "req:Header": [
+   [
+    449,
+    3149,
+    1022,
+    57
+   ]
+  ],
+  "req:Library": [
+   [
+    449,
+    3206,
+    1022,
+    57
+   ]
+  ],
+  "req:DLL": [
+   [
+    449,
+    3263,
+    1022,
+    57
+   ]
+  ]
+ },
+ "req": {
+  "req:table": "",
+  "req:Requirement": "Value",
+  "req:Minimum supported client": "Windows XP [desktop apps only]",
+  "req:Minimum supported server": "Windows Server 2003 [desktop apps only]",
+  "req:Target Platform": "Windows",
+  "req:Header": "memoryapi.h (include Windows.h)",
+  "req:Library": "onecore.lib",
+  "req:DLL": "Kernel32.dll"
+ }
+}

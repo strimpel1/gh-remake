@@ -1,194 +1,242 @@
 {
- "key": "5810da9f2eb49f4943fa4a0d9bee71c34ffcffe7",
- "text": "Each target is a few numbers. Target: the static pointer at plus two five B eight zero, one offset, eight-byte pointers, the code at plus one zero zero D. The game: episode six's chain, three offsets, four-byte pointers, the dec at plus C seven three E F.",
+ "key": "e6dbc5da4f5348245e1b56235ac42fbe00c1584e",
+ "text": "Target is episode nine's practice program with two changes. It redraws itself ten times a second, so we see a value change the moment it changes. And firing goes through a small function, fire. In its middle is dec E A X: two bytes, F F C eight. Target prints where they are, and what they are right now.",
  "words": [
   [
-   "Each",
-   0.065
-  ],
-  [
-   "target",
-   0.339
+   "Target",
+   0.104
   ],
   [
    "is",
-   0.885
-  ],
-  [
-   "a",
-   1.055
-  ],
-  [
-   "few",
-   1.133
-  ],
-  [
-   "numbers",
-   1.419
-  ],
-  [
-   "Target",
-   2.383
-  ],
-  [
-   "the",
-   3.385
-  ],
-  [
-   "static",
-   3.503
-  ],
-  [
-   "pointer",
-   3.932
-  ],
-  [
-   "at",
-   4.414
-  ],
-  [
-   "plus",
-   4.57
-  ],
-  [
-   "two",
-   4.948
-  ],
-  [
-   "five",
-   5.234
-  ],
-  [
-   "B",
-   5.664
-  ],
-  [
-   "eight",
-   5.938
-  ],
-  [
-   "zero",
-   6.133
-  ],
-  [
-   "one",
-   6.823
-  ],
-  [
-   "offset",
-   6.992
-  ],
-  [
-   "eight-byte",
-   8.008
-  ],
-  [
-   "pointers",
-   8.359
-  ],
-  [
-   "the",
-   9.206
-  ],
-  [
-   "code",
-   9.323
-  ],
-  [
-   "at",
-   9.779
-  ],
-  [
-   "plus",
-   9.948
-  ],
-  [
-   "one",
-   10.339
-  ],
-  [
-   "zero",
-   10.677
-  ],
-  [
-   "zero",
-   11.237
-  ],
-  [
-   "D",
-   11.628
-  ],
-  [
-   "The",
-   12.37
-  ],
-  [
-   "game",
-   12.448
+   0.586
   ],
   [
    "episode",
-   13.372
+   0.885
   ],
   [
-   "six's",
-   13.828
+   "nine's",
+   1.341
   ],
   [
-   "chain",
-   14.219
+   "practice",
+   1.706
   ],
   [
-   "three",
-   15.013
+   "program",
+   2.122
   ],
   [
-   "offsets",
-   15.26
+   "with",
+   2.656
   ],
   [
-   "four-byte",
-   16.25
+   "two",
+   3.06
   ],
   [
-   "pointers",
-   16.667
+   "changes",
+   3.32
+  ],
+  [
+   "It",
+   4.375
+  ],
+  [
+   "redraws",
+   4.518
+  ],
+  [
+   "itself",
+   5.065
+  ],
+  [
+   "ten",
+   5.586
+  ],
+  [
+   "times",
+   5.885
+  ],
+  [
+   "a",
+   6.159
+  ],
+  [
+   "second",
+   6.224
+  ],
+  [
+   "so",
+   6.927
+  ],
+  [
+   "we",
+   7.174
+  ],
+  [
+   "see",
+   7.331
+  ],
+  [
+   "a",
+   7.565
+  ],
+  [
+   "value",
+   7.617
+  ],
+  [
+   "change",
+   8.151
   ],
   [
    "the",
-   17.617
+   8.542
+  ],
+  [
+   "moment",
+   8.633
+  ],
+  [
+   "it",
+   8.971
+  ],
+  [
+   "changes",
+   9.049
+  ],
+  [
+   "And",
+   10.143
+  ],
+  [
+   "firing",
+   10.286
+  ],
+  [
+   "goes",
+   10.82
+  ],
+  [
+   "through",
+   11.211
+  ],
+  [
+   "a",
+   11.38
+  ],
+  [
+   "small",
+   11.445
+  ],
+  [
+   "function",
+   11.914
+  ],
+  [
+   "fire",
+   12.682
+  ],
+  [
+   "In",
+   13.62
+  ],
+  [
+   "its",
+   13.737
+  ],
+  [
+   "middle",
+   13.906
+  ],
+  [
+   "is",
+   14.31
   ],
   [
    "dec",
-   17.747
-  ],
-  [
-   "at",
-   18.008
-  ],
-  [
-   "plus",
-   18.164
-  ],
-  [
-   "C",
-   18.581
-  ],
-  [
-   "seven",
-   18.88
-  ],
-  [
-   "three",
-   19.362
+   14.596
   ],
   [
    "E",
-   19.701
+   15.0
+  ],
+  [
+   "A",
+   15.195
+  ],
+  [
+   "X",
+   15.326
+  ],
+  [
+   "two",
+   16.276
+  ],
+  [
+   "bytes",
+   16.51
   ],
   [
    "F",
-   19.805
+   17.461
+  ],
+  [
+   "F",
+   17.812
+  ],
+  [
+   "C",
+   18.034
+  ],
+  [
+   "eight",
+   18.346
+  ],
+  [
+   "Target",
+   19.076
+  ],
+  [
+   "prints",
+   19.401
+  ],
+  [
+   "where",
+   19.766
+  ],
+  [
+   "they",
+   19.922
+  ],
+  [
+   "are",
+   20.091
+  ],
+  [
+   "and",
+   20.677
+  ],
+  [
+   "what",
+   20.846
+  ],
+  [
+   "they",
+   21.016
+  ],
+  [
+   "are",
+   21.107
+  ],
+  [
+   "right",
+   21.25
+  ],
+  [
+   "now",
+   21.445
   ]
  ]
 }

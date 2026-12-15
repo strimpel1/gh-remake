@@ -1,174 +1,202 @@
 {
- "key": "18ae55e89d66754751b4fd9479c9b1193843ed7a",
- "text": "Then Write Process Memory puts the two bytes in, and the old protection goes back. Flush Instruction Cache: Microsoft's documentation asks for it once new code is in place. Then the trainer reads the bytes back, to show what is really there.",
+ "key": "47bb228b2c2bcb1e644346a85fb4487fe65576df",
+ "text": "Start at the base plus t dot pointer: the dot picks one field of the struct. Then, for each offset: read a pointer there, and add the offset. The for loop counts I from zero, while I is less than count. I plus plus adds one after each pass.",
  "words": [
   [
-   "Then",
-   0.091
+   "Start",
+   0.104
   ],
   [
-   "Write",
-   0.43
-  ],
-  [
-   "Process",
-   0.664
-  ],
-  [
-   "Memory",
-   1.224
-  ],
-  [
-   "puts",
-   1.732
+   "at",
+   0.495
   ],
   [
    "the",
-   1.992
+   0.612
   ],
   [
-   "two",
-   2.083
+   "base",
+   0.729
   ],
   [
-   "bytes",
-   2.331
+   "plus",
+   1.042
   ],
   [
-   "in",
-   2.656
+   "t",
+   1.393
   ],
   [
-   "and",
-   3.372
+   "dot",
+   1.641
+  ],
+  [
+   "pointer",
+   1.849
   ],
   [
    "the",
+   2.865
+  ],
+  [
+   "dot",
+   2.943
+  ],
+  [
+   "picks",
+   3.19
+  ],
+  [
+   "one",
    3.503
   ],
   [
-   "old",
-   3.698
+   "field",
+   3.828
   ],
   [
-   "protection",
-   3.984
+   "of",
+   4.245
   ],
   [
-   "goes",
-   4.518
+   "the",
+   4.336
   ],
   [
-   "back",
-   4.766
-  ],
-  [
-   "Flush",
-   5.612
-  ],
-  [
-   "Instruction",
-   5.964
-  ],
-  [
-   "Cache",
-   6.458
-  ],
-  [
-   "Microsoft's",
-   7.135
-  ],
-  [
-   "documentation",
-   7.721
-  ],
-  [
-   "asks",
-   8.555
-  ],
-  [
-   "for",
-   8.997
-  ],
-  [
-   "it",
-   9.115
-  ],
-  [
-   "once",
-   9.245
-  ],
-  [
-   "new",
-   9.583
-  ],
-  [
-   "code",
-   9.844
-  ],
-  [
-   "is",
-   10.352
-  ],
-  [
-   "in",
-   10.469
-  ],
-  [
-   "place",
-   10.599
+   "struct",
+   4.427
   ],
   [
    "Then",
-   11.536
+   5.299
   ],
   [
-   "the",
-   11.719
+   "for",
+   5.742
   ],
   [
-   "trainer",
-   11.81
+   "each",
+   6.003
   ],
   [
-   "reads",
-   12.344
+   "offset",
+   6.237
   ],
   [
-   "the",
-   12.617
+   "read",
+   7.305
   ],
   [
-   "bytes",
-   12.708
+   "a",
+   7.435
   ],
   [
-   "back",
-   13.06
-  ],
-  [
-   "to",
-   13.789
-  ],
-  [
-   "show",
-   13.88
-  ],
-  [
-   "what",
-   14.271
-  ],
-  [
-   "is",
-   14.375
-  ],
-  [
-   "really",
-   14.531
+   "pointer",
+   7.5
   ],
   [
    "there",
-   15.0
+   7.839
+  ],
+  [
+   "and",
+   8.346
+  ],
+  [
+   "add",
+   8.555
+  ],
+  [
+   "the",
+   8.75
+  ],
+  [
+   "offset",
+   8.854
+  ],
+  [
+   "The",
+   9.844
+  ],
+  [
+   "for",
+   9.909
+  ],
+  [
+   "loop",
+   10.091
+  ],
+  [
+   "counts",
+   10.365
+  ],
+  [
+   "I",
+   10.807
+  ],
+  [
+   "from",
+   10.99
+  ],
+  [
+   "zero",
+   11.224
+  ],
+  [
+   "while",
+   11.953
+  ],
+  [
+   "I",
+   12.201
+  ],
+  [
+   "is",
+   12.37
+  ],
+  [
+   "less",
+   12.565
+  ],
+  [
+   "than",
+   12.826
+  ],
+  [
+   "count",
+   12.982
+  ],
+  [
+   "I",
+   13.867
+  ],
+  [
+   "plus",
+   14.023
+  ],
+  [
+   "plus",
+   14.401
+  ],
+  [
+   "adds",
+   14.831
+  ],
+  [
+   "one",
+   15.195
+  ],
+  [
+   "after",
+   15.43
+  ],
+  [
+   "each",
+   15.716
+  ],
+  [
+   "pass",
+   15.924
   ]
  ]
 }

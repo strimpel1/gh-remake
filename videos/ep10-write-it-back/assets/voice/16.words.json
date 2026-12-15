@@ -1,206 +1,122 @@
 {
- "key": "081ee20f5530ca5153a9d57ec58fb188e12a1fa5",
- "text": "In the game: F seven. I hold the trigger: the H U D flickers, nineteen, twenty, and the log fills: nineteen, wrote twenty. F seven off: the magazine runs down to thirteen. The game took every round; the loop put it back, up to a tenth of a second later.",
+ "key": "5dbf768ed94088b8c0ef80559aaaa569893a8168",
+ "text": "Now the two targets, as constants. Const means the program can never change them: the compiler refuses. The values go in braces, in the order of the struct's fields.",
  "words": [
   [
-   "In",
-   0.104
+   "Now",
+   0.065
   ],
   [
    "the",
-   0.221
+   0.456
   ],
   [
-   "game",
-   0.326
+   "two",
+   0.573
   ],
   [
-   "F",
-   1.276
+   "targets",
+   0.872
   ],
   [
-   "seven",
-   1.432
+   "as",
+   1.758
   ],
   [
-   "I",
-   2.305
+   "constants",
+   2.031
   ],
   [
-   "hold",
-   2.448
+   "Const",
+   3.19
   ],
   [
-   "the",
-   2.747
-  ],
-  [
-   "trigger",
-   2.826
+   "means",
+   3.633
   ],
   [
    "the",
-   3.698
+   3.88
   ],
   [
-   "H",
-   3.841
+   "program",
+   3.984
   ],
   [
-   "U",
-   4.128
+   "can",
+   4.57
   ],
   [
-   "D",
-   4.258
+   "never",
+   4.792
   ],
   [
-   "flickers",
-   4.44
+   "change",
+   5.039
   ],
   [
-   "nineteen",
-   5.182
-  ],
-  [
-   "twenty",
-   6.315
-  ],
-  [
-   "and",
-   6.758
+   "them",
+   5.417
   ],
   [
    "the",
-   6.901
+   6.146
   ],
   [
-   "log",
-   7.005
+   "compiler",
+   6.237
   ],
   [
-   "fills",
-   7.37
-  ],
-  [
-   "nineteen",
-   8.424
-  ],
-  [
-   "wrote",
-   9.245
-  ],
-  [
-   "twenty",
-   9.466
-  ],
-  [
-   "F",
-   10.312
-  ],
-  [
-   "seven",
-   10.521
-  ],
-  [
-   "off",
-   10.833
-  ],
-  [
-   "the",
-   11.719
-  ],
-  [
-   "magazine",
-   11.823
-  ],
-  [
-   "runs",
-   12.617
-  ],
-  [
-   "down",
-   12.943
-  ],
-  [
-   "to",
-   13.229
-  ],
-  [
-   "thirteen",
-   13.32
+   "refuses",
+   6.81
   ],
   [
    "The",
-   14.375
+   7.969
   ],
   [
-   "game",
-   14.453
+   "values",
+   8.034
   ],
   [
-   "took",
-   14.805
+   "go",
+   8.568
   ],
   [
-   "every",
-   15.13
+   "in",
+   8.776
   ],
   [
-   "round",
-   15.417
+   "braces",
+   8.88
+  ],
+  [
+   "in",
+   9.896
   ],
   [
    "the",
-   16.393
+   10.0
   ],
   [
-   "loop",
-   16.497
-  ],
-  [
-   "put",
-   16.797
-  ],
-  [
-   "it",
-   16.966
-  ],
-  [
-   "back",
-   17.07
-  ],
-  [
-   "up",
-   17.93
-  ],
-  [
-   "to",
-   18.086
-  ],
-  [
-   "a",
-   18.242
-  ],
-  [
-   "tenth",
-   18.333
+   "order",
+   10.156
   ],
   [
    "of",
-   18.737
+   10.56
   ],
   [
-   "a",
-   18.867
+   "the",
+   10.651
   ],
   [
-   "second",
-   18.945
+   "struct's",
+   10.742
   ],
   [
-   "later",
-   19.284
+   "fields",
+   11.172
   ]
  ]
 }

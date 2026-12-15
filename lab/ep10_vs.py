@@ -98,7 +98,39 @@ def place():
 def front():
     """Our Visual Studio to the front (no Alt tap, no keys). Only so it is on top for the recording and shows its caret."""
     import ep10_input
-    ep10_input.front(hwnd())
+    try:
+        ep10_input.front(hwnd())
+    except ep10_input.FocusLost:
+        # from one of our consoles Windows refuses the switch (AttachThreadInput to conhost fails, error 87);
+        # then VS activates itself through its automation model. Only when the foreground is one of ours.
+        fg = u.GetForegroundWindow()
+        mine = [h for h, _t, _c, _r in wins_of(st()["vs_pid"])]
+        try:
+            import json
+            ses = json.load(open(os.path.join(RAW, "session.json")))
+            mine += [v for k, v in ses.items() if k.endswith("_hwnd")]
+        except Exception:
+            pass
+        if fg not in mine:
+            raise
+        try:
+            dte().MainWindow.SetFocus      # with this late-bound object, reading the member runs it
+        except Exception:
+            pass
+        time.sleep(0.6)
+        if u.GetForegroundWindow() != hwnd():
+            # one click on an empty part of our title bar; only if that point is our VS and nothing covers it
+            from pywinauto import mouse
+            x, y, w, _h = capture.rect(hwnd())
+            p = (x + 1300, y + 12)
+            under = win32gui.WindowFromPoint(p)
+            if under and win32gui.GetAncestor(under, 2) == hwnd() and u.GetForegroundWindow() in mine:
+                mouse.click(coords=p)
+                print("front: title-bar click", flush=True)
+                time.sleep(0.6)
+                park()
+        if u.GetForegroundWindow() != hwnd():
+            raise
 
 
 def shot(name):
@@ -110,7 +142,7 @@ def shot(name):
 
 def park():
     """Mouse out of the way (no tooltips): the right edge of the screen, on the second monitor."""
-    win32gui.SetCursorPos((2560 + 1900, 1060))
+    u.SetCursorPos(2560 + 1900, 1060)
 
 
 # ---------- input: automation only ----------
@@ -155,6 +187,8 @@ def type_text(text, cps=14.0, seed=10):
     typed key would replace it. Insert does no formatting, so what is inserted is exactly what appears."""
     if DRY[0]:
         return
+    if os.environ.get("REHEARSE_CPS"):          # rehearsal only: the same edits, typed faster, never recorded
+        cps = float(os.environ["REHEARSE_CPS"])
     rnd = random.Random(seed)
     s = sel()
     if not s.IsEmpty:
@@ -173,6 +207,155 @@ def type_text(text, cps=14.0, seed=10):
         if ch in " (,;":
             d *= 1.3
         time.sleep(d)
+
+
+def hide_output():
+    """Close the Output tool window (a build opens it): the editor gets its full height back for a typing take."""
+    if DRY[0]:
+        return
+    try:
+        dte().Windows.Item("{34E76E81-EE4A-11D0-AE2E-00A0C90FFFC3}").Close(2)
+    except Exception as ex:
+        print("hide_output:", ex)
+    time.sleep(0.5)
+
+
+# ---------- the Property Pages dialog, through UI Automation patterns (no keys, no mouse) ----------
+def _dlg(title_part="Property Pages", timeout=10):
+    from pywinauto import Desktop
+    pid = st()["vs_pid"]
+    for _ in range(int(timeout / 0.25)):
+        for h, t, _c, _r in wins_of(pid):          # by handle: modal dialogs are not in UIA's top-level list
+            if title_part in t:
+                return Desktop(backend="uia").window(handle=h)
+        time.sleep(0.25)
+    raise SystemExit(f"no '{title_part}' window of our Visual Studio")
+
+
+def props_open():
+    """Project, Properties (the command, run through automation for the active document's project)."""
+    if DRY[0]:
+        return
+    dte().ActiveDocument.Activate()
+    dte().ExecuteCommand("Project.Properties")
+    _dlg()
+
+
+def props_select(*names):
+    """Select a node of the page tree, or a row of the property grid, by its name: expand each parent on the way.
+    Uses the SelectionItem / ExpandCollapse patterns: what a click would do, without input."""
+    if DRY[0]:
+        return
+    d = _dlg()
+    for i, n in enumerate(names):
+        it = [c for c in d.descendants(control_type="TreeItem") if c.element_info.name == n]
+        if not it:
+            raise SystemExit(f"no tree item {n!r}")
+        it = it[0]
+        if i < len(names) - 1:
+            try:
+                it.expand()
+            except Exception:
+                pass
+        try:
+            it.select()
+        except Exception:                 # property-grid rows: no SelectionItem; the LegacyIAccessible select
+            from pywinauto.uia_defines import get_elem_interface
+            get_elem_interface(it.element_info.element, "LegacyIAccessible").Select(3)   # TAKEFOCUS|TAKESELECTION
+        time.sleep(0.9)
+
+
+def props_tree():
+    """Print the dialog's items (to plan a take)."""
+    d = _dlg()
+    for c in d.descendants():
+        ei = c.element_info
+        print(ei.control_type, repr(ei.name)[:70], c.rectangle())
+
+
+def _dlg_hwnd(title_part):
+    for h, t, _c, _r in wins_of(st()["vs_pid"]):
+        if title_part in t:
+            return h
+    raise SystemExit(f"no '{title_part}' window of our Visual Studio")
+
+
+def props_button(name, title_part="Property Pages"):
+    """OK / Cancel of one of our dialogs: WM_COMMAND IDOK / IDCANCEL to that dialog (a message, not input). Other
+    buttons: BM_CLICK to the child button with that text."""
+    if DRY[0]:
+        return
+    h = _dlg_hwnd(title_part)
+    if name in ("OK", "Cancel"):
+        win32gui.PostMessage(h, 0x0111, 1 if name == "OK" else 2, 0)
+    else:
+        kids = []
+        win32gui.EnumChildWindows(h, lambda c, _: kids.append(c), None)
+        b = [c for c in kids if win32gui.GetClassName(c) == "Button" and win32gui.GetWindowText(c).replace("&", "") == name]
+        if not b:
+            raise SystemExit(f"no button {name!r}")
+        win32gui.PostMessage(b[0], 0x00F5, 0, 0)          # BM_CLICK
+    time.sleep(0.8)
+
+
+def deps_search(text):
+    """Type nothing: put text into the Macros search box (WM_SETTEXT), which filters the list."""
+    if DRY[0]:
+        return
+    h = _dlg_hwnd("Additional Dependencies")
+    kids = []
+    win32gui.EnumChildWindows(h, lambda c, _: kids.append(c), None)
+    lv = [c for c in kids if win32gui.GetClassName(c) == "SysListView32"][0]
+    l, t, r, b = win32gui.GetWindowRect(lv)
+    eds = [c for c in kids if win32gui.GetClassName(c) == "Edit" and win32gui.GetWindowRect(c)[0] == l]
+    for k in range(1, len(text) + 1):             # one letter at a time, like typing, so the filter follows it
+        win32gui.SendMessage(eds[0], 0x000C, 0, text[:k])
+        time.sleep(0.12)
+
+
+def props_edit_deps():
+    """Additional Dependencies, its drop-down, <Edit...>: the Additional Dependencies dialog with Inherited values.
+    The selected row's drop-down button ('Open') through its Invoke pattern, then the <Edit...> item (SelectionItem or
+    LegacyIAccessible default action). No keys, no mouse."""
+    if DRY[0]:
+        return
+    from pywinauto import Desktop
+    from pywinauto.uia_defines import get_elem_interface
+    d = _dlg()
+    row = [c for c in d.descendants(control_type="TreeItem") if c.element_info.name == "Additional Dependencies"][0]
+    top = row.rectangle().top
+    btn = [c for c in d.descendants(control_type="Button") if c.element_info.name == "Open" and abs(c.rectangle().top - top) < 4]
+    if not btn:
+        raise SystemExit("no drop-down button on the Additional Dependencies row: see props_tree()")
+    import threading
+
+    def press(el=btn[0].element_info.element):
+        import comtypes
+        comtypes.CoInitialize()
+        try:
+            get_elem_interface(el, "LegacyIAccessible").DoDefaultAction()    # "Press": blocks while the list is open
+        except Exception:
+            pass
+    threading.Thread(target=press, daemon=True).start()
+    pid = st()["vs_pid"]
+    drop = None
+    for _ in range(40):
+        time.sleep(0.25)
+        drop = [h for h, _t, c, _r in wins_of(pid) if c.startswith("WindowsForms10.Window")]
+        if drop:
+            break
+    if not drop:
+        raise SystemExit("the drop-down did not open")
+    time.sleep(0.6)
+    # the item, from a separate process: this one's UI Automation is held up by the blocked press above
+    code = ("import sys\nfrom pywinauto import Desktop\nfrom pywinauto.uia_defines import get_elem_interface\n"
+            f"w = Desktop(backend='uia').window(handle={drop[0]})\n"
+            "it = [c for c in w.descendants(control_type='ListItem') if 'Edit' in c.element_info.name][0]\n"
+            "get_elem_interface(it.element_info.element, 'LegacyIAccessible').DoDefaultAction()\n")
+    subprocess.run([sys.executable, "-c", code], timeout=30, creationflags=0x08000000)
+    _dlg("Additional Dependencies")
+    return
+
 
 
 # ---------- steps ----------

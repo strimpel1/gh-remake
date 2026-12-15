@@ -1,0 +1,67 @@
+{
+ "url": "https://learn.microsoft.com/en-us/windows/win32/memory/memory-protection-constants",
+ "title": "Memory Protection Constants (WinNT.h) - Win32 apps | Microsoft Learn",
+ "dpr": 1.5,
+ "boxes": {
+  "PAGE_EXECUTE_READ": [
+   [
+    462,
+    2059,
+    206,
+    29
+   ]
+  ],
+  "0x20": [
+   [
+    462,
+    2091,
+    44,
+    29
+   ]
+  ],
+  "An attempt to write to the committed region results in an access violation.##2": [
+   [
+    1418,
+    2059,
+    25,
+    29
+   ],
+   [
+    757,
+    2091,
+    655,
+    29
+   ]
+  ],
+  "PAGE_EXECUTE_READWRITE": [
+   [
+    462,
+    2242,
+    268,
+    29
+   ]
+  ],
+  "0x40": [
+   [
+    462,
+    2274,
+    44,
+    29
+   ]
+  ],
+  "Enables execute, read-only, or read/write access to the committed region of pages.": [
+   [
+    757,
+    2242,
+    700,
+    29
+   ],
+   [
+    757,
+    2274,
+    60,
+    29
+   ]
+  ]
+ }
+}

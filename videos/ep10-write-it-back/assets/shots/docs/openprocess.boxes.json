@@ -1,0 +1,81 @@
+{
+ "url": "https://learn.microsoft.com/en-us/windows/win32/api/processthreadsapi/nf-processthreadsapi-openprocess",
+ "title": "OpenProcess function (processthreadsapi.h) - Win32 apps | Microsoft Learn",
+ "dpr": 1.5,
+ "boxes": {
+  "req:table": [
+   [
+    449,
+    2970,
+    1023,
+    495
+   ]
+  ],
+  "req:Requirement": [
+   [
+    449,
+    2971,
+    1022,
+    57
+   ]
+  ],
+  "req:Minimum supported client": [
+   [
+    449,
+    3028,
+    1022,
+    89
+   ]
+  ],
+  "req:Minimum supported server": [
+   [
+    449,
+    3117,
+    1022,
+    89
+   ]
+  ],
+  "req:Target Platform": [
+   [
+    449,
+    3205,
+    1022,
+    57
+   ]
+  ],
+  "req:Header": [
+   [
+    449,
+    3262,
+    1022,
+    89
+   ]
+  ],
+  "req:Library": [
+   [
+    449,
+    3351,
+    1022,
+    57
+   ]
+  ],
+  "req:DLL": [
+   [
+    449,
+    3408,
+    1022,
+    57
+   ]
+  ]
+ },
+ "req": {
+  "req:table": "",
+  "req:Requirement": "Value",
+  "req:Minimum supported client": "Windows XP [desktop apps | UWP apps]",
+  "req:Minimum supported server": "Windows Server 2003 [desktop apps | UWP apps]",
+  "req:Target Platform": "Windows",
+  "req:Header": "processthreadsapi.h (include Windows.h on Windows Server 2003, Windows Vista, Windows 7, Windows Server 2008 Windows Server 2008 R2)",
+  "req:Library": "Kernel32.lib",
+  "req:DLL": "Kernel32.dll"
+ }
+}

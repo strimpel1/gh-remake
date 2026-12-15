@@ -1,6 +1,6 @@
 {
- "key": "d953fd679ced72cc699759e9cc77c989485a626f",
- "text": "This is Game Hacking from Scratch. Episode ten: infinite ammo from your own program.",
+ "key": "770e03868a0baa83f7facad4f507913390768b84",
+ "text": "This is Game Hacking from Scratch. Episode ten: write it back.",
  "words": [
   [
    "This",
@@ -8,55 +8,43 @@
   ],
   [
    "is",
-   0.299
+   0.339
   ],
   [
    "Game",
-   0.482
+   0.56
   ],
   [
    "Hacking",
-   0.807
+   0.885
   ],
   [
    "from",
-   1.224
+   1.315
   ],
   [
    "Scratch",
-   1.406
+   1.497
   ],
   [
    "Episode",
-   2.435
+   2.565
   ],
   [
    "ten",
-   2.93
+   3.125
   ],
   [
-   "infinite",
-   4.023
+   "write",
+   4.128
   ],
   [
-   "ammo",
-   4.453
+   "it",
+   4.284
   ],
   [
-   "from",
-   4.857
-  ],
-  [
-   "your",
-   5.026
-  ],
-  [
-   "own",
-   5.169
-  ],
-  [
-   "program",
-   5.391
+   "back",
+   4.375
   ]
  ]
 }

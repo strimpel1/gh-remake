@@ -1,170 +1,186 @@
 {
- "key": "fd8b0172e8a05b211a449579c98afa4b64df0a24",
- "text": "Cheat Engine showed us two ways to keep the ammo. Episode five froze the value: write it back, over and over. Episode seven changed the code: the instruction that takes the round became two NOPs. Today, both, from C plus plus.",
+ "key": "b6bfa3cea35356a53529b4b9da359e97c2cb0f68",
+ "text": "Last time, our reader did Cheat Engine's four jobs: it found the game by its file name, opened it with process V M read, found where its E X E sits in memory, and read the magazine through episode six's chain. It could only read.",
  "words": [
   [
+   "Last",
+   0.091
+  ],
+  [
+   "time",
+   0.43
+  ],
+  [
+   "our",
+   1.406
+  ],
+  [
+   "reader",
+   1.628
+  ],
+  [
+   "did",
+   1.94
+  ],
+  [
    "Cheat",
-   0.104
+   2.161
   ],
   [
-   "Engine",
-   0.469
+   "Engine's",
+   2.461
   ],
   [
-   "showed",
-   0.859
+   "four",
+   2.852
   ],
   [
-   "us",
-   1.159
-  ],
-  [
-   "two",
-   1.328
-  ],
-  [
-   "ways",
-   1.602
-  ],
-  [
-   "to",
-   1.953
-  ],
-  [
-   "keep",
-   2.044
-  ],
-  [
-   "the",
-   2.279
-  ],
-  [
-   "ammo",
-   2.383
-  ],
-  [
-   "Episode",
-   3.255
-  ],
-  [
-   "five",
-   3.789
-  ],
-  [
-   "froze",
-   4.258
-  ],
-  [
-   "the",
-   4.557
-  ],
-  [
-   "value",
-   4.648
-  ],
-  [
-   "write",
-   5.729
+   "jobs",
+   3.047
   ],
   [
    "it",
-   5.885
+   4.062
   ],
   [
-   "back",
-   5.964
+   "found",
+   4.167
   ],
   [
-   "over",
-   6.797
+   "the",
+   4.427
   ],
   [
-   "and",
-   7.344
+   "game",
+   4.492
   ],
   [
-   "over",
-   7.539
+   "by",
+   4.831
   ],
   [
-   "Episode",
-   8.372
+   "its",
+   4.974
   ],
   [
-   "seven",
-   8.906
+   "file",
+   5.13
   ],
   [
-   "changed",
+   "name",
+   5.469
+  ],
+  [
+   "opened",
+   6.341
+  ],
+  [
+   "it",
+   6.576
+  ],
+  [
+   "with",
+   6.68
+  ],
+  [
+   "process",
+   6.849
+  ],
+  [
+   "V",
+   7.422
+  ],
+  [
+   "M",
+   7.669
+  ],
+  [
+   "read",
+   7.904
+  ],
+  [
+   "found",
+   8.62
+  ],
+  [
+   "where",
+   8.958
+  ],
+  [
+   "its",
+   9.089
+  ],
+  [
+   "E",
+   9.284
+  ],
+  [
+   "X",
    9.401
   ],
   [
+   "E",
+   9.844
+  ],
+  [
+   "sits",
+   9.948
+  ],
+  [
+   "in",
+   10.182
+  ],
+  [
+   "memory",
+   10.299
+  ],
+  [
+   "and",
+   10.794
+  ],
+  [
+   "read",
+   11.133
+  ],
+  [
    "the",
-   9.805
+   11.328
   ],
   [
-   "code",
-   9.87
+   "magazine",
+   11.406
   ],
   [
-   "the",
-   10.781
+   "through",
+   12.057
   ],
   [
-   "instruction",
-   10.859
+   "episode",
+   12.266
   ],
   [
-   "that",
-   11.484
+   "six's",
+   12.812
   ],
   [
-   "takes",
-   11.628
+   "chain",
+   13.177
   ],
   [
-   "the",
-   11.875
+   "It",
+   14.023
   ],
   [
-   "round",
-   11.966
+   "could",
+   14.115
   ],
   [
-   "became",
-   12.331
+   "only",
+   14.323
   ],
   [
-   "two",
-   12.799
-  ],
-  [
-   "NOPs",
-   13.164
-  ],
-  [
-   "Today",
-   14.388
-  ],
-  [
-   "both",
-   14.831
-  ],
-  [
-   "from",
-   15.234
-  ],
-  [
-   "C",
-   15.495
-  ],
-  [
-   "plus",
-   15.807
-  ],
-  [
-   "plus",
-   16.146
+   "read",
+   14.648
   ]
  ]
 }

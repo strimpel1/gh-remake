@@ -1,0 +1,81 @@
+{
+ "url": "https://learn.microsoft.com/en-us/windows/win32/api/tlhelp32/nf-tlhelp32-createtoolhelp32snapshot",
+ "title": "CreateToolhelp32Snapshot function (tlhelp32.h) - Win32 apps | Microsoft Learn",
+ "dpr": 1.5,
+ "boxes": {
+  "req:table": [
+   [
+    449,
+    4939,
+    1023,
+    401
+   ]
+  ],
+  "req:Requirement": [
+   [
+    449,
+    4940,
+    1022,
+    57
+   ]
+  ],
+  "req:Minimum supported client": [
+   [
+    449,
+    4997,
+    1022,
+    57
+   ]
+  ],
+  "req:Minimum supported server": [
+   [
+    449,
+    5054,
+    1022,
+    57
+   ]
+  ],
+  "req:Target Platform": [
+   [
+    449,
+    5111,
+    1022,
+    57
+   ]
+  ],
+  "req:Header": [
+   [
+    449,
+    5168,
+    1022,
+    57
+   ]
+  ],
+  "req:Library": [
+   [
+    449,
+    5225,
+    1022,
+    57
+   ]
+  ],
+  "req:DLL": [
+   [
+    449,
+    5282,
+    1022,
+    57
+   ]
+  ]
+ },
+ "req": {
+  "req:table": "",
+  "req:Requirement": "Value",
+  "req:Minimum supported client": "Windows XP [desktop apps only]",
+  "req:Minimum supported server": "Windows Server 2003 [desktop apps only]",
+  "req:Target Platform": "Windows",
+  "req:Header": "tlhelp32.h",
+  "req:Library": "Kernel32.lib",
+  "req:DLL": "Kernel32.dll"
+ }
+}

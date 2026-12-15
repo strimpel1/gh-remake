@@ -1,0 +1,6 @@
+   0.00 front:target   (done 0.53)
+   0.53 w:1   (done 1.54)
+   1.54 f5   (done 6.26)
+   6.26 w:4   (done 10.26)
+  10.26 tk:q   (done 11.07)
+  11.07 w:4   (done 15.08)

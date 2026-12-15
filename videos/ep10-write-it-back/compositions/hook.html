@@ -31,18 +31,23 @@
     .s2-term .hi { color: #FF9A6B; font-weight: 700; }
     .s2-term .dimc { color: #7FB5A8; }
     .s2-media { position: absolute; inset: 0; }
+
+    .s2-note { position: absolute; background: #fff; color: #0B2A30; border: 6px solid #0B2A30; box-shadow: 8px 8px 0 #0B2A30;
+      font-family: 'IBM Plex Mono', monospace; font-weight: 700; padding: 14px 22px; line-height: 1.3; }
+    .s2-note .k { color: #E8490F; }
+    .s2-note .d { color: #6A9188; font-weight: 500; }
   </style>
   <div id="root" data-composition-id="hook" data-width="1920" data-height="1080">
-    <div id="s2-stage" class="clip s2-stage" data-start="0" data-duration="13.7">
-      <div id="s2-t" class="s2-h" style="left: 190px; top: 80px; font-size: 90px">today: write it back</div>
-      <div id="s2-a" class="s2-card soft" style="left: 190px; top: 250px; width: 640px; height: 130px; line-height: 114px; font-size: 60px">reader.exe</div>
-      <div id="s2-al" class="s2-m" style="left: 190px; top: 400px; font-size: 40px; color: #6A9188">episode 9: read only</div>
-      <div id="s2-r" class="s2-h" style="left: 880px; top: 260px; font-size: 100px">&rarr;</div>
-      <div id="s2-b" class="s2-tile" style="left: 1040px; top: 240px; width: 640px; height: 150px; line-height: 126px; font-size: 66px">trainer.exe</div>
-      <div id="s2-c1" class="s2-card soft" style="left: 190px; top: 560px; width: 480px; height: 120px; line-height: 104px; font-size: 44px">write a value</div>
-      <div id="s2-c2" class="s2-card soft" style="left: 710px; top: 560px; width: 480px; height: 120px; line-height: 104px; font-size: 44px">write the code</div>
-      <div id="s2-c3" class="s2-card on" style="left: 1230px; top: 560px; width: 480px; height: 120px; line-height: 104px; font-size: 44px">put it back</div>
-      <div id="s2-d" class="s2-h" style="left: 190px; top: 760px; font-size: 64px">and leave the game <span class="s2-acc">as it was</span></div>
+    <div id="s2-stage" class="clip s2-stage" data-start="0" data-duration="15.1">
+      <div id="s2-t" class="s2-h" style="left: 80px; top: 50px; font-size: 84px">you write every line</div>
+      <div id="s2-d0" class="s2-shot" style="left: 80px; top: 200px; width: 1346px; height: 440px"><img src="assets/shots/docs/wpm.png" style="left: -552.1px; top: -3739.1px; width: 2409.1px; height: 5042.7px"></div>
+      <div id="s2-m01" class="s2-mark" style="left: 628px; top: 429px; width: 416px; height: 53px"></div>
+      <div id="s2-m02" class="s2-mark" style="left: 628px; top: 501px; width: 151px; height: 53px"></div>
+      <div id="s2-g" class="s2-tag" style="left: 80px; top: 150px; font-size: 28px">learn.microsoft.com: WriteProcessMemory, Requirements</div>
+      <div id="s2-c0" class="s2-card soft" style="left: 80px; top: 760px; width: 400px; height: 110px; line-height: 94px; font-size: 36px">what to pass</div>
+      <div id="s2-c1" class="s2-card soft" style="left: 520px; top: 760px; width: 420px; height: 110px; line-height: 94px; font-size: 36px">what comes back</div>
+      <div id="s2-c2" class="s2-card on" style="left: 980px; top: 760px; width: 400px; height: 110px; line-height: 94px; font-size: 36px">which header</div>
+      <div id="s2-c3" class="s2-card on" style="left: 1420px; top: 760px; width: 420px; height: 110px; line-height: 94px; font-size: 36px">which library</div>
     </div>
   </div>
   <script>
@@ -60,12 +65,13 @@
     blurIn("#s2-stage", 0, 0.25);
 
     wipe("#s2-t", 0.3, 0.5);
-    land("#s2-b", 1.0);
-    land("#s2-a", 4.38); blurIn("#s2-al", 5.09); blurIn("#s2-r", 6.25);
-    land("#s2-c1", 7.61); land("#s2-c2", 9.53);
-    land("#s2-c3", 10.57); wipe("#s2-d", 11.7, 0.6);
+    land("#s2-g", 7.85); land("#s2-d0", 7.85, 1.02, 0.4);
+    land("#s2-c0", 10.31); land("#s2-c1", 11.66); land("#s2-c2", 12.44); land("#s2-c3", 13.46);
+    land("#s2-d0", 0.3, 1.02, 0.4);
+    land("#s2-m01", 12.64, 1.05);
+    land("#s2-m02", 13.66, 1.05);
 
-    blurOut("#s2-stage", 13.4, 0.25);
+    blurOut("#s2-stage", 14.8, 0.25);
     window.__timelines["hook"] = tl;
   </script>
 </template>

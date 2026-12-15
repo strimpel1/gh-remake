@@ -1,0 +1,81 @@
+{
+ "url": "https://learn.microsoft.com/en-us/windows/win32/api/tlhelp32/nf-tlhelp32-process32nextw",
+ "title": "Process32NextW function (tlhelp32.h) - Win32 apps | Microsoft Learn",
+ "dpr": 1.5,
+ "boxes": {
+  "req:table": [
+   [
+    449,
+    2471,
+    1023,
+    401
+   ]
+  ],
+  "req:Requirement": [
+   [
+    449,
+    2472,
+    1022,
+    57
+   ]
+  ],
+  "req:Minimum supported client": [
+   [
+    449,
+    2529,
+    1022,
+    57
+   ]
+  ],
+  "req:Minimum supported server": [
+   [
+    449,
+    2586,
+    1022,
+    57
+   ]
+  ],
+  "req:Target Platform": [
+   [
+    449,
+    2643,
+    1022,
+    57
+   ]
+  ],
+  "req:Header": [
+   [
+    449,
+    2700,
+    1022,
+    57
+   ]
+  ],
+  "req:Library": [
+   [
+    449,
+    2757,
+    1022,
+    57
+   ]
+  ],
+  "req:DLL": [
+   [
+    449,
+    2814,
+    1022,
+    57
+   ]
+  ]
+ },
+ "req": {
+  "req:table": "",
+  "req:Requirement": "Value",
+  "req:Minimum supported client": "Windows XP [desktop apps only]",
+  "req:Minimum supported server": "Windows Server 2003 [desktop apps only]",
+  "req:Target Platform": "Windows",
+  "req:Header": "tlhelp32.h",
+  "req:Library": "Kernel32.lib",
+  "req:DLL": "Kernel32.dll"
+ }
+}

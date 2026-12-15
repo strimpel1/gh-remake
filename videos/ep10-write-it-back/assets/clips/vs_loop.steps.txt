@@ -1,0 +1,18 @@
+   0.00 cps 18   (done 0.00)
+   0.00 after printf("%ls is loaded at %llX\n", argv[1], base); +1 || @loop1   (done 39.63)
+   0.44   >     uintptr_t last_at = 0;
+   2.44   >     int last_ammo = -1;
+   4.40   >     for (;;) {
+   5.82   >         uintptr_t at = walk(h, base, t);    // fresh, every time
+  10.90   >         int ammo = 0;
+  12.98   >         if (at != 0 && read(h, at, &ammo, sizeof(ammo))) {
+  17.66   >             if (at != last_at) printf("ammo is at %llX\n", at);
+  22.84   >             if (ammo != last_ammo) {
+  25.96   >                 printf("  ammo %d\n", ammo);
+  29.56   >             }
+  30.97   >             last_at = at;
+  33.25   >             last_ammo = ammo;
+  35.88   >         }
+  37.04   >         Sleep(100);
+  38.86   >     }
+  39.63 key ctrl+s   (done 39.69)

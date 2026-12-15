@@ -1,150 +1,162 @@
 {
- "key": "918e868b13a49eea259b6ce1b2bce4f73a6c2734",
- "text": "By the end of this video, you will have written it. Episode nine's reader could only read. Today it writes: a value, then the game's own code, and when it quits, it puts every byte back.",
+ "key": "e8854bf81a5171cf0c713b7ec88957bbc8a06d0a",
+ "text": "By the end of this video, you will have written it yourself, line by line. And before every new Windows call, we read Microsoft's own page for it: what to pass, what comes back, which header, and which library.",
  "words": [
   [
    "By",
-   0.091
+   0.104
   ],
   [
    "the",
-   0.247
+   0.26
   ],
   [
    "end",
-   0.312
+   0.339
   ],
   [
    "of",
-   0.547
+   0.573
   ],
   [
    "this",
-   0.638
+   0.651
   ],
   [
    "video",
-   0.807
+   0.82
   ],
   [
    "you",
-   1.719
+   1.693
   ],
   [
    "will",
-   1.81
+   1.758
   ],
   [
    "have",
-   1.901
+   1.836
   ],
   [
    "written",
-   2.135
+   2.07
   ],
   [
    "it",
+   2.292
+  ],
+  [
+   "yourself",
    2.383
   ],
   [
-   "Episode",
-   3.073
+   "line",
+   3.164
   ],
   [
-   "nine's",
-   3.568
+   "by",
+   3.438
   ],
   [
-   "reader",
-   3.984
+   "line",
+   3.607
   ],
   [
-   "could",
-   4.453
+   "And",
+   4.492
   ],
   [
-   "only",
-   4.688
-  ],
-  [
-   "read",
-   5.013
-  ],
-  [
-   "Today",
-   5.846
-  ],
-  [
-   "it",
-   6.133
-  ],
-  [
-   "writes",
-   6.276
-  ],
-  [
-   "a",
-   7.174
-  ],
-  [
-   "value",
-   7.214
-  ],
-  [
-   "then",
-   8.229
-  ],
-  [
-   "the",
-   8.398
-  ],
-  [
-   "game's",
-   8.503
-  ],
-  [
-   "own",
-   8.893
-  ],
-  [
-   "code",
-   9.128
-  ],
-  [
-   "and",
-   9.805
-  ],
-  [
-   "when",
-   9.961
-  ],
-  [
-   "it",
-   10.091
-  ],
-  [
-   "quits",
-   10.169
-  ],
-  [
-   "it",
-   10.846
-  ],
-  [
-   "puts",
-   10.964
+   "before",
+   4.74
   ],
   [
    "every",
-   11.302
+   5.273
   ],
   [
-   "byte",
-   11.628
+   "new",
+   5.573
+  ],
+  [
+   "Windows",
+   5.755
+  ],
+  [
+   "call",
+   6.133
+  ],
+  [
+   "we",
+   7.005
+  ],
+  [
+   "read",
+   7.214
+  ],
+  [
+   "Microsoft's",
+   7.448
+  ],
+  [
+   "own",
+   8.151
+  ],
+  [
+   "page",
+   8.411
+  ],
+  [
+   "for",
+   8.789
+  ],
+  [
+   "it",
+   8.958
+  ],
+  [
+   "what",
+   9.688
+  ],
+  [
+   "to",
+   9.831
+  ],
+  [
+   "pass",
+   9.909
+  ],
+  [
+   "what",
+   10.807
+  ],
+  [
+   "comes",
+   10.977
   ],
   [
    "back",
-   11.901
+   11.263
+  ],
+  [
+   "which",
+   11.888
+  ],
+  [
+   "header",
+   12.044
+  ],
+  [
+   "and",
+   12.656
+  ],
+  [
+   "which",
+   12.826
+  ],
+  [
+   "library",
+   13.06
   ]
  ]
 }

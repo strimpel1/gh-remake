@@ -1,0 +1,3 @@
+   0.00 after #include <tlhelp32.h> || @pragma   (done 6.50)
+   0.45   > #pragma comment(lib, "user32")    // GetAsyncKeyState: Requirements, L
+   6.50 key ctrl+s   (done 6.57)

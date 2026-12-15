@@ -1,0 +1,24 @@
+   0.00 cps 18   (done 0.00)
+   0.00 after bool hit = down && !was_down[vk]; >> } || @writecode   (done 67.83)
+   0.47   > 
+   0.47   > // two bytes into the target's code: make the page writable, write, ol
+   7.34   > bool write_code(HANDLE h, uintptr_t at, const BYTE* bytes)
+  11.83   > {
+  12.30   >     DWORD old = 0;
+  13.94   >     if (!VirtualProtectEx(h, (LPVOID)at, 2, PAGE_EXECUTE_READWRITE, &o
+  19.91   >         print_error("VirtualProtectEx");
+  23.04   >         return false;
+  25.00   >     }
+  25.67   >     printf("  protection was %lX, now 40\n", old);
+  29.50   >     bool ok = WriteProcessMemory(h, (LPVOID)at, bytes, 2, nullptr);
+  34.79   >     if (!ok) print_error("WriteProcessMemory");
+  38.44   >     DWORD was = 0;
+  40.16   >     VirtualProtectEx(h, (LPVOID)at, 2, old, &was);     // the old prot
+  46.29   >     printf("  protection back to %lX\n", old);
+  50.25   >     FlushInstructionCache(h, (LPCVOID)at, 2);          // the CPU may 
+  57.07   >     BYTE now[2] = {};
+  59.01   >     read(h, at, now, 2);
+  61.22   >     printf("  the code now reads %02X %02X\n", now[0], now[1]);
+  66.01   >     return ok;
+  67.40   > }
+  67.83 key ctrl+s   (done 67.91)
