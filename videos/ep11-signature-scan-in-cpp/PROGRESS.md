@@ -86,7 +86,6 @@ the three recordings that need our window in the foreground (see Blocked). Not r
 4. Commit + push, `python lab/register_episode.py ep11-signature-scan-in-cpp`, `studio.py package` with --thumbnail.
    Do not queue (the director does).
 
-## Needs push
-- videos/ep11-signature-scan-in-cpp: build.py, narration.py, YOUTUBE.md, make_thumb.py, codealong.json, assets/voice/*,
-  lab/ (trainer.cpp, trainer.out.txt, steps/, solutions/); lab/ep11_takes.py, lab/ep11_docs.py, lab/README.md,
-  lab/shots/ep11v2/d_*
+## Pushed
+- b3c7883 (2026-12-15, main): everything above. Not committed on purpose: the grey stand-ins assets/clips/fb1*, fb2*,
+  gplay* (made by --pending; replaced by the real recordings).
